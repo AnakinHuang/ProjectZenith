@@ -7,11 +7,13 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 from publication_contract import ROOT, artwork, check, digest, publication, read
+from tmod_audit import audit
 
 
 def source_files():
     files = [ROOT / name for name in (
-        "ProjectZenith.csproj", "build.txt", "description.txt", "icon.png", "ZenithMod.cs"
+        "ProjectZenith.csproj", "build.txt", "description.txt", "icon.png", "ZenithMod.cs",
+        "icon_small.png", "icon_workshop.png", "LICENSE", "changelog.txt"
     )]
     for folder in ("Art", "Buffs", "Common", "Items", "Localization", "Projectiles"):
         files.extend(p for p in (ROOT / folder).rglob("*")
@@ -27,7 +29,11 @@ def signature(files):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tmod", type=Path, help="Check the accepted package without rebuilding it")
+    parser.add_argument("--check-publish-source", action="store_true",
+                        help="Also check the Workshop files at the path in the package")
     args = parser.parse_args()
+    if args.check_publish_source and not args.tmod:
+        parser.error("--check-publish-source requires --tmod")
     props = dict(line.split(" = ", 1) for line in read("build.txt").splitlines() if " = " in line)
     version = props["version"]
     check(props["side"] == "Both", "Client/server installation")
@@ -40,6 +46,7 @@ def main():
     publication(version)
     artwork(version)
     if args.tmod:
+        audit(args.tmod, release, props, args.check_publish_source)
         check(args.tmod.stat().st_size == release["bytes"] and digest(args.tmod) == release["sha256"],
               "This is not the accepted binary")
         print(f"PASS {release['filename']} SHA-256 {release['sha256']}")

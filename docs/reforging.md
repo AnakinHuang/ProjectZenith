@@ -28,19 +28,23 @@ Existing characters get credit for items found by the game's normal entry check,
 
 ## Odds and prices / 几率与价格
 
-The Goblin's multiplier applies on every attempt that can roll a Project Zenith modifier. Before you unlock Unbound, weapons and accessories keep their usual prices. Class armor rolls are already available. Existing discounts still apply.
+The Goblin's multiplier applies on every attempt that can roll a Project Zenith modifier. Before you unlock Unbound, weapons, tools and accessories keep their usual prices. Class armor rolls are already available. Existing discounts still apply.
 
-哥布林只在能抽到天顶计划词缀时按倍率收费，即使这次最终抽到普通词缀。解锁前武器和饰品沿用原价，盔甲仍可抽到职业词缀。已有折扣照常生效。
+哥布林只在能抽到天顶计划词缀时按倍率收费，即使这次最终抽到普通词缀。解锁前武器、工具和饰品沿用原价，盔甲仍可抽到职业词缀。已有折扣照常生效。
 
 | Gear / 部位 | Chance per attempt / 每次几率 | Cost / 价格 |
 | --- | --- | --- |
-| Armor / 盔甲 | 2% Unbound Armor / 全解放·甲 | 5x |
-| Weapons / 武器 | 3% shared by eligible Unbound rolls / 对应全解放词缀合计 | 3x |
-| Accessories / 饰品 | 2% Unbound Accessory / 全解放·饰 | 3x |
+| Armor / 盔甲 | 5% Unbound Armor / 全解放·甲 | 5x |
+| Weapons and tools / 武器与工具 | 5% shared by eligible Unbound rolls / 对应全解放词缀合计 | 3x |
+| Accessories / 饰品 | 8% Unbound Accessory / 全解放·饰 | 3x |
 
-When another mod such as Zenith Armor offers armor modifiers, a miss on Unbound Armor gives the class modifiers a 15% chance. The other mod handles the rest. If there is no other pool, the available class modifiers split all remaining rolls. Drops and crafting never roll these new modifiers.
+When another mod such as Zenith Armor offers armor modifiers, a miss on Unbound Armor gives the class modifiers a 20% chance. The other mod handles the rest. If there is no other pool, the available class modifiers split all remaining rolls. Drops and crafting never roll these new modifiers.
 
-若已启用 Zenith Armor 等提供盔甲词缀的模组，未抽中全解放·甲后，再以 15% 几率抽取职业词缀，其余交还原有词缀池。只有天顶计划提供盔甲词缀时，可用职业平分全解放以外的机会。掉落和制作不会直接获得这批新词缀。
+若已启用 Zenith Armor 等提供盔甲词缀的模组，未抽中全解放·甲后，再以 20% 几率抽取职业词缀，其余交还原有词缀池。只有天顶计划提供盔甲词缀时，可用职业平分全解放以外的机会。掉落和制作不会直接获得这批新词缀。
+
+Auto Reforge and Auto Reforge Plus use the same unlock, chances and cost multipliers as the Goblin. Their discounts still apply. Unavailable Zenith targets disappear when the rules change. Automatic reforging stops if no selected target remains.
+
+Auto Reforge 和 Auto Reforge Plus 沿用哥布林的解锁条件、几率和费用倍率，保留各自的折扣。规则改变后，无法再抽到的天顶计划词缀会从目标列表移除。没有剩余目标时，自动重铸停止。
 
 Remote mods using standard reforging share the unlock and odds. They set their own prices. HERO's Mod and DragonLens let you choose a compatible modifier directly, even before collecting the set. Existing items and edited modifiers keep their world-stage bonuses.
 
@@ -69,19 +73,23 @@ Keep the same item. The world you are in determines the bonus. A weapon keeps th
 | Empyrean / 皇天 | With Calamity, +5% rogue damage, +8% stealth recovery, +5 maximum stealth, +3 armor penetration, +5% projectile speed.<br>启用灾厄后可抽取。盗贼伤害 +5%，潜伏回复速度 +8%，潜伏上限 +5，穿甲 +3，弹幕速度 +5%。 |
 | Unbound Armor / 全解放·甲 | Combines all paths at 120% strength. Slot counts stay the same. Without Calamity, the last path still gives penetration and projectile speed.<br>汇集五种铭文，按 120% 强度结算，栏位数量不变。未启用灾厄时，皇天部分仍提供穿甲和弹速。 |
 
-## Weapons / 武器
+## Weapons and tools / 武器与工具
 
-The matching class modifier has a 70% share when both class and general rolls are possible. Godly and Demonic share the rest equally when both fit. The Unbound name alone does not activate the set's six swords or echoes.
+Each Unbound modifier follows the original modifier on that item. A pickaxe that can roll Legendary or Godly can roll the corresponding upgrades. Both versions of Legendary count. Hybrid weapons keep every eligible option. Items without an ordinary prefix pool stay unchanged.
 
-职业与通用词缀都适用时，抽中全解放后有 70% 的机会获得职业词缀，其余由可用的神级和恶魔平分。词缀名称中的「全解放」不会单独开启套装回响或六剑齐发。
+武器和工具逐条沿用普通词缀的适用条件。能出传奇和神级的镐，也能出对应的全解放版。原版两种传奇均可。多职业武器保留所有适用的词缀。原本没有普通词缀池的物品保持原样。
+
+After a successful Unbound roll, Legendary, Unreal, Mythical and Calamity's Flawless share 70%. Godly and Demonic share 30%. Ruthless joins the first group on summon weapons and the second group otherwise. Eligible options within each group have equal odds. If only one group is available, it takes the entire roll. An Unbound modifier alone does not activate the set's six swords or echoes.
+
+抽中全解放后，传奇、虚幻、神话和灾厄的化境共占 70%，神级和恶魔共占 30%。无情在召唤武器上归入前一组，其余情况归入后一组。组内由适用词缀平分几率。若只有一组可用，该组获得全部份额。单靠全解放词缀无法触发套装的六剑齐发或回响。
 
 | Unbound / 全解放 | At full power / 完全解放 |
 | --- | --- |
-| Legendary / 传奇 | Melee and eligible whips. +17% damage and knockback, -12% use time, +6% crit chance, +12% size.<br>近战和适用的鞭子。伤害与击退各 +17%，使用时间 -12%，暴击率 +6%，尺寸 +12%。 |
-| Unreal / 虚幻 | Ranged. +17% damage and knockback, -12% use time, +6% crit chance, +12% projectile speed.<br>远程。伤害与击退各 +17%，使用时间 -12%，暴击率 +6%，弹速 +12%。 |
-| Mythical / 神话 | Magic. +17% damage and knockback, -12% use time and mana cost, +6% crit chance.<br>魔法。伤害与击退各 +17%，使用时间与魔力消耗各 -12%，暴击率 +6%。 |
-| Ruthless / 无情 | Summon. +20% damage, -8% knockback.<br>召唤。伤害 +20%，击退 -8%。 |
-| Flawless / 化境 | Calamity rogue. +17% damage, -12% use time, +6% crit chance, +12% projectile speed, +17% stealth strike damage.<br>灾厄盗贼。伤害 +17%，使用时间 -12%，暴击率 +6%，弹速 +12%，潜伏攻击伤害 +17%。 |
+| Legendary / 传奇 | +17% damage and knockback, -12% use time, +6% crit chance, +12% size.<br>伤害与击退各 +17%，使用时间 -12%，暴击率 +6%，尺寸 +12%。 |
+| Unreal / 虚幻 | +17% damage and knockback, -12% use time, +6% crit chance, +12% projectile speed.<br>伤害与击退各 +17%，使用时间 -12%，暴击率 +6%，弹速 +12%。 |
+| Mythical / 神话 | +17% damage and knockback, -12% use time and mana cost, +6% crit chance where applicable.<br>伤害与击退各 +17%，使用时间与魔力消耗各 -12%，可暴击时暴击率 +6%。 |
+| Ruthless / 无情 | +20% damage, -8% knockback.<br>伤害 +20%，击退 -8%。 |
+| Flawless / 化境 | +17% damage, -12% use time, +6% crit chance, +12% projectile speed, +17% stealth strike damage.<br>伤害 +17%，使用时间 -12%，暴击率 +6%，弹速 +12%，潜伏攻击伤害 +17%。 |
 | Godly / 神级 | +17% damage and knockback, +6% crit chance.<br>伤害与击退各 +17%，暴击率 +6%。 |
 | Demonic / 恶魔 | +17% damage, +6% crit chance.<br>伤害 +17%，暴击率 +6%。 |
 

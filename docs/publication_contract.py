@@ -167,8 +167,8 @@ def artwork(version):
               dimensions(assets / (stem + ".png")) == size and b"NETSCAPE2.0" in gif,
               "Matching GIF and PNG for " + stem)
     brand = assets / "project_zenith"
-    for path, side in [("icon.png", 80), ("icon_workshop.png", 512)]:
-        alt = "icon.png" if side == 80 else "icon/workshop.png"
+    for path, side in [("icon_small.png", 30), ("icon.png", 80), ("icon_workshop.png", 512)]:
+        alt = {30: "icon/small.png", 80: "icon.png", 512: "icon/workshop.png"}[side]
         check(digest(ROOT / path) == digest(brand / alt), f"{path} mismatch")
         check(dimensions(ROOT / path) == (side, side), f"{path} size")
     for name, side in [("icon.gif", 80), ("icon/small.gif", 30), ("icon/workshop.gif", 512)]:

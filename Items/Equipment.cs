@@ -123,7 +123,15 @@ public sealed class ZenithGreaves : ZenithGear
             ? "Mods.ProjectZenith.StrideOn" : "Mods.ProjectZenith.StrideOff",Tuning.Gear.Stride,Tuning.Gear.Acceleration)));
     }
     public override void PostDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame,
-        Color drawColor, Color itemColor, Vector2 origin, float scale) => ModePip.Draw(spriteBatch, position, StrideEnabled);
+        Color drawColor, Color itemColor, Vector2 origin, float scale)
+    {
+        // Use the same vanilla indicator and inventory scaling as Auric Tesla Cuisses.
+        var dot = Terraria.GameContent.TextureAssets.Extra[20].Value;
+        var cell = dot.Frame(1, 4, 0, StrideEnabled ? 1 : 2);
+        float size = Main.inventoryScale;
+        spriteBatch.Draw(dot, position + new Vector2(16f) * size, cell, Color.White,
+            0f, cell.Size() * 0.5f, size, SpriteEffects.None, 0f);
+    }
 
     public override void SetStaticDefaults() => ArmorIDs.Legs.Sets.HidesBottomSkin[Item.legSlot] = true;
     public override void UpdateEquip(Player player)

@@ -183,7 +183,7 @@ Mods: {
 					Label: Unbound armor chance (%)
 					Tooltip:
 						'''
-						Range 0% to 100%, default [c/E3C989:2%], step 1%.
+						Range 0% to 100%, default [c/E3C989:5%], step 1%.
 						Collect Zenith, all three pieces of Zenith armor and Zenith Wings on one character.
 						Unbound Armor rolls first once unlocked. Class modifiers are available from the start.
 						'''
@@ -193,7 +193,7 @@ Mods: {
 					Label: Class armor chance (%)
 					Tooltip:
 						'''
-						Range 0% to 100%, default [c/E3C989:15%], step 1%.
+						Range 0% to 100%, default [c/E3C989:20%], step 1%.
 						If Unbound Armor misses, this is the chance to roll a class modifier.
 						Without another armor pool, class modifiers share all remaining rolls.
 						To stop these rolls, turn off Enable armor reforging.
@@ -204,7 +204,7 @@ Mods: {
 					Label: Unbound weapon chance (%)
 					Tooltip:
 						'''
-						Range 0% to 100%, default [c/E3C989:3%], step 1%.
+						Range 0% to 100%, default [c/E3C989:5%], step 1%.
 						Collect the Zenith sword, the full Zenith armor set and Zenith Wings to unlock this roll.
 						Eligible modifiers share this chance. Set to 0 to stop random rolls.
 						'''
@@ -214,7 +214,7 @@ Mods: {
 					Label: Unbound accessory chance (%)
 					Tooltip:
 						'''
-						Range 0% to 100%, default [c/E3C989:2%], step 1%.
+						Range 0% to 100%, default [c/E3C989:8%], step 1%.
 						Collect the Zenith sword, the full Zenith armor set and Zenith Wings to unlock this roll.
 						Applies to reforgeable accessories. Set to 0 to stop random rolls.
 						'''

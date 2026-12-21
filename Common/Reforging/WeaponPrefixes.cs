@@ -17,42 +17,48 @@ public abstract class WeaponPrefix : ZenithPrefix
     protected static float Boost(int original, int target) => target <= original ? target :
         original + MathF.Round((target - original) * Strength / 100f, 1);
 
+    // Ask tML about the original modifier on this exact item, including mod
+    // vetoes and rounded-stat checks. Damage and echo classes do not determine
+    // reforge eligibility. This also covers tools and hybrid weapons.
     public sealed override bool CanRoll(Item item)
     {
         if (!ReforgePool.Weapon(item)) return false;
         return this switch {
+            UnboundLegendary => item.CanApplyPrefix(PrefixID.Legendary) ||
+                item.CanApplyPrefix(PrefixID.Legendary2),
+            UnboundUnreal => item.CanApplyPrefix(PrefixID.Unreal),
+            UnboundMythical => item.CanApplyPrefix(PrefixID.Mythical),
+            UnboundRuthless => item.CanApplyPrefix(PrefixID.Ruthless),
             UnboundGodly => item.CanApplyPrefix(PrefixID.Godly),
             UnboundDemonic => item.CanApplyPrefix(PrefixID.Demonic),
-            _ => Specialty(item) == Type
+            UnboundFlawless => ModContent.TryFind<ModPrefix>("CalamityMod", "Flawless", out var flawless)
+                && item.CanApplyPrefix(flawless.Type),
+            _ => false
         };
     }
 
-    private static int Specialty(Item item)
-    {
-        if (Empyrean.Weapon(item)) return PrefixType<UnboundFlawless>();
-        var kind = ZenithStrike.Classify(item);
-        if (kind == EchoSource.Summon && (uint)item.shoot < ProjectileID.Sets.IsAWhip.Length &&
-            ProjectileID.Sets.IsAWhip[item.shoot]) kind = EchoSource.Blade;
-        return kind switch {
-            EchoSource.Blade or EchoSource.Zenith when item.CanApplyPrefix(PrefixID.Legendary) ||
-                item.CanApplyPrefix(PrefixID.Legendary2) => PrefixType<UnboundLegendary>(),
-            EchoSource.Ranged when item.CanApplyPrefix(PrefixID.Unreal) => PrefixType<UnboundUnreal>(),
-            EchoSource.Magic when item.CanApplyPrefix(PrefixID.Mythical) => PrefixType<UnboundMythical>(),
-            EchoSource.Summon when item.CanApplyPrefix(PrefixID.Ruthless) => PrefixType<UnboundRuthless>(),
-            _ => 0
-        };
-    }
-
-    // One shared roll. Respect weapons that forbid a particular modifier.
+    // One shared roll. Ruthless keeps its specialty weight on summons and
+    // joins the general group elsewhere. Both groups use the same eligibility.
     internal static int Choose(Item item, bool random = true)
     {
-        int main = Specialty(item);
-        if (main != 0 && !item.CanApplyPrefix(main)) main = 0;
-        if (main != 0 && (!random || Main.rand.Next(100) < 70)) return main;
-        int godly = PrefixType<UnboundGodly>(), demonic = PrefixType<UnboundDemonic>();
-        bool first = item.CanApplyPrefix(godly), second = item.CanApplyPrefix(demonic);
-        if (first && second) return !random || Main.rand.NextBool() ? godly : demonic;
-        return first ? godly : second ? demonic : main;
+        Span<int> ids = stackalloc int[] {
+            PrefixType<UnboundLegendary>(), PrefixType<UnboundUnreal>(), PrefixType<UnboundMythical>(),
+            PrefixType<UnboundFlawless>(), PrefixType<UnboundRuthless>(),
+            PrefixType<UnboundGodly>(), PrefixType<UnboundDemonic>()
+        };
+        int split = item.CountsAsClass(DamageClass.Summon) ? 5 : 4;
+        int count = 0, specialties = 0;
+        for (int i = 0; i < ids.Length; i++) {
+            int id = ids[i];
+            if (!item.CanApplyPrefix(id)) continue;
+            if (!random) return id;
+            if (i < split) specialties++;
+            ids[count++] = id;
+        }
+        if (count == 0) return 0;
+        if (specialties == 0 || specialties == count) return ids[Main.rand.Next(count)];
+        return Main.rand.Next(100) < 70 ? ids[Main.rand.Next(specialties)] :
+            ids[Main.rand.Next(specialties, count)];
     }
 
     public override IEnumerable<TooltipLine> GetTooltipLines(Item item)

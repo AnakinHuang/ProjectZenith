@@ -33,21 +33,21 @@ public sealed class ReforgeSettings : ModConfig
     [DefaultValue(true), BackgroundColor(87, 72, 62, 224)]
     public bool ArmorEnabled = true;
 
-    [DefaultValue(2), Range(0, 100), Increment(1), SliderColor(240, 202, 115)]
+    [DefaultValue(5), Range(0, 100), Increment(1), SliderColor(240, 202, 115)]
     [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(87, 72, 62, 224)]
-    public int FullChance = 2;
+    public int FullChance = 5;
 
-    [DefaultValue(15), Range(0, 100), Increment(1), SliderColor(240, 202, 115)]
+    [DefaultValue(20), Range(0, 100), Increment(1), SliderColor(240, 202, 115)]
     [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(87, 72, 62, 224)]
-    public int ClassChance = 15;
+    public int ClassChance = 20;
 
-    [DefaultValue(3), Range(0, 100), Increment(1), SliderColor(240, 202, 115)]
+    [DefaultValue(5), Range(0, 100), Increment(1), SliderColor(240, 202, 115)]
     [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(87, 72, 62, 224)]
-    public int WeaponChance = 3;
+    public int WeaponChance = 5;
 
-    [DefaultValue(2), Range(0, 100), Increment(1), SliderColor(240, 202, 115)]
+    [DefaultValue(8), Range(0, 100), Increment(1), SliderColor(240, 202, 115)]
     [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(87, 72, 62, 224)]
-    public int AccessoryChance = 2;
+    public int AccessoryChance = 8;
 
     [DefaultValue(500), Range(100, 2000), Increment(1), SliderColor(240, 202, 115)]
     [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(87, 72, 62, 224)]

@@ -12,6 +12,7 @@ public sealed class ReforgePool : GlobalItem
 {
     private const int Probe = -3, Reforge = -2;
     [ThreadStatic] private static Item preview;
+    [ThreadStatic] private static Item autoQuote;
 
     public override void Load()
     {
@@ -24,6 +25,7 @@ public sealed class ReforgePool : GlobalItem
         On_Item.CanHavePrefixes -= CanHavePrefixes;
         On_Item.Prefix -= Roll;
         preview = null;
+        autoQuote = null;
     }
 
     internal static bool Armor(Item item) =>
@@ -34,8 +36,10 @@ public sealed class ReforgePool : GlobalItem
     internal static bool Accessory(Item item) => item.accessory && !item.vanity && !Armor(item)
         && item.CanHavePrefixes() && item.IsAPrefixableAccessory();
 
-    internal static bool Weapon(Item item) => SwordAspect.Eligible(item) && !Armor(item)
-        && !item.vanity && item.CanHavePrefixes();
+    // Combat eligibility excludes picks, axes and hammers. Reforging follows
+    // the ordinary item pool instead, without creating a category for any item.
+    internal static bool Weapon(Item item) => item != null && !item.IsAir &&
+        !Armor(item) && item.CanHavePrefixes() && item.GetPrefixCategories().Count > 0;
 
     // Keep direct ID lookup, item loading and editor selection available even
     // when new armor rolls are disabled. Only -3 and -2 open the random pool.
@@ -135,6 +139,33 @@ public sealed class ReforgePool : GlobalItem
         return s.WeaponChance > 0 && Weapon(item) && WeaponPrefix.Choose(item, false) > 0;
     }
 
+    // The auto menus already check item compatibility. Filter their candidates
+    // using the actual random pool, without drawing a prefix or spending coins.
+    internal static bool AutoTarget(Item item, ZenithPrefix prefix, bool unlocked)
+    {
+        var s = Settings;
+        if (prefix is ArmorPrefix) {
+            if (!s.ArmorEnabled || !Armor(item)) return false;
+            bool full = unlocked && s.FullChance > 0 && item.CanApplyPrefix(ModContent.PrefixType<UnboundArmor>());
+            if (prefix is UnboundArmor) return full;
+            if (full && s.FullChance == 100 || prefix is EmpyreanPrefix && !Empyrean.Available) return false;
+            // Without an outside pool, class prefixes are the armor fallback.
+            return s.ClassChance > 0 || !SampleOther(item, Probe);
+        }
+        return unlocked && (prefix is WeaponPrefix ? s.WeaponChance > 0 :
+            prefix is UnboundAccessory && s.AccessoryChance > 0);
+    }
+
+    // Scope the normal price hook to the two replacement Goblin slots.
+    // Other callers, including remote reforges, still set their own prices.
+    internal static bool AutoPrice(Item item, ref int price, ref bool discount)
+    {
+        var previous = autoQuote;
+        autoQuote = item;
+        try { return ItemLoader.ReforgePrice(item, ref price, ref discount); }
+        finally { autoQuote = previous; }
+    }
+
     // A host can switch armor reforging off while an item is still in the
     // Goblin's slot. Recheck before Terraria charges and clears its prefix.
     // Other mods may still supply a usable armor pool.
@@ -143,7 +174,7 @@ public sealed class ReforgePool : GlobalItem
 
     public override bool ReforgePrice(Item item, ref int reforgePrice, ref bool canApplyDiscount)
     {
-        if (!AtGoblin(item)) return true;
+        if (!ReferenceEquals(item, autoQuote) && !AtGoblin(item)) return true;
         var s = Settings;
         bool unbound = UnboundCollection.CanRoll(Main.LocalPlayer) && OffersUnbound(item);
         int cost = 100;

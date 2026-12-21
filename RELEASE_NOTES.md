@@ -30,6 +30,10 @@ No required mods. Calamity adds rogue play and optional recipes. On a fresh setu
 
 无需其他模组。灾厄可开启盗贼机制与对应配方。房主首次配置时依次检查 Fargo 魂灵、灾厄和原版。更改配方开关后需要重载。调试指令默认关闭。
 
+Auto Reforge and Auto Reforge Plus follow the Goblin's unlock rules and price multipliers. If you lose access to a selected Zenith modifier, the menu removes it before the next payment. Weapons and tools can roll the Unbound version of each ordinary modifier they accept, including Unreal on Bury the Light from The Stars Above.
+
+Auto Reforge 和 Auto Reforge Plus 沿用哥布林的解锁条件和费用倍率。已选天顶词缀失效时，菜单会在下次扣款前移除该目标。武器和工具逐条沿用对应普通词缀的条件。能出传奇和神级的镐可以重铸出对应的全解放版，The Stars Above 的埋葬光明也能重铸出全解放虚幻。
+
 [📖 Guide / 玩家指南](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/guide.md) / [📸 Screenshots / 游戏截图](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/screenshots/README.md)
 
 [🎬 Combat and flight / 战斗与飞行实录](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/actions.md) / [Reforging / 天顶重铸](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/reforging.md) / [Series guide / 系列指南](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/collection.md)

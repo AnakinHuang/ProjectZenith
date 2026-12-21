@@ -21,7 +21,10 @@ Project Zenith runs on its own. The server selects the combat profile and recipe
 | Vanilla | All four base classes, the armor, wings and Sigil work without other mods. Finish crafting at the Ancient Manipulator. |
 | Zenith Armor | At the Goblin, a missed Project Zenith armor roll returns to the other modifier pool. Existing modifiers still work if the host turns off new armor rolls. See [reforging](reforging.md). |
 | HERO's Mod and DragonLens | The prefix editors list compatible modifiers even before collection, with random odds at zero or with armor rolls disabled. Manual selection keeps the usual world-stage bonuses. |
+| Auto Reforge / Auto Reforge Plus | The replacement Goblin menus hide unavailable Zenith rolls and apply the Goblin multiplier before their own discounts. If a target becomes unavailable, the menu drops it before spending more coins. |
 | Remote reforging | Standard reforge requests use the same character unlock and odds as the Goblin. The mod handling the request sets the price. |
+| The Stars Above | Bury the Light can roll Unbound Unreal wherever the ordinary Unreal modifier is available. Tested with The Stars Above 2.2.0.0. |
+| Tools and hybrid weapons | Each upgrade follows the ordinary modifier on the item, including exclusions set by other mods. Items without a prefix pool stay unchanged. |
 | Calamity | Rogue mechanics join the set. Calamity recipes use Draedon's Forge. The server can switch to vanilla recipes and reload. |
 | Fargo's Souls | A dedicated profile is selected first on a fresh configuration. Calamity still controls rogue mechanics and its own recipes. |
 | Equipment & Vanity Switch | In Local Settings, turn on the optional EVS link to use its invisible-player opacity during Vortex phase. This starts off. |
@@ -40,6 +43,8 @@ You can keep the Celestial Shell, Moon Shell or Neptune’s Shell equipped. Even
 ### Checks for this build
 
 Unbound Accessory matches Lucky at the default 4% critical strike chance. We compared the in-game values with and without Calamity, including stacked accessories. LMC recognized all 79 reforging settings in the isolated check.
+
+Auto Reforge 2024.8.31 and Auto Reforge Plus 1.0.9 were tested separately with and without the Calamity setup. The checks covered missing collection pieces, unlocking with the same item in the slot, zero odds, removal of stale targets before payment and the price after discounts. The menus retain their own discount rules.
 
 An isolated tModLoader run called the modifier-list methods of HERO's Mod 0.4.18.1 and DragonLens 2.2. With Calamity 2.2.4 and Zenith Armor 0.8.7.6 loaded, each editor returned all 14 modifiers across compatible items. The tests invoked the editors' own selection handlers and reloaded the edited items. A graphical client check is still needed.
 
@@ -64,7 +69,10 @@ The bilingual text update was checked separately in an isolated tModLoader profi
 | 原版 | 四职业、三件盔甲、翅膀和剑印都可使用。在远古操纵机完成最终合成。 |
 | Zenith Armor | 在哥布林处重铸盔甲，未抽中天顶计划词缀时仍由原有词缀池决定结果。关闭新盔甲重铸后，已有词缀仍生效。[重铸说明](reforging.md) |
 | HERO's Mod 和 DragonLens | 词缀编辑器按装备列出适用项。未集齐五件、几率为零或关闭盔甲重铸时，仍可手动选择。属性照常随世界进度成长。 |
+| Auto Reforge / Auto Reforge Plus | 两种哥布林替代界面都隐藏当前抽不到的天顶计划词缀，按哥布林倍率计费，再应用各自的折扣。已选目标失效时，会在继续扣款前移除该目标。 |
 | 远程重铸 | 使用标准重铸请求时，角色解锁条件和几率与哥布林相同，收费由发起重铸的模组决定。 |
+| The Stars Above | 埋葬光明能出普通虚幻时，也能出全解放·虚幻。已在 The Stars Above 2.2.0.0 验证。 |
+| 工具与多职业武器 | 每种全解放词缀沿用对应普通词缀的条件，保留其他模组对该物品的禁用规则。没有词缀池的物品保持原样。 |
 | 灾厄 | 增加盗贼机制。灾厄配方在嘉登熔炉完成，房主可关闭该配方并重载。 |
 | Fargo 魂灵 | 新配置优先选择对应预设。盗贼机制和灾厄材料仍由灾厄提供。 |
 | 装备与时装切换器 EVS | 在本地设置中开启联动后，星璇虚化时跟随 EVS 的玩家隐身不透明度。默认关闭。 |
@@ -83,6 +91,8 @@ The bilingual text update was checked separately in an isolated tModLoader profi
 ### 本版检查范围
 
 全解放饰品默认提供与幸运相同的 4% 暴击率。已在启用和未启用灾厄的环境中对照原版幸运，包含多件叠加的情况。隔离测试中 LMC 识别了全部 79 项重铸设置。
+
+在有无灾厄的两种环境下，分别验证了 Auto Reforge 2024.8.31 和 Auto Reforge Plus 1.0.9。检查覆盖未集齐五件、物品留在槽内时解锁、几率归零、扣款前移除失效目标和折后价格。两款模组各自保留原有的折扣计算方式。
 
 在隔离的 tModLoader 环境调用了 HERO's Mod 0.4.18.1 和 DragonLens 2.2 的词缀列表方法。同时启用灾厄 2.2.4 和 Zenith Armor 0.8.7.6 时，两个编辑器各自在适用装备上列齐了 14 种词缀。已调用各自的点选处理方法，并将编辑后的装备存档再读回。实际图形界面仍需客户端验收。
 

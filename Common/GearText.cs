@@ -129,6 +129,12 @@ internal static class GearText
     }
     internal static void Describe(ForgedPiece piece,List<TooltipLine> lines)
     {
+        // Auric Tesla body and leg tooltips can delegate their own lines to
+        // the equipped helmet. Only edit those lines for a real helm hover.
+        if (piece is ZenithHelm && Main.HoverItem?.type != piece.Type &&
+            ReferenceEquals(Main.LocalPlayer?.armor?[0]?.ModItem, piece))
+            return;
+
         if(piece is Component){
             if(piece.ArchivedFragment)
                 lines.Add(new TooltipLine(piece.Mod,"PZLegacy",Text("LegacyFragment")){OverrideColor=Hint});
