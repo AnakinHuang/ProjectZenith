@@ -5,7 +5,7 @@
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
 [h2]💡 Why I Made This Mod[/h2]
-The Zenith brought your old swords back for one last battle. What if the armor that kept you alive could fight beside you, too?
+Your old swords fight together in the Zenith. What if your old armor fought beside you too?
 
 Put on the [b]Zenith Helm, Plate and Greaves[/b]. Behind you, a figure made of starlight takes up the First Fractal. Three crystals charge your guard. When the fourth lights up, you can dodge a hit and keep all three charges.
 
@@ -29,7 +29,7 @@ Show the Guide a copper helmet. Craft directly or in stages. Hover over gear and
 [/list]
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Standalone endgame gear. Match versions on clients and server. The host can tune Vanilla, Calamity, Fargo's Souls and Custom separately. Reload after changing Calamity recipes. Debug commands default to off.
+Standalone. Match client and server versions. Tune Vanilla, Calamity, Fargo's Souls and Custom separately. Reload after changing Calamity recipes. Debug commands start off. SBM 5.0.2 groups the five armor icons. EVS 5.0.2 shows the greaves toggle in its armor pocket.
 
 [hr][/hr]
 [h1]🇨🇳 天顶计划[/h1]
@@ -61,7 +61,7 @@ Standalone endgame gear. Match versions on clients and server. The host can tune
 [/list]
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-天顶计划提供可选的毕业装备，无需其他模组。联机双方安装同一版本。房主可分别调整原版、灾厄、Fargo 魂灵和自定义四套预设。更改灾厄配方开关后需重载。调试指令默认关闭。
+无需前置。联机版本须一致。房主可分别调整原版、灾厄、Fargo 魂灵和自定义预设。改动灾厄配方需重载。调试指令默认关闭。SBM 5.0.2 可归组五个盔甲状态，EVS 5.0.2 的盔甲袋可显示护胫开关。
 
 [hr][/hr]
 [h2]💬 Project Links / 项目链接[/h2]

@@ -39,7 +39,7 @@ Forge armor from the sets you wore along the way. Block a hit with your guardian
 ## Playing together / 搭配使用
 
 - **LMC** lets you edit supported numeric settings. Server permissions still apply. Changing the Calamity recipe option requires a reload.<br>用 LMC 可调整支持的数值，服务端权限照常生效。切换灾厄配方后需要重载。
-- **EVS** can control your opacity during Vortex phase. Enable the EVS option in Project Zenith's local settings to use it.<br>想让星璇虚化沿用 EVS 的隐身透明度，可在天顶计划的本地设置中开启联动。
-- **SBM** groups equipment buffs. If an icon seems to be missing, check the grouping and visibility rules first.<br>SBM 可将装备状态归入合集。找不到某个图标时，先看看分组和隐藏规则。
+- **EVS 5.0.2** shows the Zenith Greaves toggle in the Super Armor Pocket. You can also enable EVS opacity for Vortex phase in Project Zenith's local settings.<br>EVS 5.0.2 的超级盔甲袋会显示天顶护胫的开关状态。星璇虚化也可沿用 EVS 的隐身透明度，在天顶计划本地设置中开启即可。
+- **SBM 5.0.2** groups the five Zenith indicators with armor. Use `/sbmhud trusted 8` to check the HUD whitelist.<br>SBM 5.0.2 将五个天顶状态图标归入盔甲组。输入 `/sbmhud trusted 8` 可查看 HUD 白名单。
 
 [Tool compatibility / 工具兼容](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/compatibility.md) / [Project Zenith compatibility / 天顶计划兼容](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/compatibility.md) / [Artwork / 美术设计](artwork.md)

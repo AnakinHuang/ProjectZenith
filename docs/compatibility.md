@@ -29,7 +29,7 @@ Project Zenith runs on its own. The server selects the combat profile and recipe
 | Fargo's Souls | A dedicated profile is selected first on a fresh configuration. Calamity still controls rogue mechanics and its own recipes. |
 | Equipment & Vanity Switch | In Local Settings, turn on the optional EVS link to use its invisible-player opacity during Vortex phase. This starts off. |
 | Wing Slot Extra and Shoe Slot | A functional secondary pair of Zenith Wings can provide hover and fast fall. Boot mode fits the shoe slot. The active wings still own flight time. |
-| Summon & Buff Manager and Quality of Terraria | The armor uses equipment status icons. If an icon is hidden, check the filters in both mods. |
+| Summon & Buff Manager and Quality of Terraria | SBM 5.0.2 recognizes all five Zenith indicators as armor buffs. If an icon is hidden, check the filters in both mods. |
 | Live Mod Config | Numeric settings support direct entry and steps. The Calamity recipe switch requires a reload. |
 
 The first profile selection follows Fargo's Souls, then Calamity, then Vanilla. Manually selecting a profile never loads another mod. A profile changes values, while crossing walls, blocking and whip rotation still depend on the corresponding gameplay conditions.
@@ -77,7 +77,7 @@ The bilingual text update was checked separately in an isolated tModLoader profi
 | Fargo 魂灵 | 新配置优先选择对应预设。盗贼机制和灾厄材料仍由灾厄提供。 |
 | 装备与时装切换器 EVS | 在本地设置中开启联动后，星璇虚化时跟随 EVS 的玩家隐身不透明度。默认关闭。 |
 | Wing Slot Extra 与 Shoe Slot | 生效中的天顶副翼也能提供悬停和快速坠落。跑鞋模式可放进鞋栏。主翼仍决定飞行时间。 |
-| 召唤与Buff管理器 SBM 和 QoT | 套装使用装备状态图标。如果看不到某个图标，可检查两个模组的隐藏规则。 |
+| 召唤与Buff管理器 SBM 和 QoT | SBM 5.0.2 会把五个天顶套状态图标归入盔甲组。如果看不到某个图标，可检查两个模组的隐藏规则。 |
 | 模组实时配置器 LMC | 支持数值输入与步进调整。灾厄配方切换需要重载。 |
 
 首次选择预设时，按 Fargo 魂灵、灾厄、原版的顺序判断。手动切换预设只改变数值。穿墙、格挡与轮鞭等能力仍需满足实际触发条件。

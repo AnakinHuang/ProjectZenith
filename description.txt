@@ -29,3 +29,6 @@ The host can tune Vanilla, Calamity, Fargo's Souls and Custom separately. Use th
 调试模式默认关闭。在「本地设置 / 常规设置」中开启后，才可使用聊天指令。
 
 房主可分别调整原版、灾厄、Fargo 魂灵和自定义四套装备预设。客户端和服务端请安装相同版本。无需其他模组，支持简体中文和英文。
+
+Steam Workshop / 创意工坊
+https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726

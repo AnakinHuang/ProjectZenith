@@ -1,5 +1,19 @@
 # 📋 Changelog
 
+## 1.0.1 - Workshop Cover and Collection Links
+
+- The Workshop cover now has a 512 px animated version alongside the static preview. The in-game icons stay the same.
+- The collection guide now links to the Workshop and explains how SBM 5.0.2 groups the five armor indicators and how EVS 5.0.2 shows the greaves toggle. Both mods are optional.
+- Combat, reforging odds, progression and saves are unchanged.
+
+### 🇨🇳 中文更新日志
+
+- 工坊封面新增 512 像素动图版本，保留静态预览和原有游戏内图标。
+- 合集指南新增工坊入口，介绍 SBM 5.0.2 的五个盔甲状态分组和 EVS 5.0.2 的护胫开关显示。两个模组都可选装。
+- 战斗数值、重铸几率、收集进度和存档保持不变。
+
+[🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726) / [Collection / 合集](docs/collection.md)
+
 ## 1.0.0 - A Crown of Stars
 
 - Forge the Zenith Helm, Plate, Greaves and Wings directly or in two fragment stages. Ask the Guide about a copper helmet to begin.

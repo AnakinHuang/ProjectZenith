@@ -129,7 +129,16 @@ def publication(version):
     check(f"## {version} - " in changelog and plain.startswith(f"v{version} - ")
           and f" v{version} - " in notes.splitlines()[0], "Release titles")
     front = notes.split("## 🛠️ Stability")[0]
-    bullets = [re.findall(r"(?m)^- .+$", s) for s in (front, changelog, plain)]
+    current = re.split(r"(?m)^## \d+\.\d+\.\d+ - ", changelog)
+    check(len(current) > 2 and changelog.split("## ", 1)[1].startswith(version + " - "),
+          "Newest release first, followed by the original release")
+    bullets = [re.findall(r"(?m)^- .+$", s) for s in (front, current[1], plain)]
+    original = read("docs/releases/v1.0.0.txt")
+    check(re.findall(r"(?m)^- .+$", original) == re.findall(r"(?m)^- .+$", current[-1]),
+          "Launch notes differ from archived changelog")
+    check(all("https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726" in s
+              for s in (md, notes, read("description.txt"), read("docs/collection.md"))),
+          "Published Workshop item and collection links")
     en, _, zh = front.partition("## 🇨🇳 中文更新日志")
     check(en.count("\n- ") == zh.count("\n- ") > 0, "English and Chinese bullet counts")
     check(bullets[0] == bullets[1] == bullets[2], "Release notes and both changelogs differ")
@@ -141,7 +150,7 @@ def publication(version):
         ("en-US", ("Dark Harvest", "Kaleidoscope", "Morning Star"))
     ]:
         page = read(f"Localization/{locale}.hjson").partition("StardustInfo:")[2].partition("TravelInfo:")[0]
-        for body in [page, showcase, read("description.txt"), workshop, plain, read("docs/guide.md")]:
+        for body in [page, showcase, read("description.txt"), workshop, original, read("docs/guide.md")]:
             check(all(name in body for name in names), f"Missing Stardust whip in {locale}")
         check(sorted(re.findall(r"\{\d+\}", page)) == ["{%d}" % i for i in range(6)],
               f"Stardust placeholders in {locale}")
