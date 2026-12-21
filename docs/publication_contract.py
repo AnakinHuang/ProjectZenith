@@ -154,6 +154,18 @@ def artwork(version):
     actual = {p.relative_to(assets).as_posix(): digest(p)
               for p in assets.rglob("*") if p.suffix in {".png", ".svg", ".gif", ".webp"}}
     check(actual == manifest, "Artwork manifest drift")
+    for rel, stem in (("README.md", "docs/assets/collection/background"),
+                      ("docs/collection.md", "assets/collection/background"),
+                      ("docs/assets/README.md", "collection/cover")):
+        picture = (f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="{stem}.png">'
+                   f'<img src="{stem}.gif"')
+        check(read(rel).count(picture) == 1, "Collection motion and still in " + rel)
+    for stem, size in (("collection/cover", (512, 512)), ("collection/background", (1920, 1008)),
+                       ("project_zenith/icon/body", (80, 80))):
+        gif = (assets / (stem + ".gif")).read_bytes()
+        check(gif[:6] == b"GIF89a" and struct.unpack("<HH", gif[6:10]) == size and
+              dimensions(assets / (stem + ".png")) == size and b"NETSCAPE2.0" in gif,
+              "Matching GIF and PNG for " + stem)
     brand = assets / "project_zenith"
     for path, side in [("icon.png", 80), ("icon_workshop.png", 512)]:
         alt = "icon.png" if side == 80 else "icon/workshop.png"

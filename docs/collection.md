@@ -2,7 +2,7 @@
 
 # 🧩 Anakin's QoL Collection / Anakin的自制模组合集
 
-<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975"><img src="assets/collection/background.png" width="720" alt="Anakin's QoL Collection"></a>
+<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/collection/background.png"><img src="assets/collection/background.gif" width="720" alt="Anakin's QoL Collection"></picture></a>
 
 **Your game. Your control. / 你的游戏，由你掌控。**
 

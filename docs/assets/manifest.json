@@ -1,6 +1,8 @@
 {
-  "collection/background.png": "c3938fdcd3e807c3fb9e65df92755b6ed7724539a7e2b0d3824da76b78a33f87",
-  "collection/cover.png": "d16db9ad29ab1806d36ebe0b7515f591f2f7e37371f0fe13dddd56f40fb63407",
+  "collection/background.gif": "a953aadd8b081ace94b37874ebd4a200052066168973c0164dd0bd5db9d2830d",
+  "collection/background.png": "bc28a22fe505c2fbe7102267cc4e6976ab74b6efb041968afcf977152d6a26c0",
+  "collection/cover.gif": "bc266c3993c9a82dc12f6c8617e60072e10cc6829c3b500e235881de4a6d7374",
+  "collection/cover.png": "34fdf31babc446a03d9fa98989e1bf8a29a421bb047bdcd92d6667ed46f9eaef",
   "equipment_vanity_switch/icon/small.png": "13af54fcdd53bba91fe2b70be8725e5e46eba357c10ef49ddb9506bf244c7aa1",
   "equipment_vanity_switch/title/dark.svg": "5ebf17c95e4a2535e47ea082d2d2204fc9579f10b41b4b16c9fca4499b8bcadf",
   "equipment_vanity_switch/title/light.svg": "7b7a39315dfe7005e97b6fc41c3ce17781789001d9a8c3860bc32d7dc4bf2395",
@@ -86,6 +88,7 @@
   "project_zenith/gameplay/08_empyrean_still.webp": "773df54a6aa75285b38b9eb9e899b15db22328bcafff52ef6ac0cb58624d9ecf",
   "project_zenith/icon.gif": "7a86d89fd3c15478076e4595630ab6fbe99422aabe3a8e3a3a91055116cab9c3",
   "project_zenith/icon.png": "e9b2e8ef89d7888f8a9d693641b1f7578377a9f718b95762e60e16d46b6f319e",
+  "project_zenith/icon/body.gif": "d47fcde59bf7c43172744ea845fb66d2d7d950e0a62185fe4a994c0fcb97e98d",
   "project_zenith/icon/body.png": "fa345090adfcdfee3677abaa6d3b756c9f64727a4332a87e93f595920018a66b",
   "project_zenith/icon/equipment.gif": "886aa5ff5007c2440d33fcdedccf5ba0756822e74d98ba67a869af100af1aeaa",
   "project_zenith/icon/frame.png": "7b3a971d3a3da0ef24eebec4bfe8cc01b4370f40eab7e3c43827c97b0d9ef54a",

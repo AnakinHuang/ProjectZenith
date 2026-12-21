@@ -18,8 +18,18 @@ The mod list shows the teal portrait. On GitHub the visor and chest crystal shin
 模组列表使用青金色静态头像。仓库里的十字镜片与胸前晶石一起变色，依次呈现日耀、星璇、星云、星尘和皇天的光芒。金色光环与边框宝石保持原色。两种头像分别逐像素绘制。战盔物品有独立动画，不影响角色选用的镜片。
 
 - [Small portrait / 小图本体](project_zenith/icon/small/body.png) / [Frame / 边框](project_zenith/icon/small/frame.png)
-- [Portrait / 战盔与胸甲](project_zenith/icon/body.png) / [Frame / 边框](project_zenith/icon/frame.png)
+- [Portrait / 战盔与胸甲](project_zenith/icon/body.png) / [Animated portrait / 动态本体](project_zenith/icon/body.gif) / [Frame / 边框](project_zenith/icon/frame.png)
 - [Workshop art / 工坊封面底图](project_zenith/icon/workshop/background_and_title.png) / [Frame / 边框](project_zenith/icon/workshop/frame.png)
 - [D helmet / D 款战盔](project_zenith/icon/helmet_d.png) / [Helmet animation / 战盔动画](project_zenith/icon/helmet.gif) / [Equipment / 装备](project_zenith/icon/equipment.gif)
 - [Light title / 浅色标题](project_zenith/title/light.svg) / [Dark title / 深色标题](project_zenith/title/dark.svg) / [Light slogan / 浅色标语](project_zenith/slogan/light.svg) / [Dark slogan / 深色标语](project_zenith/slogan/dark.svg)
-- [Collection cover / 合集封面](collection/cover.png) / [Background / 合集背景](collection/background.png) / [Artwork and branding / 美术与品牌](../../ARTWORK_LICENSE.md)
+- [Artwork and branding / 美术与品牌](../../ARTWORK_LICENSE.md)
+
+## Anakin's QoL Collection / Anakin的自制模组合集
+
+<div align="center">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="collection/cover.png"><img src="collection/cover.gif" width="320" alt="Collection cover / 合集封面"></picture>
+</div>
+
+[Cover GIF / 动态封面](collection/cover.gif) / [PNG / 静态封面](collection/cover.png) / [Background GIF / 动态背景](collection/background.gif) / [PNG / 静态背景](collection/background.png)
+
+[Collection layers / 合集分层](https://github.com/AnakinHuang/MovementSpeedLimiter/tree/main/docs/assets/collection)
