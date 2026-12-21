@@ -93,8 +93,15 @@ def publication(version):
     bbcode(workshop)
     forms = ["Solar", "Vortex", "Nebula", "Stardust", "Empyrean"]
     names = ["日耀", "星璇", "星云", "星尘", "皇天"]
-    check(re.findall(r"(?m)^### (\w+) / (\w+) &nbsp;", md) == list(zip(forms, names)),
-          "Class order in README")
+    showcase = read("docs/showcase.md")
+    check(re.findall(r"(?m)^### (\w+) / (\w+) &nbsp;", showcase) == list(zip(forms, names)),
+          "Class order in the campaign gallery")
+    check("](docs/showcase.md#paths)" in md and 'id="paths"' in showcase and
+          re.findall(r'campaign/(\d+)_\w+\.gif"', md) == ["01", "07"] and
+          re.findall(r'campaign/(\d+)_\w+\.gif"', showcase) == [f"{n:02}" for n in range(1, 8)],
+          "Keep the five class paintings in the gallery and the opening and comparison on the homepage")
+    check(all(f"](#{anchor})" in header for anchor in ("screenshots", "installation"))
+          and "](docs/screenshots/README.md)" in header, "Gameplay, stills and installation shortcuts")
     check(re.findall(r"(?m)^\[\*\]\[b\](\w+) / ", workshop) == forms + names,
           "Class order in Workshop description")
     for local in re.findall(re.escape(REPOSITORY) + r"/blob/main/([^\]]+)\]", workshop):
@@ -134,7 +141,7 @@ def publication(version):
         ("en-US", ("Dark Harvest", "Kaleidoscope", "Morning Star"))
     ]:
         page = read(f"Localization/{locale}.hjson").partition("StardustInfo:")[2].partition("TravelInfo:")[0]
-        for body in [page, md, read("description.txt"), workshop, plain, read("docs/guide.md")]:
+        for body in [page, showcase, read("description.txt"), workshop, plain, read("docs/guide.md")]:
             check(all(name in body for name in names), f"Missing Stardust whip in {locale}")
         check(sorted(re.findall(r"\{\d+\}", page)) == ["{%d}" % i for i in range(6)],
               f"Stardust placeholders in {locale}")

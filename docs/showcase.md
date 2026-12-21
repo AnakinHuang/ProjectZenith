@@ -9,6 +9,10 @@
 *From a copper helm to a crown of stars.*<br>
 *从第一顶铜盔，到群星加冕。*
 
+<a id="paths"></a>
+
+## ✦ One guardian, five answers / 一位神影，五种回应
+
 ### Solar / 日耀 &nbsp; | &nbsp; Melee / 近战
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/campaign/02_solar.webp"><img src="assets/project_zenith/campaign/02_solar.gif" width="1080" alt="Solar / 日耀"></picture>
