@@ -81,6 +81,18 @@ def publication(version):
     check(f"version-v{version}-" in md, "Version badge")
     check("](docs/collection.md)" in md, "Series guide")
     header = md.partition('<a id="english">')[0]
+    # The same 30 px artwork is shown at 2x in the header and 1x in the series list.
+    check('title/light.svg" width="364" alt="Project Zenith 天顶计划"' in header,
+          "Native double-size series title")
+    for theme in ("dark", "light"):
+        for kind, width, height in (("title", 182, 30), ("slogan", 334, 28)):
+            path = f"docs/assets/project_zenith/{kind}/{theme}.svg"
+            svg = ET.parse(ROOT / path).getroot()
+            check(path in header and svg.get("width") == str(width) and svg.get("height") == str(height),
+                  f"Series header dimensions for {path}")
+            if kind == "title":
+                check(len(svg.findall("./{*}defs/{*}g")) == 4 and "prefers-reduced-motion" in read(path),
+                      f"Series lettering and reduced motion for {path}")
     for icon, still, side in (("icon", "icon.png", 80), ("icon/workshop", "icon_workshop.png", 360)):
         src = f"docs/assets/project_zenith/{icon}.gif"
         tag = re.search(r'<img\b[^>]*src="' + re.escape(src) + r'"[^>]*>', header)
