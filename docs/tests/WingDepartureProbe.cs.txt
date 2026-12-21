@@ -1,0 +1,191 @@
+// Copy this file to a disposable tML mod called WingProbe as Probe.cs.
+// Set modReferences = ProjectZenith and run in a disposable -server -nosteam profile.
+// Tests the client pose without a graphics device. Do not include this mod in a release.
+using System;
+using System.Linq;
+using System.Reflection;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.ModLoader;
+using ProjectZenith.Common;
+using ProjectZenith.Projectiles;
+
+namespace WingProbe;
+
+public sealed class Probe : ModSystem
+{
+    private static readonly FieldInfo Motion = typeof(ZenithPlayer).GetField("Motion",
+        BindingFlags.Instance | BindingFlags.NonPublic);
+    private static int checks;
+
+    private static void Check(bool ok, string name)
+    {
+        if (!ok) throw new Exception(name);
+        checks++;
+    }
+
+    private static WingMotion Advance(WingMotion m, int steps, int direction = 1, bool fly = false)
+    {
+        for (int i = 0; i < steps; i++)
+            m.Update(direction, 0, fly ? -2 : 0, fly, false, 20);
+        return m;
+    }
+
+    private static WingMotion Echo(ZenithPlayer state, WingMotion m, int variant, EchoSource source)
+    {
+        Motion.SetValue(state, m);
+        var shot = new Projectile();
+        shot.SetDefaults(ModContent.ProjectileType<FractalEcho>());
+        shot.owner = state.Player.whoAmI;
+        shot.ai[0] = 0; // Cursor echo with no NPC.
+        shot.ai[1] = 1;
+        shot.ai[2] = (int)source * 60 + variant * 4;
+        // Exercise the actual client-only branch once in the isolated test process.
+        bool original = Main.dedServ;
+        try {
+            Main.dedServ = false;
+            shot.ModProjectile.AI();
+            shot.ModProjectile.AI(); // extraUpdates must not select another sword
+        }
+        finally { Main.dedServ = original; }
+        return (WingMotion)Motion.GetValue(state);
+    }
+
+    private static int Absent(WingMotion m, float mount)
+    {
+        Span<WingBlade> rack = stackalloc WingBlade[6];
+        ZenithMotion.Wings(rack, m.OnCarrier(1 - mount), 0.5f, Vector2.Zero, mount);
+        int mask = 0;
+        foreach (var blade in rack)
+            if (blade.Light < .001f) mask |= 1 << blade.Index;
+        return mask;
+    }
+
+    private static void Run(ZenithPlayer state, bool baseline, int period, EchoSource kind)
+    {
+        bool paired = kind == EchoSource.Blade;
+        int count = paired ? 3 : 6;
+        int[] hits = new int[6];
+        WingMotion m = Advance(default, 1);
+        int group = 0, launches = 0;
+        for (int pulse = 0; launches < 60 && pulse < 1200; pulse++) {
+            m = Advance(m, period);
+            m = Echo(state, m, pulse % 15, kind);
+            if (m.Departure != 30) continue;
+            int slot = m.Slot;
+            int mirror = (slot + 3) % 6;
+            int lane = paired ? slot % 3 : slot;
+            if (!baseline) Check((group & 1 << lane) == 0, $"duplicate {kind} lane {lane} at {period} ticks");
+            group |= 1 << lane;
+            hits[slot]++;
+            if (paired) hits[mirror]++;
+            foreach (int dir in new[]{-1,1})
+            foreach (bool air in new[]{false,true})
+            foreach (float mount in new[]{0f,1f}) {
+                WingMotion pose = Advance(m, 6, dir, air);
+                Check(Absent(pose,mount) == 1 << slot,"first sword");
+                pose = Advance(pose,7,dir,air);
+                Check(Absent(pose,mount) == ((1 << slot) | (paired ? 1 << mirror : 0)), "second sword");
+                Check(Absent(Advance(pose,17,dir,air),mount) == 0, "return");
+            }
+            if (++launches % count == 0) {
+                if (!baseline) Check(group == (1 << count) - 1, "incomplete rack");
+                group = 0;
+            }
+        }
+        Check(launches == 60, "no starts");
+        Console.WriteLine($"WING {kind} period {period}, 60 departures, sockets {string.Join('/',hits)}");
+        if (!baseline) Check(hits.All(n => n == (paired ? 20 : 10)), "distribution");
+    }
+
+    // Unlike the individual poses above, keep the stream of attacks running
+    // between consecutive draw frames. A second blade must get time to leave.
+    private static void Continuous(ZenithPlayer state, EchoSource kind, int period)
+    {
+        var m = Advance(default, 1);
+        int expected = 0, seen = 0, all = 0, count = 0;
+        for (int tick = 0; tick < 600; tick++) {
+            m = Advance(m, 1);
+            if (tick % period == 0) {
+                m = Echo(state, m, tick / period % 15, kind);
+                if (m.Departure == 30) {
+                    Check(seen == expected, "interrupted departure");
+                    expected = 1 << m.Slot;
+                    if (m.Paired) expected |= 1 << ((m.Slot + 3) % 6);
+                    seen = 0;
+                    count++;
+                }
+            }
+            seen |= Absent(m,0);
+            all |= seen;
+        }
+        Check(all == 63, "missing sword in sustained attacks");
+        if (kind == EchoSource.Zenith && (period == 4 || period == 6))
+            Check(count == 25, "Zenith visual cadence changed");
+        Check(Absent(Advance(m,30),0) == 0, "stuck blade after stopping");
+    }
+
+    private static void Render(ZenithPlayer state)
+    {
+        var rig = new CelestialRig();
+        var flight = new WingFlight(0, 1, new Vector2(0,-36), new Vector2(235,15));
+        var field = typeof(WingVolley).GetProperty("Flight");
+        field.SetValue(state.Volley,flight);
+        Check(Echo(state,default,0,EchoSource.Zenith).Departure == 0,"echo during charged volley");
+        field.SetValue(state.Volley,default(WingFlight));
+        foreach (int dir in new[]{-1,1})
+        foreach (int gravity in new[]{-1,1})
+        foreach (float carry in new[]{0f,.5f,1f}) {
+            var m = Advance(default, 48, dir, true);
+            m = Advance(Echo(state,m,2,EchoSource.Zenith),6,dir,true);
+            Piece[] Blades(WingMotion pose, WingFlight actual = default) {
+                rig.Back(pose,dir,gravity,.5f,0,true,true,carry,false,flight:actual);
+                return rig.Parts.Where(part => part.Tile == CelestialRig.Zenith).ToArray();
+            }
+            var parts = Blades(m);
+            Check(parts.Length == 6 && parts.Count(p => p.Tint.A == 0) == 1,"single sword draw");
+            var idle = m;
+            idle.Departure = 0;
+            Check(Blades(idle).All(p => p.Tint.A > 0),"idle rack");
+            for (int age=1; age <= WingFlight.Duration; age++) {
+                var actual = flight with { Age = age };
+                var blades = Blades(m,actual);
+                Check(blades.Length == 6 && blades.All(p => p.Tint.A > 0) &&
+                    blades.SequenceEqual(Blades(idle,actual)), "charged volley draw");
+            }
+            m.Cast = 1;
+            Check(Blades(m).All(p => p.Tint.A > 0),"casting lens");
+        }
+    }
+
+    public override void PostAddRecipes()
+    {
+        var old = Main.player[0];
+        try {
+            checks = 0;
+            var player = Main.player[0] = new Player { whoAmI=0, active=true, dead=false };
+            var state = player.GetModPlayer<ZenithPlayer>();
+            state.Full = state.Wings = true;
+            var pz = ModLoader.GetMod("ProjectZenith");
+            bool baseline = pz.Version.ToString() == "1.0.0";
+            Console.WriteLine($"WING PZ {pz.Version} configured period {ZenithRelease.PulsePeriod}");
+            foreach (int period in Enumerable.Range(2,29))
+                Run(state,baseline,period,EchoSource.Zenith);
+            Run(state,baseline,12,EchoSource.Blade);
+            Run(state,baseline,30,EchoSource.Ranged);
+            Check(Echo(state,default,1,EchoSource.Return).Departure==0,"return must not restart departure");
+            if (!baseline) {
+                foreach (int period in new[]{4,6,8,10,12,24}) {
+                    Continuous(state,EchoSource.Zenith,period);
+                    Continuous(state,EchoSource.Blade,period);
+                    Continuous(state,EchoSource.Ranged,period);
+                }
+                Render(state);
+                Console.WriteLine("WING PASS continuous fire, cast, gravity, facing, carriers, full volley");
+            }
+            Console.WriteLine("WING OK "+checks);
+        } catch (Exception ex) {
+            Console.WriteLine("WING ERROR "+ex);
+        } finally { Main.player[0] = old; }
+    }
+}

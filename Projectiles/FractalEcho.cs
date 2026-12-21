@@ -53,8 +53,8 @@ public sealed class FractalEcho : ModProjectile
             if (Kind != EchoSource.Return && (uint)aim < Main.maxNPCs) p.Focus.Observe(owner,Main.npc[aim]);
             if (Kind == EchoSource.Return || Crossing) Projectile.timeLeft += 16;
             if (Kind != EchoSource.Return && !Crossing && !Main.dedServ) {
-                if (Kind != EchoSource.Zenith || p.Motion.Departure < 10)
-                    p.Motion.Launch(Variant, Kind == EchoSource.Blade || Stealth);
+                if (!p.Volley.Flight.Active && (Kind != EchoSource.Zenith || p.Motion.Departure < 10))
+                    p.Motion.Launch(Projectile.owner, Kind == EchoSource.Blade || Stealth);
                 if (Kind == EchoSource.Zenith) p.Glow = ZenithMotion.ParryTicks;
             }
             Projectile.DamageType = Kind switch {

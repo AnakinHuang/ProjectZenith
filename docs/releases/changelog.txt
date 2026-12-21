@@ -1,11 +1,15 @@
-v1.0.1 - Workshop Cover and Collection Links
+v1.0.1 - All Six Blades
 
+- Fixed a visual issue where holding the Zenith could send only the two lowest wing blades into battle, especially with Calamity. All six now take turns in a shuffled order. Paired echoes cycle through all three pairs.
+- Rapid attacks let the second blade leave before the next animation starts. The charged six-blade volley still takes priority.
 - The Workshop cover now has a 512 px animated version alongside the static preview. The in-game icons stay the same.
 - The collection guide now links to the Workshop and explains how SBM 5.0.2 groups the five armor indicators and how EVS 5.0.2 shows the greaves toggle. Both mods are optional.
-- Combat, reforging odds, progression and saves are unchanged.
+- Damage, echo frequency, healing, reforging odds, progression and saves are unchanged.
 
-v1.0.1 - 工坊封面与合集联动
+v1.0.1 - 六剑归位
 
+- 修复持续挥动天顶剑时，反复只有最下方两把翼剑离位的问题。这个现象在灾厄环境下尤其明显。现在六把剑会随机轮流出击，双剑联动也会轮到上、中、下三组。
+- 高频攻击时，第二把剑也能完成离位动作。满充能的六剑齐射仍然优先。
 - 工坊封面新增 512 像素动图版本，保留静态预览和原有游戏内图标。
 - 合集指南新增工坊入口，介绍 SBM 5.0.2 的五个盔甲状态分组和 EVS 5.0.2 的护胫开关显示。两个模组都可选装。
-- 战斗数值、重铸几率、收集进度和存档保持不变。
+- 伤害、回响频率、回血、重铸几率、收集进度和存档保持不变。

@@ -1,6 +1,7 @@
 using System;
 using Microsoft.Xna.Framework;
 using Terraria;
+using BitOperations = System.Numerics.BitOperations;
 
 namespace ProjectZenith.Common;
 
@@ -40,10 +41,44 @@ public struct WingMotion
     public Vector2 Follow;
     public int Departure, Slot;
     public bool Paired;
-    public void Launch(int style, bool both) {
-        Slot = (style * 5) % 6;
+    private const int ReturnTime = 30, PairOffset = 8, FadeTime = 5;
+    private ulong departureSeed;
+    private uint singlePool, pairPool;
+
+    // A fast echo can arrive before the previous blade (or its partner)
+    // has faded. Never rewind that animation before its first absent frame.
+    public void Launch(int owner, bool both)
+    {
+        if (Departure >= ReturnTime - FadeTime - (Paired ? PairOffset : 0)) return;
+
+        // Swing styles advance even on pulses that have no departure. Sampling
+        // every sixth style used to select only the bottom pair. Draw without
+        // replacement on this player's visual clock, independent of Main.rand.
+        ref uint pool = ref (both ? ref pairPool : ref singlePool);
+        if (pool == 0) pool = both ? 0b111u : 0b111111u;
+        uint choices = pool;
+        if (departureSeed == 0) departureSeed = Utils.RandomNextSeed((uint)owner + 1u);
+        else {
+            // Prefer a different height, including across refills and weapon swaps.
+            uint previous = 1u << (Slot % 3);
+            uint other = pool & ~(previous | (previous << 3));
+            if (other != 0) choices = other;
+        }
+        int skip = Utils.RandomInt(ref departureSeed, BitOperations.PopCount(choices));
+        while (skip-- > 0) choices &= choices - 1;
+        Slot = BitOperations.TrailingZeroCount(choices);
+        pool &= ~(1u << Slot);
+        if (both) Slot += 3 * Utils.RandomInt(ref departureSeed, 2);
         Paired = both;
-        Departure = 30;
+        Departure = ReturnTime;
+    }
+
+    internal readonly float Away(int index)
+    {
+        int elapsed = ReturnTime - Departure;
+        if (Paired && index == (Slot + 3) % 6) elapsed -= PairOffset;
+        else if (index != Slot) return 0;
+        return ZenithMotion.Ease(elapsed / (float)FadeTime) * (1f - ZenithMotion.Ease((elapsed - 13f) / 9f));
     }
     private bool ready;
     private float wingFacing;
@@ -306,11 +341,8 @@ public static class ZenithMotion
             }
             float light = MathHelper.Lerp(.84f - far * .14f, .96f, open);
             if (m.Departure > 0 && cast < .05f) {
-                float elapsed = 30 - m.Departure;
-                if (m.Paired && i == (m.Slot + 3) % 6) elapsed -= 8;
-                else if (i != m.Slot) elapsed = -1;
-                if (elapsed >= 0) {
-                    float away = Ease(elapsed / 5f) * (1f - Ease((elapsed - 13f) / 9f));
+                float away = m.Away(i);
+                if (away > 0) {
                     grip += angle.ToRotationVector2() * (away * 9f);
                     light *= 1 - away;
                 }
