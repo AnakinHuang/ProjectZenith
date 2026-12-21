@@ -1,0 +1,1598 @@
+Mods: {
+	ProjectZenith: {
+		DisplayName: "[c/83E5E5:Project] [c/E3C989:Zenith] [c/83E5E5:天顶][c/E3C989:计划]"
+
+		Welcome: {
+			Title: "[c/83E5E5:［PZ］Project] [c/E3C989:Zenith]"
+			Greeting: Welcome! May the stars crown you.
+			Guide: Hover over Zenith gear and tap [c/E3C989:Shift] to turn the page.
+			Hide: Open [c/E3C989:Local Settings / Appearance] to hide the Apparition or adjust its opacity.
+			Toggle: Press [c/E3C989:{0}] to show or hide the Apparition.
+			Settings: "[c/AAAAAA:Turn off this message in Local Settings / General.]"
+		}
+
+		Configs: {
+			VortexDisplay: {
+				DisplayName: Local Settings
+
+				Headers: {
+					General: "[i:509] General"
+					Appearance: "[i:289] Appearance"
+					Phase: "[i:2757] Vortex phase"
+				}
+
+				ShowWelcomeMessage: {
+					Label: Show welcome message
+					Tooltip:
+						'''
+						On by default. Show a short guide when you enter a world.
+						If you set a key for the Apparition, the guide shows it here.
+						'''
+				}
+
+				ExpandedTips: {
+					Label: Show all gear pages
+					Tooltip:
+						'''
+						Off by default. Hover over Zenith gear and tap [c/E3C989:Shift] to turn the page.
+						Move away to return to page one. Turn this on to see all pages at once.
+						'''
+				}
+
+				DebugMode: {
+					Label: Debug mode
+					Tooltip:
+						'''
+						Off by default. Enable [c/E3C989:/pz] for status and Apparition controls.
+						[c/E3C989:/pz kit] grants the armor, wings and Sigil in single player only.
+						Leave five inventory slots free. Bring your own Zenith.
+						'''
+				}
+
+				DefaultForm: {
+					Label: Resting armor form
+					Tooltip:
+						'''
+						Defaults to Zenith. Changes the armor colors and seam glow for you and the Apparition.
+						Combat forms take over during attacks and blocks. Your chosen look returns afterward.
+						[c/AAAAAA:Visual only. Grants no abilities. Empyrean is available without Calamity.]
+						'''
+				}
+
+				HelmetVisor: {
+					Label: Visor style
+					Tooltip:
+						'''
+						Defaults to [c/E3C989:D - Pointed, gold]. Choose the classic T or any of four cross shapes.
+						Only affects Zenith helmets on your screen. The lens follows armor colors and keeps its shape in combat.
+						'''
+				}
+
+				HideApparition: {
+					Label: Hide the Apparition
+					Tooltip:
+						'''
+						Off by default. Hide the Apparition behind you. Its double still appears during Solar blocks and dashes.
+						You can also bind a key in Controls to toggle it for this character.
+						'''
+				}
+
+				BodyVisibility: {
+					Label: Resting Apparition opacity (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, default [c/E3C989:75%], step 1%.
+						Adjust the Apparition’s body outside Vortex phase. The halo, blades and weapons stay visible.
+						With Debug mode off, this slider takes priority over any saved command value.
+						'''
+				}
+
+				ArmorLightOpacity: {
+					Label: Armor glow opacity (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, default [c/E3C989:75%], step 1%.
+						Adjust armor glow and lit seams on you, the Apparition and its copies. Set to 0% to hide the glow.
+						[c/AAAAAA:Armor, Empyrean smoke, the halo, visor and weapons stay visible.]
+						'''
+				}
+
+				PlayerVisibility: {
+					Label: Player opacity in phase (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, default [c/E3C989:50%], step 5%.
+						Adjust how visible you are in Vortex phase.
+						If you follow EVS below, its invisibility setting takes priority.
+						'''
+				}
+
+				SpiritVisibility: {
+					Label: Apparition opacity in phase (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, default [c/E3C989:50%], step 5%.
+						Adjust the Apparition’s body in Vortex phase.
+						The halo, blades and weapons stay visible.
+						'''
+				}
+
+				FollowEVS: {
+					Label: Use EVS invisibility settings
+					Tooltip:
+						'''
+						Off by default. Use the EVS player opacity setting in Vortex phase.
+						Without EVS, the player opacity above still applies.
+						'''
+				}
+
+				SightLine: {
+					Label: Show the holographic visor
+					Tooltip:
+						'''
+						On by default. The Apparition wears a visor when you hold a ranged weapon in phase.
+						Its reticle follows your aim and lights up on mirrored shots.
+						'''
+				}
+			}
+
+			ZenithBalance: {
+				DisplayName: Server Settings
+
+				Headers: {
+					ServerSettings: "[i:327] Server settings"
+					Loadouts: "[i:149] Equipment presets"
+					General: "[i:509] General stats"
+					Guard: "[i:938] Ward and dodge"
+					Echo: "[i:4956] First Fractal echoes and Zenith"
+					Seal: "[i:1343] Zenith Sigil and attack speed"
+					Solar: "[i:2763] Solar · Melee and dash"
+					Vortex: "[i:2757] Vortex · Ranged and rifts"
+					Nebula: "[i:2760] Nebula · Magic and resonance"
+					Stardust: "[i:3381] Stardust · Summons and whips"
+					Empyrean: "[i:963] Empyrean · Rogue and gravity wells"
+					Wings: "[i:493] Zenith Wings · Flight and volley"
+				}
+
+				CalamityForge: {
+					Label: Use Calamity recipes
+					Tooltip:
+						'''
+						On by default. With Calamity, finish your gear at Draedon’s Forge using Calamity materials.
+						Turn off for vanilla recipes. Both paths use the same fragments.
+						[c/E3C989:Reload mods after changing this setting.]
+						'''
+				}
+
+				Profile: {
+					Label: Active equipment preset
+					Tooltip:
+						'''
+						Edit the selected preset below. Each saves separately and only affects Project Zenith gear.
+						The first available preset is used initially, from Fargo's Souls to Calamity to Vanilla.
+						Custom starts with Calamity values. [c/E3C989:Resetting this page resets all four presets.]
+						'''
+				}
+
+				HelmArmor: {
+					Label: Helm defense
+					Tooltip:
+						'''
+						Range 0 to 150, step 1.
+						[c/E3C989:Defaults · Vanilla 36 / Calamity 56 / Fargo's Souls 70]
+						Base defense of the helm, even without the set.
+						'''
+				}
+
+				PlateArmor: {
+					Label: Chest defense
+					Tooltip:
+						'''
+						Range 0 to 180, step 1.
+						[c/E3C989:Defaults · Vanilla 48 / Calamity 76 / Fargo's Souls 95]
+						Base defense of the breastplate, even without the set.
+						'''
+				}
+
+				LegArmor: {
+					Label: Greaves defense
+					Tooltip:
+						'''
+						Range 0 to 150, step 1.
+						[c/E3C989:Defaults · Vanilla 36 / Calamity 56 / Fargo's Souls 70]
+						Base defense of the greaves, even without the set.
+						'''
+				}
+
+				HelmPower: {
+					Label: Helm damage bonus (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, step 1%.
+						[c/E3C989:Defaults · Vanilla 20% / Calamity 25% / Fargo's Souls 31%]
+						The helm increases damage for every class.
+						'''
+				}
+
+				PlatePower: {
+					Label: Plate damage bonus (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, step 1%.
+						[c/E3C989:Defaults · Vanilla 25% / Calamity 30% / Fargo's Souls 38%]
+						The breastplate increases damage for every class.
+						'''
+				}
+
+				LegPower: {
+					Label: Greaves damage bonus (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, step 1%.
+						[c/E3C989:Defaults · Vanilla 15% / Calamity 20% / Fargo's Souls 25%]
+						The greaves increase damage for every class.
+						'''
+				}
+
+				SetPower: {
+					Label: Set damage (%)
+					Tooltip:
+						'''
+						Range 0% to 200%, step 1%.
+						[c/E3C989:Defaults · Vanilla 30% / Calamity 50% / Fargo's Souls 62%]
+						Extra damage for every class while wearing the full armor set.
+						'''
+				}
+
+				HelmCrit: {
+					Label: Helm crit chance (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, step 1%.
+						[c/E3C989:Defaults · Vanilla 12% / Calamity 16% / Fargo's Souls 20%]
+						Extra critical strike chance for all classes from the helm.
+						'''
+				}
+
+				PlateCrit: {
+					Label: Plate crit chance (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, step 1%.
+						[c/E3C989:Defaults · Vanilla 12% / Calamity 16% / Fargo's Souls 20%]
+						Extra critical strike chance for all classes from the plate.
+						'''
+				}
+
+				LegCrit: {
+					Label: Greaves crit chance (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, step 1%.
+						[c/E3C989:Defaults · Vanilla 12% / Calamity 16% / Fargo's Souls 20%]
+						Extra critical strike chance for all classes from the greaves.
+						'''
+				}
+
+				Life: {
+					Label: Life from plate
+					Tooltip:
+						'''
+						Range 0 to 500, step 1.
+						[c/E3C989:Defaults · Vanilla 80 / Calamity 150 / Fargo's Souls 188]
+						Flat increase to maximum life from the breastplate.
+						'''
+				}
+
+				LifeRate: {
+					Label: Set life bonus (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, step 1%.
+						[c/E3C989:Defaults · Vanilla 20% / Calamity 30% / Fargo's Souls 38%]
+						The set grants extra life based on maximum life before the breastplate bonus.
+						'''
+				}
+
+				Stride: {
+					Label: Stride speed (%)
+					Tooltip:
+						'''
+						Range 0% to 150%, default [c/E3C989:35%], step 1%.
+						Increases movement speed during Stride.
+						Use [c/E3C989:Shift + right-click] on the greaves in your inventory to toggle it.
+						'''
+				}
+
+				Acceleration: {
+					Label: Stride acceleration (%)
+					Tooltip:
+						'''
+						Range 0% to 200%, default [c/E3C989:60%], step 1%.
+						Higher values make it quicker to start running and turn with Stride active.
+						'''
+				}
+
+				WardTicks: {
+					Label: Ward charge time (ms)
+					Tooltip:
+						'''
+						Range 500 to 10000 ms, default [c/E3C989:2500 ms (2.5s)].
+						Time to gain one ward. After three wards the next charge prepares a dodge.
+						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
+						'''
+				}
+
+				WardLow: {
+					Label: Block at one or two layers (%)
+					Tooltip:
+						'''
+						Range 0% to 90%, step 1%.
+						[c/E3C989:Defaults · Vanilla 35% / Calamity 40% / Fargo's Souls 50%]
+						Damage blocked per hit with one or two wards.
+						'''
+				}
+
+				WardHigh: {
+					Label: Block at three layers (%)
+					Tooltip:
+						'''
+						Range 0% to 95%, step 1%.
+						[c/E3C989:Defaults · Vanilla 55% / Calamity 65% / Fargo's Souls 81%]
+						Damage blocked per hit with all three wards.
+						'''
+				}
+
+				DodgeSeconds: {
+					Label: Dodge cooldown (s)
+					Tooltip:
+						'''
+						Range 5s to 120s, default [c/E3C989:30s], step 1s.
+						Minimum wait after spending the fourth crystal on a dodge.
+						'''
+				}
+
+				BladeScale: {
+					Label: Primary melee slash (%)
+					Tooltip:
+						'''
+						Range 1% to 400%, step 1%.
+						[c/E3C989:Defaults · Vanilla 150% / Calamity 225% / Fargo's Souls 281%]
+						Damage of the first melee slash relative to the triggering hit. Zenith has its own setting.
+						'''
+				}
+
+				ZenithScale: {
+					Label: Zenith echo damage (%)
+					Tooltip:
+						'''
+						Range 1% to 400%, step 1%.
+						[c/E3C989:Defaults · Vanilla 85% / Calamity 150% / Fargo's Souls 188%]
+						Based on the damage of Zenith Unbound. Leaves the sword itself and other melee echoes unchanged.
+						'''
+				}
+
+				ReturnScale: {
+					Label: Crossing return (%)
+					Tooltip:
+						'''
+						Range 1% to 200%, step 1%.
+						[c/E3C989:Defaults · Vanilla 50% / Calamity 75% / Fargo's Souls 94%]
+						Share of the triggering attack’s damage dealt by the return slash.
+						'''
+				}
+
+				OtherScale: {
+					Label: Other classes’ echo damage (%)
+					Tooltip:
+						'''
+						Range 1% to 300%, step 1%.
+						[c/E3C989:Defaults · Vanilla 100% / Calamity 150% / Fargo's Souls 188%]
+						Share of the triggering attack’s damage dealt by a regular single echo.
+						'''
+				}
+
+				BladeWait: {
+					Label: Melee interval (ms)
+					Tooltip:
+						'''
+						Range 67 to 1500 ms, default [c/E3C989:200 ms].
+						Base minimum interval between cross slashes from melee and true melee swings.
+						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
+						'''
+				}
+
+				BladeChannel: {
+					Label: Channeled melee echo delay (ms)
+					Tooltip:
+						'''
+						Range 100 to 2000 ms, default [c/E3C989:400 ms].
+						Base delay between cross slashes from channeled melee weapons. Each slash requires a hit.
+						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
+						'''
+				}
+
+				OtherWait: {
+					Label: Other interval (ms)
+					Tooltip:
+						'''
+						Range 100 to 2000 ms, default [c/E3C989:500 ms (0.5s)].
+						Other classes usually trigger one echo every two attacks, subject to this interval.
+						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
+						'''
+				}
+
+				OtherChannel: {
+					Label: Other channeled echo delay (ms)
+					Tooltip:
+						'''
+						Range 100 to 3000 ms, default [c/E3C989:667 ms (0.667s)].
+						Minimum interval between echoes from other classes’ channeled hits.
+						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
+						'''
+				}
+
+				CompanionWait: {
+					Label: Minion and sentry echo delay (ms)
+					Tooltip:
+						'''
+						Range 133 to 3000 ms, default [c/E3C989:750 ms (0.75s)].
+						While you are idle, every two minion or sentry hits can trigger an echo.
+						This sets the minimum time between echoes.
+						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
+						'''
+				}
+
+				SwordBoost: {
+					Label: Zenith Unbound bonus (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, default [c/E3C989:25%], step 1%.
+						Boosts Zenith’s combat stats with the full set. Calamity uses Earth as its damage reference.
+						'''
+				}
+
+				SwordPeriod: {
+					Label: Zenith interval (ms)
+					Tooltip:
+						'''
+						Range 33 to 500 ms, default [c/E3C989:100 ms].
+						Time between golden Zenith echoes without Calamity.
+						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
+						'''
+				}
+
+				CalSwordPeriod: {
+					Label: Zenith interval with Calamity (ms)
+					Tooltip:
+						'''
+						Range 33 to 500 ms, default [c/E3C989:67 ms].
+						Time between golden Zenith echoes with Calamity.
+						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
+						'''
+				}
+
+				EarthPermille: {
+					Label: Zenith DPS (Earth = 1000)
+					Tooltip:
+						'''
+						Range 1000 to 2500, default [c/E3C989:1150], step 1.
+						Both weapons use the full set without the Sigil. Echoes are excluded.
+						At 1150, Zenith targets 1.15 times Earth’s damage per second.
+						'''
+				}
+
+				GauntletBonus: {
+					Label: Glove bonus increase (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, default [c/E3C989:25%], step 1%.
+						Scales the glove bonuses inherited by the Sigil. A 25% increase turns a 12% bonus into 15%.
+						'''
+				}
+
+				SigilBoost: {
+					Label: Unbound bonus for other weapons (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, default [c/E3C989:25%], step 1%.
+						Unbound bonus for other weapons with the Sigil and full set. Zenith keeps its own multiplier.
+						'''
+				}
+
+				SigilInterval: {
+					Label: Sigil echo delay (ms)
+					Tooltip:
+						'''
+						Range 67 to 750 ms, default [c/E3C989:167 ms].
+						Base delay between single echoes from other Unbound weapons without Calamity.
+						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
+						'''
+				}
+
+				CalSigilInterval: {
+					Label: Calamity Sigil echo delay (ms)
+					Tooltip:
+						'''
+						Range 67 to 750 ms, default [c/E3C989:133 ms].
+						Base delay between single echoes from other Unbound weapons with Calamity.
+						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
+						'''
+				}
+
+				HasteLimit: {
+					Label: Max echo delay reduction (%)
+					Tooltip:
+						'''
+						Range 0% to 45%, default [c/E3C989:25%], step 1%.
+						Attack speed shortens ordinary and Sigil echo delays up to this limit.
+						Zenith, minion and sentry echoes keep their own timing.
+						'''
+				}
+
+				ZenithRecovery: {
+					Label: Zenith recovery speed (%)
+					Tooltip:
+						'''
+						Range 0% to 30%, default [c/E3C989:10%], step 1%.
+						Speeds up set recharge, cooldown recovery and blade charge while you hold Zenith with the Sigil.
+						'''
+				}
+
+				MeleeSpeed: {
+					Label: Melee speed (%)
+					Tooltip:
+						'''
+						Range 0% to 150%, step 1%.
+						[c/E3C989:Defaults · Vanilla 25% / Calamity 35% / Fargo's Souls 44%]
+						Additional melee attack speed from the breastplate.
+						'''
+				}
+
+				MeleeSize: {
+					Label: Melee size (%)
+					Tooltip:
+						'''
+						Range 0% to 150%, step 1%.
+						[c/E3C989:Defaults · Vanilla 35% / Calamity 35% / Fargo's Souls 44%]
+						Increases melee weapon size and reach with the full set.
+						'''
+				}
+
+				Impact: {
+					Label: Base dash damage
+					Tooltip:
+						'''
+						Range 1 to 3000, step 1.
+						[c/E3C989:Defaults · Vanilla 225 / Calamity 450 / Fargo's Souls 563]
+						Base damage when a Solar dash connects with an enemy.
+						'''
+				}
+
+				DashWait: {
+					Label: Dash cooldown (ms)
+					Tooltip:
+						'''
+						Range 400 to 3000 ms, default [c/E3C989:600 ms (0.6s)].
+						Time between dashes, shared by Solar and Vortex.
+						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
+						'''
+				}
+
+				SunIFrames: {
+					Label: Solar immunity (ms)
+					Tooltip:
+						'''
+						Range 0 to 400 ms, default [c/E3C989:267 ms].
+						Time spent invulnerable at the start of a Solar dash.
+						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
+						'''
+				}
+
+				RiftIFrames: {
+					Label: Phase dash immunity (ms)
+					Tooltip:
+						'''
+						Range 0 to 600 ms, default [c/E3C989:367 ms].
+						Time spent invulnerable when dashing in Vortex phase.
+						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
+						'''
+				}
+
+				RiftSeconds: {
+					Label: Vortex Rift cooldown (s)
+					Tooltip:
+						'''
+						Range 1s to 60s, default [c/E3C989:4s], step 1s.
+						Time until you can cross another wall after a successful phase dash through a wall.
+						You can still dash during the cooldown.
+						'''
+				}
+
+				AmmoSave: {
+					Label: Ammo conservation (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, step 1%.
+						[c/E3C989:Defaults · Vanilla 30% / Calamity 30% / Fargo's Souls 38%]
+						Chance for the greaves to save a round of ammunition when firing.
+						'''
+				}
+
+				Mirror: {
+					Label: Mirror damage (%)
+					Tooltip:
+						'''
+						Range 1% to 100%, step 1%.
+						[c/E3C989:Defaults · Vanilla 50% / Calamity 50% / Fargo's Souls 63%]
+						Fraction of the original projectile’s damage dealt by a mirrored shot outside phase.
+						'''
+				}
+
+				PhaseMirror: {
+					Label: Phased mirror damage (%)
+					Tooltip:
+						'''
+						Range 1% to 150%, step 1%.
+						[c/E3C989:Defaults · Vanilla 65% / Calamity 65% / Fargo's Souls 81%]
+						Fraction of the original projectile’s damage dealt by a mirrored shot in phase.
+						'''
+				}
+
+				PhasePower: {
+					Label: Phased ranged damage (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, step 1%.
+						[c/E3C989:Defaults · Vanilla 20% / Calamity 25% / Fargo's Souls 31%]
+						Extra ranged damage in Vortex phase.
+						'''
+				}
+
+				PhaseCrit: {
+					Label: Ranged crit in phase (%)
+					Tooltip:
+						'''
+						Range 0% to 60%, step 1%.
+						[c/E3C989:Defaults · Vanilla 15% / Calamity 15% / Fargo's Souls 19%]
+						Extra ranged critical strike chance in Vortex phase.
+						'''
+				}
+
+				PhaseVelocity: {
+					Label: Phased shot speed (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, step 1%.
+						[c/E3C989:Defaults · Vanilla 20% / Calamity 20% / Fargo's Souls 25%]
+						Increases ranged projectile speed in phase.
+						'''
+				}
+
+				PhaseAggro: {
+					Label: Phased aggro reduction
+					Tooltip:
+						'''
+						Range 0 to 2500, default [c/E3C989:1200], step 1.
+						Reduces aggro in phase. Higher values make enemies less likely to choose you.
+						'''
+				}
+
+				Mana: {
+					Label: Mana from helm
+					Tooltip:
+						'''
+						Range 0 to 600, step 1.
+						[c/E3C989:Defaults · Vanilla 180 / Calamity 300 / Fargo's Souls 375]
+						Flat increase to maximum mana from the helm.
+						'''
+				}
+
+				ManaSave: {
+					Label: Magic mana cost reduction (%)
+					Tooltip:
+						'''
+						Range 0% to 95%, step 1%.
+						[c/E3C989:Defaults · Vanilla 35% / Calamity 45% / Fargo's Souls 56%]
+						Reduces mana costs with the full set.
+						'''
+				}
+
+				MagicBase: {
+					Label: Initial magic damage bonus (%)
+					Tooltip:
+						'''
+						Range 0% to 150%, step 1%.
+						[c/E3C989:Defaults · Vanilla 20% / Calamity 25% / Fargo's Souls 31%]
+						Extra magic damage applied after other bonuses before you gain any resonance.
+						'''
+				}
+
+				MagicMax: {
+					Label: Max stack magic damage bonus (%)
+					Tooltip:
+						'''
+						Range 0% to 200%, step 1%.
+						[c/E3C989:Defaults · Vanilla 50% / Calamity 50% / Fargo's Souls 63%]
+						Extra magic damage applied after other bonuses at three stacks of resonance.
+						'''
+				}
+
+				SizeBase: {
+					Label: Initial projectile size bonus (%)
+					Tooltip:
+						'''
+						Range 0% to 150%, step 1%.
+						[c/E3C989:Defaults · Vanilla 35% / Calamity 35% / Fargo's Souls 44%]
+						Initial bonus to magic projectile size and Last Prism beam width.
+						'''
+				}
+
+				SizeMax: {
+					Label: Full projectile size bonus (%)
+					Tooltip:
+						'''
+						Range 0% to 200%, step 1%.
+						[c/E3C989:Defaults · Vanilla 50% / Calamity 50% / Fargo's Souls 63%]
+						Bonus to magic projectile size and Last Prism beam width at three stacks.
+						'''
+				}
+
+				MagicTicks: {
+					Label: Resonance per layer (ms)
+					Tooltip:
+						'''
+						Range 500 to 4000 ms, default [c/E3C989:1500 ms (1.5s)].
+						Time to gain one stack while casting and landing hits.
+						Casting without a hit takes twice as long and can build only one stack.
+						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
+						'''
+				}
+
+				MagicGrace: {
+					Label: Resonance grace period (ms)
+					Tooltip:
+						'''
+						Range 167 to 4000 ms, default [c/E3C989:1000 ms (1s)].
+						Time before resonance starts to fade when you stop casting or lose your target.
+						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
+						'''
+				}
+
+				MagicDecay: {
+					Label: Time per stack lost (ms)
+					Tooltip:
+						'''
+						Range 83 to 2000 ms, default [c/E3C989:500 ms (0.5s)].
+						Time to lose each stack once the grace period ends.
+						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
+						'''
+				}
+
+				MagicHP: {
+					Label: Life per layer per second
+					Tooltip:
+						'''
+						Range 0 to 30, step 1.
+						[c/E3C989:Defaults · Vanilla 3 / Calamity 3 / Fargo's Souls 4]
+						Life restored per second per stack while holding a magic weapon. The stronger Nebula effect wins.
+						'''
+				}
+
+				MagicMP: {
+					Label: Mana per layer per second
+					Tooltip:
+						'''
+						Range 0 to 60, step 1.
+						[c/E3C989:Defaults · Vanilla 10 / Calamity 10 / Fargo's Souls 12]
+						Mana restored per second per stack while holding a magic weapon. The stronger Nebula effect wins.
+						'''
+				}
+
+				HelmMinions: {
+					Label: Minions from helm
+					Tooltip:
+						'''
+						Range 0 to 12, step 1.
+						[c/E3C989:Defaults · Vanilla 3 / Calamity 5 / Fargo's Souls 6]
+						Extra minion slots from the helm.
+						'''
+				}
+
+				SetMinions: {
+					Label: Minions from set
+					Tooltip:
+						'''
+						Range 0 to 25, step 1.
+						[c/E3C989:Defaults · Vanilla 5 / Calamity 10 / Fargo's Souls 13]
+						Extra minion slots from the full set, in addition to the helm.
+						'''
+				}
+
+				LegSentries: {
+					Label: Sentries from greaves
+					Tooltip:
+						'''
+						Range 0 to 10, step 1.
+						[c/E3C989:Defaults · Vanilla 1 / Calamity 2 / Fargo's Souls 2]
+						Extra sentry slots from the greaves.
+						'''
+				}
+
+				SetSentries: {
+					Label: Sentries from set
+					Tooltip:
+						'''
+						Range 0 to 20, step 1.
+						[c/E3C989:Defaults · Vanilla 2 / Calamity 4 / Fargo's Souls 6]
+						Extra sentry slots from the full set, in addition to the greaves.
+						'''
+				}
+
+				WhipReach: {
+					Label: Whip range (%)
+					Tooltip:
+						'''
+						Range 0% to 150%, step 1%.
+						[c/E3C989:Defaults · Vanilla 35% / Calamity 35% / Fargo's Souls 44%]
+						Increases whip reach for you and the Apparition.
+						'''
+				}
+
+				WhipPower: {
+					Label: Whip damage with summons (%)
+					Tooltip:
+						'''
+						Range 1% to 150%, step 1%.
+						[c/E3C989:Defaults · Vanilla 75% / Calamity 75% / Fargo's Souls 94%]
+						Whip damage retained by the Apparition while you hold a summon weapon. Tags still apply.
+						'''
+				}
+
+				MixedPower: {
+					Label: Whip damage with other weapons (%)
+					Tooltip:
+						'''
+						Range 1% to 120%, step 1%.
+						[c/E3C989:Defaults · Vanilla 50% / Calamity 50% / Fargo's Souls 63%]
+						Whip damage retained by the Apparition while you hold a different class of weapon.
+						'''
+				}
+
+				WhipInterval: {
+					Label: Whip delay with summons (%)
+					Tooltip:
+						'''
+						Range 50% to 300%, default [c/E3C989:100%], step 1%.
+						Whip delay while you hold a summon weapon. Lower values make the Apparition strike faster.
+						'''
+				}
+
+				HybridInterval: {
+					Label: Whip delay with other weapons (%)
+					Tooltip:
+						'''
+						Range 50% to 300%, default [c/E3C989:100%], step 1%.
+						Whip delay while using other classes. Lower values mean faster strikes.
+						'''
+				}
+
+				Stealth: {
+					Label: Maximum stealth
+					Tooltip:
+						'''
+						Range 10 to 300, step 1.
+						[c/E3C989:Defaults · Vanilla 130 / Calamity 130 / Fargo's Souls 163]
+						Extra maximum Calamity stealth. Stealth is independent of Vortex phase.
+						'''
+				}
+
+				StealthRegen: {
+					Label: Stealth regeneration (%)
+					Tooltip:
+						'''
+						Range 0% to 150%, step 1%.
+						[c/E3C989:Defaults · Vanilla 20% / Calamity 20% / Fargo's Souls 25%]
+						Increases Calamity stealth regeneration while wearing the set.
+						'''
+				}
+
+				RogueSpeed: {
+					Label: Rogue velocity (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, step 1%.
+						[c/E3C989:Defaults · Vanilla 15% / Calamity 15% / Fargo's Souls 19%]
+						Increases the speed of rogue projectiles.
+						'''
+				}
+
+				StealthPower: {
+					Label: Stealth strike bonus (%)
+					Tooltip:
+						'''
+						Range 0% to 150%, step 1%.
+						[c/E3C989:Defaults · Vanilla 25% / Calamity 25% / Fargo's Souls 31%]
+						Increases the damage of Calamity stealth strikes.
+						'''
+				}
+
+				WardAdvance: {
+					Label: Stealth ward charge (ms)
+					Tooltip:
+						'''
+						Range 0 to 2000 ms, default [c/E3C989:500 ms (0.5s)].
+						Charge added to the current ward crystal on a stealth strike hit.
+						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
+						'''
+				}
+
+				DodgeAdvance: {
+					Label: Stealth dodge recovery (ms)
+					Tooltip:
+						'''
+						Range 0 to 5000 ms, default [c/E3C989:1000 ms (1s)].
+						Time removed from the remaining dodge cooldown on a stealth strike hit.
+						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
+						'''
+				}
+
+				Pulse: {
+					Label: Normal pulse per second (%)
+					Tooltip:
+						'''
+						Range 1% to 100%, step 1%.
+						[c/E3C989:Defaults · Vanilla 15% / Calamity 15% / Fargo's Souls 19%]
+						Base damage per second of a well created by a regular hit, before growth.
+						'''
+				}
+
+				StealthPulse: {
+					Label: Stealth pulse per second (%)
+					Tooltip:
+						'''
+						Range 1% to 150%, step 1%.
+						[c/E3C989:Defaults · Vanilla 30% / Calamity 30% / Fargo's Souls 38%]
+						Base damage per second of a well created by a stealth strike.
+						'''
+				}
+
+				Collapse: {
+					Label: Normal collapse (%)
+					Tooltip:
+						'''
+						Range 1% to 400%, step 1%.
+						[c/E3C989:Defaults · Vanilla 95% / Calamity 95% / Fargo's Souls 119%]
+						Base damage of a regular well’s final collapse within its radius.
+						'''
+				}
+
+				StealthCollapse: {
+					Label: Stealth collapse (%)
+					Tooltip:
+						'''
+						Range 1% to 600%, step 1%.
+						[c/E3C989:Defaults · Vanilla 217% / Calamity 217% / Fargo's Souls 271%]
+						Base collapse damage within a stealth well’s radius.
+						'''
+				}
+
+				WellSeconds: {
+					Label: Gravity well lifetime cap (s)
+					Tooltip:
+						'''
+						Range 10s to 60s, default [c/E3C989:30s], step 1s.
+						Kills inside a gravity well extend its duration.
+						At this limit the well collapses.
+						'''
+				}
+
+				WingSpeed: {
+					Label: Boot speed (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, default [c/E3C989:18%], step 1%.
+						Ground speed added by Zenith Wings, including in running mode.
+						'''
+				}
+
+				WingAcceleration: {
+					Label: Set running acceleration (%)
+					Tooltip:
+						'''
+						Range 0% to 150%, default [c/E3C989:50%], step 1%.
+						Extra running acceleration with Zenith Wings and the full set.
+						'''
+				}
+
+				FlightTime: {
+					Label: Set flight time (ms)
+					Tooltip:
+						'''
+						Range 1000 to 30000 ms, default [c/E3C989:6500 ms (6.5s)].
+						Base flight time of Zenith Wings with the full set.
+						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
+						'''
+				}
+
+				SoloTime: {
+					Label: Solo flight time (ms)
+					Tooltip:
+						'''
+						Range 1000 to 30000 ms, default [c/E3C989:6000 ms (6s)].
+						Base flight time of Zenith Wings without the full set.
+						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
+						'''
+				}
+
+				HoverBoost: {
+					Label: Set hover speed and acceleration (%)
+					Tooltip:
+						'''
+						Range 50% to 200%, default [c/E3C989:100%], step 1%.
+						Scales horizontal hover speed and acceleration with the full set. 100% keeps the original values.
+						'''
+				}
+
+				BladeDamage: {
+					Label: Base damage per wing blade
+					Tooltip:
+						'''
+						Range 1 to 2500, step 1.
+						[c/E3C989:Defaults · Vanilla 150 / Calamity 200 / Fargo's Souls 250]
+						Base damage of each blade in a six-blade volley.
+						'''
+				}
+
+				BladeTicks: {
+					Label: Charge per wing blade (ms)
+					Tooltip:
+						'''
+						Range 200 to 4000 ms, default [c/E3C989:1000 ms (1s)].
+						Combat time to charge one blade with the set. Takes 25% longer without it. Pauses outside combat.
+						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
+						'''
+				}
+
+				HealCap: {
+					Label: Set healing limit per volley
+					Tooltip:
+						'''
+						Range 0 to 200, step 1.
+						[c/E3C989:Defaults · Vanilla 18 / Calamity 24 / Fargo's Souls 30]
+						Total life restored per volley. The cap is 25% lower without the full set.
+						'''
+				}
+			}
+
+			ArmorForm: {
+				Tooltip: Choose the shared armor colors.
+
+				Zenith: {
+					Label: Zenith
+					Tooltip: Use the original Zenith colors.
+				}
+
+				Solar: {
+					Label: Solar
+					Tooltip: Use Solar colors and seam lights until a combat form takes over.
+				}
+
+				Vortex: {
+					Label: Vortex
+					Tooltip: Use Vortex colors and seam lights until a combat form takes over.
+				}
+
+				Nebula: {
+					Label: Nebula
+					Tooltip: Use Nebula colors and seam lights until a combat form takes over.
+				}
+
+				Stardust: {
+					Label: Stardust
+					Tooltip: Use Stardust colors and seam lights until a combat form takes over.
+				}
+
+				Empyrean: {
+					Label: Empyrean
+					Tooltip: Use Empyrean colors and seam lights until a combat form takes over.
+				}
+			}
+
+			VisorStyle: {
+				Tooltip: Choose the shape and trim of the Zenith helmet visor.
+
+				Classic: {
+					Label: T-shaped
+					Tooltip: Keep the classic T-shaped visor.
+				}
+
+				Arc: {
+					Label: A - Symmetric, black
+					Tooltip: A symmetric cross with a dark rim.
+				}
+
+				ArcGold: {
+					Label: B - Symmetric, gold
+					Tooltip: A symmetric cross with gold trim extending from the brow.
+				}
+
+				Spire: {
+					Label: C - Pointed, black
+					Tooltip: An upright point framed in black.
+				}
+
+				SpireGold: {
+					Label: D - Pointed, gold
+					Tooltip: An upright point framed in gold from the brow.
+				}
+			}
+
+			ArmoryProfile: {
+				Tooltip: Choose equipment values for play.
+
+				Vanilla: {
+					Label: Vanilla
+					Tooltip: Changes are saved separately. Equipment descriptions follow the active preset.
+				}
+
+				Calamity: {
+					Label: Calamity
+					Tooltip: Changes are saved separately. Equipment descriptions follow the active preset.
+				}
+
+				Fargo: {
+					Label: Fargo's Souls
+					Tooltip: Changes are saved separately. Equipment descriptions follow the active preset.
+				}
+
+				Custom: {
+					Label: Custom
+					Tooltip: Changes are saved separately. Equipment descriptions follow the active preset.
+				}
+			}
+		}
+
+		Items: {
+			ZenithHelm: {
+				DisplayName: Zenith Helm
+				Tooltip: "[c/E3C989:“Raise your eyes to the stars, and the Apparition answers.”]"
+			}
+
+			ZenithPlate: {
+				DisplayName: Zenith Plate
+				Tooltip:
+					'''
+					The set’s life bonus uses your maximum life before the breastplate bonus
+					[c/E3C989:“While the stars burn, this heart beats.”]
+					'''
+			}
+
+			ZenithGreaves: {
+				DisplayName: Zenith Greaves
+				Tooltip:
+					'''
+					[c/E3C989:Shift + right-click] in your inventory to toggle Stride
+					[c/E3C989:“One step parts the night.”]
+					'''
+			}
+
+			ZenithWings: {
+				DisplayName: Zenith Wings
+				Tooltip:
+					'''
+					[c/E3C989:Shift + right-click] in your inventory to switch between wings and boots
+					[c/E3C989:“Six blades bear you beyond the clouds.”]
+					'''
+			}
+
+			OriginCrown: {
+				DisplayName: Journey’s Beginning · Helm Fragment
+				Tooltip:
+					'''
+					Pair with [c/E3C989:Journey’s End · Helm Fragment] to craft Zenith Helm
+					[c/83E5E5:“A single spark taught me to look up.”]
+					'''
+			}
+
+			JourneyCrown: {
+				DisplayName: Journey’s End · Helm Fragment
+				Tooltip:
+					'''
+					Pair with [c/E3C989:Journey’s Beginning · Helm Fragment] to craft Zenith Helm
+					Final crafting also requires the matching [c/E3C989:Forbidden armor] piece
+					[c/E3C989:“The stars I once looked up to are my crown.”]
+					'''
+			}
+
+			OriginPlate: {
+				DisplayName: Journey’s Beginning · Chest Fragment
+				Tooltip:
+					'''
+					Pair with [c/E3C989:Journey’s End · Chest Fragment] to craft Zenith Plate
+					[c/83E5E5:“A copper plate. One heart to guard.”]
+					'''
+			}
+
+			JourneyPlate: {
+				DisplayName: Journey’s End · Chest Fragment
+				Tooltip:
+					'''
+					Pair with [c/E3C989:Journey’s Beginning · Chest Fragment] to craft Zenith Plate
+					Final crafting also requires the matching [c/E3C989:Forbidden armor] piece
+					[c/E3C989:“One heart still beats, sworn to guard them all.”]
+					'''
+			}
+
+			OriginLegs: {
+				DisplayName: Journey’s Beginning · Greaves Fragment
+				Tooltip:
+					'''
+					Pair with [c/E3C989:Journey’s End · Greaves Fragment] to craft Zenith Greaves
+					[c/83E5E5:“My footprints were the first road through the dark.”]
+					'''
+			}
+
+			JourneyLegs: {
+				DisplayName: Journey’s End · Greaves Fragment
+				Tooltip:
+					'''
+					Pair with [c/E3C989:Journey’s Beginning · Greaves Fragment] to craft Zenith Greaves
+					Final crafting also requires the matching [c/E3C989:Forbidden armor] piece
+					[c/E3C989:“Dawn follows in my footsteps.”]
+					'''
+			}
+
+			OriginPinion: {
+				DisplayName: Journey’s Beginning · Wing Fragment
+				Tooltip:
+					'''
+					Pair with [c/E3C989:Journey’s End · Wing Fragment] to craft Zenith Wings
+					[c/83E5E5:“A borrowed breeze lifted me from the earth.”]
+					'''
+			}
+
+			JourneyPinion: {
+				DisplayName: Journey’s End · Wing Fragment
+				Tooltip:
+					'''
+					Pair with [c/E3C989:Journey’s Beginning · Wing Fragment] to craft Zenith Wings
+					[c/E3C989:“Now six blades part the heavens.”]
+					'''
+			}
+
+			ZenithSigil: {
+				DisplayName: Zenith Sigil
+				Tooltip: "[c/E3C989:“The seal of Zenith awakens every blade.”]"
+			}
+		}
+
+		Pages: {
+			General: General
+			Solar: Solar · Melee
+			Vortex: Vortex · Ranged
+			Nebula: Nebula · Magic
+			Stardust: Stardust · Summon
+			Empyrean: Empyrean · Rogue
+			Travel: Flight and movement
+			Volley: Wing blades
+			Glove: Gauntlet
+			Unbound: Weapon release
+			Link: Zenith link
+			Set: Set bonus · {0}   {1}/{2}
+			Preview: Full set preview · {0}   {1}/{2}
+			Accessory: "{0}   {1}/{2}"
+			Next: "[c/E3C989:Shift] to turn the page   [c/AAAAAA:Next · {0}]"
+			CommonEcho:
+				'''
+				Attacks summon [c/83E5E5:First Fractal echoes] near enemies
+				Non-melee weapons usually echo every two attacks. Base delay {0}s
+				Channeled weapons must hit. Base delay {1}s
+				'''
+			SolarInfo:
+				'''
+				Double-tap left or right to [c/FFAD63:Solar Dash]
+				Deals [c/E3C989:{0}] base damage. Immunity {1}s, dash cooldown {2}s
+				Melee and true melee swings trigger a cross slash. Base delay {3}s
+				Channeled weapons must hit. Base delay {4}s
+				Zenith releases a golden echo every [c/E3C989:{5}s] while swinging
+				'''
+			VortexInfo:
+				'''
+				Double-tap down to toggle [c/74EFBC:Vortex phase], or up with reversed controls
+				Moving and attacking keep you phased. Mirrored shots cost no extra ammo
+				Mirrored shots deal {0}% of the original damage, or {1}% in phase
+				In phase, gain {2}% ranged damage and {3}% ranged crit chance
+				Ranged shots travel {4}% faster and aggro drops by {5}
+				[c/74EFBC:Vortex Rift] lets you dash through walls in phase. Dash immunity {7}s
+				After crossing, wait [c/E3C989:{6}s] to cross again. You can still dash
+				'''
+			NebulaInfo:
+				'''
+				Land hits for [c/E2A2FF:{4}s] per stack of Nebula resonance, up to three
+				Casting without a hit builds one stack in {5}s
+				Gain {0}% to {1}% extra magic damage and {2}% to {3}% projectile size
+				Stop casting or miss for {6}s and stacks fade every {7}s
+				Hold a magic weapon to restore {8} life and {9} mana per stack each second
+				Matching Nebula bonuses do not stack. [c/E2A2FF:Violet sparks] mark three stacks
+				'''
+			StardustInfo:
+				'''
+				The [c/89C9FF:Stardust] halo lights up with a summon weapon and a minion or sentry
+				Their hits prompt the Apparition to cycle whips within reach
+				Whip reach increases by {3}%. Whip tags still apply
+				Holding a summon weapon gives the Apparition {0}% whip damage and {4}% delay
+				Holding another weapon gives it {1}% whip damage and {5}% delay
+				While idle, every two minion or sentry hits can trigger an echo
+				Minimum time between these echoes [c/E3C989:{2}s]
+				'''
+			TravelInfo:
+				'''
+				Gain {0}% movement speed. The full set also adds {1}% running acceleration
+				Automatically jump obstacles. Hold Jump to keep jumping
+				Walk on liquids and move more easily on ice
+				Grants immunity to falls, lava, burning and damaging blocks
+				'''
+			VolleyInfo:
+				'''
+				[c/E3C989:Six-blade volley] · Each blade deals {4} base damage
+				Hits grant one second of charge. Attack with six charged blades to fire
+				Wings alone / Full set · {0} / {1}s to charge each blade
+				Blades return 1% of damage as life, up to {2} / {3} life per volley
+				Hold Zenith with the Sigil to charge {5}% faster
+				'''
+			GloveInfo:
+				'''
+				With the set, eligible stats of other weapons rise to {0}% of their base values
+				Holding Zenith speeds up recharge and cooldown recovery by {1}%
+				'''
+			UnboundInfo:
+				'''
+				The shortest Sigil echo delay with attack speed bonuses is [c/E3C989:{0}s]
+				Zenith keeps its own echoes
+				'''
+			LinkInfo:
+				'''
+				Zenith releases a golden echo every [c/E3C989:{0}s] while swinging
+				It keeps its own damage multiplier
+				'''
+		}
+
+		Buffs: {
+			RiftCooldown: {
+				DisplayName: Vortex Rift
+				Description: Dash through walls in Vortex phase
+			}
+
+			ZenithWard: {
+				DisplayName: Zenith Ward
+				Description: Blocks enemy and hostile projectile damage
+			}
+
+			ZenithDodge: {
+				DisplayName: Zenith Dodge
+				Description: Dodge the next avoidable hit and keep all three wards
+			}
+
+			ZenithApparition: {
+				DisplayName: Zenith Apparition
+				Description:
+					'''
+					The Apparition guards you and calls forth echoes
+					Open [c/E3C989:Local Settings / Appearance] to hide it or adjust opacity
+					'''
+			}
+
+			ZenithGrace: {
+				DisplayName: Zenith Blessing
+				Description: Emits light, grants knockback immunity and empowers each class
+			}
+		}
+
+		Groups: {
+			EvilHead: Shadow or Crimson headpiece
+			EvilChest: Shadow or Crimson chest armor
+			EvilLegs: Shadow or Crimson leg armor
+			AnvilHead: Mythril or Orichalcum headpiece
+			AnvilChest: Mythril or Orichalcum chest armor
+			AnvilLegs: Mythril or Orichalcum leg armor
+			ForgeHead: Adamantite or Titanium headpiece
+			ForgeChest: Adamantite or Titanium chest armor
+			ForgeLegs: Adamantite or Titanium leg armor
+			SentryHead: Tier 3 Tavernkeep headpiece
+			SentryChest: Tier 3 Tavernkeep chest armor
+			SentryLegs: Tier 3 Tavernkeep leg armor
+			Sacred: Any Hallowed headpiece
+			Spirit: Spectre Mask or Hood
+			Beetle: Any Beetle chest armor
+			Chlorophyte: Any Chlorophyte headpiece
+			Shroomite: Any Shroomite headpiece
+			Angels: Angel or Demon Wings
+			Cloud: Fledgling Wings or Bundle of Balloons
+		}
+
+		Projectiles: {
+			FractalEcho.DisplayName: Fractal Echo
+			MirrorBolt.DisplayName: Mirror Bolt
+		}
+
+		GravityStatus:
+			'''
+			[c/FF8398:Empyrean] · Stealth {0}% · Well {1}/10 · Projectiles absorbed {2}
+			Remaining {3}s · Cooldown {4}s · Radius {5} tiles
+			'''
+		PointClassic: Stance A · Original two-handed grip. Use /pz point to switch
+		PointRear: Stance B · Far hand aims, near hand on hip. Use /pz point to switch
+		SetBonus:
+			'''
+			The [c/83E5E5:Zenith Apparition] fights by your side  [c/AAAAAA:({12} preset)]
+			Gain [c/E3C989:{0}%] extra damage and [c/E3C989:{1}%] extra maximum life
+			Gain {2} minion slots, {3} sentry slots and {4}% whip reach
+			Gain a ward every {5}s. Block {6}% at one or two wards and {7}% at three
+			The [c/83E5E5:fourth charge] dodges first, preserving all three wards. Cooldown {8}s
+			Increases melee size by {9}% and reduces mana costs by {10}%
+			Emits light and grants knockback immunity. {11}
+			'''
+		Empyrean:
+			'''
+			Gain {0} maximum [c/FF8398:stealth] and {1}% faster recovery
+			Gain {2}% rogue projectile speed and {3}% stealth strike damage
+			Stealth hits cut dodge cooldown by {4}s and advance ward charge by {5}s
+			[c/FF8398:Gravity well] · Regular hit / Stealth strike
+			Starts at {12} / {13}s and deals {6}% / {7}% damage per second
+			Collapse deals {8}% / {9}%. Nearby kills extend life to a maximum of {10}s
+			At {11} stacks the well swallows ordinary hostile projectiles every {14}s
+			'''
+		BasePower:
+			'''
+			[c/E3C989:Zenith Unbound]
+			Gain {0}% damage, attack speed, crit chance, knockback, size and shot speed
+			'''
+		EarthPower:
+			'''
+			[c/E3C989:Zenith Unbound] · +{0}% speed, crit chance, knockback, size and shot speed
+			Excluding echoes, Zenith targets [c/E3C989:{1} times] Earth’s damage per second
+			'''
+		HelmStats:
+			'''
+			[c/E3C989:{0}%] increased damage and [c/E3C989:{1}%] increased critical strike chance
+			Increases maximum mana by {2} and minion slots by {3}
+			'''
+		PlateStats:
+			'''
+			[c/E3C989:{0}%] increased damage and [c/E3C989:{1}%] increased critical strike chance
+			Increases maximum life by {2} and melee speed by {3}%
+			'''
+		LegStats:
+			'''
+			[c/E3C989:{0}%] increased damage and [c/E3C989:{1}%] increased critical strike chance
+			Grants {2} extra sentry slots and a {3}% chance to save ammo
+			'''
+		SigilGlove:
+			'''
+			Inherits the effects of [c/83E5E5:{0}]
+			Increases its scalable bonuses by [c/E3C989:{1}%]
+			Cannot be worn with its base glove
+			'''
+		SigilRule:
+			'''
+			Wear the Sigil with the full set to unbind other weapons
+			Affected stats rise to [c/E3C989:{0}%] of normal. Attacks near enemies release a single echo
+			Base delay {1}s. Channeled weapons must hit
+			Attack speed can shorten this delay by up to {2}%
+			'''
+		SwordLink:
+			'''
+			Hold Zenith with the Sigil to speed up set recharge and cooldowns by [c/E3C989:{0}%]
+			The six wing blades charge faster too
+			'''
+		SigilActive:
+			'''
+			[c/E3C989:Sigil Unbound] · Damage, speed, crit chance, knockback, size and shot speed
+			Affected stats rise to {0}% of normal
+			Up to one echo every {1}s near enemies. Channeled weapons must hit
+			'''
+		Recycling: Shimmer returns the ingredients you used. Reforges are lost
+		NeedCal: Re-enable Calamity to recover these ingredients in Shimmer
+		GraceValues:
+			'''
+			Emits light and grants knockback immunity. {4}
+			Gain {0}% melee size and {1}% whip reach
+			Gain a {2}% chance to save ammo and spend {3}% less mana
+			'''
+		HostOnly: Only the host can change Project Zenith’s server settings.
+		ProfileSummary: "{0} defense  ·  +{1}% damage  ·  +{2}% crit chance"
+		Kit: Received the armor set, wings and Sigil. Bring your own Zenith.
+		Space: Free five main inventory slots first
+		PhaseOn:
+			'''
+			[c/74EFBC:Vortex phase on] · Mirrors deal {0}% damage
+			Ranged damage +{1}%, critical chance +{2}%, projectile speed +{3}%
+			'''
+		PhaseOff:
+			'''
+			Vortex phase off · Mirrors deal {0}% damage
+			Double-tap Down to phase, or Up with reversed controls
+			'''
+		StrideOn: "[c/83E5E5:Stride on] · Gain {0}% speed and {1}% acceleration"
+		FlightMode:
+			'''
+			[c/83E5E5:Wing mode] · Flight and hover enabled
+			Fly for {0}s, or {1}s with the full set
+			'''
+		ReleaseName: "{0} - Unbound"
+		ReleaseRule:
+			'''
+			[c/E3C989:Zenith set resonance] · Raises rarity by one tier
+			Release a First Fractal echo every [c/E3C989:{1}s] while swinging
+			Each echo deals [c/E3C989:{0}%] of Zenith’s listed damage
+			'''
+		Hide: Apparition hidden. Combat and flight are unchanged.
+		Show: Apparition visible.
+		JumpReport:
+			'''
+			Wing boots {0} · Assisted jumps {1} · Last ledge {2} tiles
+			Jump speed {3} tiles/s · Gravity {4} tiles/s²
+			'''
+		VolleyStatus: Wing blades | {0} | Last drain {1} HP
+		VolleyCharge: Charging
+		VolleyReady: Ready for the next attack
+		VolleyFlight: In flight
+		Status:
+			'''
+			[c/83E5E5:Zenith set] {0} · Charges {1}/4 ({2}/{9}s) · Dodge in {8}s
+			Max life {3} · Minions {4} · Sentries {5} · Wings {6} · Show Apparition {7}
+			'''
+		SwordOrdinary: Zenith
+		SwordUnbound: Zenith (unbound)
+		SwordEarth: Zenith (unbound, Calamity)
+		SwordStats: "[c/E3C989:{0}] · Damage {1} · Critical chance {2}% · Knockback {3} · Weapon size x{4}"
+		LocalOnly: Claim gear with a living character in single player only.
+		DebugDisabled: Debug commands are off. Enable Debug mode in Local Settings / General.
+		Help: Check status, adjust the Apparition or claim a single-player test kit
+		BodyOpacity: Apparition body opacity {0}%. Use /pz opacity to cycle or specify 0 to 100
+		NebulaStatus:
+			'''
+			[c/E2A2FF:Nebula resonance] {0}/3 · Magic damage {1}% · Projectile size and beam width {2}%
+			Extra recovery per second · {3} life and {4} mana
+			'''
+		TurnBody: Turn A · Only the apparition faces the target. The halo and swords follow you. Use /pz turn to switch
+		TurnLinked: Turn B · Follow the apparition except when phased, casting or hidden. Use /pz turn to switch
+		CenteredLens: Magic amplifier centered. Use /pz lens to move it behind you
+		OffsetLens: Magic amplifier offset behind you. Use /pz lens to center it
+		Keybinds.ToggleApparition.DisplayName: Toggle apparition
+		Breath: Breathe underwater
+		SeedBreath: Set breathing disabled in this world
+		StrideOff: "[c/AAAAAA:Stride off] · Keeps all combat bonuses"
+		HoverHelp:
+			'''
+			Hold [c/E3C989:Down + Jump] in flight to hover on a blade and strafe
+			With the set, hold [c/E3C989:Up + Jump] to climb faster
+			'''
+		GroundMode: "[c/83E5E5:Boot mode] · Flight and hover disabled. Fits the Shoe Slot"
+		WardEmpty: The ward will block a hit once the first layer is ready
+		RiftReady:
+			'''
+			[c/74EFBC:Rift ready] · Dash in phase to pass through walls
+			Current maximum wall thickness [c/E3C989:{0} tiles]
+			'''
+		WardValue: Block [c/E3C989:{0}%] of damage from enemies and hostile projectiles
+		WardNext: Next ward in [c/83E5E5:{0}s]
+		RiftWaiting: "[c/E3C989:{0}s] until you can cross another wall. You can still dash"
+		RushInfo:
+			'''
+			Dash speed and distance +{0}% · Dash cooldown {1}s
+			Rift cooldown {2}s · Maximum wall thickness {3} tiles
+			'''
+		DodgeCooling: Dodge on cooldown for at least [c/E3C989:{0}s]
+		DodgeCharging: Fourth crystal ready in [c/83E5E5:{0}s]
+		ApparitionHidden:
+			'''
+			The hidden Apparition still guards you and calls forth echoes
+			Uncheck “Hide the Apparition” in [c/E3C989:Local Settings / Appearance]
+			'''
+		Enabled: On
+		Disabled: Off
+		LegacyFragment: "[c/E3C989:Legacy fragment] Still usable. Shimmer returns the original ingredients"
+	}
+}

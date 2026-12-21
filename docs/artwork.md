@@ -1,0 +1,55 @@
+# Artwork / 美术设计
+
+[Project Zenith](../README.md) / [Player guide / 玩家指南](guide.md) / [Compatibility / 兼容](compatibility.md)
+
+<div align="center">
+<img src="../icon_workshop.png" alt="The Zenith helm in a gold and turquoise frame / 星金边框中的天顶战盔" width="352">
+</div>
+
+*May the stars crown you. / 愿群星为你加冕。*
+
+The default gold-trimmed visor shines from its pointed crest to the chin. The small gaps in the plates take the same light. Above the guardian, four crystals make the state of the ward visible even when the character is moving.
+
+默认的十字镜片由金纹包边，光芒从眉间尖角延伸至下颌，甲片间透出同色微光。神影上方，四枚结晶让你在移动中也能看清护盾的状态。
+
+## Six palettes / 六种配色
+
+![Zenith, Solar, Vortex, Nebula, Stardust and Empyrean / 天顶、日耀、星璇、星云、星尘与皇天](assets/project_zenith/gallery/02_forms.png)
+
+Choose a palette in **Local Settings / Appearance**. Empyrean is available as a color even without Calamity. Choosing Vortex leaves you visible until you actually activate phase.
+
+在**本地设置 / 外观**里挑选常驻配色。未启用灾厄也能选择皇天色。选择星璇色后，只有主动开启虚化才会隐身。
+
+## Visor style / 镜片样式
+
+Choose **Visor style** directly below the resting form in **Local Settings / Appearance**. D is the default. The classic T remains available. Existing settings keep any saved style. A and B have a symmetrical cross. C and D have a pointed crest. A and C use a dark rim, while B and D extend the gold trim. Your choice applies to the wearer's helmet on your screen. The Apparition keeps its own design.
+
+在**本地设置 / 外观**里，**镜片样式**就在**常驻盔甲形态**下方。默认使用 D 款「尖角金纹」，也可选经典 T 形。已有配置会保留明确保存的样式。A、B 是上下对称的十字，C、D 的上端收成尖角。A、C 用黑边，B、D 把眉间的金纹延伸到镜片上缘。此选项只改变本机显示的本体头盔，神影保留原貌。
+
+![Five visors / 五款镜片](assets/project_zenith/gallery/05_visors.png)
+
+## Equipment icons / 装备图标
+
+![Five equipment icons with a rotating helmet preview / 五件装备图标与战盔镜片轮播](assets/project_zenith/icon/equipment.gif)
+
+The Zenith Helm icon shows D, T, A, B and C in order, holding each style for two seconds. The same animation plays on dropped helmets. The visor you wear stays on the style you chose. The chest, greaves, wings and Sigil share the armor palette and the same pixel grid.
+
+物品栏和地上掉落的天顶战盔每 2 秒换一款镜片，按 D、T、A、B、C 循环。穿戴后，角色头盔始终保留你选中的样式。胸甲、护胫、天顶之翼和剑印沿用同一套盔甲色阶和像素网格。
+
+The eight fragments keep their shield frames. A blue rim marks the beginning of the journey. A gold rim and violet center mark its end. Match the visor, breast star, greaves or six blades on the shield to the equipment you want to craft.
+
+八枚碎片保留盾形边框。青边代表旅途起点，金边紫心代表旅途终点。看中央的 T 形镜片、胸星、护胫或六剑，就能认出对应的装备。
+
+## A guardian in motion / 神影动作
+
+![Solar guard, Solar dash and Vortex Rift / 日耀格挡、冲撞与星璇穿隙](assets/project_zenith/gallery/03_apparition.png)
+
+The resting guardian can fade away while its Solar double steps forward to block or dash. For the action studies, the dash and rift layers are shown in isolation. The gallery uses pixel art from the mod and recorded draw calls. In-game light, dyes and held items change the final appearance.
+
+隐藏背后的常驻神影后，日耀分身仍会在格挡和冲撞时现身。为看清动作，图中单独展示了冲撞和穿隙图层。展示图使用本模组像素素材和绘制指令回放，实机观感还会受到光照、染料和手持物品影响。
+
+## Empyrean / 皇天
+
+![Gravity well growth / 黑洞成长](assets/project_zenith/gallery/06_empyrean.png)
+
+[30 x 30 px](assets/project_zenith/icon/small.png) / [32 x 30 px](assets/project_zenith/icon/helmet_d.png) / [80 px](../icon.png) / [512 px](../icon_workshop.png) / [Artwork and branding / 美术与品牌](../ARTWORK_LICENSE.md)

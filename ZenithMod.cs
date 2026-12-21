@@ -1,0 +1,134 @@
+using System.IO;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+using ProjectZenith.Common;
+
+namespace ProjectZenith;
+
+public sealed class ZenithMod : Mod
+{
+    internal static ModKeybind ToggleKey;
+    public override void Load()
+    {
+        if (!Main.dedServ) ToggleKey = KeybindLoader.RegisterKeybind(this, "ToggleApparition", "None");
+    }
+    public override void Unload() => ToggleKey = null;
+
+    // Packet 1 is strictly cosmetic. The sender cannot change a remote ward or player stats.
+    internal static void Visual(int owner, int layers, int dir, int to = -1, int except = -1, int remaining = 0)
+    {
+        var msg = ModContent.GetInstance<ZenithMod>().GetPacket();
+        msg.Write((byte)1);
+        msg.Write((byte)owner);
+        msg.Write((byte)layers);
+        msg.Write((sbyte)dir);
+        msg.Write((byte)remaining);
+        msg.Send(to, except);
+    }
+    internal static void UpdateAim(Vector2 aim)
+    {
+        var msg = ModContent.GetInstance<ZenithMod>().GetPacket();
+        msg.Write((byte)2);
+        msg.Write(aim.X);
+        msg.Write(aim.Y);
+        msg.Send();
+    }
+    internal static void ReportCompanion(int identity, int victim)
+    {
+        var msg = ModContent.GetInstance<ZenithMod>().GetPacket();
+        msg.Write((byte)3);
+        msg.Write(identity);
+        msg.Write((short)victim);
+        msg.Send();
+    }
+    internal static void ReportWeapon(int victim, int item, int shot)
+    {
+        var msg = ModContent.GetInstance<ZenithMod>().GetPacket();
+        msg.Write((byte)6);
+        msg.Write((short)victim);
+        msg.Write(item);
+        msg.Write(shot);
+        msg.Send();
+    }
+    internal static void SendStage(int owner, int stage, int to)
+    {
+        var msg = ModContent.GetInstance<ZenithMod>().GetPacket();
+        msg.Write((byte)7);
+        msg.Write((byte)owner);
+        msg.Write((byte)stage);
+        msg.Send(to, owner);
+    }
+    internal static void CompanionVisual(int owner, int victim)
+    {
+        if (Main.netMode != NetmodeID.Server) return;
+        var msg = ModContent.GetInstance<ZenithMod>().GetPacket();
+        msg.Write((byte)4);
+        msg.Write((byte)owner);
+        msg.Write((short)victim);
+        msg.Send(-1, owner);
+    }
+    public override void HandlePacket(BinaryReader reader, int whoAmI)
+    {
+        try {
+            switch (reader.ReadByte()) {
+                case 1:
+                    int owner = reader.ReadByte(), layers = reader.ReadByte(), side = reader.ReadSByte();
+                    bool server = Main.netMode == NetmodeID.Server;
+                    if (owner >= Main.maxPlayers || layers > 4 || side < -1 || side > 2 || (side == 2 && layers != 3) ||
+                        (server && whoAmI != owner) || !Main.player[owner].active || owner == Main.myPlayer) return;
+                    var p = Main.player[owner].GetModPlayer<ZenithPlayer>();
+                    p.PreviewLayers = layers;
+                    int bloom=reader.BaseStream.Position<reader.BaseStream.Length ? reader.ReadByte() : 0;
+                    p.PreviewBloom=layers<4 && bloom<=Resonance.BloomWindow ? bloom : 0;
+                    if (side == 2) p.BeginBlink();
+                    else if (side != 0) p.BeginParry(side);
+                    if (server) Visual(owner, layers, side, -1, owner, p.PreviewBloom);
+                    break;
+                case 2 when Main.netMode == NetmodeID.Server && (uint)whoAmI < Main.maxPlayers:
+                    var point = new Vector2(reader.ReadSingle(), reader.ReadSingle());
+                    Main.player[whoAmI].GetModPlayer<ZenithPlayer>().RememberAim(point);
+                    break;
+                case 3 when Main.netMode == NetmodeID.Server && (uint)whoAmI < Main.maxPlayers:
+                    ZenithStrike.CompanionHit(Main.player[whoAmI], reader.ReadInt32(), reader.ReadInt16());
+                    break;
+                // Client-side display only. Never accept or relay a client-sent mark.
+                case 4 when Main.netMode == NetmodeID.MultiplayerClient && whoAmI >= Main.maxPlayers:
+                    int from = reader.ReadByte(), target = reader.ReadInt16();
+                    if (from >= Main.maxPlayers || from == Main.myPlayer || (uint)target >= Main.maxNPCs) return;
+                    Main.player[from].GetModPlayer<ZenithPlayer>().ReceiveMark(Main.npc[target]);
+                    break;
+                case 11:
+                    EmpyreanPlayer.Receive(reader,whoAmI,false);
+                    break;
+                case 12:
+                    EmpyreanPlayer.Receive(reader,whoAmI,true);
+                    break;
+                case 10:
+                    ZenithRush.Receive(reader,whoAmI);
+                    break;
+                case 8:
+                    VortexPlayer.Receive(reader,whoAmI,false);
+                    break;
+                case 9:
+                    VortexPlayer.Receive(reader,whoAmI,true);
+                    break;
+                case 6 when Main.netMode == NetmodeID.Server && (uint)whoAmI < Main.maxPlayers:
+                    var state = Main.player[whoAmI].GetModPlayer<ZenithPlayer>();
+                    state.Contacts.Report(state,reader.ReadInt16(),reader.ReadInt32(),reader.ReadInt32());
+                    break;
+                case 7 when Main.netMode == NetmodeID.MultiplayerClient && whoAmI >= Main.maxPlayers:
+                    int caster = reader.ReadByte(), stage = reader.ReadByte();
+                    if (caster < Main.maxPlayers && caster != Main.myPlayer && stage <= 3)
+                        Main.player[caster].GetModPlayer<ZenithPlayer>().RemoteStage = stage;
+                    break;
+                case 5 when Main.netMode == NetmodeID.MultiplayerClient && whoAmI >= Main.maxPlayers:
+                    int slot = reader.ReadByte();
+                    if (slot < Main.maxPlayers) Main.player[slot].GetModPlayer<ZenithPlayer>().Volley.Read(reader, Main.player[slot]);
+                    break;
+            }
+        }
+        catch (EndOfStreamException) { /* Ignore incomplete visual or aim data. */ }
+    }
+}

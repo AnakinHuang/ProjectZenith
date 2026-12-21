@@ -1,0 +1,27 @@
+Project Zenith
+Your journey. Your control.
+From a copper helm to a crown of stars.
+
+Wear all three armor pieces to summon the Zenith Apparition. It guards you, cycles whips, mirrors shots and amplifies spells. With Calamity, rogues can guide their throws and open gravity wells. Equip Zenith Wings to hover on a blade. Wear the Sigil with the set to unlock the weapon in your hand.
+
+Ask the Guide about crafting. Forge each piece directly or collect fragments along the way. Shimmer returns the materials you used.
+
+Hover over gear and tap Shift to turn the page.
+Open Local Settings / Appearance to change your resting form or visor style, hide the Apparition or adjust its opacity. Combat forms take priority.
+Debug mode is off by default. Turn it on in Local Settings / General to use chat commands.
+
+The host can tune Vanilla, Calamity, Fargo's Souls and Custom separately. Use the same mod version on clients and server. No other mods required. English and Simplified Chinese.
+
+天顶计划
+你的旅途，由你掌控。
+从第一顶铜盔，到群星加冕。
+
+穿齐三件天顶盔甲，唤出天顶神影。它为你格挡，轮流挥鞭，镜射弹幕，也能增幅魔法。启用灾厄后，盗贼还能引导投掷，唤出引力黑洞。装备天顶之翼即可御剑悬停。天顶剑印与三件套共鸣，解放你手中的武器。
+
+在向导处查看配方。每件装备都可以直接锻造，也可以沿途收集旅途起点与终点碎片再合成。投入微光可取回锻造材料。
+
+悬停在装备上，轻按 Shift 翻页。
+在「本地设置 / 外观」中选择常驻形态和镜片样式、隐藏神影或调整不透明度。战斗形态优先。
+调试模式默认关闭。在「本地设置 / 常规设置」中开启后，才可使用聊天指令。
+
+房主可分别调整原版、灾厄、Fargo 魂灵和自定义四套装备预设。客户端和服务端请安装相同版本。无需其他模组，支持简体中文和英文。

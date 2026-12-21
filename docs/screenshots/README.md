@@ -1,0 +1,47 @@
+# Gallery / 图集
+
+[Project Zenith](../../README.md) / [Artwork / 美术设计](../artwork.md) / [Player guide / 玩家指南](../guide.md)
+
+## v1.0.0 / A Crown of Stars / 群星加冕
+
+These six plates use original pixel art and recorded draw calls. They show the armor without world lighting, dyes or overlapping equipment. The manifest records their origin separately from gameplay captures.
+
+以下六张为模组像素素材与绘制指令回放制作的展示图。图中省略了场景光照、染料和其他装备遮挡。图集清单将这类展示图与游戏内实机截图分开记录。
+
+### 1. Zenith Apparition / 天顶神影
+
+The three-piece set, the ward and all six sword wings. / 三件套、护盾结晶与六柄剑翼。
+
+[![Zenith Apparition / 天顶神影](../assets/project_zenith/gallery/01_zenith.png)](../assets/project_zenith/gallery/01_zenith.png)
+
+### 2. Resting forms / 六种常驻形态
+
+Combat actions take priority over the chosen colors. / 常驻外观负责配色，战斗动作优先。
+
+[![Resting forms / 六种常驻形态](../assets/project_zenith/gallery/02_forms.png)](../assets/project_zenith/gallery/02_forms.png)
+
+### 3. Guard, dash and rift / 格挡、冲撞与穿隙
+
+Hiding the guardian leaves both Solar doubles visible. / 隐藏背后的神影，仍能看见日耀格挡与冲撞分身。
+
+[![Guard, dash and rift / 格挡、冲撞与穿隙](../assets/project_zenith/gallery/03_apparition.png)](../assets/project_zenith/gallery/03_apparition.png)
+
+### 4. At the forge / 锻造图鉴
+
+Eight fragments, five finished items. Only the Sigil consumes a Zenith. / 八枚碎片，五件成品。只有天顶剑印消耗天顶剑。
+
+[![At the forge / 锻造图鉴](../assets/project_zenith/gallery/04_forge.png)](../assets/project_zenith/gallery/04_forge.png)
+
+### 5. Visor styles / 五款镜片
+
+D is the default. Select a visor independently of the rotating item icon. / 默认使用 D 款尖角金纹。物品图标的轮播不会改变穿戴外观。
+
+[![Visor styles / 五款镜片](../assets/project_zenith/gallery/05_visors.png)](../assets/project_zenith/gallery/05_visors.png)
+
+### 6. Empyrean gravity wells / 皇天黑洞
+
+Rogue mechanics require Calamity. The resting color is always available. / 盗贼机制需要灾厄，皇天常驻配色无需前置。
+
+[![Empyrean gravity wells / 皇天黑洞](../assets/project_zenith/gallery/06_empyrean.png)](../assets/project_zenith/gallery/06_empyrean.png)
+
+[Manifest / 图集清单](manifest.json)

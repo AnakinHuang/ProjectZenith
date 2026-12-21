@@ -1,0 +1,76 @@
+[h1]Project Zenith[/h1]
+[b]Your journey. Your control.[/b]
+[i]From a copper helm to a crown of stars.[/i]
+
+Terraria / tModLoader 1.4.4 Stable / English / 简体中文
+
+[h2]💡 Why I Made This Mod[/h2]
+The Zenith gives your old swords one last battle together. I wanted the armor you wore along the way to fight beside you, too. If you still have bosses to meet after Moon Lord, bring a copper helmet to the Guide.
+
+[h2]✨ Features[/h2]
+[list]
+[*][b]Zenith Apparition.[/b] Wear all three armor pieces. Three crystals guard you. A fourth can dodge a hit without spending your guard.
+[*][b]Solar and Vortex.[/b] Charge into enemies and strike twice with crossing blades. Mirror ranged attacks without spending more ammo, or phase and dash through a wall.
+[*][b]Nebula and Stardust.[/b] Build resonance with spells. When minions or sentries land a hit, the Apparition takes up a whip.
+[*][b]Empyrean.[/b] With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url], guide rogue throws and grow a gravity well that devours ordinary enemy shots.
+[*][b]Wings and Sigil.[/b] Ride a blade and unleash six swords. The armor unlocks the Zenith sword. Add the Sigil to the full set to unlock other eligible weapons.
+[/list]
+
+[h2]🎮 Getting Started[/h2]
+Forge each piece directly or collect fragments along the way. Only the Sigil consumes a Zenith. Keep another if you want to wield both.
+[list]
+[*]Hover over gear and tap [b]Shift[/b] to turn the page. Use [b]Shift + right-click[/b] on the Wings to switch between flight and boots.
+[*]Double-tap left or right to dash. Double-tap Down to toggle phase, or Up with reversed controls. A successful crossing starts a 4-second cooldown by default.
+[*]With Zenith Wings, hold [b]Down + Jump[/b] to hover. Add the full set and hold [b]Up + Jump[/b] to climb.
+[*]In [b]Local Settings / Appearance[/b], choose from six resting forms and five visors. D is the default gold crest. Hiding the Apparition keeps the Solar guard and dash doubles visible.
+[/list]
+
+[h2]🛠️ Stability & Compatibility[/h2]
+Project Zenith is optional endgame content. No other mods required. Match versions on the server and all clients. The host can adjust 90 values per profile across Vanilla, Calamity, Fargo's Souls and Custom. Calamity recipes have a separate switch and need a reload. Debug commands are off by default.
+
+[hr][/hr]
+[h1]🇨🇳 天顶计划[/h1]
+[b]你的旅途，由你掌控。[/b]
+[i]从第一顶铜盔，到群星加冕。[/i]
+
+[h2]💡 开发初衷[/h2]
+天顶剑让一路挥过的剑再次并肩作战。我也想让那些陪你打过每一场硬仗的盔甲，有机会为你再挡一击。月亮领主之后，如果还有强敌在等你，就带一顶铜头盔去问问向导吧。
+
+[h2]✨ 主要功能[/h2]
+[list]
+[*][b]天顶神影。[/b]穿齐三件盔甲，神影应召而来。前三枚结晶蓄力格挡，第四枚可以优先闪避并保留护盾。
+[*][b]日耀与星璇。[/b]冲入敌阵，唤出交叉双斩。神影镜射不额外消耗弹药，虚化后还可冲刺穿墙。
+[*][b]星云与星尘。[/b]连续命中积累星云共振。仆从或哨兵击中敌人时，神影会轮流挥鞭。
+[*][b]皇天。[/b]启用[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]后，盗贼可以引导投掷，唤出吞噬普通敌弹的引力黑洞。
+[*][b]天顶之翼与天顶剑印。[/b]御剑悬停，六剑齐发。穿齐盔甲即可解放天顶剑，再戴上剑印，其他符合条件的武器也可以全解放。
+[/list]
+
+[h2]🎮 使用方式[/h2]
+可以直接合成成品，也可以沿途收集碎片。只有剑印消耗天顶剑。想同时挥舞天顶剑，记得留好第二把。
+[list]
+[*]鼠标移到装备上，轻按 [b]Shift[/b] 翻页。按住 [b]Shift[/b] 右键点击天顶之翼，可在飞行和跑鞋模式间切换。
+[*]双击左方向键或右方向键冲刺。双击下键切换虚化，反转套装按键时改用上键。成功穿墙后默认冷却 4 秒。
+[*]装备天顶之翼，按住[b]下 + 跳跃[/b]悬停。穿齐三件套后，按住[b]上 + 跳跃[/b]加速爬升。
+[*]在[b]本地设置 / 外观[/b]里挑选常驻形态与镜片。六种配色、五款镜片自由搭配，默认使用 D 款尖角金纹。隐藏神影后，日耀格挡和冲撞的分身依旧可见。
+[/list]
+
+[h2]🛠️ 稳定性与兼容性[/h2]
+天顶计划为可选的毕业装备模组，无需其他模组。多人游戏请统一版本。房主可分别调整原版、灾厄、Fargo 魂灵和自定义四套预设，每套 90 项参数。更改灾厄配方开关后请重载。调试指令默认关闭。
+
+[hr][/hr]
+[h2]💬 Project Links / 项目链接[/h2]
+💻 [url=https://github.com/AnakinHuang/ProjectZenith]GitHub / 源码[/url] / [url=https://github.com/AnakinHuang/ProjectZenith/issues]Feedback / 反馈[/url] / [url=https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/screenshots/README.md]Gallery / 展示图[/url]
+📖 [url=https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/guide.md]Guide / 指南[/url]
+🧩 [url=https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/compatibility.md]Compatibility / 兼容[/url] / 🎨 [url=https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/artwork.md]Artwork / 美术[/url]
+
+[h2]🧩 Anakin's QoL Collection / 同系列模组[/h2]
+🔗 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975]Collection / 完整合集[/url]
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]Movement Speed Limiter 移动速度限制器[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config 模组实时配置器[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Opacity & Transparency Controller 透明度控制器[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Summon & Buff Manager 召唤与Buff管理器[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Equipment & Vanity Switch 装备与时装切换器[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
+
+Thanks to Re-Logic, tModLoader, the modding community and every playtester. / 感谢 Re-Logic、tModLoader、模组社区与每一位参与测试的玩家。
+
+[b]Your game. Your control. / 你的游戏，由你掌控。[/b]

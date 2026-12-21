@@ -1,0 +1,50 @@
+{
+  "version": "1.0.0",
+  "selected": [],
+  "order": [],
+  "captures": [],
+  "plates": [
+    {
+      "path": "../assets/project_zenith/gallery/01_zenith.png",
+      "kind": "draw-replay",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "1975379f092047b190c6e2fc8c22878e3a9fd264c74f21e6adef82733cb912f2"
+    },
+    {
+      "path": "../assets/project_zenith/gallery/02_forms.png",
+      "kind": "draw-replay",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "b9ca73a4301674a89ca729177da8397c141f453c7c097d73572856d4a6b035e5"
+    },
+    {
+      "path": "../assets/project_zenith/gallery/03_apparition.png",
+      "kind": "draw-replay",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "d12fd097636f2dcd8b45112e361adc9cf00fd02900158d6afd1641d773b50b8e"
+    },
+    {
+      "path": "../assets/project_zenith/gallery/04_forge.png",
+      "kind": "artwork",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "5424e1e6b13a6cf8c5d3cbc1f7fd1ed46bf8acf5eedf745b4c84c09f49b1cc3d"
+    },
+    {
+      "path": "../assets/project_zenith/gallery/05_visors.png",
+      "kind": "artwork",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "334a2d73fd5421b7e048807a829a1c75a2e136849eaf7102b43139b88567a73c"
+    },
+    {
+      "path": "../assets/project_zenith/gallery/06_empyrean.png",
+      "kind": "draw-replay",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "ab2b68af5e664910c35c1c0baf2ca5a52c54d3729c184ccc6af8b49a90cf026d"
+    }
+  ]
+}

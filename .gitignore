@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+*.tmod
+*.zip
+.DS_Store
+Thumbs.db

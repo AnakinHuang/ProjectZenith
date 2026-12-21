@@ -1,0 +1,42 @@
+MIT License
+
+Copyright (c) 2026 Yuesong Huang
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+AQoL license scope / 授权范围
+
+The MIT License above applies to the software source code, APIs, scripts,
+localization and technical documentation, except separately licensed material.
+Original artwork and branding are reserved to the extent of the author's rights,
+subject to the permissions in ARTWORK_LICENSE.md and valid prior grants.
+Normal gameplay, screenshots, videos, streams, guides, truthful identification,
+and ordinary development forks are permitted as described in that policy.
+Unchanged official packages may be shared without charge with notices intact,
+subject to applicable platform terms and third-party rights. This scope notice
+is prospective and does not revoke any prior valid license or restrict MIT code
+permissions, statutory exceptions or platform grants. Third-party material keeps
+its own terms. See ARTWORK_LICENSE.md and THIRD_PARTY_NOTICES.md in the repository.
+
+源码、API、脚本、本地化及技术文档继续采用 MIT；另有声明的第三方内容除外。
+作者拥有权利的原创美术及品牌另按 ARTWORK_LICENSE.md 说明保留权利。
+正常游玩、截图、视频、直播、攻略及开发 Fork 等用途仍允许。
+本说明不撤销已有有效授权，不限制 MIT 代码权利及法定或平台授权。

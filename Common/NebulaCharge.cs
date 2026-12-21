@@ -1,0 +1,105 @@
+using System;
+using Terraria;
+using Terraria.ModLoader;
+
+namespace ProjectZenith.Common;
+
+// One clock per player. Hits refresh a window, never award energy
+// directly. Extra updates, mana payments and rendering cannot add ticks.
+public struct NebulaCharge
+{
+    // Keep the presentation pulse independent of the server's resource clock.
+    public static int Period => Tuning.Gear.MagicTicks;
+    public static int Grace => Tuning.Gear.MagicGrace;
+    public static int Decay => Tuning.Gear.MagicDecay;
+    public static int Max => 3*Period;
+    private int manaFraction;
+    private int halfUnits, hot;
+    private bool pendingHit;
+    public int Energy => halfUnits / 2;
+    internal void ConfirmHit() => pendingHit = true;
+    public int Rest { get; private set; }
+    public int Stage => Math.Min(3,Energy / Period);
+    public float Damage => 1f+(Tuning.Gear.MagicBase + (Tuning.Gear.MagicMax-Tuning.Gear.MagicBase) *
+        (Stage switch { 1=>.2f, 2=>.6f, 3=>1f, _=>0f }))/100f;
+    public float Size => 1f+(Tuning.Gear.SizeBase+Stage*(Tuning.Gear.SizeMax-Tuning.Gear.SizeBase)/3f)/100f;
+    public bool Casting { get; private set; }
+    private bool pulse;
+    internal void Begin() => pulse = true;
+
+    public static bool IsSpell(Item i) => i != null && !i.IsAir && i.damage > 0 &&
+        i.CountsAsClass(DamageClass.Magic) && !i.CountsAsClass(DamageClass.Summon) &&
+        i.pick == 0 && i.axe == 0 && i.hammer == 0 && i.createTile < 0 && i.createWall < 0 && i.ammo == 0;
+
+    internal static bool UsingSpell(Player p) =>
+        !p.noItems && !p.CCed && (p.itemAnimation > 0 || p.HeldItem.channel && p.channel && p.controlUseItem)
+        && IsSpell(p.HeldItem);
+
+    // Vanilla boosters have already applied their own levels this tick. Top up
+    // each resource separately, without changing a picked-up buff or its timer.
+    internal (int life, int mana) Recovery(Player p, bool full)
+    {
+        if (Stage == 0 || !full || !p.active || p.dead || !IsSpell(p.HeldItem))
+            return default;
+        return (Math.Max(0, Tuning.Gear.MagicHP*Stage - 3*p.nebulaLevelLife),
+                Math.Max(0, Tuning.Gear.MagicMP*Stage - 10*p.nebulaLevelMana));
+    }
+
+    internal void ApplyRecovery(Player p, bool full)
+    {
+        var (life, mana) = Recovery(p, full);
+        // Standard regeneration, in half-HP/sec. Damage over time, regen
+        // restrictions and the life cap remain under the game's control.
+        p.lifeRegen += life * 2;
+        // Like Mana Nebula this works while channeling. Keep our own fraction
+        // so the normal regen delay and real booster counter remain untouched.
+        if (mana == 0 || p.statMana >= p.statManaMax2) {
+            manaFraction = 0;
+            return;
+        }
+        manaFraction += mana;
+        if (manaFraction >= 60) {
+            p.statMana=Math.Min(p.statManaMax2,p.statMana+manaFraction/60);
+            manaFraction = p.statMana == p.statManaMax2 ? 0 : manaFraction%60;
+        }
+    }
+
+    internal void Update(Player p, bool full)
+    {
+        if (!full || !p.active || p.dead) { this = default; return; }
+        bool fired = pulse && !p.CCed && !p.noItems && IsSpell(p.HeldItem);
+        bool spell = IsSpell(p.HeldItem);
+        if (!spell) hot = 0;
+        Step(fired || UsingSpell(p), pendingHit && spell);
+    }
+
+    // Count half-ticks exactly. Neither high hit rates nor extraUpdates
+    // can advance this clock. A hit refreshes the same one-second window.
+    public void Step(bool active, bool hit = false)
+    {
+        pulse = pendingHit = false;
+        Casting = active;
+        halfUnits=Math.Min(halfUnits,Max*2);
+        if (hit) hot = Grace;
+        bool confirmed = hot > 0;
+        if (confirmed) hot--;
+        if (active && confirmed) {
+            Rest = 0;
+            halfUnits = Math.Min(Max * 2, halfUnits + 2);
+            return;
+        }
+        int floor = active ? Period * 2 : 0;
+        if (halfUnits <= floor) {
+            Rest = 0;
+            if (active && halfUnits < floor) halfUnits++;
+            return;
+        }
+        // Lost contact while still casting has already used its grace.
+        // On release, keep the accepted 60 + 30/60/90 decay timeline.
+        if (active) Rest = Math.Max(Rest, Grace - 1);
+        if (++Rest >= Grace + Decay) {
+            halfUnits = Math.Max(floor, halfUnits - Period * 2);
+            Rest = halfUnits == floor ? 0 : Grace;
+        }
+    }
+}

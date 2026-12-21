@@ -1,0 +1,6 @@
+displayName = [c/83E5E5:Project] [c/E3C989:Zenith] [c/83E5E5:天顶][c/E3C989:计划]
+author = Yuesong Huang
+version = 1.0.0
+homepage = https://github.com/AnakinHuang/ProjectZenith
+side = Both
+buildIgnore = .git/*, .idea/*, .vs/*, bin/*, obj/*, *.csproj, *.md, .gitignore, docs/*, .vscode/*, *.user, *.tmod, .DS_Store, Thumbs.db, .gitattributes, .editorconfig, LICENSE, .github/*, description_workshop.txt, icon_workshop.png, tools/*, *.zip

@@ -1,0 +1,55 @@
+"""Verify the source checkout, publication materials and optional tested package."""
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+from publication_contract import ROOT, artwork, check, digest, publication, read
+
+
+def source_files():
+    files = [ROOT / name for name in (
+        "ProjectZenith.csproj", "build.txt", "description.txt", "icon.png", "ZenithMod.cs"
+    )]
+    for folder in ("Art", "Buffs", "Common", "Items", "Localization", "Projectiles"):
+        files.extend(p for p in (ROOT / folder).rglob("*")
+                     if p.is_file() and p.name not in {".DS_Store", "Thumbs.db"})
+    return {p.relative_to(ROOT).as_posix(): digest(p) for p in files}
+
+
+def signature(files):
+    by_path = "".join(f"{files[k]}  {k}\n" for k in sorted(files))
+    return hashlib.sha256(by_path.encode("utf-8")).hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tmod", type=Path, help="Check the accepted package without rebuilding it")
+    args = parser.parse_args()
+    props = dict(line.split(" = ", 1) for line in read("build.txt").splitlines() if " = " in line)
+    version = props["version"]
+    check(props["side"] == "Both", "Client/server installation")
+    release = json.loads(read(f"docs/releases/v{version}.json"))
+    check(release["version"] == version, "Version mismatch")
+    files = source_files()
+    check(len(files) == release["source_files"] and signature(files) == release["source_sha256"],
+          "Source or game resources differ from the accepted build inputs")
+    print(f"PASS ProjectZenith v{version}, {len(files)} source and resource files")
+    publication(version)
+    artwork(version)
+    if args.tmod:
+        check(args.tmod.stat().st_size == release["bytes"] and digest(args.tmod) == release["sha256"],
+              "This is not the accepted binary")
+        print(f"PASS {release['filename']} SHA-256 {release['sha256']}")
+    else:
+        print("SKIP binary verification (supply --tmod)")
+    print("Static checks only. Run in-game validation separately.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, KeyError, OSError) as exc:
+        sys.exit(f"FAIL {exc}")
