@@ -68,7 +68,9 @@ public sealed class FractalEcho : ModProjectile
         int slot = (int)Projectile.ai[0] - 1;
         if ((uint)slot < Main.maxNPCs) {
             NPC target = Main.npc[slot];
-            if (!target.active || target.DistanceSQ(owner.Center) > (Stealth?1500f*1500f:1200f*1200f) ||
+            float range = Empyrean.Available && Projectile.DamageType == Empyrean.Rogue
+                ? Empyrean.LockRange(Stealth) : 1200f;
+            if (!target.active || range <= 0 || target.DistanceSQ(owner.Center) > range * range ||
                 target.DistanceSQ(Projectile.Center) > 180f * 180f) { Projectile.Kill(); return; }
             // Lead on entry, then converge before the collision window.
             var lead = target.velocity * Math.Clamp((24 - Step) * .5f, 0f, 15f);

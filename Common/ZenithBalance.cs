@@ -413,6 +413,14 @@ public sealed partial class ZenithBalance : ModConfig
 
 
     [Header("Empyrean")]
+    [Range(0,4000), Increment(1), SliderColor(237,110,128)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(92, 49, 68, 224)]
+    public int RogueRange { get => Current.RogueRange; set => Current.RogueRange=value; }
+
+    [Range(0,4000), Increment(1), SliderColor(237,110,128)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(92, 49, 68, 224)]
+    public int StealthRange { get => Current.StealthRange; set => Current.StealthRange=value; }
+
     [Range(10,300), Increment(1), SliderColor(237,110,128)]
     [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(92, 49, 68, 224)]
     public int Stealth { get => Current.Stealth; set => Current.Stealth=value; }
@@ -522,10 +530,13 @@ public sealed partial class ZenithBalance : ModConfig
         return copy;
     }
     public override bool AcceptClientChanges(ModConfig pending,int who,ref NetworkText message)
+        => CanEdit(who, ref message) && base.AcceptClientChanges(pending, who, ref message);
+
+    internal static bool CanEdit(int who, ref NetworkText message)
     {
         if(Main.netMode==NetmodeID.Server && (uint)who<Main.maxPlayers &&
             who<Main.countsAsHostForGameplay.Length && Main.player[who].active && Main.countsAsHostForGameplay[who])
-            return base.AcceptClientChanges(pending,who,ref message);
+            return true;
         message=NetworkText.FromKey("Mods.ProjectZenith.HostOnly");
         return false;
     }
@@ -767,6 +778,10 @@ public sealed class GearProfile
     public int WhipInterval = 100;
     [DefaultValue(100)]
     public int HybridInterval = 100;
+    [DefaultValue(1600)]
+    public int RogueRange = 1600;
+    [DefaultValue(2200)]
+    public int StealthRange = 2200;
     [DefaultValue(130)]
     public int Stealth = 130;
     [DefaultValue(20)]
@@ -880,6 +895,8 @@ public sealed class GearProfile
         MixedPower=Math.Clamp(MixedPower,1,120);
         WhipInterval=Math.Clamp(WhipInterval,50,300);
         HybridInterval=Math.Clamp(HybridInterval,50,300);
+        RogueRange=Math.Clamp(RogueRange,0,4000);
+        StealthRange=Math.Clamp(StealthRange,0,4000);
         Stealth=Math.Clamp(Stealth,10,300);
         StealthRegen=Math.Clamp(StealthRegen,0,150);
         RogueSpeed=Math.Clamp(RogueSpeed,0,100);

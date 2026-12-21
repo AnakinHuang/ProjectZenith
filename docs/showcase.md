@@ -55,7 +55,7 @@ Concept art and recorded sprite drawing. The gallery keeps these separate from g
 
 左侧为概念原画，右侧为正式贴图绘制回放。实机截图在图集里单独归档。
 
-[**Combat and flight in eight loops / 八段战斗与飞行回放**](actions.md)
+[**Eight gameplay clips / 八段战斗与飞行实录**](actions.md)
 
 ## Still images and motion / 静图与动图
 

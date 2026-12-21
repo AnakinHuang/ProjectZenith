@@ -128,7 +128,7 @@ public sealed class ZenithStrike : GlobalItem
         bool seal=state.Sigil && p.HeldItem.type==weapon && SwordAspect.Eligible(p.HeldItem);
         if ((seal || !charged) && (channel || !state.Ward.Begin(EchoSource.Other,Main.GameUpdateCount,
             weapon,seal:seal,speed:p.GetWeaponAttackSpeed(p.HeldItem)))) return;
-        if (!Empyrean.Valid(p,target,charged?Empyrean.Far:Empyrean.Near)) target=-1;
+        if (!Empyrean.Valid(p,target,Empyrean.LockRange(charged))) target=-1;
         Spawn(p,aim,EchoSource.Other,damage,target,charged,true,seal);
     }
     // Yield before a full pool has to evict an existing projectile.
@@ -146,8 +146,11 @@ public sealed class ZenithStrike : GlobalItem
         Vector2 reach = point - owner.Center;
         if (!float.IsFinite(reach.LengthSquared()))
             reach = new Vector2(owner.direction * 200f, 0);
-        if (reach.LengthSquared() > Range * Range)
-            reach = reach.SafeNormalize(Vector2.UnitX * owner.direction) * Range;
+        float lockRange = rogue ? Empyrean.LockRange(charged) : Range;
+        float detection = Math.Max(DetectionRange, lockRange);
+        float cursorRange = lockRange > 0 ? lockRange : Range;
+        if (reach.LengthSquared() > cursorRange * cursorRange)
+            reach = reach.SafeNormalize(Vector2.UnitX * owner.direction) * cursorRange;
         point = owner.Center + reach;
         if (target < 0) {
             // Nearby enemies take priority over empty cursor space. Keep a
@@ -159,9 +162,9 @@ public sealed class ZenithStrike : GlobalItem
             foreach (var npc in Main.ActiveNPCs) {
                 if (!Target(npc) || rogue && !ApparitionFocus.Hostile(owner,npc)) continue;
                 float distance = npc.DistanceSQ(owner.Center);
-                if (distance > DetectionRange * DetectionRange) continue;
+                if (distance > detection * detection) continue;
                 detected = true;
-                if (distance > Range * Range) continue;
+                if (lockRange <= 0 || distance > lockRange * lockRange) continue;
                 if (kind == EchoSource.Zenith && scan.Intersects(npc.Hitbox)) {
                     // Reservoir sampling gives each nearby enemy an equal chance on each pulse.
                     if (Main.rand.Next(++candidates) == 0) target = npc.whoAmI;

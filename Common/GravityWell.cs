@@ -52,6 +52,13 @@ public sealed class GravityWell
     public bool Visible => Time>0 || Flash>0;
     private void ResetField() { Time=power=Age=Growth=Absorbed=Pulse=Sweep=sweepIn=0; }
     public void Clear() { ResetField(); Flash=FlashRadius=0; FlashCenter=Vector2.Zero; }
+    internal void ResetSession()
+    {
+        Clear();
+        Center = Vector2.Zero;
+        Charged = false;
+        Lock = 0;
+    }
     public bool Open(Vector2 center,int amount,bool stealth)
     {
         if (amount<1 || !float.IsFinite(center.LengthSquared())) return false;

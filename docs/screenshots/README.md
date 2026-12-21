@@ -2,7 +2,27 @@
 
 [Project Zenith](../../README.md) / [Artwork / 美术设计](../artwork.md) / [Player guide / 玩家指南](../guide.md)
 
-[**Combat and flight in eight loops / 八段战斗与飞行回放**](../actions.md)
+## 📸 Screenshots / 游戏截图
+
+Choose a title to watch the move at normal and half speed. Open an image for the full frame.
+
+点击标题可观看原速与慢放，点击截图可查看完整画面。
+
+| [01 Shields and dodge / 充能与闪避](../actions.md#clip-01) | [02 Zenith volley / 天顶六剑](../actions.md#clip-02) |
+| :---: | :---: |
+| <a href="../assets/project_zenith/actions/01_ward.webp"><img src="../assets/project_zenith/gameplay/01_ward_still.webp" width="420" alt="01 Shields and dodge / 充能与闪避"></a> | <a href="../assets/project_zenith/actions/02_zenith.webp"><img src="../assets/project_zenith/gameplay/02_zenith_still.webp" width="420" alt="02 Zenith volley / 天顶六剑"></a> |
+
+| [03 Flight and hover / 飞行与悬停](../actions.md#clip-03) | [04 Solar / 日耀格挡与冲撞](../actions.md#clip-04) |
+| :---: | :---: |
+| <a href="../assets/project_zenith/actions/03_flight.webp"><img src="../assets/project_zenith/gameplay/03_flight_still.webp" width="420" alt="03 Flight and hover / 飞行与悬停"></a> | <a href="../assets/project_zenith/actions/04_solar.webp"><img src="../assets/project_zenith/gameplay/04_solar_still.webp" width="420" alt="04 Solar / 日耀格挡与冲撞"></a> |
+
+| [05 Vortex / 星璇虚化与穿梭](../actions.md#clip-05) | [06 Nebula / 星云与终极棱镜](../actions.md#clip-06) |
+| :---: | :---: |
+| <a href="../assets/project_zenith/actions/05_vortex.webp"><img src="../assets/project_zenith/gameplay/05_vortex_still.webp" width="420" alt="05 Vortex / 星璇虚化与穿梭"></a> | <a href="../assets/project_zenith/actions/06_nebula.webp"><img src="../assets/project_zenith/gameplay/06_nebula_still.webp" width="420" alt="06 Nebula / 星云与终极棱镜"></a> |
+
+| [07 Stardust / 星尘之龙与三鞭](../actions.md#clip-07) | [08 Empyrean / 皇天黑洞](../actions.md#clip-08) |
+| :---: | :---: |
+| <a href="../assets/project_zenith/actions/07_stardust.webp"><img src="../assets/project_zenith/gameplay/07_stardust_still.webp" width="420" alt="07 Stardust / 星尘之龙与三鞭"></a> | <a href="../assets/project_zenith/actions/08_empyrean.webp"><img src="../assets/project_zenith/gameplay/08_empyrean_still.webp" width="420" alt="08 Empyrean / 皇天黑洞"></a> |
 
 ## Campaign paintings / 宣传原画
 

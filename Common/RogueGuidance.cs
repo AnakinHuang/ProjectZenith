@@ -106,8 +106,7 @@ public sealed class RogueGuidance : GlobalProjectile
             turn=0; return;
         }
         if (age<=(enhanced?3:6) || p.velocity.LengthSquared()<.01f) return;
-        float range=enhanced?Empyrean.Far:Empyrean.Near;
-        if (!Empyrean.Valid(owner,target,range)) {
+        if (!Empyrean.Valid(owner,target,Empyrean.LockRange(enhanced))) {
             if ((age-1)%6!=0 && age!=4) return;
             target=Empyrean.Pick(owner,Group.Aim,enhanced,p.tileCollide);
             if (target<0) return;
@@ -150,7 +149,7 @@ public sealed class RogueGuidance : GlobalProjectile
             Group=data.StartRemote(weapon,seq);
             if (Group==null) return;
             Group.Aim=aim;
-            Group.Lock=Empyrean.Valid(owner,id,Empyrean.Far)?id:-1;
+            Group.Lock=Empyrean.Valid(owner,id,Empyrean.LockRange(charged))?id:-1;
         }
         if (!resolved || Group.Echo || Group.Sequence!=seq || Group.Weapon!=weapon ||
             p.ModProjectile?.Name.Contains("Holdout")==true) return;

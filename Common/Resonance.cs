@@ -38,6 +38,15 @@ public sealed class Resonance
     public static int CompanionDelay => Tuning.Gear.CompanionWait;
     private ulong nextWeapon, nextCompanion, nextZenith;
     private int partialItem;
+    // A world change starts with empty sockets. Unequipping and dying
+    // still use Step, which preserves the existing dodge cooldown.
+    internal void ResetSession()
+    {
+        Layers = Meter = Cooldown = 0;
+        DodgeReady = false;
+        ResetEchoes();
+    }
+
     public void ResetEchoes()
     {
         Swings = CompanionHits = partialItem = 0;

@@ -3,7 +3,7 @@
 [Project Zenith](../README.md) / [Player guide / 玩家指南](guide.md) / [Compatibility / 兼容](compatibility.md)
 
 <div align="center">
-<img src="../icon_workshop.png" alt="The Zenith helm in a gold and turquoise frame / 星金边框中的天顶战盔" width="352">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../icon_workshop.png"><img src="assets/project_zenith/icon/workshop.gif" width="352" height="352" alt="Six blades in ascent / 六剑升空"></picture>
 </div>
 
 *May the stars crown you. / 愿群星为你加冕。*
@@ -20,7 +20,7 @@ The new paintings start with the equipped sprites. The visor sits behind the gol
 
 这组原画从游戏里的穿戴贴图画起。金纹压住镜片的边，十字光从额心一直连到下颌。光环绕到神影身后，六柄天顶剑各自以剑柄为轴展开。第一分形单独等比放大，保留原有的刃宽和剑格。前三枚菱晶是护盾，第四枚十字星亮起，才代表闪避就绪。
 
-[Watch the three guards and the dodge / 对照三次格挡与一次闪避](actions.md)
+[Guards and dodge in action / 实机对照三次格挡与一次闪避](actions.md)
 
 [Five class paintings / 五职业宣传原画](showcase.md) / [Interactive edition / 交互版](Project_Zenith.html)
 
@@ -36,9 +36,9 @@ The left panel is concept art. The right panel replays the mod's recorded draw c
 
 ![Zenith, Solar, Vortex, Nebula, Stardust and Empyrean / 天顶、日耀、星璇、星云、星尘与皇天](assets/project_zenith/gallery/02_forms.png)
 
-Choose a palette in **Local Settings / Appearance**. Empyrean is available as a color even without Calamity. Choosing Vortex leaves you visible until you actually activate phase.
+Choose a palette in **Local Settings / Appearance**. Choosing Vortex leaves you visible until you activate phase. You can wear Empyrean colors even without Calamity.
 
-在**本地设置 / 外观**里挑选常驻配色。未启用灾厄也能选择皇天色。选择星璇色后，只有主动开启虚化才会隐身。
+在**本地设置 / 外观**里挑选常驻配色。选择星璇色后，只有主动开启虚化才会隐身。未启用灾厄也能选择皇天色。
 
 ## Visor style / 镜片样式
 
@@ -72,4 +72,14 @@ The resting guardian can fade away while its Solar double steps forward to block
 
 ![Gravity well growth / 黑洞成长](assets/project_zenith/gallery/06_empyrean.png)
 
-[30 x 30 px](assets/project_zenith/icon/small.png) / [32 x 30 px](assets/project_zenith/icon/helmet_d.png) / [80 px](../icon.png) / [512 px](../icon_workshop.png) / [Artwork and branding / 美术与品牌](../ARTWORK_LICENSE.md)
+## The holy cross / 神圣十字
+
+<div align="center">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../icon.png"><img src="assets/project_zenith/icon.gif" width="80" height="80" alt="Zenith helm and breastplate / 天顶战盔与胸甲"></picture> &nbsp; <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/icon/small.png"><img src="assets/project_zenith/icon/small.gif" width="30" height="30" alt="Small portrait / 系列小图"></picture>
+</div>
+
+The gold halo frames the helm. The visor and chest crystal take on the same color as each class shines through. The gems in the border stay teal.
+
+金色光环托起战盔。五职业的光芒依次点亮十字镜片与胸前晶石，边框上的宝石始终泛着天顶青。
+
+[Icon gallery / 图标与分层素材](assets/README.md) / [D visor / D 款战盔](assets/project_zenith/icon/helmet_d.png) / [Artwork and branding / 美术与品牌](../ARTWORK_LICENSE.md)

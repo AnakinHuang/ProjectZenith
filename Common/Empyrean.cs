@@ -42,6 +42,16 @@ public sealed class Empyrean : ModSystem
         if (recovery?.GetValue(role) is float r) recovery.SetValue(role,r+Tuning.Gear.StealthRegen/100f);
         if (power?.GetValue(role) is double v) power.SetValue(role,v+Tuning.Gear.StealthPower/100d);
     }
+    // A prefix can augment an existing stealth meter without claiming that
+    // an unrelated armor set provides rogue armor or makes strikes ready.
+    internal static void ReforgeStealth(Player p, float max, float regen)
+    {
+        if (!Available || !p.TryGetModPlayer(template, out ModPlayer role)) return;
+        if (max > 0) cal.Call("AddMaxStealth", p, max / 100f);
+        if (regen > 0 && recovery?.GetValue(role) is float current)
+            recovery.SetValue(role, current + regen / 100f);
+    }
+
     internal static void KeepMeter(Player p)
     {
         // StealthUI still owns visibility settings, location and readiness.
@@ -57,8 +67,12 @@ public sealed class Empyrean : ModSystem
         item.CountsAsClass(Rogue) && ZenithStrike.Classify(item)!=EchoSource.None;
     internal static bool Launched(Item item) => Weapon(item) && item.ModItem!=null && item.shoot>0;
 
-    public const float Near=1040, Far=1400;
-    public static bool Valid(Player p,int index,float range) =>
+    public static float Near => Tuning.Gear.RogueRange;
+    public static float Far => Tuning.Gear.StealthRange;
+    public static float LockRange(bool stealth) => stealth ? Far : Near;
+    // Manual hits keep their original reach even with guidance disabled.
+    internal static float HitRange(bool stealth) => Math.Max(2000f, LockRange(stealth));
+    public static bool Valid(Player p,int index,float range) => range>0 &&
         (uint)index<Main.maxNPCs && ApparitionFocus.Hostile(p,Main.npc[index]) &&
         Main.npc[index].DistanceSQ(p.Center)<=range*range;
 
@@ -66,7 +80,8 @@ public sealed class Empyrean : ModSystem
     // Rank the remainder by angular error and cursor distance. No OS input.
     public static int Pick(Player p,Vector2 aim,bool stealth,bool los=true,int previous=-1)
     {
-        float range=stealth?Far:Near;
+        float range=LockRange(stealth);
+        if (range<=0) return -1;
         if (!float.IsFinite(aim.LengthSquared())) return -1;
         Vector2 dir=(aim-p.Center).SafeNormalize(Vector2.UnitX*p.direction);
         float best=float.PositiveInfinity;

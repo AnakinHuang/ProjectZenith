@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "filename": "ProjectZenith.tmod",
-  "bytes": 2569400,
-  "sha256": "a838f6356d10c1651a308f833ecbe82a9218d4f7d8dca160ee1797e9d8f52327",
+  "bytes": 2601350,
+  "sha256": "d2c17fb6a5235ace4261d61244b322d637fe65e5fdbf4c7efcb52a0428b6e06c",
   "loader": "2026.10.3.1",
   "terraria": "1.4.4.9",
   "side": "Both",
-  "source_files": 370,
-  "source_sha256": "de6b04ae4a1b790415c00edf900877762985d4d4a4856229d9f426e1a92a9d0a"
+  "source_files": 378,
+  "source_sha256": "9eac2c90534f3cb7945089ad37f168c981d24086d0d85294769bf5866355a780"
 }

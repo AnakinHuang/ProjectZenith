@@ -334,12 +334,15 @@ public static class ZenithMotion
         return cut with { Opacity = Ease(Math.Min(step, EchoSteps - step) / 8f) };
     }
 
+    private static int SweepStyle(int variant) => (variant & int.MaxValue) % Slants.Length;
+    internal static int SweepTurn(int variant) => (SweepStyle(variant) & 1) == 0 ? 1 : -1;
+
     // One velocity turn per half-tick. Anchor the middle of the cutting edge
     // at the aim point at t=30, then derive both wrist and hit segment from it.
     public static Cut Sweep(float step, int variant)
     {
-        int style = (variant & int.MaxValue) % 15;
-        float curvature = (style & 1) == 0 ? 1 : -1;
+        int style = SweepStyle(variant);
+        float curvature = SweepTurn(variant);
         float slant = Slants[style];
         float turnStep = .006f + (style % 4) * .003f;
         float phase = (step - 30f) * turnStep;

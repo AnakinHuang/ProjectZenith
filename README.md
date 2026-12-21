@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="icon.png" width="80" alt="Project Zenith icon">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="icon.png"><img src="docs/assets/project_zenith/icon.gif" width="80" height="80" alt="Project Zenith / 天顶计划"></picture>
 
 <h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/project_zenith/title/dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/project_zenith/title/light.svg"><img src="docs/assets/project_zenith/title/light.svg" width="476" alt="Project Zenith 天顶计划"></picture></h1>
 
@@ -13,7 +13,7 @@
 
 [📖 Guide / 玩家指南](docs/guide.md) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/ProjectZenith/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/ProjectZenith/issues) / [🧩 Collection / 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-[English](#english) / [简体中文](#simplified-chinese) / [Five paths / 五职业](#paths) / [Art in motion / 从原画到像素](#screenshots)
+[English](#english) / [简体中文](#simplified-chinese) / [Five paths / 五职业](#paths) / [Art in motion / 从原画到像素](#art-in-motion) / [Screenshots / 游戏截图](#screenshots)
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/campaign/01_zenith.webp"><img src="docs/assets/project_zenith/campaign/01_zenith.gif" width="1080" alt="A Crown of Stars / 群星加冕"></picture>
 
@@ -33,7 +33,7 @@ The Zenith remembers the swords you carried. **Let the armor that took the blows
 
 Forge the **Zenith Helm, Plate and Greaves**. At your back, a figure made of starlight grips the First Fractal. Three crystals charge your guard. When the fourth lights up, you can dodge a hit and keep all three charges.
 
-- **Ride a blade.** Equip the Zenith Wings. Hold Down and Jump in flight to hover. When all six blades are charged, your next attack sends them flying.
+- **Ride a blade.** Equip Zenith Wings. Hold Down in midair to dive or Down and Jump to hover. When all six blades are charged, your next attack sends them flying.
 - **Draw the Zenith.** The armor alone unlocks its golden echoes. Wear the Zenith Sigil with the set to unlock other eligible weapons. The Sigil consumes one Zenith, so keep a second sword.
 - **Return to the forge.** Show a copper helmet to the Guide. Save materials as fragments along the way, or forge each piece in one go. Both routes cost the same.
 
@@ -51,7 +51,7 @@ Forge the **Zenith Helm, Plate and Greaves**. At your back, a figure made of sta
 
 穿齐**天顶战盔、天顶胸甲与天顶护胫**。第一分形的剑尖垂向大地，神影在你身后睁开双眼。三枚结晶为格挡蓄力。当第四枚也亮起时，你可以先闪过一击，把三层护盾留给下一场交锋。
 
-- **六剑为翼。** 装备天顶之翼，飞行时按住下键与跳跃键，脚下的剑便会托住你。等六柄剑蓄满能量，再出手一次。
+- **六剑为翼。** 装备天顶之翼，空中按住下键快速坠落，再按住跳跃键，脚下的剑便会托住你。等六柄剑蓄满能量，再出手一次。
 - **天顶全解放。** 穿齐三件套，挥动天顶剑，金色回响应声而至。再佩戴天顶剑印，其他适用武器也能全解放。锻造剑印会消耗一把天顶剑，记得给自己留第二把。
 - **重返锻炉。** 带一顶铜头盔去问向导。你可以沿途把旧装备锻成旅途起点与终点碎片，也能备齐材料一次合成。两条路消耗相同。
 
@@ -101,7 +101,7 @@ Forge the **Zenith Helm, Plate and Greaves**. At your back, a figure made of sta
 
 **万物归于一点。** 引导投刃，在敌阵中打开黑洞。潜伏攻击能唤出更强的引力。等它成长至满层，连飞向你的普通敌弹也会被一批批吞没。
 
-<a id="screenshots"></a>
+<a id="art-in-motion"></a>
 
 ## ✦ From sketch to sprite / 当星光落进像素里
 
@@ -111,9 +111,15 @@ The concept painting sits beside a replay of the armor's drawing instructions. T
 
 左侧是宣传原画，右侧用正式版贴图回放盔甲的绘制记录。神影头顶的前三枚结晶代表护盾。第四枚十字星亮起后，你可以闪避一次攻击，三层护盾全都保留。游戏内的光照、染料与手持武器会影响实际观感。
 
-[**Watch eight combat and flight replays / 看八段战斗与飞行动图**](docs/actions.md)
-
 [🎨 Artwork / 美术图鉴](docs/artwork.md) / [Visors / 五款镜片](docs/assets/project_zenith/gallery/05_visors.png) / [Gallery / 图集](docs/screenshots/README.md)
+
+### A second life for your first helmet / 让第一顶铜盔也留住星光
+
+Take that copper helmet to the Goblin Tinkerer. A Solar roll gives it a little more bite. Break the seal on Hardmode and defeat the Moon Lord to see the same helmet grow stronger. Once you have collected the Zenith sword, all three Zenith armor pieces and Zenith Wings, the Goblin can roll Unbound modifiers on armor, weapons and accessories. With the set equipped, hold a Zenith bearing one of those modifiers to reveal its exclusive Unbound Zenith rarity.
+
+带着最初的铜盔去见哥布林工匠。若他为它刻下日耀，下一次挥剑时，铜盔也会为你添一分力。跨入困难模式、击败月亮领主，旧日铭文会随世界一同苏醒。待你集齐天顶剑、三件天顶盔甲和天顶之翼，哥布林便能为盔甲、武器和饰品刻下全解放词缀。穿齐三件盔甲，握住一把刻有全解放词缀的天顶剑，五道星光便会在剑名上依次亮起。
+
+[All 14 modifiers, prices and odds / 14 种词缀、价格与几率](docs/reforging.md)
 
 ### Make it yours / 选择你的天顶
 
@@ -126,6 +132,32 @@ Choose a resting form and a visor in **Local Settings / Appearance**. Hide the A
 > *One day, each class may carry Zenith weapons and accessories of its own. For now, they are sketches in the margins of the star chart.*
 >
 > *星图边缘还留着几页空白。往后，或许能为各个职业添上专属的天顶武器与饰品。*
+
+<a id="screenshots"></a>
+
+## 📸 Screenshots / 游戏截图
+
+Watch the fourth gem as you dodge a hit. The star goes dark, but all three shields stay lit.
+
+留意第四颗星。闪避的瞬间，星光熄灭，三枚护盾结晶依旧明亮。
+
+| [01 Shields and dodge / 充能与闪避](docs/actions.md#clip-01) | [02 Zenith volley / 天顶六剑](docs/actions.md#clip-02) |
+| :---: | :---: |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/01_ward_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/01_ward.webp"><img src="docs/assets/project_zenith/gameplay/01_ward.gif" width="420" alt="01 Shields and dodge / 充能与闪避"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/02_zenith_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/02_zenith.webp"><img src="docs/assets/project_zenith/gameplay/02_zenith.gif" width="420" alt="02 Zenith volley / 天顶六剑"></picture> |
+
+| [03 Flight and hover / 飞行与悬停](docs/actions.md#clip-03) | [04 Solar / 日耀格挡与冲撞](docs/actions.md#clip-04) |
+| :---: | :---: |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/03_flight_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/03_flight.webp"><img src="docs/assets/project_zenith/gameplay/03_flight.gif" width="420" alt="03 Flight and hover / 飞行与悬停"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/04_solar_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/04_solar.webp"><img src="docs/assets/project_zenith/gameplay/04_solar.gif" width="420" alt="04 Solar / 日耀格挡与冲撞"></picture> |
+
+| [05 Vortex / 星璇虚化与穿梭](docs/actions.md#clip-05) | [06 Nebula / 星云与终极棱镜](docs/actions.md#clip-06) |
+| :---: | :---: |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/05_vortex_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/05_vortex.webp"><img src="docs/assets/project_zenith/gameplay/05_vortex.gif" width="420" alt="05 Vortex / 星璇虚化与穿梭"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/06_nebula_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/06_nebula.webp"><img src="docs/assets/project_zenith/gameplay/06_nebula.gif" width="420" alt="06 Nebula / 星云与终极棱镜"></picture> |
+
+| [07 Stardust / 星尘之龙与三鞭](docs/actions.md#clip-07) | [08 Empyrean / 皇天黑洞](docs/actions.md#clip-08) |
+| :---: | :---: |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/07_stardust_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/07_stardust.webp"><img src="docs/assets/project_zenith/gameplay/07_stardust.gif" width="420" alt="07 Stardust / 星尘之龙与三鞭"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/08_empyrean_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/08_empyrean.webp"><img src="docs/assets/project_zenith/gameplay/08_empyrean.gif" width="420" alt="08 Empyrean / 皇天黑洞"></picture> |
+
+[Watch each move at half speed / 逐段慢放](docs/actions.md) / [View stills / 查看实机截图](docs/screenshots/README.md)
 
 ## 📦 Installation / 安装
 

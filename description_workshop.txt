@@ -21,9 +21,10 @@ Put on the [b]Zenith Helm, Plate and Greaves[/b]. Behind you, a figure made of s
 [h2]🎮 Getting Started[/h2]
 Show a copper helmet to the Guide. Forge each piece directly or save materials as fragments. Tap [b]Shift[/b] over your equipment to turn the page.
 [list]
-[*][b]Ride a blade.[/b] With Zenith Wings, hold Down and Jump in flight to hover. Charge all six swords, then attack to release them.
+[*][b]Ride a blade.[/b] With Zenith Wings, hold Down to dive or Down and Jump to hover. Attack at full charge to release all six swords.
 [*][b]Cross the wall.[/b] Double-tap Down to phase, or Up with reversed controls. Double-tap left or right to dash. A successful crossing takes 4 seconds to recharge by default.
 [*][b]Keep a second Zenith.[/b] The armor unlocks the sword. Add the Zenith Sigil to unlock other eligible weapons. Crafting the Sigil consumes one Zenith.
+[*][b]Visit the Goblin.[/b] Roll 14 new modifiers. Collect Zenith, its armor set and wings to unlock Unbound rolls. Eligible rolls cost 5x for armor and 3x for weapons and accessories. Hosts can toggle armor reforging and set prices in Zenith Reforging.
 [*][b]Choose your colors.[/b] In Local Settings / Appearance, pair six resting forms with five visors. The default is D, a pointed cross with gold trim. Hiding the guardian keeps the Solar doubles visible.
 [/list]
 
@@ -52,9 +53,10 @@ Optional endgame gear. No required mods. Install the same version on the server 
 [h2]🎮 使用方式[/h2]
 带一顶铜头盔去问向导。可以沿途锻造碎片，也可以一次合成。鼠标移到装备上，轻按 [b]Shift[/b] 翻页。
 [list]
-[*][b]六剑为翼。[/b]装备天顶之翼，飞行时按住下键与跳跃键御剑悬停。蓄满后再出手，六剑齐发。
+[*][b]六剑为翼。[/b]装备天顶之翼，空中按住下键快速坠落，下键加跳跃键御剑悬停。蓄满后再出手，六剑齐发。
 [*][b]星璇穿隙。[/b]双击下键切换虚化，反转套装按键时改用上键。双击左或右方向键冲刺，成功穿墙后默认冷却 4 秒。
 [*][b]留好第二把剑。[/b]穿齐三件套即可让天顶剑全解放。再佩戴剑印，其他适用武器也能全解放。锻造剑印会消耗一把天顶剑。
+[*][b]哥布林重铸。[/b]新增 14 种词缀。集齐天顶剑、三件天顶盔甲和天顶之翼，解锁全解放词缀。能抽到新词缀时，盔甲默认 5 倍价，武器和饰品 3 倍。房主可在「天顶重铸」里调价、开关盔甲重铸。
 [*][b]挑选你的天顶。[/b]在本地设置的「外观」里自由搭配六种常驻形态和五款镜片，默认使用 D 款尖角金纹。隐藏神影后，日耀分身依旧可见。
 [/list]
 

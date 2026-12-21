@@ -129,12 +129,25 @@ public sealed class WingVolley
     internal void Clear(Player player)
     {
         bool changed = Flight.Active || Charge > 0;
+        ResetFlight();
+        if (changed) Sync(player);
+    }
+
+    // Do not send a final snapshot to a disconnected or replaced slot.
+    internal void ResetSession()
+    {
+        ResetFlight();
+        sequence = 0;
+        readyAt = 0;
+    }
+
+    private void ResetFlight()
+    {
         Flight = default;
         activity = credit = LastHeal = Charge = fraction = 0;
         victim = -1;
         settled = true;
         lastStep = ulong.MaxValue;
-        if (changed) Sync(player);
     }
 
     internal void Tick(Player player, bool equipped)

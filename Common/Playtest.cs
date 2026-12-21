@@ -70,7 +70,7 @@ public sealed class Playtest : ModCommand
                 var well=player.GetModPlayer<EmpyreanPlayer>().Well;
                 caller.Reply(Language.GetTextValue("Mods.ProjectZenith.GravityStatus",
                     (int)MathF.Round(Empyrean.Charge(player)*100),well.Time>0?well.Growth:0,
-                    well.Time>0?well.Absorbed:0,GearText.Seconds(well.Time),GearText.Seconds(well.Lock),
+                    well.Time>0?well.Absorbed:0,GearText.Seconds(well.Time),GearText.Seconds(p.RealTicks(well.Lock)),
                     (well.Time>0?well.Radius/16f:0).ToString("0.##")),
                     new Color(255,151,169));
             }

@@ -16,6 +16,14 @@ public sealed class ZenithMod : Mod
     }
     public override void Unload() => ToggleKey = null;
 
+    // Editors can enumerate all loaded IDs or ask for compatible IDs on a
+    // specific item. Never return the mutable internal list or sample a roll.
+    public override object Call(params object[] args) => args switch {
+        ["GetPrefixIds"] => ModContent.GetInstance<PrefixEditors>().Ids(null),
+        ["GetPrefixIds", Item item] => ModContent.GetInstance<PrefixEditors>().Ids(item),
+        _ => base.Call(args)
+    };
+
     // Packet 1 is strictly cosmetic. The sender cannot change a remote ward or player stats.
     internal static void Visual(int owner, int layers, int dir, int to = -1, int except = -1, int remaining = 0)
     {
@@ -98,6 +106,9 @@ public sealed class ZenithMod : Mod
                     int from = reader.ReadByte(), target = reader.ReadInt16();
                     if (from >= Main.maxPlayers || from == Main.myPlayer || (uint)target >= Main.maxNPCs) return;
                     Main.player[from].GetModPlayer<ZenithPlayer>().ReceiveMark(Main.npc[target]);
+                    break;
+                case 13 when Main.netMode == NetmodeID.Server && (uint)whoAmI < Main.maxPlayers:
+                    Main.player[whoAmI].GetModPlayer<UnboundCollection>().Receive(reader.ReadBoolean());
                     break;
                 case 11:
                     EmpyreanPlayer.Receive(reader,whoAmI,false);

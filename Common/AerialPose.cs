@@ -32,12 +32,13 @@ public struct AerialPose
 
     public void Step(Player p, bool worn, int descentTicks = 0)
     {
-        if (!worn || !p.active || !ZenithFlight.Available(p)) {
+        bool accepted = worn && ZenithFlight.AcceptedHover(p);
+        if (!worn || !p.active || (!accepted && !ZenithFlight.Available(p, afterDrowning: true))) {
             this = default;
             return;
         }
         bool flying = p.controlJump && p.wingTime > 0;
-        bool hover = flying && p.TryingToHoverDown;
+        bool hover = accepted || (flying && p.TryingToHoverDown);
         bool rise = flying && !hover && p.TryingToHoverUp;
         settle = Math.Clamp(settle + (hover || rise ? 1 : -2), 0, 9);
         RideTicks = Math.Clamp(RideTicks + (hover ? 1 : -2), 0, RideLength);

@@ -82,6 +82,12 @@ def publication(version):
     check(re.findall(r"(?m)^\[h1\](.*?)\[/h1\]$", workshop) == [
         "Project Zenith", "🇨🇳 天顶计划"], "Workshop titles")
     bbcode(workshop)
+    forms = ["Solar", "Vortex", "Nebula", "Stardust", "Empyrean"]
+    names = ["日耀", "星璇", "星云", "星尘", "皇天"]
+    check(re.findall(r"(?m)^### (\w+) / (\w+) &nbsp;", md) == list(zip(forms, names)),
+          "Class order in README")
+    check(re.findall(r"(?m)^\[\*\]\[b\](\w+) / ", workshop) == forms + names,
+          "Class order in Workshop description")
     for local in re.findall(re.escape(REPOSITORY) + r"/blob/main/([^\]]+)\]", workshop):
         check((ROOT / local).is_file(), f"Missing Workshop target {local}")
     positions = []
@@ -137,6 +143,13 @@ def artwork(version):
         alt = "icon.png" if side == 80 else "icon/workshop.png"
         check(digest(ROOT / path) == digest(brand / alt), f"{path} mismatch")
         check(dimensions(ROOT / path) == (side, side), f"{path} size")
+    for name, side in [("icon.gif", 80), ("icon/small.gif", 30), ("icon/workshop.gif", 512)]:
+        with (brand / name).open("rb") as motion:
+            header = motion.read(10)
+        check(header[:6] == b"GIF89a" and struct.unpack("<HH", header[6:]) == (side, side),
+              f"Animated artwork {name}")
+    check('src="docs/assets/project_zenith/icon.gif"' in read("README.md") and
+          'srcset="icon.png"' in read("README.md"), "README portrait and reduced-motion option")
     for p in assets.glob("*/icon/small.png"):
         check(dimensions(p) == (30, 30), f"Series icon {p.name}")
     for p in assets.rglob("*.svg"):
@@ -153,16 +166,50 @@ def artwork(version):
     check(len(campaign) == 7, "Six paintings and a comparison")
     actions = gallery["actions"]
     check(len(actions) == 8, "Expected eight action replays")
-    check([entry["id"] for entry in actions] == [
-        "01_solar", "02_vortex", "03_nebula", "04_empyrean", "05_stardust",
-        "06_zenith", "07_flight", "08_ward"
+    ids = [item["id"] for item in actions]
+    check(ids == [
+        "01_ward", "02_zenith", "03_flight", "04_solar",
+        "05_vortex", "06_nebula", "07_stardust", "08_empyrean"
     ], "Action sequence")
-    for item in actions:
-        check(item["kind"] == "draw-replay" and item["frames"] % 2 == 0 and
+    shots = read("README.md").partition('<a id="screenshots"></a>')[2]
+    check("## 📸 Screenshots / 游戏截图" in shots and
+          re.findall(r'src="docs/assets/project_zenith/gameplay/(\w+)\.gif"', shots) == ids,
+          "Borderless README gallery order")
+    check(re.findall(r'src="assets/project_zenith/actions/(\w+)\.gif"', read("docs/actions.md")) == ids,
+          "Action page order")
+    check(re.findall(r'src="../assets/project_zenith/gameplay/(\w+)_still\.webp"',
+                     read("docs/screenshots/README.md")) == ids, "Still gallery order")
+    captures = gallery["captures"]
+    check(len(captures) == len(actions), "Expected a still from each gameplay clip")
+    for item, capture in zip(actions, captures):
+        check(item["kind"] == capture["kind"] == "gameplay" and item["frames"] % 2 == 0 and
               item["frames"] >= 2 and item["slow_ms"] == item["normal_ms"] * 2,
               "Action replay and half-speed pass " + item["id"])
         check(item["motion"] == "../assets/project_zenith/actions/" + item["id"] + ".gif",
               "Action replay location")
+        directory = ROOT / "docs/screenshots"
+        stem = item["motion"][:-4]
+        check(item["still"] == capture["path"] == stem + ".webp" and
+              digest(directory / item["still"]) == capture["sha256"], "Gameplay still " + item["id"])
+        check(item["playback"] == stem + "_play.webp", "Playback location")
+        clean = "../assets/project_zenith/gameplay/" + item["id"]
+        preview = item["preview"]
+        check(preview == {"motion": clean + ".gif", "playback": clean + ".webp",
+                          "still": clean + "_still.webp"}, "Borderless files " + item["id"])
+        with (directory / preview["motion"]).open("rb") as stream:
+            check(struct.unpack("<HH", stream.read(10)[6:10]) == (512, 200),
+                  "Borderless GIF dimensions " + item["id"])
+        for key in ("playback", "still"):
+            with (directory / preview[key]).open("rb") as stream:
+                head = stream.read(64)
+            check(head[:4] == b"RIFF" and head[8:12] == b"WEBP" and
+                  (b"ANIM" in head) == (key == "playback"), "Borderless " + key + " " + item["id"])
+        playback = (directory / item["playback"]).read_bytes()
+        check(len(playback) == item["playback_bytes"] and playback[:4] == b"RIFF" and
+              playback[8:12] == b"WEBP" and b"ANIM" in playback[:64], "Animated WebP " + item["id"])
+        with (directory / item["motion"]).open("rb") as stream:
+            check(struct.unpack("<HH", stream.read(10)[6:10]) == (item["width"], item["height"]),
+                  "GIF dimensions " + item["id"])
     for item in campaign + actions:
         directory = ROOT / "docs/screenshots"
         gif = (directory / item["motion"]).read_bytes()

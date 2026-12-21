@@ -56,6 +56,7 @@ internal static class GearText
     internal static string Text(string key,params object[] args)=>Language.GetTextValue("Mods.ProjectZenith."+key,args);
     public static string ProfileName => Text("Configs.ArmoryProfile."+Tuning.Active+".Label");
     internal static void Clear() { Cursor=default; cached=null; language=null; armor=wings=seal=null; summary=null; }
+    private static string LockDistance(int value) => value>0 ? Text("LockDistance",value) : Text("LockDisabled");
     internal static string Set()
     {
         var g=Tuning.Gear;
@@ -83,7 +84,8 @@ internal static class GearText
         };
         if(rogue)tabs.Add(new(Text("Pages.Empyrean"),Text("Empyrean",g.Stealth,g.StealthRegen,g.RogueSpeed,g.StealthPower,
             Seconds(g.DodgeAdvance),Seconds(g.WardAdvance),g.Pulse,g.StealthPulse,g.Collapse,g.StealthCollapse,
-            g.WellSeconds,GravityWell.Limit,Seconds(GravityWell.NormalLife),Seconds(GravityWell.StealthLife),Seconds(GravityWell.SweepInterval)),new(255,131,152)));
+            g.WellSeconds,GravityWell.Limit,Seconds(GravityWell.NormalLife),Seconds(GravityWell.StealthLife),Seconds(GravityWell.SweepInterval),
+            LockDistance(g.RogueRange),LockDistance(g.StealthRange),Seconds(EmpyreanPlayer.WardInterval)),new(255,131,152)));
         armor=tabs.ToArray();
         wings=[
             new(Text("Pages.Travel"),Text("Pages.TravelInfo",g.WingSpeed,g.WingAcceleration),Ice),

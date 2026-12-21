@@ -64,7 +64,7 @@ Mods: {
 					Tooltip:
 						'''
 						Defaults to [c/E3C989:D - Pointed, gold]. Choose the classic T or any of four cross shapes.
-						Only affects Zenith helmets on your screen. The lens follows armor colors and keeps its shape in combat.
+						Applies on your screen only. The visor keeps its shape and follows your armor colors.
 						'''
 				}
 
@@ -72,8 +72,19 @@ Mods: {
 					Label: Hide the Apparition
 					Tooltip:
 						'''
-						Off by default. Hide the Apparition behind you. Its double still appears during Solar blocks and dashes.
+						Off by default. Hides the Apparition behind you. Solar blocks and dashes keep their doubles.
 						You can also bind a key in Controls to toggle it for this character.
+						'''
+				}
+
+				RarityShimmer: {
+					Label: Animate rarity text
+					Tooltip:
+						'''
+						On by default. Zenith shimmers in teal and gold.
+						Unbound Zenith also cycles through the five class colors.
+						When off, Zenith fades from teal to gold and Unbound Zenith from violet to gold.
+						The name fades into a gold [c/E3C989:One with the Blade]. The blade still glints.
 						'''
 				}
 
@@ -92,7 +103,7 @@ Mods: {
 					Tooltip:
 						'''
 						Range 0% to 100%, default [c/E3C989:75%], step 1%.
-						Adjust armor glow and lit seams on you, the Apparition and its copies. Set to 0% to hide the glow.
+						Adjust your armor glow and the glow of the Apparition and its doubles. Set to 0% to hide it.
 						[c/AAAAAA:Armor, Empyrean smoke, the halo, visor and weapons stay visible.]
 						'''
 				}
@@ -132,6 +143,780 @@ Mods: {
 						'''
 						On by default. The Apparition wears a visor when you hold a ranged weapon in phase.
 						Its reticle follows your aim and lights up on mirrored shots.
+						'''
+				}
+			}
+
+			ReforgeSettings: {
+				DisplayName: Zenith Reforging · Server
+
+				Headers: {
+					Goblin: "[i:398] Reforge rules"
+					Growth: "[i:4956] Awakening stages"
+					Solar: "[i:2763] Solar · Melee and protection"
+					Vortex: "[i:2757] Vortex · Ranged and mobility"
+					Nebula: "[i:2760] Nebula · Magic and mana"
+					Stardust: "[i:3381] Stardust · Summons and whips"
+					Empyrean: "[i:963] Empyrean · Rogue and stealth"
+					Charm: "[i:935] Unbound accessory"
+					Legendary: "[i:4956] Unbound · Legendary"
+					Unreal: "[i:1553] Unbound · Unreal"
+					Mythical: "[i:3541] Unbound · Mythical"
+					Godly: "[i:3065] Unbound · Godly"
+					Demonic: "[i:272] Unbound · Demonic"
+					Ruthless: "[i:3381] Unbound · Ruthless"
+					Flawless: "[i:963] Unbound · Flawless"
+				}
+
+				ArmorEnabled: {
+					Label: Enable armor reforging
+					Tooltip:
+						'''
+						[c/E3C989:On by default]. The Goblin Tinkerer can reforge armor with Project Zenith alone.
+						Works with non-vanity armor from Terraria and other mods. Zenith Armor is optional.
+						Turn this off to stop Project Zenith armor rolls at the Goblin and in remote reforges.
+						Existing modifiers, manual edits and reforging from other mods still work.
+						'''
+				}
+
+				FullChance: {
+					Label: Unbound armor chance (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, default [c/E3C989:2%], step 1%.
+						Collect Zenith, all three pieces of Zenith armor and Zenith Wings on one character.
+						Unbound Armor rolls first once unlocked. Class modifiers are available from the start.
+						'''
+				}
+
+				ClassChance: {
+					Label: Class armor chance (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, default [c/E3C989:15%], step 1%.
+						If Unbound Armor misses, this is the chance to roll a class modifier.
+						Without another armor pool, class modifiers share all remaining rolls.
+						To stop these rolls, turn off Enable armor reforging.
+						'''
+				}
+
+				WeaponChance: {
+					Label: Unbound weapon chance (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, default [c/E3C989:3%], step 1%.
+						Collect the Zenith sword, the full Zenith armor set and Zenith Wings to unlock this roll.
+						Eligible modifiers share this chance. Set to 0 to stop random rolls.
+						'''
+				}
+
+				AccessoryChance: {
+					Label: Unbound accessory chance (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, default [c/E3C989:2%], step 1%.
+						Collect the Zenith sword, the full Zenith armor set and Zenith Wings to unlock this roll.
+						Applies to reforgeable accessories. Set to 0 to stop random rolls.
+						'''
+				}
+
+				ArmorCost: {
+					Label: Armor reforge cost (%)
+					Tooltip:
+						'''
+						Range 100% to 2000%, default [c/E3C989:500%], step 1%.
+						Applies at the Goblin only when a Project Zenith modifier can roll.
+						100% keeps the usual price. Discounts still apply.
+						'''
+				}
+
+				WeaponCost: {
+					Label: Weapon reforge cost (%)
+					Tooltip:
+						'''
+						Range 100% to 2000%, default [c/E3C989:300%], step 1%.
+						Applies at the Goblin only when a Project Zenith modifier can roll.
+						100% keeps the usual price. Discounts still apply.
+						'''
+				}
+
+				AccessoryCost: {
+					Label: Accessory reforge cost (%)
+					Tooltip:
+						'''
+						Range 100% to 2000%, default [c/E3C989:300%], step 1%.
+						Applies at the Goblin only when a Project Zenith modifier can roll.
+						100% keeps the usual price. Discounts still apply.
+						'''
+				}
+
+				RarityBoost: {
+					Label: Modifier rarity
+					Tooltip:
+						'''
+						[c/83E5E5:Zenith] by default. All Unbound modifiers grant Zenith rarity.
+						Relative adds one tier for class armor modifiers and two for Unbound Armor.
+						Weapons gain one tier over Legendary and accessories one over Menacing.
+						Above purple or on a custom tier, use Zenith. Takes effect when the prefix is applied again.
+						'''
+				}
+
+				Early: {
+					Label: Pre-Hardmode (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, default [c/E3C989:33%], step 1%.
+						World progress scales armor bonuses, accessory penetration and weapon upgrades.
+						Changing worlds or reaching a milestone updates your gear automatically.
+						'''
+				}
+
+				Hard: {
+					Label: Hardmode (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, default [c/E3C989:67%], step 1%.
+						Applies after the Wall of Flesh. Set all three stages to 100% to start at full power.
+						'''
+				}
+
+				Moon: {
+					Label: After Moon Lord (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, default [c/E3C989:100%], step 1%.
+						Moon Lord is the final milestone, including with Calamity.
+						'''
+				}
+
+				Union: {
+					Label: Unbound armor strength (%)
+					Tooltip:
+						'''
+						Range 0% to 200%, default [c/E3C989:120%], step 1%.
+						Combines the five armor paths. 100% keeps their values. At 0%, all bonuses stop.
+						Slot counts depend on stage power and do not increase with this multiplier.
+						'''
+				}
+
+				Melee: {
+					Label: Melee damage (%)
+					Tooltip:
+						'''
+						Range 0% to 40%, default [c/E3C989:5%], step 1%.
+						Melee damage per piece with Solar or Unbound Armor.
+						'''
+				}
+
+				Reduction: {
+					Label: Damage reduction (‰)
+					Tooltip:
+						'''
+						Range 0‰ to 100‰, default [c/E3C989:15‰], step 1‰.
+						Every 10‰ equals 1% damage reduction.
+						'''
+				}
+
+				Life: {
+					Label: Flat maximum life
+					Tooltip:
+						'''
+						Range 0 to 100, default [c/E3C989:3], step 1.
+						Adds a flat amount of life alongside the percentage bonus below.
+						'''
+				}
+
+				LifePercent: {
+					Label: Maximum life (%)
+					Tooltip:
+						'''
+						Range 0% to 30%, default [c/E3C989:4%], step 1%.
+						Based on permanent maximum life. Percentages from multiple pieces add together.
+						'''
+				}
+
+				Regen: {
+					Label: Life regeneration
+					Tooltip:
+						'''
+						Range 0 to 30, default [c/E3C989:2], step 1.
+						Every 2 points restore 1 life per second.
+						'''
+				}
+
+				Defense: {
+					Label: Defense of this piece (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:8%], step 1%.
+						Based on the defense of this piece, including the selected Zenith preset.
+						'''
+				}
+
+				MeleeSpeed: {
+					Label: Melee speed (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:5%], step 1%.
+						Speeds up attacks with melee weapons.
+						'''
+				}
+
+				Ranged: {
+					Label: Ranged damage (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:5%], step 1%.
+						Ranged damage per piece with Vortex or Unbound Armor.
+						'''
+				}
+
+				Stride: {
+					Label: Movement speed (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:5%], step 1%.
+						Increases movement speed. Flight time has a separate setting.
+						'''
+				}
+
+				Acceleration: {
+					Label: Run acceleration (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:5%], step 1%.
+						Helps you gain speed when starting or turning.
+						'''
+				}
+
+				Jump: {
+					Label: Jump speed (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:5%], step 1%.
+						Adds a share of your base jump speed at takeoff.
+						'''
+				}
+
+				Flight: {
+					Label: Flight time (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:5%], step 1%.
+						Extends the current maximum flight time.
+						'''
+				}
+
+				Ammo: {
+					Label: Chance to conserve ammo, including arrows (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:6%], step 1%.
+						Gives each shot a chance to keep its ammo, including arrows.
+						'''
+				}
+
+				Crit: {
+					Label: Critical strike chance (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:3%], step 1%.
+						Raises the critical strike chance of weapons that can crit.
+						'''
+				}
+
+				CritPower: {
+					Label: Critical damage (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:5%], step 1%.
+						Increases damage on a critical hit. Crit chance is set separately.
+						'''
+				}
+
+				Magic: {
+					Label: Magic damage (%)
+					Tooltip:
+						'''
+						Range 0% to 40%, default [c/E3C989:5%], step 1%.
+						Magic damage per piece with Nebula or Unbound Armor.
+						'''
+				}
+
+				ManaRegen: {
+					Label: Mana regeneration
+					Tooltip:
+						'''
+						Range 0 to 100, default [c/E3C989:10], step 1.
+						Adds to your mana regeneration bonus. Recovery depends on your current state.
+						'''
+				}
+
+				ManaCost: {
+					Label: Mana cost reduction (%)
+					Tooltip:
+						'''
+						Range 0% to 30%, default [c/E3C989:5%], step 1%.
+						Reduces the mana spent on spells.
+						'''
+				}
+
+				Mana: {
+					Label: Flat maximum mana
+					Tooltip:
+						'''
+						Range 0 to 200, default [c/E3C989:10], step 1.
+						Adds a flat amount of mana alongside the percentage bonus below.
+						'''
+				}
+
+				ManaPercent: {
+					Label: Maximum mana (%)
+					Tooltip:
+						'''
+						Range 0% to 40%, default [c/E3C989:5%], step 1%.
+						Based on permanent maximum mana. Percentages from multiple pieces add together.
+						'''
+				}
+
+				Summon: {
+					Label: Summon damage (%)
+					Tooltip:
+						'''
+						Range 0% to 40%, default [c/E3C989:5%], step 1%.
+						Summon damage per piece with Stardust or Unbound Armor.
+						'''
+				}
+
+				Minions: {
+					Label: Minion slots
+					Tooltip:
+						'''
+						Range 0 to 5, default [c/E3C989:1], step 1.
+						Unlocks at 50% stage power, normally in Hardmode.
+						'''
+				}
+
+				Sentries: {
+					Label: Sentry slots
+					Tooltip:
+						'''
+						Range 0 to 5, default [c/E3C989:1], step 1.
+						Unlocks at 100% stage power, normally after Moon Lord.
+						'''
+				}
+
+				Reach: {
+					Label: Whip range (%)
+					Tooltip:
+						'''
+						Range 0% to 60%, default [c/E3C989:5%], step 1%.
+						Extends the reach of your whips.
+						'''
+				}
+
+				WhipSpeed: {
+					Label: Whip speed (%)
+					Tooltip:
+						'''
+						Range 0% to 60%, default [c/E3C989:5%], step 1%.
+						Increases whip speed. Adjust the Apparition’s delay in Server Settings / Stardust.
+						'''
+				}
+
+				Rogue: {
+					Label: Rogue damage (%)
+					Tooltip:
+						'''
+						Range 0% to 40%, default [c/E3C989:5%], step 1%.
+						Requires Calamity.
+						'''
+				}
+
+				Recovery: {
+					Label: Stealth regeneration (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, default [c/E3C989:8%], step 1%.
+						Speeds up stealth recovery for Calamity rogues.
+						'''
+				}
+
+				Stealth: {
+					Label: Maximum stealth
+					Tooltip:
+						'''
+						Range 0 to 100, default [c/E3C989:5], step 1.
+						Extra maximum stealth per armor piece for Calamity rogues.
+						'''
+				}
+
+				Pierce: {
+					Label: Armor penetration
+					Tooltip:
+						'''
+						Range 0 to 60, default [c/E3C989:3], step 1.
+						Ignores points of enemy defense. The amount grows with world progress.
+						'''
+				}
+
+				Velocity: {
+					Label: Projectile speed (%)
+					Tooltip:
+						'''
+						Range 0% to 60%, default [c/E3C989:5%], step 1%.
+						Increases the speed of projectiles fired by eligible weapons.
+						'''
+				}
+
+				CharmDamage: {
+					Label: Menacing · Damage (%)
+					Tooltip:
+						'''
+						Range 0% to 30%, default [c/E3C989:4%], step 1%.
+						Boosts all damage. The default matches Menacing.
+						'''
+				}
+
+				CharmMeleeSpeed: {
+					Label: Violent · Melee speed (%)
+					Tooltip:
+						'''
+						Range 0% to 30%, default [c/E3C989:4%], step 1%.
+						Matches Violent by default. Each accessory adds its bonus at every stage.
+						'''
+				}
+
+				CharmCrit: {
+					Label: Lucky · Critical strike chance (%)
+					Tooltip:
+						'''
+						Range 0% to 30%, default [c/E3C989:4%], step 1%.
+						Matches Lucky by default. Bonuses stack across accessories. Set to 0% to disable only this bonus.
+						'''
+				}
+
+				CharmArmor: {
+					Label: Warding · Defense
+					Tooltip:
+						'''
+						Range 0 to 30, default [c/E3C989:4], step 1.
+						Defaults to Warding’s defense at every stage. Adds no damage reduction.
+						'''
+				}
+
+				CharmRecovery: {
+					Label: Silent · Stealth regeneration (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, default [c/E3C989:8%], step 1%.
+						With Calamity, the default matches the stealth recovery from Silent.
+						'''
+				}
+
+				CharmMana: {
+					Label: Arcane · Maximum mana
+					Tooltip:
+						'''
+						Range 0 to 100, default [c/E3C989:20], step 1.
+						Adds maximum mana. The default matches Arcane.
+						'''
+				}
+
+				CharmMagic: {
+					Label: Arcane · Calamity magic damage (%)
+					Tooltip:
+						'''
+						Range 0% to 30%, default [c/E3C989:2%], step 1%.
+						Adds magic damage when Calamity is enabled.
+						'''
+				}
+
+				CharmCost: {
+					Label: Arcane · Calamity mana savings (%)
+					Tooltip:
+						'''
+						Range 0% to 30%, default [c/E3C989:2%], step 1%.
+						Reduces mana costs when Calamity is enabled.
+						'''
+				}
+
+				CharmPierce: {
+					Label: Jagged · Armor penetration
+					Tooltip:
+						'''
+						Range 0 to 40, default [c/E3C989:3], step 1.
+						Only penetration is included. Defaults to 1, 2 and 3 as the world progresses.
+						'''
+				}
+
+				LegendaryDamage: {
+					Label: Legendary · Damage (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:17%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				LegendarySpeed: {
+					Label: Legendary · Use time reduction (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:12%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				LegendaryCrit: {
+					Label: Legendary · Critical chance (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:6%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				LegendarySize: {
+					Label: Legendary · Size (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:12%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				LegendaryKnockback: {
+					Label: Legendary · Knockback (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:17%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				UnrealDamage: {
+					Label: Unreal · Damage (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:17%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				UnrealSpeed: {
+					Label: Unreal · Use time reduction (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:12%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				UnrealCrit: {
+					Label: Unreal · Critical chance (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:6%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				UnrealVelocity: {
+					Label: Unreal · Projectile speed (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:12%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				UnrealKnockback: {
+					Label: Unreal · Knockback (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:17%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				MythicalDamage: {
+					Label: Mythical · Damage (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:17%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				MythicalSpeed: {
+					Label: Mythical · Use time reduction (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:12%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				MythicalCrit: {
+					Label: Mythical · Critical chance (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:6%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				MythicalMana: {
+					Label: Mythical · Mana cost reduction (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:12%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				MythicalKnockback: {
+					Label: Mythical · Knockback (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:17%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				GodlyDamage: {
+					Label: Godly · Damage (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:17%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				GodlyCrit: {
+					Label: Godly · Critical chance (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:6%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				GodlyKnockback: {
+					Label: Godly · Knockback (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:17%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				DemonicDamage: {
+					Label: Demonic · Damage (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:17%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				DemonicCrit: {
+					Label: Demonic · Critical chance (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:6%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				RuthlessDamage: {
+					Label: Ruthless · Damage (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:20%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				RuthlessPenalty: {
+					Label: Ruthless · Knockback penalty (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:8%], step 1%.
+						Lower values preserve more knockback. Ruthless normally reduces it by 10%.
+						Improvements below 10% scale with progress. Larger penalties apply in full.
+						'''
+				}
+
+				FlawlessDamage: {
+					Label: Flawless · Damage (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:17%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				FlawlessSpeed: {
+					Label: Flawless · Use time reduction (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:12%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				FlawlessCrit: {
+					Label: Flawless · Critical chance (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:6%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				FlawlessVelocity: {
+					Label: Flawless · Projectile speed (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:12%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
+						'''
+				}
+
+				FlawlessStrike: {
+					Label: Flawless · Stealth strike damage (%)
+					Tooltip:
+						'''
+						Range 0% to 50%, default [c/E3C989:17%], step 1%.
+						Only the bonus above the original modifier scales with world progress.
+						A lower value takes effect in full at every stage.
 						'''
 				}
 			}
@@ -339,7 +1124,7 @@ Mods: {
 						'''
 						Range 0% to 95%, step 1%.
 						[c/E3C989:Defaults · Vanilla 55% / Calamity 65% / Fargo's Souls 81%]
-						Damage blocked per hit with all three wards.
+						Damage reduction at three wards. Cannot fall below the value for one or two wards.
 						'''
 				}
 
@@ -348,7 +1133,7 @@ Mods: {
 					Tooltip:
 						'''
 						Range 5s to 120s, default [c/E3C989:30s], step 1s.
-						Minimum wait after spending the fourth crystal on a dodge.
+						Base cooldown after a dodge. The fourth gem must also recharge before you can dodge again.
 						'''
 				}
 
@@ -368,7 +1153,7 @@ Mods: {
 						'''
 						Range 1% to 400%, step 1%.
 						[c/E3C989:Defaults · Vanilla 85% / Calamity 150% / Fargo's Souls 188%]
-						Based on the damage of Zenith Unbound. Leaves the sword itself and other melee echoes unchanged.
+						Scales echoes from Unbound · Zenith. The blade and other melee echoes keep their damage.
 						'''
 				}
 
@@ -407,7 +1192,7 @@ Mods: {
 					Tooltip:
 						'''
 						Range 100 to 2000 ms, default [c/E3C989:400 ms].
-						Base delay between cross slashes from channeled melee weapons. Each slash requires a hit.
+						Base delay between cross slashes triggered by channeled melee hits.
 						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
 						'''
 				}
@@ -427,7 +1212,7 @@ Mods: {
 					Tooltip:
 						'''
 						Range 100 to 3000 ms, default [c/E3C989:667 ms (0.667s)].
-						Minimum interval between echoes from other classes’ channeled hits.
+						Base delay between echoes triggered by other channeled weapons on hit.
 						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
 						'''
 				}
@@ -535,7 +1320,7 @@ Mods: {
 					Tooltip:
 						'''
 						Range 0% to 30%, default [c/E3C989:10%], step 1%.
-						Speeds up set recharge, cooldown recovery and blade charge while you hold Zenith with the Sigil.
+						Hold Zenith with the Sigil to speed up set recovery, cooldowns and blade charge.
 						'''
 				}
 
@@ -714,7 +1499,7 @@ Mods: {
 						'''
 						Range 0% to 200%, step 1%.
 						[c/E3C989:Defaults · Vanilla 50% / Calamity 50% / Fargo's Souls 63%]
-						Extra magic damage applied after other bonuses at three stacks of resonance.
+						Extra magic damage at three stacks. Cannot fall below the uncharged bonus.
 						'''
 				}
 
@@ -734,7 +1519,8 @@ Mods: {
 						'''
 						Range 0% to 200%, step 1%.
 						[c/E3C989:Defaults · Vanilla 50% / Calamity 50% / Fargo's Souls 63%]
-						Bonus to magic projectile size and Last Prism beam width at three stacks.
+						Projectile size and Last Prism beam width at three stacks.
+						Cannot fall below the uncharged bonus.
 						'''
 				}
 
@@ -775,7 +1561,7 @@ Mods: {
 						'''
 						Range 0 to 30, step 1.
 						[c/E3C989:Defaults · Vanilla 3 / Calamity 3 / Fargo's Souls 4]
-						Life restored per second per stack while holding a magic weapon. The stronger Nebula effect wins.
+						Life per second per stack with a magic weapon in hand. The stronger Nebula effect wins.
 						'''
 				}
 
@@ -785,7 +1571,7 @@ Mods: {
 						'''
 						Range 0 to 60, step 1.
 						[c/E3C989:Defaults · Vanilla 10 / Calamity 10 / Fargo's Souls 12]
-						Mana restored per second per stack while holding a magic weapon. The stronger Nebula effect wins.
+						Mana per second per stack with a magic weapon in hand. The stronger Nebula effect wins.
 						'''
 				}
 
@@ -866,7 +1652,8 @@ Mods: {
 					Tooltip:
 						'''
 						Range 50% to 300%, default [c/E3C989:100%], step 1%.
-						Whip delay while you hold a summon weapon. Lower values make the Apparition strike faster.
+						Scales the Apparition’s base whip delay while holding a summon weapon.
+						100% keeps this mode’s usual delay. Lower values mean faster swings.
 						'''
 				}
 
@@ -875,7 +1662,28 @@ Mods: {
 					Tooltip:
 						'''
 						Range 50% to 300%, default [c/E3C989:100%], step 1%.
-						Whip delay while using other classes. Lower values mean faster strikes.
+						Scales the Apparition’s base whip delay with other weapons.
+						100% keeps this mode’s usual delay. Lower values mean faster swings.
+						'''
+				}
+
+				RogueRange: {
+					Label: Empyrean normal lock-on range (pixels)
+					Tooltip:
+						'''
+						Range 0 to 4000 pixels in steps of 1.
+						[c/E3C989:Default · 1600 pixels (100 tiles) in all four profiles]
+						Set to 0 to disable lock-on for normal throws only. Manual hits can still open a gravity well.
+						'''
+				}
+
+				StealthRange: {
+					Label: Empyrean stealth lock-on range (pixels)
+					Tooltip:
+						'''
+						Range 0 to 4000 pixels in steps of 1.
+						[c/E3C989:Default · 2200 pixels (137.5 tiles) in all four profiles]
+						Set to 0 to disable stealth strike lock-on. Manual hits can still open a gravity well.
 						'''
 				}
 
@@ -924,7 +1732,8 @@ Mods: {
 					Tooltip:
 						'''
 						Range 0 to 2000 ms, default [c/E3C989:500 ms (0.5s)].
-						Charge added to the current ward crystal on a stealth strike hit.
+						The first hit of a stealth strike advances the current gem’s charge.
+						Shares a base interval of 1 second with dodge cooldown reduction.
 						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
 						'''
 				}
@@ -934,7 +1743,8 @@ Mods: {
 					Tooltip:
 						'''
 						Range 0 to 5000 ms, default [c/E3C989:1000 ms (1s)].
-						Time removed from the remaining dodge cooldown on a stealth strike hit.
+						The first hit of a stealth strike reduces the remaining dodge cooldown.
+						Shares a base interval of 1 second with ward charge.
 						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
 						'''
 				}
@@ -984,8 +1794,8 @@ Mods: {
 					Tooltip:
 						'''
 						Range 10s to 60s, default [c/E3C989:30s], step 1s.
-						Kills inside a gravity well extend its duration.
-						At this limit the well collapses.
+						Your kills of ordinary enemies within the well can make it grow and last longer.
+						The well collapses when it reaches this time limit.
 						'''
 				}
 
@@ -1032,7 +1842,7 @@ Mods: {
 					Tooltip:
 						'''
 						Range 50% to 200%, default [c/E3C989:100%], step 1%.
-						Scales horizontal hover speed and acceleration with the full set. 100% keeps the original values.
+						Scales horizontal hover speed and acceleration with the set. 100% keeps both unchanged.
 						'''
 				}
 
@@ -1051,7 +1861,7 @@ Mods: {
 					Tooltip:
 						'''
 						Range 200 to 4000 ms, default [c/E3C989:1000 ms (1s)].
-						Combat time to charge one blade with the set. Takes 25% longer without it. Pauses outside combat.
+						Time to charge one blade in combat. Charging takes 25% longer without the full set.
 						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
 						'''
 				}
@@ -1064,6 +1874,25 @@ Mods: {
 						[c/E3C989:Defaults · Vanilla 18 / Calamity 24 / Fargo's Souls 30]
 						Total life restored per volley. The cap is 25% lower without the full set.
 						'''
+				}
+			}
+
+			RarityPolicy: {
+				Tooltip: Choose how modifiers affect rarity.
+
+				Original: {
+					Label: Original
+					Tooltip: Keep the rarity of the unmodified item.
+				}
+
+				Relative: {
+					Label: Relative
+					Tooltip: Class armor +1, Unbound Armor +2. Weapons and accessories gain 1 tier over Legendary and Menacing.
+				}
+
+				Zenith: {
+					Label: Zenith
+					Tooltip: Class armor modifiers add one tier. Every Unbound modifier grants Zenith rarity.
 				}
 			}
 
@@ -1153,6 +1982,61 @@ Mods: {
 					Tooltip: Changes are saved separately. Equipment descriptions follow the active preset.
 				}
 			}
+		}
+
+		Prefixes: {
+			SolarPrefix.DisplayName: Solar
+			VortexPrefix.DisplayName: Vortex
+			NebulaPrefix.DisplayName: Nebula
+			StardustPrefix.DisplayName: Stardust
+			EmpyreanPrefix.DisplayName: Empyrean
+			UnboundArmor.DisplayName: Unbound · Armor
+			UnboundAccessory.DisplayName: Unbound · Accessory
+			UnboundLegendary.DisplayName: Unbound · Legendary
+			UnboundUnreal.DisplayName: Unbound · Unreal
+			UnboundMythical.DisplayName: Unbound · Mythical
+			UnboundGodly.DisplayName: Unbound · Godly
+			UnboundDemonic.DisplayName: Unbound · Demonic
+			UnboundRuthless.DisplayName: Unbound · Ruthless
+			UnboundFlawless.DisplayName: Unbound · Flawless
+		}
+
+		Reforging: {
+			Tier: "[c/ADBCCD:Rarity]  {0}"
+			Zenith: Zenith
+			Ascendant: Unbound · Zenith
+			Locked: Unbound rolls locked ({0}/5) · Collect {1}
+			Stage0: Pre-Hardmode
+			Stage1: Hardmode
+			Stage2: Post-Moon Lord
+			Progress: "{0} · Armor power at {1}%"
+			Solar: +{0}% melee damage, +{1}% melee speed, +{2} defense, +{3:0.##}% damage reduction
+			Life: +{0} life and +{1}% base life, +{2} life per second
+			Vortex: +{0}% ranged damage, +{1}% crit chance, +{2}% crit damage, {3}% chance to save ammo
+			Motion: +{0}% speed, +{1}% acceleration, +{2}% jump speed, +{3}% flight time
+			Nebula: +{0}% magic damage, -{1}% mana cost, +{2} mana regeneration
+			Mana: +{0} mana and +{1}% base mana
+			Stardust: +{0}% summon damage, +{1}% whip range, +{2}% whip speed
+			SlotsLocked: (at {0}% power)
+			ArmorOff: Unbound Armor is set to 0% and grants no bonuses
+			NoCrit: +{0}% damage, {1:+0.#;-0.#;0}% knockback
+			NoKnockback: +{0}% damage, +{1}% crit chance
+			Slots: Minion slots {0}  ·  Sentry slots {1}
+			Empyrean: +{0}% rogue damage, +{1} maximum stealth, +{2}% stealth regeneration
+			Projectiles: +{0} armor penetration, +{1}% projectile speed
+			Charm: +{0}% damage, +{1} defense, +{2} mana
+			CharmMeleeSpeed: +{0}% melee speed
+			CharmCrit: +{0}% critical strike chance
+			CharmCal: +{0}% stealth regeneration
+			CharmMagic: +{0}% magic damage, -{1}% mana cost
+			Penetration: "{0} · +{1} armor penetration"
+			WeaponStage: "{0} · {1}% of the extra bonus unlocked"
+			Weapon: +{0}% damage, +{1}% crit chance, {2:+0.#;-0.#;0}% knockback
+			Speed: "{0}% shorter use time"
+			Velocity: +{0}% projectile speed
+			Size: +{0}% weapon size
+			Cost: -{0}% mana cost
+			Strike: +{0}% stealth strike damage
 		}
 
 		Items: {
@@ -1339,9 +2223,10 @@ Mods: {
 			VolleyInfo:
 				'''
 				[c/E3C989:Six-blade volley] · Each blade deals {4} base damage
-				Hits grant one second of charge. Attack with six charged blades to fire
+				Hits refresh a 1s charging window. Attack when all six blades are ready
 				Wings alone / Full set · {0} / {1}s to charge each blade
-				Blades return 1% of damage as life, up to {2} / {3} life per volley
+				Returning blades heal 1% of eligible damage, up to {2} / {3} life
+				Healing also depends on your remaining life steal
 				Hold Zenith with the Sigil to charge {5}% faster
 				'''
 			GloveInfo:
@@ -1436,24 +2321,28 @@ Mods: {
 			Increases melee size by {9}% and reduces mana costs by {10}%
 			Emits light and grants knockback immunity. {11}
 			'''
+		LockDistance: "{0} pixels"
+		LockDisabled: Off
 		Empyrean:
 			'''
+			[c/FF8398:Lock-on]  Normal {15}  ·  Stealth {16}
 			Gain {0} maximum [c/FF8398:stealth] and {1}% faster recovery
 			Gain {2}% rogue projectile speed and {3}% stealth strike damage
-			Stealth hits cut dodge cooldown by {4}s and advance ward charge by {5}s
+			The first hit of a stealth strike cuts dodge cooldown by {4}s
+			and advances ward charge by {5}s. Both share a base delay of {17}s
 			[c/FF8398:Gravity well] · Regular hit / Stealth strike
 			Starts at {12} / {13}s and deals {6}% / {7}% damage per second
-			Collapse deals {8}% / {9}%. Nearby kills extend life to a maximum of {10}s
+			Collapse deals {8}% / {9}%. Kills inside can extend the well up to {10}s
 			At {11} stacks the well swallows ordinary hostile projectiles every {14}s
 			'''
 		BasePower:
 			'''
-			[c/E3C989:Zenith Unbound]
+			[c/E3C989:Unbound · Zenith]
 			Gain {0}% damage, attack speed, crit chance, knockback, size and shot speed
 			'''
 		EarthPower:
 			'''
-			[c/E3C989:Zenith Unbound] · +{0}% speed, crit chance, knockback, size and shot speed
+			[c/E3C989:Unbound · Zenith] · +{0}% speed, crit chance, knockback, size and shot speed
 			Excluding echoes, Zenith targets [c/E3C989:{1} times] Earth’s damage per second
 			'''
 		HelmStats:
@@ -1520,13 +2409,16 @@ Mods: {
 		StrideOn: "[c/83E5E5:Stride on] · Gain {0}% speed and {1}% acceleration"
 		FlightMode:
 			'''
-			[c/83E5E5:Wing mode] · Flight and hover enabled
+			[c/83E5E5:Wing mode] · Flight, hover and fast fall enabled
 			Fly for {0}s, or {1}s with the full set
 			'''
-		ReleaseName: "{0} - Unbound"
+		ReleaseName: "{0} {1}"
+		HeldZenithName: Unbound · {0}
+		MasteredZenithName: "{0} · {1}"
+		BladeMastery: One with the Blade
 		ReleaseRule:
 			'''
-			[c/E3C989:Zenith set resonance] · Raises rarity by one tier
+			[c/E3C989:Zenith set resonance] · The blade awakens
 			Release a First Fractal echo every [c/E3C989:{1}s] while swinging
 			Each echo deals [c/E3C989:{0}%] of Zenith’s listed damage
 			'''
@@ -1544,11 +2436,11 @@ Mods: {
 		Status:
 			'''
 			[c/83E5E5:Zenith set] {0} · Charges {1}/4 ({2}/{9}s) · Dodge in {8}s
-			Max life {3} · Minions {4} · Sentries {5} · Wings {6} · Show Apparition {7}
+			Max life {3} · Minions {4} · Sentries {5} · Zenith Wings {6} · Show Apparition {7}
 			'''
 		SwordOrdinary: Zenith
-		SwordUnbound: Zenith (unbound)
-		SwordEarth: Zenith (unbound, Calamity)
+		SwordUnbound: Unbound · Zenith
+		SwordEarth: Unbound · Zenith (Calamity)
 		SwordStats: "[c/E3C989:{0}] · Damage {1} · Critical chance {2}% · Knockback {3} · Weapon size x{4}"
 		LocalOnly: Claim gear with a living character in single player only.
 		DebugDisabled: Debug commands are off. Enable Debug mode in Local Settings / General.
@@ -1559,7 +2451,7 @@ Mods: {
 			[c/E2A2FF:Nebula resonance] {0}/3 · Magic damage {1}% · Projectile size and beam width {2}%
 			Extra recovery per second · {3} life and {4} mana
 			'''
-		TurnBody: Turn A · Only the apparition faces the target. The halo and swords follow you. Use /pz turn to switch
+		TurnBody: Turn A · The Apparition faces the enemy. Its halo and blades follow you. Use /pz turn to switch
 		TurnLinked: Turn B · Follow the apparition except when phased, casting or hidden. Use /pz turn to switch
 		CenteredLens: Magic amplifier centered. Use /pz lens to move it behind you
 		OffsetLens: Magic amplifier offset behind you. Use /pz lens to center it
@@ -1569,10 +2461,11 @@ Mods: {
 		StrideOff: "[c/AAAAAA:Stride off] · Keeps all combat bonuses"
 		HoverHelp:
 			'''
-			Hold [c/E3C989:Down + Jump] in flight to hover on a blade and strafe
+			Hold [c/E3C989:Down] in midair to fall faster. Release to fall normally
+			Hold [c/E3C989:Down + Jump] to hover on a blade and strafe
 			With the set, hold [c/E3C989:Up + Jump] to climb faster
 			'''
-		GroundMode: "[c/83E5E5:Boot mode] · Flight and hover disabled. Fits the Shoe Slot"
+		GroundMode: "[c/83E5E5:Boot mode] · Flight, hover and fast fall disabled. Fits the Shoe Slot"
 		WardEmpty: The ward will block a hit once the first layer is ready
 		RiftReady:
 			'''

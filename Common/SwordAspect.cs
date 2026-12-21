@@ -9,13 +9,6 @@ using Terraria.ModLoader;
 
 namespace ProjectZenith.Common;
 
-// Modded rarity IDs are registration slots, not an ordinal scale. In particular,
-// Calamity gives the Zenith its own BurnishedAuric rarity. Never add one to it.
-public sealed class ZenithAureate : ModRarity
-{
-    public override Color RarityColor => new(255, 215, 116);
-}
-
 public sealed class SwordAspect : GlobalItem
 {
     private sealed record Display(string Override, string Title, int Before, int After, int Prefix, GameCulture Culture);
@@ -30,15 +23,46 @@ public sealed class SwordAspect : GlobalItem
         original >= ItemRarityID.White && original < ItemRarityID.Purple
             ? original + 1 : ModContent.RarityType<ZenithAureate>();
 
+    public override void Load() => On_Item.AffixName += HeldName;
+    public override void Unload() => On_Item.AffixName -= HeldName;
+
+    // Equip builds a full localized name once. Only that exact display may
+    // bypass the native affix pass. Clones and unequipped items stay native.
+    private static string HeldName(On_Item.orig_AffixName orig, Item item)
+    {
+        if (item.TryGetGlobalItem<SwordAspect>(out var aspect) && aspect.active is { } display &&
+            item.prefix == display.Prefix && item.Name == display.Title)
+            return display.Title;
+        return orig(item);
+    }
+
+    private static string Title(Item sword, bool unbound)
+    {
+        if (!unbound)
+            return GearText.Text("HeldZenithName", sword.AffixName());
+
+        // A PZ modifier already supplies "Unbound". Normalize its separator
+        // without splitting a player's custom name or another mod's affix.
+        string modifier = Lang.prefix[sword.prefix].Value;
+        string full = string.Join(" · ", modifier.Split('·', 2, StringSplitOptions.TrimEntries));
+        string name = GearText.Text("ReleaseName", full, sword.Name);
+        return sword.type == ItemID.Zenith
+            ? GearText.Text("MasteredZenithName", name, GearText.Text("BladeMastery")) : name;
+    }
+
     internal void Equip(Item sword)
     {
-        if (active != null && sword.prefix == active.Prefix && active.Culture == Language.ActiveCulture) return;
+        if (active != null && sword.prefix == active.Prefix && sword.rare == active.After && active.Culture == Language.ActiveCulture) return;
         Restore(sword);
         preview = null;
         string name = sword.Name;
         string prior = name == Lang.GetItemNameValue(sword.type) ? null : name;
-        string title = Language.GetTextValue("Mods.ProjectZenith.ReleaseName", name);
-        active = new Display(prior, title, sword.rare, Promote(sword.rare), sword.prefix, Language.ActiveCulture);
+        bool unbound = PrefixLoader.GetPrefix(sword.prefix) is WeaponPrefix;
+        string title = Title(sword, unbound);
+        int rank = sword.type == ItemID.Zenith
+            ? (unbound ? ZenithGrades.Ascendant : ZenithGrades.Zenith)
+            : Promote(sword.rare);
+        active = new Display(prior, title, sword.rare, rank, sword.prefix, Language.ActiveCulture);
         sword.rare = active.After;
         sword.SetNameOverride(title);
     }
@@ -46,7 +70,7 @@ public sealed class SwordAspect : GlobalItem
     private static void RestoreValues(Item item, Display old)
     {
         if (old == null || item.IsAir) return;
-        if (item.rare == old.After) item.rare = old.Before;
+        if (item.prefix == old.Prefix && item.rare == old.After) item.rare = old.Before;
         if (item.Name != old.Title) return;
         if (old.Override == null) item.ClearNameOverride();
         else item.SetNameOverride(old.Override);
@@ -94,9 +118,9 @@ public sealed class SwordAspect : GlobalItem
         int index = tooltips.FindIndex(line => line.Mod == "Terraria" && line.Name == "ItemName");
         if (index >= 0) {
             var name = tooltips[index];
-            name.Text = held.HoverName;
-            name.OverrideColor = display.After >= ItemRarityID.Count
-                ? ModContent.GetInstance<ZenithAureate>().RarityColor
+            name.Text = ZenithGrades.Title(held.HoverName, display.After);
+            name.OverrideColor = ZenithGrades.IsZenith(display.After)
+                ? ZenithGrades.Ink(display.After == ZenithGrades.Ascendant)
                 : Terraria.GameContent.UI.ItemRarity.GetColor(display.After);
         }
         if(held.type!=ItemID.Zenith) {

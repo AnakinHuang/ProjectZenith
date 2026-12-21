@@ -516,11 +516,18 @@ public sealed partial class CelestialRig
         }
     }
 
+    // The sharp edge lies on the clockwise side of the grip-to-tip axis.
+    // A reflection in either world axis reverses the turn. Reflect the UVs
+    // about the blade itself so AlignBlade preserves the grip and reach.
+    private static SpriteEffects BladeFace(int turn) =>
+        turn < 0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
+
     public void Echo(float step, int variant, int dir, int tier, bool hidden, bool awakened = true, bool volley = false, bool unbound = false)
     {
         Parts.Clear();
         var pass = ZenithMotion.VisibleCut(step, variant);
         if (pass.Opacity <= 0f) return;
+        int turn = ZenithMotion.SweepTurn(variant);
         var axis = V(pass.Axis, dir, 1);
         var center = V(pass.Grip, dir, 1);
         var normal = new Vector2(-axis.Y, axis.X);
@@ -569,7 +576,7 @@ public sealed partial class CelestialRig
             Add(30, Vector2.Zero, 1.12f * hit, 0, hit);
         }
         if (hidden || volley && Math.Abs(step - 30) >= 15) {
-            Add(awakened ? Unbound : Fractal, center, 1f, axis.ToRotation(), a);
+            Add(awakened ? Unbound : Fractal, center, 1f, axis.ToRotation(), a, BladeFace(dir * turn));
             return;
         }
         // The grip stays on the attack path even when the torso leans.
@@ -577,7 +584,7 @@ public sealed partial class CelestialRig
         Vector2 grip = new(18, -4 + pass.Axis.Y * 10);
         Vector2 torso = center - V(grip.RotatedBy(pass.Tilt) * size, dir, 1);
         Body(torso, dir, 1, tier, step / 120f, size, pass.Tilt, grip,
-            pass.Axis.ToRotation() - pass.Tilt, 1f, awakened, a);
+            pass.Axis.ToRotation() - pass.Tilt, 1f, awakened, a, bladeTurn: turn);
     }
 
     private static Vector2 Elbow(Vector2 shoulder, Vector2 hand, int side)
@@ -589,7 +596,7 @@ public sealed partial class CelestialRig
 
     private void Body(Vector2 at, int dir, int g, int tier, float time, float size, float lean,
         Vector2 grip, float swing, float swordSize, bool awake, float opacity, int bladeCharge = -1, float headLift = 0f, StarSwing whip = default,
-        bool exchangeHands=false, MirrorPose mirror=default, float rear=0, bool pointing=false)
+        bool exchangeHands=false, MirrorPose mirror=default, float rear=0, bool pointing=false, int bladeTurn=1)
     {
         int z = Math.Clamp(tier, 0, 3);
         var flip = (dir < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None) |
@@ -658,18 +665,18 @@ public sealed partial class CelestialRig
         float oldLight=opacity;
         if(mirror.Visible) opacity*=1-mirror.Raise;
         if(opacity>0) {
-        // Reflect across the length of the blade, never across the target.
-        // This is a screen-space constraint, including under reversed gravity.
-        Vector2 handle = V((swing + lean).ToRotationVector2(), dir, g);
-        Add(finish, Point(grip), swordSize, handle.ToRotation(), opacity,
-            pointing && handle.X < 0 ? SpriteEffects.FlipVertically : SpriteEffects.None);
-        // A short grip sleeve extends the pommel end only. The guard
-        // remains visible below both hands. No blade or hit segment moves.
-        Vector2 shaft = Point(grip - axis * 8f);
-        Ray(shaft, handle, 17f * size, 4f * size, new Color(21, 12, 36) * opacity);
-        Ray(shaft, handle, 16f * size, 2f * size, (progress >= 3 ? new Color(47, 173, 186) : new Color(177, 59, 63)) * opacity);
-        Ray(Point(grip - axis * 15.4f), handle, 2f * size, 5f * size, new Color(245, 189, 99) * opacity);
-        Ray(Point(grip - axis * 6f), handle, 1f * size, 3f * size, new Color(254, 212, 128) * opacity);
+            // Aimed throws keep the spine above the blade on screen, even
+            // upside down. Other poses mirror with the acting double.
+            Vector2 handle = V((swing + lean).ToRotationVector2(), dir, g);
+            int turn = pointing ? (handle.X < 0 ? -1 : 1) : dir * g * bladeTurn;
+            Add(finish, Point(grip), swordSize, handle.ToRotation(), opacity, BladeFace(turn));
+            // A short grip sleeve extends the pommel end only. The guard
+            // remains visible below both hands. No blade or hit segment moves.
+            Vector2 shaft = Point(grip - axis * 8f);
+            Ray(shaft, handle, 17f * size, 4f * size, new Color(21, 12, 36) * opacity);
+            Ray(shaft, handle, 16f * size, 2f * size, (progress >= 3 ? new Color(47, 173, 186) : new Color(177, 59, 63)) * opacity);
+            Ray(Point(grip - axis * 15.4f), handle, 2f * size, 5f * size, new Color(245, 189, 99) * opacity);
+            Ray(Point(grip - axis * 6f), handle, 1f * size, 3f * size, new Color(254, 212, 128) * opacity);
         }
         opacity=oldLight;
         if (mirror.Visible) {

@@ -39,10 +39,17 @@ public sealed class VortexDisplay : ModConfig
     [DefaultValue(false), BackgroundColor(43, 80, 94, 224)]
     public bool HideApparition;
 
+    [DefaultValue(true), BackgroundColor(43, 80, 94, 224)]
+    public bool RarityShimmer = true;
+
     public override void OnChanged()
     {
         if (!Enum.IsDefined(DefaultForm)) DefaultForm=ArmorForm.Zenith;
         if (!Enum.IsDefined(HelmetVisor)) HelmetVisor=DefaultHelmetVisor;
+        BodyVisibility = Math.Clamp(BodyVisibility, 0, 100);
+        ArmorLightOpacity = Math.Clamp(ArmorLightOpacity, 0, 100);
+        PlayerVisibility = Math.Clamp(PlayerVisibility, 0, 100);
+        SpiritVisibility = Math.Clamp(SpiritVisibility, 0, 100);
         AppearanceSession.Apply(this);
     }
 

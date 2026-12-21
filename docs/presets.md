@@ -2,7 +2,7 @@
 
 - 预设顺序为 Fargo 魂灵、灾厄、原版。自定义独立保存，初始值与灾厄相同。对应设置位于服务端配置。
 - 天顶剑以相同套装、无剑印且都不计套装回响的武器输出作为参照，1150 表示无限大地的 1.15 倍。
-- 每档 90 个参数。Fargo 魂灵的 52 项强度加成按灾厄基准上调，取整后平均增加 25.34%。其余参数包括触发间隔及通用机制。
+- 每档 92 个参数。[天顶重铸 / Zenith Reforging](reforging.md) 由四套预设共用。Fargo 魂灵的 52 项强度加成按灾厄基准上调，取整后平均增加 25.34%。其余参数包括触发间隔及通用机制。
 - Local appearance settings never alter damage. All four profiles retain independent overrides. Zenith uses native damage relative to Earth and has a separate echo control.
 
 以下为新档位初始值。自定义初始值与灾厄一致。1000 毫秒为 1 秒。每个字段均可单独设置。
@@ -105,8 +105,8 @@ Each profile stores separate values. Custom starts at Calamity defaults. Fargo's
 | 共振每层充能（毫秒） / Resonance per layer (ms) | 1500 | 1500 | 1500 | 1500 | 500 - 4000 |
 | 共振保留时间（毫秒） / Resonance grace period (ms) | 1000 | 1000 | 1000 | 1000 | 167 - 4000 |
 | 共振每层消散时间（毫秒） / Time per stack lost (ms) | 500 | 500 | 500 | 500 | 83 - 2000 |
-| 每层每秒生命回复 / Life per layer per second | 3 | 3 | 4 | 3 | 0 - 30 |
-| 每层每秒魔力回复 / Mana per layer per second | 10 | 10 | 12 | 10 | 0 - 60 |
+| 每层每秒生命恢复 / Life per layer per second | 3 | 3 | 4 | 3 | 0 - 30 |
+| 每层每秒魔力恢复 / Mana per layer per second | 10 | 10 | 12 | 10 | 0 - 60 |
 
 ## 星尘 / 召唤与挥鞭 / Stardust / Summons and whips
 
@@ -126,6 +126,8 @@ Each profile stores separate values. Custom starts at Calamity defaults. Fargo's
 
 | Setting / 项目 | Vanilla / 原版 | Calamity / 灾厄 | Fargo 魂灵 | Custom / 自定义 | Range / 范围 |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| 普通锁敌距离（像素） / Normal lock-on range (px) | 1600 | 1600 | 1600 | 1600 | 0 - 4000 |
+| 潜伏锁敌距离（像素） / Stealth lock-on range (px) | 2200 | 2200 | 2200 | 2200 | 0 - 4000 |
 | 潜伏上限 / Maximum stealth | 130 | 130 | 163 | 130 | 10 - 300 |
 | 潜伏回复（%） / Stealth regeneration (%) | 20 | 20 | 25 | 20 | 0 - 150 |
 | 盗贼弹速（%） / Rogue velocity (%) | 15 | 15 | 19 | 15 | 0 - 100 |

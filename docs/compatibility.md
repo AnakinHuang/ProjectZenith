@@ -17,10 +17,13 @@ Project Zenith runs on its own. The server selects the combat profile and recipe
 | Mod or setup | What changes |
 | --- | --- |
 | Vanilla | All four base classes, the armor, wings and Sigil work without other mods. Finish crafting at the Ancient Manipulator. |
+| Zenith Armor | At the Goblin, a missed Project Zenith armor roll returns to the other modifier pool. Existing modifiers still work if the host turns off new armor rolls. See [reforging](reforging.md). |
+| HERO's Mod and DragonLens | The prefix editors list compatible modifiers even before collection, with random odds at zero or with armor rolls disabled. Manual selection keeps the usual world-stage bonuses. |
+| Remote reforging | Standard reforge requests use the same character unlock and odds as the Goblin. The mod handling the request sets the price. |
 | Calamity | Rogue mechanics join the set. Calamity recipes use Draedon's Forge. The server can switch to vanilla recipes and reload. |
 | Fargo's Souls | A dedicated profile is selected first on a fresh configuration. Calamity still controls rogue mechanics and its own recipes. |
 | Equipment & Vanity Switch | In Local Settings, turn on the optional EVS link to use its invisible-player opacity during Vortex phase. This starts off. |
-| Wing Slot Extra and Shoe Slot | A functional secondary pair of Zenith Wings can provide hover. Boot mode fits the shoe slot. The active wings still own flight time. |
+| Wing Slot Extra and Shoe Slot | A functional secondary pair of Zenith Wings can provide hover and fast fall. Boot mode fits the shoe slot. The active wings still own flight time. |
 | Summon & Buff Manager and Quality of Terraria | The armor uses equipment status icons. If an icon is hidden, check the filters in both mods. |
 | Live Mod Config | Numeric settings support direct entry and steps. The Calamity recipe switch requires a reload. |
 
@@ -28,9 +31,13 @@ The first profile selection follows Fargo's Souls, then Calamity, then Vanilla. 
 
 ### Before you travel
 
-If your wings will not hover, check that they are in flight mode. Shift + right-click the wings in your inventory to switch back from boots. Hold Down and Jump together while airborne. Hiding the Apparition only changes its resting display.
+If your wings will not hover, check that they are in flight mode. Shift + right-click the wings in your inventory to switch back from boots. In midair, hold Down to fall faster or Down and Jump together to hover. Hiding the Apparition only changes its resting display.
+
+You can keep the Celestial Shell, Moon Shell or Neptune’s Shell equipped. Even with Gills active in a For the worthy world, you can hover in the air. The merfolk form keeps its swimming controls underwater.
 
 ### Checks for this build
+
+An isolated tModLoader run called the modifier-list methods of HERO's Mod 0.4.18.1 and DragonLens 2.2. With Calamity 2.2.4 and Zenith Armor 0.8.7.6 loaded, each editor returned all 14 modifiers across compatible items. The tests invoked the editors' own selection handlers and reloaded the edited items. A graphical client check is still needed.
 
 The original equipment tests used Terraria 1.4.4.9 with tModLoader 2026.10.3.1. Calamity 2.2.4 was loaded. Tests covered the settings and item state, native armor drawing instructions, recipes and simulated wing inputs. The Fargo profile was checked separately. The live editor test used an isolated LMC fixture. Online latency, remote clients, all third-party menus and boss performance still need gameplay feedback.
 
@@ -51,10 +58,13 @@ The bilingual text update was checked separately in an isolated tModLoader profi
 | 模组或环境 | 实际效果 |
 | --- | --- |
 | 原版 | 四职业、三件盔甲、翅膀和剑印都可使用。在远古操纵机完成最终合成。 |
+| Zenith Armor | 在哥布林处重铸盔甲，未抽中天顶计划词缀时仍由原有词缀池决定结果。关闭新盔甲重铸后，已有词缀仍生效。[重铸说明](reforging.md) |
+| HERO's Mod 和 DragonLens | 词缀编辑器按装备列出适用项。未集齐五件、几率为零或关闭盔甲重铸时，仍可手动选择。属性照常随世界进度成长。 |
+| 远程重铸 | 使用标准重铸请求时，角色解锁条件和几率与哥布林相同，收费由发起重铸的模组决定。 |
 | 灾厄 | 增加盗贼机制。灾厄配方在嘉登熔炉完成，房主可关闭该配方并重载。 |
 | Fargo 魂灵 | 新配置优先选择对应预设。盗贼机制和灾厄材料仍由灾厄提供。 |
 | 装备与时装切换器 EVS | 在本地设置中开启联动后，星璇虚化时跟随 EVS 的玩家隐身不透明度。默认关闭。 |
-| Wing Slot Extra 与 Shoe Slot | 生效中的天顶副翼也能提供悬停。跑鞋模式可放进鞋栏。主翼仍决定飞行时间。 |
+| Wing Slot Extra 与 Shoe Slot | 生效中的天顶副翼也能提供悬停和快速坠落。跑鞋模式可放进鞋栏。主翼仍决定飞行时间。 |
 | 召唤与 Buff 管理器 SBM 与 QoT | 套装使用装备状态图标。如果看不到某个图标，可检查两个模组的隐藏规则。 |
 | 模组实时配置器 LMC | 支持数值输入与步进调整。灾厄配方切换需要重载。 |
 
@@ -62,9 +72,13 @@ The bilingual text update was checked separately in an isolated tModLoader profi
 
 ### 出发前检查
 
-天顶之翼无法悬停时，先看看是否处于跑鞋模式。在背包里按住 Shift 右键点击天顶之翼，切回飞行模式，再在空中同时按住下键和跳跃键。隐藏神影只影响常驻显示。
+天顶之翼无法悬停时，先看看是否处于跑鞋模式。在背包里按住 Shift 右键点击天顶之翼，切回翼靴模式。在空中单独按住下键会快速坠落，同时按住下键和跳跃键才会悬停。隐藏神影只影响常驻显示。
+
+天界壳、月亮贝壳和海神贝壳都可以继续戴。在启用 For the worthy 规则的世界里，即使有鱼鳃效果，空中也能御剑悬停。入水变成人鱼后照常游泳。
 
 ### 本版检查范围
+
+在隔离的 tModLoader 环境调用了 HERO's Mod 0.4.18.1 和 DragonLens 2.2 的词缀列表方法。同时启用灾厄 2.2.4 和 Zenith Armor 0.8.7.6 时，两个编辑器各自在适用装备上列齐了 14 种词缀。已调用各自的点选处理方法，并将编辑后的装备存档再读回。实际图形界面仍需客户端验收。
 
 装备定稿时的隔离测试使用 Terraria 1.4.4.9 和 tModLoader 2026.10.3.1，实际加载灾厄 2.2.4。测试覆盖配置、装备状态、原生盔甲绘制指令、合成配方和模拟飞行操作。Fargo 魂灵只验证了数值预设，实时编辑使用独立的 LMC 测试组件。跨设备联机、延迟、第三方客户端界面和 Boss 实战表现还需要玩家反馈。
 

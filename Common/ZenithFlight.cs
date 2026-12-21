@@ -20,18 +20,28 @@ public static class ZenithFlight
          p.armor[1]?.type == ModContent.ItemType<ZenithPlate>() &&
          p.armor[2]?.type == ModContent.ItemType<ZenithGreaves>());
 
-    // An extra slot can select a different pair to supply flight time.
-    // Require a consistent active pair and a functional Zenith grant this
-    // frame. Never infer either of them from the visible wings or inventory.
-    internal static bool Available(Player p)
+    // CheckDrowning runs AFTER WingMovement. For the worthy inverts Gills:
+    // a Neptune/Celestial Shell can set merman in dry air at that point.
+    // Keep the native swim veto at takeoff. Only a wet merman cancels an
+    // airborne pose or a maneuver already accepted by the wing this frame.
+    private static bool FreeToFly(Player p, bool afterDrowning = false) =>
+        !p.dead && !p.mount.Active && !p.CCed && !p.pulley && p.grapCount <= 0 &&
+        (!p.merman || (afterDrowning && !p.wet));
+
+    // Outside the wing callback there is no selected item argument. Require a
+    // consistent pair for this fallback, never infer flight from visible wings.
+    internal static bool Available(Player p, bool afterDrowning = false)
     {
         var active = p.equippedWings;
-        if (active == null || active.IsAir || active.wingSlot <= 0 || p.wingsLogic != active.wingSlot ||
-            p.dead || p.mount.Active || p.merman || p.CCed || p.pulley || p.grapCount != 0)
-            return false;
-        return active.ModItem is ZenithWings ||
-            (p.TryGetModPlayer<ZenithPlayer>(out var state) && state.FlightPair?.FlightEnabled == true);
+        return active != null && !active.IsAir && active.wingSlot > 0 && p.wingsLogic == active.wingSlot &&
+            FreeToFly(p, afterDrowning) && (active.ModItem is ZenithWings ||
+                (p.TryGetModPlayer<ZenithPlayer>(out var state) && state.FlightPair?.FlightEnabled == true));
     }
+
+    // A decision accepted in native flight survives a subsequent slot or input
+    // change for this update only. A grapple, mount or disabling effect wins.
+    internal static bool AcceptedHover(Player p) =>
+        p.TryGetModPlayer<ZenithPlayer>(out var state) && state.NativeHover && FreeToFly(p, afterDrowning: true);
 
     public static bool Flying(Player player) => player.controlJump && player.wingTime > 0 && Available(player);
     public static bool Hover(Player player) => player.TryingToHoverDown && Flying(player);
@@ -41,15 +51,25 @@ public static class ZenithFlight
     internal static bool Maneuver(Player p, bool primary, ref float fall, ref float rise,
         ref float canAscend, ref float maximum, ref float thrust)
     {
-        if ((!p.TryingToHoverDown && !p.TryingToHoverUp) || !Flying(p)) return false;
-        if (p.TryingToHoverDown) {
+        // ItemLoader has already selected the wing. Multi-wing mods can change
+        // wingsLogic independently of equippedWings during this same update.
+        if (!p.controlJump || !(p.wingTime > 0) || !FreeToFly(p) ||
+            !p.TryGetModPlayer<ZenithPlayer>(out var state)) return false;
+        if (state.FlightPair?.FlightEnabled != true &&
+            !(primary && p.equippedWings?.ModItem is ZenithWings { FlightEnabled: true })) return false;
+        bool down = p.TryingToHoverDown || (state.HoverInput && !p.TryingToHoverUp);
+        if (down) {
+            // Brake now, while the flight controls and the active wing are known.
+            // A different wing may already have applied its own hover physics.
+            if (primary || fall != 0 || rise != 0 || thrust != 0) Stabilize(p, .80f);
+            state.NativeHover = true;
             fall = rise = thrust = 0;
             canAscend = 1f;
             maximum = 4.5f;
             if (primary) HoverTime(p);
             return true;
         }
-        if (!Boosted(p)) return false;
+        if (!p.TryingToHoverUp || !Boosted(p)) return false;
         fall = 2.05f;
         rise = .42f;
         canAscend = 1.25f;
@@ -58,12 +78,40 @@ public static class ZenithFlight
         return true;
     }
 
+    // Both values are reset by Player.Update. Leave movement, inverted
+    // gravity, platforms and tile collision to Terraria. Apply this once
+    // after equipment effects so other dives do not double the cap again.
+    internal static void FastFall(Player p, float incomingFallSpeed)
+    {
+        if (!p.controlDown || p.controlUp || p.controlJump || p.velocity.Y == 0f ||
+            p.wet || p.tongued || !FreeToFly(p)) return;
+
+        // Accelerate into the dive. Never reduce stronger accessory bonuses
+        // or multiply them beyond the wing's own contribution.
+        if (p.gravity is > 0f and < 1.6f) p.gravity = Math.Min(p.gravity * 4f, 1.6f);
+        float cap = p.maxFallSpeed;
+        if (cap is > 0f and < 20f) {
+            p.maxFallSpeed = Math.Min(cap * 2f, 20f);
+            // Calamity can clamp the player to the old terminal speed before
+            // this hook. Restore only momentum lost at that exact limit.
+            if (p.velocity.Y * p.gravDir == cap && incomingFallSpeed > cap)
+                p.velocity.Y = Math.Min(incomingFallSpeed, p.maxFallSpeed) * p.gravDir;
+        }
+    }
+
     public static void Level(Player player)
     {
-        if (!Hover(player)) return;
+        // Gravity can be applied between wing movement and position update.
+        // Settle the small residual without braking a second time.
+        if (AcceptedHover(player)) Stabilize(player, 1f);
+        else if (Hover(player)) Stabilize(player, .70f);
+    }
+
+    private static void Stabilize(Player player, float damping)
+    {
         // A wing with zero vertical velocity is treated as grounded.
         // Approach the current level in either gravity direction.
-        float v = player.velocity.Y * player.gravDir * .70f;
+        float v = player.velocity.Y * player.gravDir * damping;
         player.velocity.Y = (v > -2f && v < 1f ? .00001f : v) * player.gravDir;
     }
 

@@ -26,6 +26,16 @@ You can also bring every ingredient to the final station together. The Guide sho
 
 Shimmer returns the materials recorded when you crafted the gear, including the alternatives you chose. A staged item breaks down to its ingredients. Reforges are lost. If a required mod is missing, restore it before dismantling. Legacy items may lack a complete material record.
 
+### At the Goblin Tinkerer
+
+Project Zenith lets you [reforge armor](reforging.md) from the start, including gear from other mods. The host can turn this off in **Zenith Reforging / Reforge rules / Enable armor reforging**. Pick up or craft the Zenith sword, Helm, Plate, Greaves and Wings on one character to unlock Unbound rolls. Hover over the item in the Goblin's reforge slot to see which pieces you still need. The Sigil is optional.
+
+With the full set, hold the Zenith to see its Unbound name. An Unbound modifier adds **One with the Blade** and grants the exclusive Unbound Zenith rarity. With the Zenith Sigil, other weapons follow the same naming pattern, such as **Unbound · Unreal S.D.M.G.** Turn off **Animate rarity text** in **Local Settings / Appearance** for a violet-to-gold sword name with a gold epithet.
+
+### A rogue's reach
+
+In **Server Settings / Empyrean**, adjust lock-on from 0 to 4000 pixels. Normal throws default to 1600 pixels (100 tiles) and stealth strikes to 2200 pixels (137.5 tiles). At 0, manual hits still open gravity wells.
+
 ### One more whip
 
 After a minion or sentry hits, the Apparition lashes a target in reach as soon as its whip is ready. Each swing needs a fresh hit. It tries these three whips in order and skips one if it cannot reach. You do not have to carry any of them.
@@ -38,11 +48,12 @@ After a minion or sentry hits, the Apparition lashes a target in reach as soon a
 
 Your hand stays free. Try **Durendal** to add a different tag. Hitting with the same whip refreshes that tag. It does not give you a second copy of it.
 
-[Watch the Stardust Dragon and all three strikes](assets/project_zenith/actions/05_stardust.gif)
+[Watch the Stardust Dragon and all three strikes](actions.md#clip-07)
 
 ### On the move
 
-- **Shift + right-click** the Greaves in your inventory to toggle Stride. Do the same on the Wings to switch between flight and boots. In boot mode you cannot fly or hover with these wings.
+- **Shift + right-click** the Greaves in your inventory to toggle Stride. Do the same on the Wings to switch between flight and boots. Boot mode turns off flight, hover and fast fall.
+- **Hold Down** in midair to fall faster, even with no flight time left. Release Down to fall normally. Hold **Down + Jump** to hover on a blade. With the full set, hold **Up + Jump** to climb faster.
 - **Double-tap Down** to toggle Vortex phase. Use Up if you reversed the armor set controls. Successful crossings have a 4-second base cooldown. You can still dash while it recovers.
 - **Local Settings / Appearance** controls the resting form, visor style, visibility and glow. The default visor is D, a pointed cross with gold trim. Combat changes the visor color and keeps your chosen shape. The helmet icon cycles through all five designs independently. You can also bind **Toggle apparition** in Controls. Hiding it keeps its abilities and Solar doubles.
 - **Local Settings / General** lets you show every tooltip page at once or turn off the welcome message.
@@ -65,7 +76,17 @@ Your hand stays free. Try **Durendal** to add a different tag. Hitting with the 
 
 也可以攒齐所有材料，在最终制作站一次合成。替代材料可询问向导。开启灾厄配方后，盔甲还会用到相应部位的皇天套及毕业锭。配方开关与数值预设独立，切换配方后需要重载。
 
-投入微光会按制作记录返还实际使用的材料，包括自己选的替代部件。分段制作的装备会直接拆回原料。重铸词条不会保留。缺少材料所属模组时，恢复该模组后再分解。早期版本的装备可能缺少完整记录。
+投入微光会按制作记录返还实际使用的材料，包括自己选的替代部件。分段制作的装备会直接拆回原料。重铸词缀不会保留。缺少材料所属模组时，恢复该模组后再分解。早期版本的装备可能缺少完整记录。
+
+### 哥布林工匠的铁砧
+
+只安装天顶计划，开局就能找哥布林工匠[重铸盔甲](reforging.md)。房主可在 **天顶重铸 / 重铸规则 / 开启盔甲重铸** 中关闭这项功能。用同一角色拾取或制作天顶剑、天顶战盔、天顶胸甲、天顶护胫和天顶之翼，即可解锁全解放词缀。把鼠标移到哥布林重铸槽里的装备上，就能看到还缺哪几件。无需天顶剑印。
+
+穿齐三件盔甲，手中的天顶剑会升至天顶级，剑名前加上「全解放」。如果这把剑还带有全解放词缀，剑名末尾会出现「人剑合一」，稀有度升至专属的「全解放 · 天顶」。佩戴天顶剑印后，其他武器也会按相同格式显示，例如 **全解放 · 虚幻 太空海豚机枪**。在 **本地设置 / 外观** 中关闭 **稀有度文字流光**，天顶剑的专属称号会以金色收尾，剑名保留紫金渐变。
+
+### 皇天锁敌
+
+打开**服务端设置 / 皇天**可调整锁敌距离。普通攻击默认 1600 像素（100 格），潜伏攻击默认 2200 像素（137.5 格），可分别调整至 4000 像素。设为 0 可关闭自动锁敌，手动命中仍能触发黑洞。
 
 ### 你手里的第四把鞭子
 
@@ -79,11 +100,12 @@ Your hand stays free. Try **Durendal** to add a different tag. Hitting with the 
 
 试试手持**迪朗达尔**，给目标再加一种标记。重复使用同一把鞭子只会刷新对应标记，无法多叠一份。
 
-[看看星尘之龙与神影如何配合](assets/project_zenith/actions/05_stardust.gif)
+[看看星尘之龙与神影如何配合](actions.md#clip-07)
 
 ### 操作
 
-- **Shift + 右键**点击背包里的护胫切换疾行。对天顶之翼使用相同操作，可切换翼靴和跑鞋。跑鞋模式下，这件装备不提供飞行与悬停。
+- **Shift + 右键**点击背包里的护胫切换疾行。对天顶之翼使用相同操作，可切换翼靴和跑鞋。跑鞋模式会关闭飞行、悬停和快速坠落。
+- 空中按住 **下键** 快速坠落，松开恢复正常下落。飞行时间耗尽后也能用。按住 **下 + 跳跃** 御剑悬停，穿齐天顶套后还可按住 **上 + 跳跃** 加速爬升。
 - **双击下键**切换星璇虚化。反转套装按键后改用上键。成功穿墙后默认冷却 4 秒，期间仍然可以普通冲刺。
 - **本地设置 / 外观**可选择常驻形态和镜片样式、隐藏神影或调整甲光。镜片默认选用 D 款「尖角金纹」。战斗时镜片随盔甲变色，保留选中的形状。战盔图标会依次展示五款镜片。也可以在按键设置中绑定神影快捷键。隐藏后各项能力和日耀分身仍在。
 - **本地设置 / 常规设置**可展开全部装备说明，或关闭欢迎语。

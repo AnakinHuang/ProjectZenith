@@ -28,7 +28,8 @@ public sealed class ApparitionFocus
 
     private static bool Valid(Player p,int id) =>
         (uint)id < Main.maxNPCs && Hostile(p,Main.npc[id]) &&
-        Main.npc[id].DistanceSQ(p.Center) <= ZenithStrike.DetectionRange*ZenithStrike.DetectionRange;
+        (Main.npc[id].DistanceSQ(p.Center) <= ZenithStrike.DetectionRange*ZenithStrike.DetectionRange ||
+         Empyrean.Weapon(p.HeldItem) && Empyrean.Valid(p,id,Math.Max(Empyrean.Near,Empyrean.Far)));
     private bool Live(Player p) => Valid(p,index) && Main.npc[index].type==species &&
         (!watching || Main.npc[index].DistanceSQ(p.Center)<WatchRange*WatchRange);
 

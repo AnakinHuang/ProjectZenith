@@ -33,6 +33,7 @@ public sealed class EmpyreanPlayer : ModPlayer
     public readonly GravityWell Well=new();
     internal readonly CombatContact Receipts=new();
     internal ThrowGroup Group;
+    internal const int WardInterval = 60;
     private ushort serial;
     ulong lastServerThrow=ulong.MaxValue;
     int wardDelay, sight=-1, scan, hold;
@@ -72,7 +73,7 @@ public sealed class EmpyreanPlayer : ModPlayer
         if (!State.Full || !Local || !Empyrean.Launched(item)) return;
         if (Group==null || Group.Weapon!=item.type) Start(item);
         var g=Group;
-        if (!Empyrean.Valid(Player,g.Lock,Empyrean.Ready(Player)?Empyrean.Far:Empyrean.Near) ||
+        if (!Empyrean.Valid(Player,g.Lock,Empyrean.LockRange(Empyrean.Ready(Player))) ||
             !ContentSamples.ProjectilesByType.TryGetValue(type,out var sample) ||
             RogueGuidance.Factor(sample)<=0 || velocity.LengthSquared()<.001f) return;
         // Rotate the launch axis before the weapon generates its spread.
@@ -84,10 +85,11 @@ public sealed class EmpyreanPlayer : ModPlayer
     void Pose(ThrowGroup g)
     {
         hold=23;
-        if (Empyrean.Valid(Player,g.Lock,Empyrean.Far)) {
+        if (Empyrean.Valid(Player,g.Lock,Empyrean.LockRange(g.Echo ? g.Charged : Empyrean.Ready(Player)))) {
             sight=g.Lock;
             State.Focus.Observe(Player,Main.npc[sight],true);
         }
+        else sight=-1;
         path=(sight>=0?Main.npc[sight].Center:g.Aim)-Player.Center;
     }
     // A resolved shot carries one native flag, never a damage amount,
@@ -109,8 +111,8 @@ public sealed class EmpyreanPlayer : ModPlayer
         if (!State.Full || !Player.active || Player.dead || g.Echo) return;
         g.Charged|=stealth;
         g.Echo=true;
-        if (g.Charged && !Empyrean.Valid(Player,g.Lock,Empyrean.Far))
-            g.Lock=Empyrean.Pick(Player,g.Aim,true);
+        if (!Empyrean.Valid(Player,g.Lock,Empyrean.LockRange(g.Charged)))
+            g.Lock=Empyrean.Pick(Player,g.Aim,g.Charged);
         Pose(g);
         if (Main.netMode!=NetmodeID.MultiplayerClient)
             ZenithStrike.ThrowEcho(Player,g.Weapon,g.Power,g.Lock,g.Charged,g.Channel,g.Aim);
@@ -119,9 +121,11 @@ public sealed class EmpyreanPlayer : ModPlayer
     {
         if (g==null || g.FirstHit || !State.Full || Player.dead || !Player.active ||
             victim.friendly || victim.townNPC || victim.type==NPCID.TargetDummy ||
-            !CombatContact.Valid(victim) || victim.DistanceSQ(Player.Center)>2000f*2000f) return;
+            !CombatContact.Valid(victim)) return;
+        float reach=Empyrean.HitRange(g.Charged);
+        if (victim.DistanceSQ(Player.Center)>reach*reach) return;
         g.FirstHit=true;
-        if (g.Charged && Local && wardDelay==0) { State.Ward.StealthHit(); wardDelay=60; }
+        if (g.Charged && Local && wardDelay==0) { State.Ward.StealthHit(); wardDelay=WardInterval; }
         if (Main.netMode==NetmodeID.MultiplayerClient) {
             if (Player.whoAmI!=Main.myPlayer) return;
             var packet=Mod.GetPacket();
@@ -167,9 +171,25 @@ public sealed class EmpyreanPlayer : ModPlayer
         packet.Send(to);
     }
     public override void SyncPlayer(int toWho,int fromWho,bool newPlayer) => SendWell(toWho);
-    public override void UpdateDead()
+    private void ClearTarget()
     {
         Group=null; sight=-1; hold=scan=0; wear=point=focus=0; View=default;
+        path=default;
+    }
+    private void ResetSession()
+    {
+        ClearTarget();
+        Receipts.Reset();
+        Well.ResetSession();
+        serial = 0;
+        lastServerThrow = ulong.MaxValue;
+        wardDelay = 0;
+    }
+    public override void OnEnterWorld() => ResetSession();
+    public override void PlayerDisconnect() => ResetSession();
+    public override void UpdateDead()
+    {
+        ClearTarget();
         Receipts.Reset(); Well.Tick(Player,false);
         if (wardDelay>0) wardDelay--;
     }
@@ -179,21 +199,21 @@ public sealed class EmpyreanPlayer : ModPlayer
         bool worn=State.Full && Player.active;
         Well.Tick(Player,worn);
         if (wardDelay>0) wardDelay=System.Math.Max(0,wardDelay-1-(worn?Player.GetModPlayer<ZenithPlayer>().BonusTick:0));
-        if (!worn) {
-            Group=null; sight=-1; hold=scan=0; wear=point=focus=0; View=default; return;
-        }
+        if (!worn) { ClearTarget(); return; }
         if (Main.dedServ) return;
         bool held=Empyrean.Weapon(Player.HeldItem);
         if (held && Player.whoAmI==Main.myPlayer) Empyrean.KeepMeter(Player);
         bool ready=held && Empyrean.Ready(Player);
-        if (held && (--scan<=0 || !Empyrean.Valid(Player,sight,Empyrean.Far) && sight>=0)) {
-            sight=Empyrean.Pick(Player,Cursor,ready || hold>0 && Group?.Charged==true,true,sight);
+        bool enhanced=ready || hold>0 && Group?.Charged==true;
+        float range=Empyrean.LockRange(enhanced);
+        if (held && (--scan<=0 || sight>=0 && !Empyrean.Valid(Player,sight,range))) {
+            sight=Empyrean.Pick(Player,Cursor,enhanced,true,sight);
             scan=5;
         }
         if (hold>0) hold--;
         if (!held) { sight=-1; hold=0; }
         if (held && Player.itemAnimation>0) hold=Math.Max(hold,12);
-        bool lockOn=Empyrean.Valid(Player,sight,Empyrean.Far);
+        bool lockOn=Empyrean.Valid(Player,sight,range);
         if (held && hold>0) path=(lockOn?Main.npc[sight].Center:Cursor)-Player.Center;
         wear=Math.Clamp(wear+(held?1:-1)/18f,0,1);
         point=Math.Clamp(point+(hold>0?1/9f:-1/14f),0,1);

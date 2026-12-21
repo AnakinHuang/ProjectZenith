@@ -12,6 +12,9 @@ public sealed class ZenithPlayer : ModPlayer
     public bool Helm, Plate, Boots, Full, Wings, Stride, Sigil;
     // Only UpdateAccessory can grant flight. Boots alone still grant traversal.
     internal Items.ZenithWings FlightPair;
+    internal bool HoverInput, NativeHover;
+    private int flightLogDelay;
+    private float incomingFallSpeed;
     // Credit fractional progress only while the sword is actually held.
     // Combat, immunity, echo, active movement and visual clocks remain real-time.
     internal int LinkPercent => Sigil && Player.active && !Player.dead && Player.HeldItem.type==ItemID.Zenith
@@ -174,10 +177,16 @@ public sealed class ZenithPlayer : ModPlayer
     private int ActiveWard => Full && !Player.dead && Player.active ? Ward.Charge : 0;
     internal int VisibleLayers => OwnsWard ? Ward.Charge : PreviewLayers;
 
+    // SetControls precedes ResetEffects. Preserve this update's intent if a
+    // later equipment hook consumes Down. Never write to the player's keys.
+    public override void PreUpdate() => HoverInput = NativeHover = false;
+    public override void SetControls() => HoverInput = Player.controlJump && Player.TryingToHoverDown;
+
     public override void ResetEffects()
     {
         Helm = Plate = Boots = Full = Wings = Stride = Sigil = false;
         FlightPair = null;
+        NativeHover = false;
     }
 
     private Item boundBlade;
@@ -201,14 +210,39 @@ public sealed class ZenithPlayer : ModPlayer
         GoldAge = selected.type!=ItemID.Zenith?0:GoldAge >= 76 ? 13 : GoldAge + 1;
     }
 
-    public override void PlayerDisconnect() { ResetOffense(); Whips.Reset(true); Focus.Reset(); obstacleJump.Reset(); ClearRelease(); Volley.Clear(Player); }
-    public override void OnEnterWorld() { AppearanceSession.Enter(this); ResetOffense(); Whips.Reset(true); Focus.Reset(); obstacleJump.Reset(); Volley.Clear(Player); }
+    public override void PlayerDisconnect() => ResetSession();
+    public override void OnEnterWorld()
+    {
+        ResetSession();
+        AppearanceSession.Enter(this);
+    }
+
+    private void ResetSession()
+    {
+        ClearRelease();
+        ResetOffense();
+        Ward.ResetSession();
+        Volley.ResetSession();
+        Whips.Reset(true);
+        Focus.Reset();
+        obstacleJump.Reset();
+        Motion = default;
+        companion = default;
+        lastAim = 0;
+        aimTimer = companionTimer = markRelayTimer = 0;
+        PreviewLayers = PreviewBloom = lastBloom = syncTimer = 0;
+        sent = -1;
+        Carrier = 0;
+        linkFraction = BonusTick = NextCut = 0;
+        BladeCharge = ParryCharge = Flash = Glow = Blink = 0;
+        BlockAwake = HoverInput = NativeHover = false;
+    }
+
     private void ResetOffense()
     {
         incoming=default;
         Nebula = default;
         Motion.Stardust=default;
-        Ward.ResetEchoes();
         Contacts.Reset();
         RemoteStage = 0;
     }
@@ -236,12 +270,13 @@ public sealed class ZenithPlayer : ModPlayer
     {
         if (Plate)
             Player.statLifeMax2 = Full ? Resonance.Life(Player.statLifeMax2) : Player.statLifeMax2 + Tuning.Gear.Life;
+        incomingFallSpeed = Player.velocity.Y * Player.gravDir;
         TrackRelease();
         Step(!Player.dead && Player.active);
         if (Full && Player.itemAnimation > 0 && (Player.HeldItem.type == ItemID.Zenith || Sigil))
             ZenithStrike.Attack(Player, Player.HeldItem, true);
     }
-    public override void UpdateDead() { ResetOffense(); Whips.Reset(true); Focus.Reset(); obstacleJump.Reset(); ClearRelease(); Volley.Clear(Player); Step(false); }
+    public override void UpdateDead() { HoverInput = NativeHover = false; ResetOffense(); Whips.Reset(true); Focus.Reset(); obstacleJump.Reset(); ClearRelease(); Volley.Clear(Player); Step(false); }
     private void Step(bool alive)
     {
         if (!alive || !Full) Nebula = default;
@@ -460,13 +495,24 @@ public sealed class ZenithPlayer : ModPlayer
             if (Player.wingsLogic != 45 && Player.timeSinceLastDashStarted >= 60) Player.runSlowdown *= 6f;
             return;
         }
+        if (FlightPair?.FlightEnabled == true && !HoverInput) ZenithFlight.FastFall(Player, incomingFallSpeed);
         if (Wings || Stride) Player.runAcceleration *= 1f + (Wings && ZenithFlight.Boosted(Player) ? Tuning.Gear.WingAcceleration/100f : 0f) + (Stride ? Tuning.Gear.Acceleration/100f : 0f);
     }
     public override void PreUpdateMovement()
     {
         if (Wings) ZenithFlight.Level(Player);
-        if (!Main.dedServ && !Main.gameMenu)
-            Motion.Aerial.Step(Player, Wings, Motion.FeatherTicks);
+        if (Main.dedServ || Main.gameMenu) return;
+        Motion.Aerial.Step(Player, Wings, Motion.FeatherTicks);
+        if (flightLogDelay > 0) flightLogDelay--;
+        if (flightLogDelay == 0 && Player.whoAmI == Main.myPlayer && (Wings || Full)
+            && (HoverInput || Player.TryingToHoverDown && Player.controlJump)
+            && ModContent.GetInstance<VortexDisplay>()?.DebugMode == true) {
+            flightLogDelay = 60;
+            Mod.Logger.Info($"[PZ Flight] wing={Player.equippedWings?.type} slot={Player.equippedWings?.wingSlot}/{Player.wingsLogic} " +
+                $"grant={FlightPair?.FlightEnabled == true} requested={HoverInput} down={Player.TryingToHoverDown} jump={Player.controlJump} " +
+                $"time={Player.wingTime:F1} native={NativeHover} ride={Motion.Aerial.RideTicks} vy={Player.velocity.Y:F4} " +
+                $"mount={Player.mount.Active} wet={Player.wet} merman={Player.merman} gills={Player.gills} grapple={Player.grapCount} pulley={Player.pulley} cc={Player.CCed}");
+        }
     }
 
     public override bool ConsumableDodge(Player.HurtInfo info)
