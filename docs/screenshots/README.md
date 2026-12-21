@@ -2,6 +2,14 @@
 
 [Project Zenith](../../README.md) / [Artwork / 美术设计](../artwork.md) / [Player guide / 玩家指南](../guide.md)
 
+## Campaign paintings / 宣传原画
+
+[View the new paintings and GIFs / 查看全套新原画及动图](../showcase.md)
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/project_zenith/campaign/07_from_sketch_to_sprite.webp"><img src="../assets/project_zenith/campaign/07_from_sketch_to_sprite.gif" width="1080" alt="Concept art and draw replay / 宣传原画与游戏贴图绘制回放"></picture>
+
+Concept art on the left, recorded draw calls on the right. This comparison uses release sprites. / 左侧为宣传原画，右侧为正式版贴图与绘制记录回放。
+
 ## v1.0.0 / A Crown of Stars / 群星加冕
 
 These six plates use original pixel art and recorded draw calls. They show the armor without world lighting, dyes or overlapping equipment. The manifest records their origin separately from gameplay captures.

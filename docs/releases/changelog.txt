@@ -14,6 +14,7 @@ v1.0.0 - 群星加冕
 - 六种常驻形态可以搭配五款镜片，默认使用 D 款尖角金纹。隐藏常驻神影后，日耀格挡和冲撞分身依旧可见。
 - 鼠标移到装备上，轻按 Shift 翻页。房主可以分别调整四套预设，每套 90 项参数。外观由每位玩家自行设置。
 
+Gallery / 宣传画廊  https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/showcase.md
 Guide / 指南  https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/guide.md
 Compatibility / 模组兼容  https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/compatibility.md
 Artwork / 美术设计  https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/artwork.md

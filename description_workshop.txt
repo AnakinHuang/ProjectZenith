@@ -5,28 +5,30 @@
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
 [h2]💡 Why I Made This Mod[/h2]
-The Zenith gives your old swords one last battle together. I wanted the armor you wore along the way to fight beside you, too. If you still have bosses to meet after Moon Lord, bring a copper helmet to the Guide.
+Remember the chest where you left your first suit of armor? The Zenith brought your old swords back for one last battle. I wanted the armor that kept you alive to stand beside you, too.
 
-[h2]✨ Features[/h2]
+Put on the [b]Zenith Helm, Plate and Greaves[/b]. Behind you, a figure made of starlight takes up the First Fractal. Three crystals charge your guard. When the fourth lights up, you can dodge a hit and keep all three charges.
+
+[h2]✨ One Guardian, Five Answers[/h2]
 [list]
-[*][b]Zenith Apparition.[/b] Wear all three armor pieces. Three crystals guard you. A fourth can dodge a hit without spending your guard.
-[*][b]Solar and Vortex.[/b] Charge into enemies and strike twice with crossing blades. Mirror ranged attacks without spending more ammo, or phase and dash through a wall.
-[*][b]Nebula and Stardust.[/b] Build resonance with spells. When minions or sentries land a hit, the Apparition takes up a whip.
-[*][b]Empyrean.[/b] With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url], guide rogue throws and grow a gravity well that devours ordinary enemy shots.
-[*][b]Wings and Sigil.[/b] Ride a blade and unleash six swords. The armor unlocks the Zenith sword. Add the Sigil to the full set to unlock other eligible weapons.
+[*][b]Solar / Melee[/b] - Dash into the fray. A Solar double guards you and crossing blades follow your swing.
+[*][b]Vortex / Ranged[/b] - Fire once and the Apparition mirrors your shot without using more ammo. Phase, then dash through a thin wall.
+[*][b]Nebula / Magic[/b] - Keep landing spells. Projectiles grow with each stack of resonance. At three stacks, violet stars orbit the amplifier.
+[*][b]Stardust / Summon[/b] - Your minions and sentries strike. The Apparition cycles whips on nearby targets while you dodge or add a lash of your own.
+[*][b]Empyrean / Rogue[/b] - With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url], guide a throw and open a gravity well. At full strength it swallows ordinary enemy shots.
 [/list]
 
 [h2]🎮 Getting Started[/h2]
-Forge each piece directly or collect fragments along the way. Only the Sigil consumes a Zenith. Keep another if you want to wield both.
+Show a copper helmet to the Guide. Forge each piece directly or save materials as fragments. Tap [b]Shift[/b] over your equipment to turn the page.
 [list]
-[*]Hover over gear and tap [b]Shift[/b] to turn the page. Use [b]Shift + right-click[/b] on the Wings to switch between flight and boots.
-[*]Double-tap left or right to dash. Double-tap Down to toggle phase, or Up with reversed controls. A successful crossing starts a 4-second cooldown by default.
-[*]With Zenith Wings, hold [b]Down + Jump[/b] to hover. Add the full set and hold [b]Up + Jump[/b] to climb.
-[*]In [b]Local Settings / Appearance[/b], choose from six resting forms and five visors. D is the default gold crest. Hiding the Apparition keeps the Solar guard and dash doubles visible.
+[*][b]Ride a blade.[/b] With Zenith Wings, hold Down and Jump in flight to hover. Charge all six swords, then attack to release them.
+[*][b]Cross the wall.[/b] Double-tap Down to phase, or Up with reversed controls. Double-tap left or right to dash. A successful crossing takes 4 seconds to recharge by default.
+[*][b]Keep a second Zenith.[/b] The armor unlocks the sword. Add the Zenith Sigil to unlock other eligible weapons. Crafting the Sigil consumes one Zenith.
+[*][b]Choose your colors.[/b] In Local Settings / Appearance, pair six resting forms with five visors. The default is D, a pointed cross with gold trim. Hiding the guardian keeps the Solar doubles visible.
 [/list]
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Project Zenith is optional endgame content. No other mods required. Match versions on the server and all clients. The host can adjust 90 values per profile across Vanilla, Calamity, Fargo's Souls and Custom. Calamity recipes have a separate switch and need a reload. Debug commands are off by default.
+Optional endgame gear. No required mods. Install the same version on the server and all clients. The host can tune Vanilla, Calamity, Fargo's Souls and Custom separately. Calamity recipes have a separate switch and need a reload. Debug commands start off.
 
 [hr][/hr]
 [h1]🇨🇳 天顶计划[/h1]
@@ -34,32 +36,34 @@ Project Zenith is optional endgame content. No other mods required. Match versio
 [i]从第一顶铜盔，到群星加冕。[/i]
 
 [h2]💡 开发初衷[/h2]
-天顶剑让一路挥过的剑再次并肩作战。我也想让那些陪你打过每一场硬仗的盔甲，有机会为你再挡一击。月亮领主之后，如果还有强敌在等你，就带一顶铜头盔去问问向导吧。
+还记得第一只箱子放在哪儿吗？那顶陪你下过矿洞的铜盔，也许还躺在里面。天顶剑让一路挥过的剑再度并肩。我也想让那些替你挡过伤害的盔甲，陪你再战一次。
 
-[h2]✨ 主要功能[/h2]
+穿齐[b]天顶战盔、天顶胸甲与天顶护胫[/b]。第一分形的剑尖垂向大地，神影在你身后睁开双眼。三枚结晶为格挡蓄力。第四枚亮起时，你可以先闪过一击，保留三层护盾。
+
+[h2]✨ 一位神影，五种回应[/h2]
 [list]
-[*][b]天顶神影。[/b]穿齐三件盔甲，神影应召而来。前三枚结晶蓄力格挡，第四枚可以优先闪避并保留护盾。
-[*][b]日耀与星璇。[/b]冲入敌阵，唤出交叉双斩。神影镜射不额外消耗弹药，虚化后还可冲刺穿墙。
-[*][b]星云与星尘。[/b]连续命中积累星云共振。仆从或哨兵击中敌人时，神影会轮流挥鞭。
-[*][b]皇天。[/b]启用[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]后，盗贼可以引导投掷，唤出吞噬普通敌弹的引力黑洞。
-[*][b]天顶之翼与天顶剑印。[/b]御剑悬停，六剑齐发。穿齐盔甲即可解放天顶剑，再戴上剑印，其他符合条件的武器也可以全解放。
+[*][b]日耀 / 近战[/b] - 冲进敌阵，日耀分身为你格挡。挥剑时，两道剑痕在敌群中交错。
+[*][b]星璇 / 远程[/b] - 一发子弹，两声枪响。神影镜射不额外消耗弹药，虚化后还能冲刺穿过薄墙。
+[*][b]星云 / 魔法[/b] - 连续命中积累共振，魔弹随之变大。第三层亮起时，紫星环绕增幅器。
+[*][b]星尘 / 召唤[/b] - 仆从或哨兵命中后，神影在射程内轮流挥鞭。你可以专心走位，也可以亲自再补一鞭。
+[*][b]皇天 / 盗贼[/b] - 启用[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]后，引导投刃唤出黑洞。成长至满层后，连普通敌弹也会被吞没。
 [/list]
 
 [h2]🎮 使用方式[/h2]
-可以直接合成成品，也可以沿途收集碎片。只有剑印消耗天顶剑。想同时挥舞天顶剑，记得留好第二把。
+带一顶铜头盔去问向导。可以沿途锻造碎片，也可以一次合成。鼠标移到装备上，轻按 [b]Shift[/b] 翻页。
 [list]
-[*]鼠标移到装备上，轻按 [b]Shift[/b] 翻页。按住 [b]Shift[/b] 右键点击天顶之翼，可在飞行和跑鞋模式间切换。
-[*]双击左方向键或右方向键冲刺。双击下键切换虚化，反转套装按键时改用上键。成功穿墙后默认冷却 4 秒。
-[*]装备天顶之翼，按住[b]下 + 跳跃[/b]悬停。穿齐三件套后，按住[b]上 + 跳跃[/b]加速爬升。
-[*]在[b]本地设置 / 外观[/b]里挑选常驻形态与镜片。六种配色、五款镜片自由搭配，默认使用 D 款尖角金纹。隐藏神影后，日耀格挡和冲撞的分身依旧可见。
+[*][b]六剑为翼。[/b]装备天顶之翼，飞行时按住下键与跳跃键御剑悬停。蓄满后再出手，六剑齐发。
+[*][b]星璇穿隙。[/b]双击下键切换虚化，反转套装按键时改用上键。双击左或右方向键冲刺，成功穿墙后默认冷却 4 秒。
+[*][b]留好第二把剑。[/b]穿齐三件套即可让天顶剑全解放。再佩戴剑印，其他适用武器也能全解放。锻造剑印会消耗一把天顶剑。
+[*][b]挑选你的天顶。[/b]在本地设置的「外观」里自由搭配六种常驻形态和五款镜片，默认使用 D 款尖角金纹。隐藏神影后，日耀分身依旧可见。
 [/list]
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-天顶计划为可选的毕业装备模组，无需其他模组。多人游戏请统一版本。房主可分别调整原版、灾厄、Fargo 魂灵和自定义四套预设，每套 90 项参数。更改灾厄配方开关后请重载。调试指令默认关闭。
+天顶计划提供可选的毕业装备，无需其他模组。联机双方安装同一版本。房主可分别调整原版、灾厄、Fargo 魂灵和自定义四套预设。更改灾厄配方开关后需重载。调试指令默认关闭。
 
 [hr][/hr]
 [h2]💬 Project Links / 项目链接[/h2]
-💻 [url=https://github.com/AnakinHuang/ProjectZenith]GitHub / 源码[/url] / [url=https://github.com/AnakinHuang/ProjectZenith/issues]Feedback / 反馈[/url] / [url=https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/screenshots/README.md]Gallery / 展示图[/url]
+💻 [url=https://github.com/AnakinHuang/ProjectZenith]GitHub / 源码[/url] / [url=https://github.com/AnakinHuang/ProjectZenith/issues]Feedback / 反馈[/url] / [url=https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/showcase.md]Gallery / 宣传画廊[/url]
 📖 [url=https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/guide.md]Guide / 指南[/url]
 🧩 [url=https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/compatibility.md]Compatibility / 兼容[/url] / 🎨 [url=https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/artwork.md]Artwork / 美术[/url]
 

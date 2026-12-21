@@ -6,6 +6,12 @@
 
 ## English
 
+### Choose your adventure
+
+Start with Project Zenith alone for melee, ranged, magic and summon play. Add Calamity if you want to open a gravity well with a rogue weapon. You can wear the Empyrean colors in either world.
+
+[See the five paths](showcase.md) / [Compare the four profiles](presets.md) / [Learn to hover](guide.md#english)
+
 Project Zenith runs on its own. The server selects the combat profile and recipes. Each client controls visibility and debugging locally. Install the same version on every client and the server.
 
 | Mod or setup | What changes |
@@ -20,6 +26,10 @@ Project Zenith runs on its own. The server selects the combat profile and recipe
 
 The first profile selection follows Fargo's Souls, then Calamity, then Vanilla. Manually selecting a profile never loads another mod. A profile changes values, while crossing walls, blocking and whip rotation still depend on the corresponding gameplay conditions.
 
+### Before you travel
+
+If your wings will not hover, check that they are in flight mode. Shift + right-click the wings in your inventory to switch back from boots. Hold Down and Jump together while airborne. Hiding the Apparition only changes its resting display.
+
 ### Checks for this build
 
 The isolated test profile used Terraria 1.4.4.9 with tModLoader 2026.10.3.1. Calamity 2.2.4 was loaded. Tests covered the settings and item state, native armor drawing instructions, recipes and simulated wing inputs. The Fargo profile was checked separately. The live editor test used an isolated LMC fixture. Online latency, remote clients, all third-party menus and boss performance still need gameplay feedback.
@@ -27,6 +37,12 @@ The isolated test profile used Terraria 1.4.4.9 with tModLoader 2026.10.3.1. Cal
 <a id="simplified-chinese"></a>
 
 ## 简体中文
+
+### 选择你的旅途
+
+单独启用天顶计划即可体验近战、远程、魔法与召唤。想用盗贼武器唤出皇天黑洞，再加上灾厄。只喜欢皇天配色的话，原版环境也能穿。
+
+[五职业宣传画廊](showcase.md) / [四套预设对照](presets.md) / [如何御剑悬停](guide.md#simplified-chinese)
 
 天顶计划可以独立运行。房主选择战斗预设和配方，玩家各自调整外观和调试模式。客户端与服务端请使用相同版本。
 
@@ -41,6 +57,10 @@ The isolated test profile used Terraria 1.4.4.9 with tModLoader 2026.10.3.1. Cal
 | 模组实时配置器 LMC | 支持数值输入与步进调整。灾厄配方切换需要重载。 |
 
 首次选择预设时，按 Fargo 魂灵、灾厄、原版的顺序判断。手动切换预设只改变数值。穿墙、格挡与轮鞭等能力仍需满足实际触发条件。
+
+### 出发前检查
+
+天顶之翼无法悬停时，先看看是否处于跑鞋模式。在背包里按住 Shift 右键点击天顶之翼，切回飞行模式，再在空中同时按住下键和跳跃键。隐藏神影只影响常驻显示。
 
 ### 本版检查范围
 

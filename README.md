@@ -11,11 +11,13 @@
 
 ![Source version](https://img.shields.io/badge/version-v1.0.0-83E5E5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
-<img src="icon_workshop.png" width="360" alt="Project Zenith artwork / 天顶计划封面">
-
 [📖 Guide / 玩家指南](docs/guide.md) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/ProjectZenith/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/ProjectZenith/issues) / [🧩 Collection / 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-[English](#english) / [简体中文](#simplified-chinese) / [Gallery / 展示图](#screenshots) / [🧩 Compatibility / 模组兼容](docs/compatibility.md) / [🎨 Artwork / 美术设计](docs/artwork.md)
+[English](#english) / [简体中文](#simplified-chinese) / [Five paths / 五职业](#paths) / [Art in motion / 从原画到像素](#screenshots)
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/campaign/01_zenith.webp"><img src="docs/assets/project_zenith/campaign/01_zenith.gif" width="1080" alt="A Crown of Stars / 群星加冕"></picture>
+
+[**✦ Explore the artworks / 进入宣传画廊**](docs/showcase.md) &nbsp; | &nbsp; [Download the interactive edition / 下载交互版](https://github.com/AnakinHuang/ProjectZenith/raw/refs/heads/main/docs/Project_Zenith.html)
 
 </div>
 
@@ -23,87 +25,105 @@
 
 ## 🌐 English
 
-### 💡 Why I made this mod
+### Open that first chest again.
 
-The Zenith brings your old swords together. I wanted to give the armor you wore along the way a place in that final battle, too. Project Zenith adds a three-piece armor set, wings and a Sigil for the fights you take on after the endgame.
+Remember the copper helmet you made before your first night underground? The bee armor you wore into the jungle? The four sets you forged from the pillars?
 
-### ✨ Features
+The Zenith remembers the swords you carried. **Let the armor that took the blows fight beside you one last time.**
 
-Equip the **Zenith Helm, Plate and Greaves**. A guardian takes its place behind you. The first three crystals charge your guard. A fourth can dodge a hit while preserving the other three.
+Forge the **Zenith Helm, Plate and Greaves**. At your back, a figure made of starlight grips the First Fractal. Three crystals charge your guard. When the fourth lights up, you can dodge a hit and keep all three charges.
 
-| Path | What to try |
-| --- | --- |
-| Solar / Melee | Double-tap left or right to charge. Swing a melee weapon to call down a pair of crossing slashes. |
-| Vortex / Ranged | The Apparition mirrors shots without spending more ammo. Double-tap Down to phase, then dash through a thin wall. The rift takes 4 seconds to recharge by default. |
-| Nebula / Magic | Keep landing spells to build three stacks of resonance. Watch the amplifier light up and your projectiles grow. |
-| Stardust / Summon | When minions or sentries hit, the guardian cycles whips on nearby targets. You can keep using your own whip. |
-| Empyrean / Rogue | With Calamity, guide thrown weapons and grow a gravity well. At full strength it can swallow ordinary enemy shots. |
+- **Ride a blade.** Equip the Zenith Wings. Hold Down and Jump in flight to hover. When all six blades are charged, your next attack sends them flying.
+- **Draw the Zenith.** The armor alone unlocks its golden echoes. Wear the Zenith Sigil with the set to unlock other eligible weapons. The Sigil consumes one Zenith, so keep a second sword.
+- **Return to the forge.** Show a copper helmet to the Guide. Save materials as fragments along the way, or forge each piece in one go. Both routes cost the same.
 
-The set alone unlocks the **Zenith sword**. Add the **Zenith Sigil** to the set to unlock other eligible weapons. The **Zenith Wings** let you hover on a blade and charge six swords for a volley. Craft the wings and Sigil separately. The Sigil consumes one Zenith, so keep a second sword if you plan to wield it.
-
-### 🎮 Getting started
-
-1. Ask the Guide about a copper helmet. You can forge a final piece directly or save space by crafting fragments along the way. Both routes cost the same.
-2. Hover over the gear and tap **Shift** to turn the page. Hold **Down + Jump** in flight to hover. With the full set, hold **Up + Jump** to climb.
-3. In **Local Settings / Appearance**, choose a resting form and visor, adjust opacity or hide the guardian. The default is D, a pointed cross with gold trim. Solar blocks and dashes keep their doubles. Combat forms take priority.
-4. The host can tune **Vanilla, Calamity, Fargo's Souls and Custom** independently. Each profile has 90 adjustable values. Start with Custom to experiment. Debug mode starts off.
-
-### 🛠️ Stability & Compatibility
-
-Project Zenith works on its own. Use the same version on every client and the server. Calamity adds rogue combat and optional recipes. A new configuration selects Fargo's Souls first, then Calamity, then Vanilla. Changing the profile adjusts the numbers. The recipe switch is separate and takes effect after a reload.
-
-[Player guide](docs/guide.md#english) / [Preset values](docs/presets.md) / [Supported integrations](docs/compatibility.md#english)
+*Five paths await. Take up a different weapon and see who answers.*
 
 <a id="simplified-chinese"></a>
 
 ## 🇨🇳 简体中文
 
-### 💡 开发初衷
+### 还记得第一只箱子放在哪儿吗？
 
-*从第一顶铜盔，到群星加冕。*
+那顶陪你下过矿洞的铜盔，沾着蜂蜜的蜜蜂盔甲，还有在四座天界柱倒下后才凑齐的四套战甲，或许都还躺在里面。
 
-天顶剑汇集了你一路挥过的剑。我也想让那些陪你打过每一场硬仗的盔甲，在最后一战中再度披挂。天顶计划为毕业后的冒险准备了三件盔甲、天顶之翼和天顶剑印。
+天顶剑记得你挥过的每一把剑。**这一次，轮到那些替你挡过伤害的盔甲了。**
 
-### ✨ 主要功能
+穿齐**天顶战盔、天顶胸甲与天顶护胫**。第一分形的剑尖垂向大地，神影在你身后睁开双眼。三枚结晶为格挡蓄力。当第四枚也亮起时，你可以先闪过一击，把三层护盾留给下一场交锋。
 
-穿齐**天顶战盔、天顶胸甲和天顶护胫**，神影便会在你身后现身。前三枚结晶为格挡蓄力。第四枚充满后，可以优先闪避一次攻击，保留三层护盾。
+- **六剑为翼。** 装备天顶之翼，飞行时按住下键与跳跃键，脚下的剑便会托住你。等六柄剑蓄满能量，再出手一次。
+- **天顶全解放。** 穿齐三件套，挥动天顶剑，金色回响应声而至。再佩戴天顶剑印，其他适用武器也能全解放。锻造剑印会消耗一把天顶剑，记得给自己留第二把。
+- **重返锻炉。** 带一顶铜头盔去问向导。你可以沿途把旧装备锻成旅途起点与终点碎片，也能备齐材料一次合成。两条路消耗相同。
 
-| 职业 | 试试这些招式 |
-| --- | --- |
-| 日耀 / 近战 | 双击左或右方向键发动日耀冲撞。挥动近战武器，唤出交叉双斩。 |
-| 星璇 / 远程 | 神影镜射不额外消耗弹药。双击下键进入虚化，再向薄墙冲刺即可穿隙。成功穿墙后默认冷却 4 秒。 |
-| 星云 / 魔法 | 连续命中积累三层共振。增幅器逐渐亮起，魔弹也随之变大。 |
-| 星尘 / 召唤 | 仆从或哨兵命中时，神影在射程内轮流挥鞭。你仍可亲自切鞭叠加标记。 |
-| 皇天 / 盗贼 | 启用灾厄后，引导投掷并唤出引力黑洞。黑洞成长至满层后可以吞噬普通敌弹。 |
+*换一件武器，看看神影如何回应你。*
 
-穿齐三件盔甲就能让**天顶剑全解放**。再佩戴**天顶剑印**，其他符合条件的武器也能全解放。**天顶之翼**可以御剑悬停，六剑蓄满后随下一次攻击齐发。翅膀和剑印都单独制作。剑印会消耗一把天顶剑，想同时挥剑就留好第二把。
+<a id="paths"></a>
 
-### 🎮 使用方式
+## ✦ One guardian, five answers / 一位神影，五种回应
 
-1. 带一顶铜头盔去问向导。可以直接合成成品，也可以沿途将材料做成碎片，节省背包空间。两条路线总消耗相同。
-2. 将鼠标移到装备上，轻按 **Shift** 翻页。飞行时按住**下 + 跳跃**御剑悬停，穿齐套装后按住**上 + 跳跃**加速爬升。
-3. 打开**本地设置 / 外观**，挑选常驻形态和镜片，也可调整不透明度或隐藏神影。默认镜片为 D 款「尖角金纹」。动作期间优先显示战斗形态。隐藏神影后，日耀格挡和冲撞的分身依然会现身。
-4. 房主可以分别调整**原版、灾厄、Fargo 魂灵和自定义**四套预设，每套有 90 项数值。想试试自己的配装，建议先用自定义。调试模式默认关闭。
+### Solar / 日耀 &nbsp; | &nbsp; Melee / 近战
 
-### 🛠️ 稳定性与兼容性
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/campaign/02_solar.webp"><img src="docs/assets/project_zenith/campaign/02_solar.gif" width="1080" alt="Solar / 日耀"></picture>
 
-天顶计划可以独立使用。联机时，所有玩家与服务端都要安装相同版本。启用灾厄后可体验盗贼机制和可选的灾厄配方。首次配置时优先选用 Fargo 魂灵预设，其次是灾厄，最后是原版。切换预设只会调整数值，配方有独立开关，改完需要重载。
+**Every shield holds a blade in reserve.** Charge straight at the enemy. A Solar double steps in front of you to block. Swing your blade and the Apparition cuts across your path, tracing a second arc through the crowd.
 
-[玩家指南](docs/guide.md#simplified-chinese) / [四套预设对照](docs/presets.md) / [模组联动](docs/compatibility.md#simplified-chinese)
+**每一面盾，都藏着下一剑。** 迎着敌人冲去。日耀分身抢先一步挡在你面前。挥剑时，神影从另一侧斩下第二道弧光，两道剑痕在敌阵中交错。
+
+### Vortex / 星璇 &nbsp; | &nbsp; Ranged / 远程
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/campaign/03_vortex.webp"><img src="docs/assets/project_zenith/campaign/03_vortex.gif" width="1080" alt="Vortex / 星璇"></picture>
+
+**One round. Two reports.** Fire and the Apparition mirrors your shot without taking more ammunition. Double-tap Down to phase, then dash through a thin wall. Your target is still watching the other side.
+
+**一发子弹，两声枪响。** 你开火，神影便镜射一击，弹匣里只少了你打出的那一发。双击下键遁入虚化，再向薄墙冲刺。墙的另一边，猎物还没来得及回头。
+
+### Nebula / 星云 &nbsp; | &nbsp; Magic / 魔法
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/campaign/04_nebula.webp"><img src="docs/assets/project_zenith/campaign/04_nebula.gif" width="1080" alt="Nebula / 星云"></picture>
+
+**The first violet star answers your spell.** Keep landing spells. Your projectiles swell as resonance builds. At the third stack, violet stars begin to circle the amplifier.
+
+**第一颗紫星，回应你的咒语。** 让魔弹接连命中。共振一层层升起，魔弹随之变大。第三层亮起时，紫星环绕增幅器，连下一次施法都染上星光。
+
+### Stardust / 星尘 &nbsp; | &nbsp; Summon / 召唤
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/campaign/05_stardust.webp"><img src="docs/assets/project_zenith/campaign/05_stardust.gif" width="1080" alt="Stardust / 星尘"></picture>
+
+**Your summons strike. A whip follows.** When a minion or sentry lands a hit, the Apparition cycles through whips against targets in reach. Take a moment to dodge or add another lash of your own.
+
+**你指向何处，星尘便追到何处。** 仆从与哨兵击中目标，神影便在射程内轮流挥鞭。腾出手来闪避，或者亲自再补上一鞭。星尘跟得上你的节奏。
+
+### Empyrean / 皇天 &nbsp; | &nbsp; Rogue / Calamity / 盗贼 / 需灾厄
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/campaign/06_empyrean.webp"><img src="docs/assets/project_zenith/campaign/06_empyrean.gif" width="1080" alt="Empyrean / 皇天"></picture>
+
+**All things fall inward.** Guide a throw and open a gravity well amid your enemies. A stealth strike creates a stronger well. At full strength, it periodically swallows ordinary enemy projectiles in reach.
+
+**万物归于一点。** 引导投刃，在敌阵中打开黑洞。潜伏攻击能唤出更强的引力。等它成长至满层，连飞向你的普通敌弹也会被一批批吞没。
 
 <a id="screenshots"></a>
 
-## 📸 Gallery / 展示图
+## ✦ From sketch to sprite / 当星光落进像素里
 
-[![Zenith Apparition and the six sword wings / 天顶神影与六剑](docs/assets/project_zenith/gallery/01_zenith.png)](docs/screenshots/README.md)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/campaign/07_from_sketch_to_sprite.webp"><img src="docs/assets/project_zenith/campaign/07_from_sketch_to_sprite.gif" width="1080" alt="Concept art and draw replay / 宣传原画与游戏贴图绘制回放"></picture>
 
-[![Six resting forms / 六种常驻形态](docs/assets/project_zenith/gallery/02_forms.png)](docs/artwork.md)
+The concept painting sits beside a replay of the armor's drawing instructions. Look for the four crystals and the gold cross on the visor. In-game lighting, dyes and held items change the final silhouette.
 
-These plates use the mod's sprites and recorded drawing instructions. In-game lighting, dyes and held items can change how the armor looks.
+左侧是宣传原画，右侧用正式版贴图回放盔甲的绘制记录。看看神影头顶的四枚结晶，再找找镜片上方的金色尖角。游戏内的光照、染料与手持武器会影响实际观感。
 
-展示图由模组贴图和绘制指令回放制作。实机中的光照、染料与手持物品会影响观感。
+[🎨 Artwork / 美术图鉴](docs/artwork.md) / [Visors / 五款镜片](docs/assets/project_zenith/gallery/05_visors.png) / [Gallery / 图集](docs/screenshots/README.md)
 
-[All six plates / 六张展示图](docs/screenshots/README.md) / [Visors / 镜片对照](docs/assets/project_zenith/gallery/05_visors.png) / [Equipment / 装备与碎片](docs/assets/project_zenith/gallery/04_forge.png)
+### Make it yours / 选择你的天顶
+
+Choose a resting form and a visor in **Local Settings / Appearance**. Hide the Apparition if you like. Its Solar double still guards and dashes. The host can tune Vanilla, Calamity, Fargo's Souls and Custom separately. Calamity unlocks rogue combat. No other mod is required.
+
+打开**本地设置 / 外观**，为六种常驻形态挑一款镜片。你也可以隐藏背后的神影，日耀分身仍会格挡与冲撞。房主可以分别调节原版、灾厄、Fargo 魂灵与自定义四套预设。模组可以独立使用，盗贼战斗能力需要灾厄。
+
+[📖 Crafting and controls / 合成与操作](docs/guide.md) / [Preset values / 预设对照](docs/presets.md) / [🧩 Compatibility / 模组兼容](docs/compatibility.md)
+
+> *One day, each class may carry Zenith weapons and accessories of its own. For now, they are sketches in the margins of the star chart.*
+>
+> *星图边缘还留着几页空白。往后，或许能为各个职业添上专属的天顶武器与饰品。*
 
 ## 📦 Installation / 安装
 

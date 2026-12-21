@@ -4,6 +4,8 @@
 
 *From a copper helm to a crown of stars.*
 
+[✦ Explore the five paths / 五职业宣传原画](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/showcase.md)
+
 ## ✨ What's new
 
 - Forge the Zenith Helm, Plate, Greaves and Wings directly or in two fragment stages. Ask the Guide about a copper helmet to begin.

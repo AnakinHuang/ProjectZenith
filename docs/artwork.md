@@ -12,6 +12,24 @@ The default gold-trimmed visor shines from its pointed crest to the chin. The sm
 
 默认的十字镜片由金纹包边，光芒从眉间尖角延伸至下颌，甲片间透出同色微光。神影上方，四枚结晶让你在移动中也能看清护盾的状态。
 
+## A crown of stars / 群星加冕
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/campaign/01_zenith.webp"><img src="assets/project_zenith/campaign/01_zenith.gif" width="1080" alt="A Crown of Stars / 群星加冕"></picture>
+
+The first concept placed a traveler in the foreground and a figure holding the First Fractal behind them. The new set of paintings keeps that arrangement. Four ward crystals now rise above the halo. A gold point turns the visor into a cross.
+
+最初的画里，旅人站在前景，神影双手拄着第一分形。新版原画沿用了这组身姿。四枚护盾结晶升到光环上方，眉心的金纹与镜片合成一道十字。
+
+[Five class paintings / 五职业宣传原画](showcase.md) / [Interactive edition / 交互版](Project_Zenith.html)
+
+## From sketch to sprite / 从原画到像素
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/campaign/07_from_sketch_to_sprite.webp"><img src="assets/project_zenith/campaign/07_from_sketch_to_sprite.gif" width="1080" alt="Concept art and draw replay / 宣传原画与游戏贴图绘制回放"></picture>
+
+The left panel is concept art. The right panel replays the mod's recorded draw calls using the release sprites. Its larger visor, shorter legs and compact wings keep the silhouette readable in play.
+
+左侧是概念原画。右侧使用正式贴图与模组绘制记录回放。放大的镜片、收短的腿甲和更紧凑的剑翼，让角色在游戏尺寸下依旧有清楚的轮廓。
+
 ## Six palettes / 六种配色
 
 ![Zenith, Solar, Vortex, Nebula, Stardust and Empyrean / 天顶、日耀、星璇、星云、星尘与皇天](assets/project_zenith/gallery/02_forms.png)

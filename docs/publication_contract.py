@@ -96,7 +96,14 @@ def publication(version):
     check(all("?id=" + COLLECTION in s for s in (md, workshop)), "Collection links")
     notes = read("RELEASE_NOTES.md")
     changelog = read("CHANGELOG.md")
-    plain = read("docs/releases/changelog.txt")
+    plain = read("changelog.txt")
+    check(plain == read("docs/releases/changelog.txt"), "Workshop change notes and archive differ")
+    props = dict(line.split(" = ", 1) for line in read("build.txt").splitlines() if " = " in line)
+    name = re.sub(r"\[c/[0-9a-fA-F]{6}:([^\]]*)\]", r"\1", props["displayName"])
+    check(name == "Project Zenith 天顶计划", "Workshop display name")
+    credit = "[quote=tModLoader ProjectZenith]\nDeveloped By " + props["author"] + "[/quote]"
+    check(len((workshop + credit).replace("\n", "\r\n").encode()) < 8000, "Description plus credits")
+    check(len(plain.encode()) < 8000, "Change notes size")
     check(f"## {version} - " in changelog and plain.startswith(f"v{version} - ")
           and f" v{version} - " in notes.splitlines()[0], "Release titles")
     front = notes.split("## 🛠️ Stability")[0]
@@ -114,7 +121,7 @@ def artwork(version):
     assets = ROOT / "docs/assets"
     manifest = json.loads(read("docs/assets/manifest.json"))
     actual = {p.relative_to(assets).as_posix(): digest(p)
-              for p in assets.rglob("*") if p.suffix in {".png", ".svg", ".gif"}}
+              for p in assets.rglob("*") if p.suffix in {".png", ".svg", ".gif", ".webp"}}
     check(actual == manifest, "Artwork manifest drift")
     brand = assets / "project_zenith"
     for path, side in [("icon.png", 80), ("icon_workshop.png", 512)]:
@@ -133,4 +140,14 @@ def artwork(version):
         path = ROOT / "docs/screenshots" / item["path"]
         check(dimensions(path) == (1920, 1080) and digest(path) == item["sha256"], str(path))
         check(item["kind"] in {"artwork", "draw-replay"}, "Media provenance")
+    campaign = gallery["campaign"]
+    check(len(campaign) == 7, "Six paintings and a comparison")
+    for item in campaign:
+        directory = ROOT / "docs/screenshots"
+        gif = (directory / item["motion"]).read_bytes()
+        check(gif.startswith(b"GIF89a") and gif.endswith(b";") and b"NETSCAPE2.0" in gif,
+              "Expected looping GIF " + item["id"])
+        check(len(gif) == item["bytes"] < 1_000_000, "Motion preview size " + item["id"])
+        check((directory / item["still"]).is_file(), "Missing still " + item["id"])
+    print(f"PASS {len(campaign)} animated previews and their still images")
     print(f"PASS {len(actual)} artwork files, {len(plates)} plates, {len(gallery['captures'])} captures")

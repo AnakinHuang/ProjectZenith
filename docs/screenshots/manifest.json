@@ -46,5 +46,56 @@
       "height": 1080,
       "sha256": "ab2b68af5e664910c35c1c0baf2ca5a52c54d3729c184ccc6af8b49a90cf026d"
     }
+  ],
+  "campaign": [
+    {
+      "id": "01_zenith",
+      "kind": "concept-art",
+      "motion": "../assets/project_zenith/campaign/01_zenith.gif",
+      "still": "../assets/project_zenith/campaign/01_zenith.webp",
+      "bytes": 707813
+    },
+    {
+      "id": "02_solar",
+      "kind": "concept-art",
+      "motion": "../assets/project_zenith/campaign/02_solar.gif",
+      "still": "../assets/project_zenith/campaign/02_solar.webp",
+      "bytes": 940786
+    },
+    {
+      "id": "03_vortex",
+      "kind": "concept-art",
+      "motion": "../assets/project_zenith/campaign/03_vortex.gif",
+      "still": "../assets/project_zenith/campaign/03_vortex.webp",
+      "bytes": 740160
+    },
+    {
+      "id": "04_nebula",
+      "kind": "concept-art",
+      "motion": "../assets/project_zenith/campaign/04_nebula.gif",
+      "still": "../assets/project_zenith/campaign/04_nebula.webp",
+      "bytes": 847937
+    },
+    {
+      "id": "05_stardust",
+      "kind": "concept-art",
+      "motion": "../assets/project_zenith/campaign/05_stardust.gif",
+      "still": "../assets/project_zenith/campaign/05_stardust.webp",
+      "bytes": 866073
+    },
+    {
+      "id": "06_empyrean",
+      "kind": "concept-art",
+      "motion": "../assets/project_zenith/campaign/06_empyrean.gif",
+      "still": "../assets/project_zenith/campaign/06_empyrean.webp",
+      "bytes": 845872
+    },
+    {
+      "id": "07_from_sketch_to_sprite",
+      "kind": "concept-and-draw-replay",
+      "motion": "../assets/project_zenith/campaign/07_from_sketch_to_sprite.gif",
+      "still": "../assets/project_zenith/campaign/07_from_sketch_to_sprite.webp",
+      "bytes": 434205
+    }
   ]
 }

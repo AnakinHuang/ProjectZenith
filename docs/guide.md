@@ -2,6 +2,8 @@
 
 [Project Zenith](../README.md) / [English](#english) / [简体中文](#simplified-chinese) / [Presets / 数值](presets.md)
 
+[Explore the five paths / 走进五职业宣传画廊](showcase.md)
+
 ![Armor, wings, fragments and Sigil / 护甲、翅膀、碎片与剑印](assets/project_zenith/gallery/04_forge.png)
 
 <a id="english"></a>
