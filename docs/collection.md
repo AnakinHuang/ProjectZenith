@@ -34,7 +34,7 @@ Forge armor from the sets you wore along the way. Block a hit with your guardian
 
 把一路穿过的盔甲锻成天顶套。让神影替你格挡，踏剑悬停，再将六剑一齐掷向敌阵。战士、射手、法师和召唤师的能力只需本模组，装有灾厄时还能走盗贼路线。联机双方安装相同版本即可，五款工具都可自由选装。
 
-[Crafting and controls / 合成与操作](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/guide.md) / [Eight clips / 八段实录](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/actions.md) / [Reforging / 天顶重铸](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/reforging.md) / [Build from source / 源码构建](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/build.md)
+[🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726) / [Crafting and controls / 合成与操作](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/guide.md) / [Eight clips / 八段实录](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/actions.md) / [Reforging / 天顶重铸](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/reforging.md) / [Build from source / 源码构建](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/build.md)
 
 ## Playing together / 搭配使用
 

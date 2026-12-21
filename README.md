@@ -13,7 +13,7 @@
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="icon_workshop.png"><img src="docs/assets/project_zenith/icon/workshop.gif" width="360" alt="Project Zenith / 天顶计划 - 六剑升空"></picture>
 
-[📖 Guide / 玩家指南](docs/guide.md) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/ProjectZenith/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/ProjectZenith/issues) / [🧩 Collection / 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+[🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726) / [📖 Guide / 玩家指南](docs/guide.md) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/ProjectZenith/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/ProjectZenith/issues) / [🧩 Collection / 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
 [English](#english) / [简体中文](#simplified-chinese) / [From sketch to sprite / 从原画到像素](#art-in-motion) / [🧩 Compatibility / 模组兼容](docs/compatibility.md) / [🎨 Artwork / 美术设计](docs/artwork.md)
 
@@ -123,7 +123,8 @@ Watch the fourth gem go dark as you dodge. All three shields stay lit. Select a 
 
 ## 📦 Installation / 安装
 
-- 📦 [GitHub Releases / 正式版本](https://github.com/AnakinHuang/ProjectZenith/releases) - Until the first release, use the source build below. / 首次发布前，请按下方步骤从源码构建。
+- 🎮 [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726) - Subscribe, enable the mod and reload. / 订阅后启用模组并重载。
+- 📦 [GitHub Releases / 正式版本](https://github.com/AnakinHuang/ProjectZenith/releases) - For a manual install, put the matching .tmod in Mods. / 手动安装时，将对应版本的 .tmod 放进 Mods 文件夹。
 - 🛠️ [Build from source / 从源码构建](docs/build.md) - Put the source in `ModSources/ProjectZenith` and choose Build + Reload. / 源码放到 `ModSources/ProjectZenith`，在模组开发页面构建并重载。
 - Multiplayer / 联机 - Install the same version on the server and all clients. / 服务端与所有玩家安装相同版本。
 - Terraria / tModLoader 1.4.4 Stable. Existing characters and worlds work. / 适用于泰拉瑞亚和 tModLoader 1.4.4 稳定版。已有角色和世界可以继续使用。

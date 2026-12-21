@@ -40,7 +40,7 @@ Auto Reforge 和 Auto Reforge Plus 沿用哥布林的解锁条件和费用倍率
 
 ## 📦 Installation / 安装
 
-[📦 Releases / 正式版本](https://github.com/AnakinHuang/ProjectZenith/releases)
+[🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/ProjectZenith/releases)
 
 Place `ProjectZenith.tmod` in your Mods folder. Enable and reload it in tModLoader 1.4.4 Stable. Use the same version on the server and every client.
 
