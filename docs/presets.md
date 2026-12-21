@@ -1,19 +1,20 @@
-# 天顶计划 v1.0.0 / 四套预设 / Project Zenith v1.0.0 presets
+# Project Zenith v1.0.0 presets / 天顶计划 v1.0.0 四套预设
 
-- 预设顺序为 Fargo 魂灵、灾厄、原版。自定义独立保存，初始值与灾厄相同。对应设置位于服务端配置。
-- 天顶剑以相同套装、无剑印且都不计套装回响的武器输出作为参照，1150 表示无限大地的 1.15 倍。
-- 每档 92 个参数。[天顶重铸 / Zenith Reforging](reforging.md) 由四套预设共用。Fargo 魂灵的 52 项强度加成按灾厄基准上调，取整后平均增加 25.34%。其余参数包括触发间隔及通用机制。
-- Local appearance settings never alter damage. All four profiles retain independent overrides. Zenith uses native damage relative to Earth and has a separate echo control.
+[Project Zenith](../README.md) / [Player guide / 玩家指南](guide.md) / [Reforging / 天顶重铸](reforging.md)
 
-以下为新档位初始值。自定义初始值与灾厄一致。1000 毫秒为 1 秒。每个字段均可单独设置。
+The server keeps 92 values for each profile. On first use, the game looks for Fargo's Souls, then Calamity, then falls back to Vanilla. Custom starts with Calamity values. Reforging settings are shared. Local appearance choices never change damage.
 
-Each profile stores separate values. Custom starts at Calamity defaults. Fargo's Souls increases 52 power settings by an average of 25.34% after rounding. The Zenith reference of 1150 means 1.15 times Earth's nominal output with the same armor, no Sigil and no set echoes. Actual fights vary. 1000 ms equals one second.
+每套预设独立保存 92 个参数。首次配置时，服务端依次检查 Fargo 魂灵和灾厄，均未启用时选择原版。自定义以灾厄数值为起点。四套预设共用重铸设置。客户端外观选项不影响伤害。
 
-设置中可输入毫秒。装备提示按实际生效的时间换算成秒。下表给出游戏内设置的数值，旧版存档会自动读取。
+| Reading the tables / 读表提示 | English | 简体中文 |
+| --- | --- | --- |
+| Fargo | Across 52 power settings, the Fargo profile averages 25.34% above Calamity after rounding. | 52 项强度参数取整后，Fargo 魂灵比灾厄平均高 25.34%。 |
+| Zenith / 天顶剑 | 1150 means 1.15 times Earth's theoretical DPS with the same armor, no Sigil and no echoes on either weapon. Actual fights vary. | 1150 表示天顶剑理论秒伤为无限大地的 1.15 倍。两者穿同一套盔甲、不戴剑印，均不计回响。实战表现会有差异。 |
+| Time / 时间 | 1000 ms equals 1 second. Equipment tooltips show effective times in seconds. | 1000 毫秒等于 1 秒。装备提示按实际生效时间换算成秒。 |
 
 ## 通用属性 / General stats
 
-| Setting / 项目 | Vanilla / 原版 | Calamity / 灾厄 | Fargo 魂灵 | Custom / 自定义 | Range / 范围 |
+| Setting / 项目 | Vanilla / 原版 | Calamity / 灾厄 | Fargo's Souls / Fargo 魂灵 | Custom / 自定义 | Range / 范围 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 战盔防御 / Helm defense | 36 | 56 | 70 | 56 | 0 - 150 |
 | 胸甲防御 / Chest defense | 48 | 76 | 95 | 76 | 0 - 180 |
@@ -32,7 +33,7 @@ Each profile stores separate values. Custom starts at Calamity defaults. Fargo's
 
 ## 天顶护盾与闪避 / Ward and dodge
 
-| Setting / 项目 | Vanilla / 原版 | Calamity / 灾厄 | Fargo 魂灵 | Custom / 自定义 | Range / 范围 |
+| Setting / 项目 | Vanilla / 原版 | Calamity / 灾厄 | Fargo's Souls / Fargo 魂灵 | Custom / 自定义 | Range / 范围 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 护盾每层充能时间（毫秒） / Ward charge time (ms) | 2500 | 2500 | 2500 | 2500 | 500 - 10000 |
 | 一至两层格挡减伤（%） / Block at one or two layers (%) | 35 | 40 | 50 | 40 | 0 - 90 |
@@ -41,7 +42,7 @@ Each profile stores separate values. Custom starts at Calamity defaults. Fargo's
 
 ## 第一分形回响与天顶剑 / First Fractal echoes and Zenith
 
-| Setting / 项目 | Vanilla / 原版 | Calamity / 灾厄 | Fargo 魂灵 | Custom / 自定义 | Range / 范围 |
+| Setting / 项目 | Vanilla / 原版 | Calamity / 灾厄 | Fargo's Souls / Fargo 魂灵 | Custom / 自定义 | Range / 范围 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 近战交叉主斩（%） / Primary melee slash (%) | 150 | 225 | 281 | 225 | 1 - 400 |
 | 天顶剑专属回响伤害（%） / Zenith echo damage (%) | 85 | 150 | 188 | 150 | 1 - 400 |
@@ -59,7 +60,7 @@ Each profile stores separate values. Custom starts at Calamity defaults. Fargo's
 
 ## 天顶剑印与攻速 / Zenith Sigil and attack speed
 
-| Setting / 项目 | Vanilla / 原版 | Calamity / 灾厄 | Fargo 魂灵 | Custom / 自定义 | Range / 范围 |
+| Setting / 项目 | Vanilla / 原版 | Calamity / 灾厄 | Fargo's Souls / Fargo 魂灵 | Custom / 自定义 | Range / 范围 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 剑印的手套加成（%） / Glove bonus increase (%) | 25 | 25 | 25 | 25 | 0 - 100 |
 | 其他武器全解放加成（%） / Unbound bonus for other weapons (%) | 25 | 25 | 25 | 25 | 0 - 100 |
@@ -70,7 +71,7 @@ Each profile stores separate values. Custom starts at Calamity defaults. Fargo's
 
 ## 日耀 / 近战与冲撞 / Solar / Melee and dash
 
-| Setting / 项目 | Vanilla / 原版 | Calamity / 灾厄 | Fargo 魂灵 | Custom / 自定义 | Range / 范围 |
+| Setting / 项目 | Vanilla / 原版 | Calamity / 灾厄 | Fargo's Souls / Fargo 魂灵 | Custom / 自定义 | Range / 范围 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 胸甲近战攻速（%） / Melee speed (%) | 25 | 35 | 44 | 35 | 0 - 150 |
 | 近战武器尺寸（%） / Melee size (%) | 35 | 35 | 44 | 35 | 0 - 150 |
@@ -80,7 +81,7 @@ Each profile stores separate values. Custom starts at Calamity defaults. Fargo's
 
 ## 星璇 / 远程与穿隙 / Vortex / Ranged and rifts
 
-| Setting / 项目 | Vanilla / 原版 | Calamity / 灾厄 | Fargo 魂灵 | Custom / 自定义 | Range / 范围 |
+| Setting / 项目 | Vanilla / 原版 | Calamity / 灾厄 | Fargo's Souls / Fargo 魂灵 | Custom / 自定义 | Range / 范围 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 虚化冲刺无敌时间（毫秒） / Phase dash immunity (ms) | 367 | 367 | 367 | 367 | 0 - 600 |
 | 星璇穿隙冷却（秒） / Vortex Rift cooldown (s) | 4 | 4 | 4 | 4 | 1 - 60 |
@@ -94,7 +95,7 @@ Each profile stores separate values. Custom starts at Calamity defaults. Fargo's
 
 ## 星云 / 魔法与共振 / Nebula / Magic and resonance
 
-| Setting / 项目 | Vanilla / 原版 | Calamity / 灾厄 | Fargo 魂灵 | Custom / 自定义 | Range / 范围 |
+| Setting / 项目 | Vanilla / 原版 | Calamity / 灾厄 | Fargo's Souls / Fargo 魂灵 | Custom / 自定义 | Range / 范围 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 战盔魔力上限加成 / Mana from helm | 180 | 300 | 375 | 300 | 0 - 600 |
 | 魔法耗魔降低（%） / Magic mana cost reduction (%) | 35 | 45 | 56 | 45 | 0 - 95 |
@@ -110,7 +111,7 @@ Each profile stores separate values. Custom starts at Calamity defaults. Fargo's
 
 ## 星尘 / 召唤与挥鞭 / Stardust / Summons and whips
 
-| Setting / 项目 | Vanilla / 原版 | Calamity / 灾厄 | Fargo 魂灵 | Custom / 自定义 | Range / 范围 |
+| Setting / 项目 | Vanilla / 原版 | Calamity / 灾厄 | Fargo's Souls / Fargo 魂灵 | Custom / 自定义 | Range / 范围 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 战盔仆从栏位 / Minions from helm | 3 | 5 | 6 | 5 | 0 - 12 |
 | 套装额外仆从栏位 / Minions from set | 5 | 10 | 13 | 10 | 0 - 25 |
@@ -124,10 +125,10 @@ Each profile stores separate values. Custom starts at Calamity defaults. Fargo's
 
 ## 皇天 / 盗贼与黑洞 / Empyrean / Rogue and gravity wells
 
-| Setting / 项目 | Vanilla / 原版 | Calamity / 灾厄 | Fargo 魂灵 | Custom / 自定义 | Range / 范围 |
+| Setting / 项目 | Vanilla / 原版 | Calamity / 灾厄 | Fargo's Souls / Fargo 魂灵 | Custom / 自定义 | Range / 范围 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 普通锁敌距离（像素） / Normal lock-on range (px) | 1600 | 1600 | 1600 | 1600 | 0 - 4000 |
-| 潜伏锁敌距离（像素） / Stealth lock-on range (px) | 2200 | 2200 | 2200 | 2200 | 0 - 4000 |
+| 皇天普通锁敌距离（像素） / Empyrean normal lock-on range (pixels) | 1600 | 1600 | 1600 | 1600 | 0 - 4000 |
+| 皇天潜伏锁敌距离（像素） / Empyrean stealth lock-on range (pixels) | 2200 | 2200 | 2200 | 2200 | 0 - 4000 |
 | 潜伏上限 / Maximum stealth | 130 | 130 | 163 | 130 | 10 - 300 |
 | 潜伏回复（%） / Stealth regeneration (%) | 20 | 20 | 25 | 20 | 0 - 150 |
 | 盗贼弹速（%） / Rogue velocity (%) | 15 | 15 | 19 | 15 | 0 - 100 |
@@ -142,7 +143,7 @@ Each profile stores separate values. Custom starts at Calamity defaults. Fargo's
 
 ## 天顶之翼 / 飞行与六剑 / Zenith Wings / Flight and volley
 
-| Setting / 项目 | Vanilla / 原版 | Calamity / 灾厄 | Fargo 魂灵 | Custom / 自定义 | Range / 范围 |
+| Setting / 项目 | Vanilla / 原版 | Calamity / 灾厄 | Fargo's Souls / Fargo 魂灵 | Custom / 自定义 | Range / 范围 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 翼靴跑速加成（%） / Boot speed (%) | 18 | 18 | 18 | 18 | 0 - 100 |
 | 全套跑步加速度（%） / Set running acceleration (%) | 50 | 50 | 50 | 50 | 0 - 150 |

@@ -2,6 +2,8 @@
 
 [Project Zenith](../README.md) / [English](#english) / [简体中文](#simplified-chinese) / [Presets / 数值](presets.md)
 
+[Reforging / 天顶重铸](reforging.md) / [Combat and flight / 战斗与飞行实录](actions.md) / [Compatibility / 模组兼容](compatibility.md)
+
 [Explore the five paths / 走进五职业宣传画廊](showcase.md)
 
 ![Armor, wings, fragments and Sigil / 护甲、翅膀、碎片与剑印](assets/project_zenith/gallery/04_forge.png)
@@ -30,11 +32,15 @@ Shimmer returns the materials recorded when you crafted the gear, including the 
 
 Project Zenith lets you [reforge armor](reforging.md) from the start, including gear from other mods. The host can turn this off in **Zenith Reforging / Reforge rules / Enable armor reforging**. Pick up or craft the Zenith sword, Helm, Plate, Greaves and Wings on one character to unlock Unbound rolls. Hover over the item in the Goblin's reforge slot to see which pieces you still need. The Sigil is optional.
 
-With the full set, hold the Zenith to see its Unbound name. An Unbound modifier adds **One with the Blade** and grants the exclusive Unbound Zenith rarity. With the Zenith Sigil, other weapons follow the same naming pattern, such as **Unbound · Unreal S.D.M.G.** Turn off **Animate rarity text** in **Local Settings / Appearance** for a violet-to-gold sword name with a gold epithet.
+With the full set, hold the Zenith to see its Unbound name. An Unbound modifier adds **One with the Blade** and grants the exclusive Unbound Zenith rarity. With the Zenith Sigil, other weapons follow the same naming pattern, such as **Unbound · Unreal S.D.M.G.** Turn off **Animate rarity text** in **Local Settings / Appearance** to see the Unbound Zenith rarity fade from violet to gold. The sword name ends in a gold **One with the Blade**.
 
-### A rogue's reach
+**Unbound Accessory** adds 4% critical strike chance and 4% melee speed per accessory by default. Adjust Lucky and Violent separately in [Zenith Reforging](reforging.md). Set either one to 0% to remove just that bonus.
 
-In **Server Settings / Empyrean**, adjust lock-on from 0 to 4000 pixels. Normal throws default to 1600 pixels (100 tiles) and stealth strikes to 2200 pixels (137.5 tiles). At 0, manual hits still open gravity wells.
+### Three ways to open a fight
+
+- **[Solar](actions.md#clip-04)** - Let a charged shield take the hit, then double-tap left or right to dash through the enemy.
+- **[Vortex](actions.md#clip-05)** - Fire once, phase and fire again. Dash through a thin wall while phased. After a successful crossing, the default cooldown is 4 seconds.
+- **[Nebula](actions.md#clip-06)** - Keep landing magic hits. At three stacks, violet stars orbit the amplifier.
 
 ### One more whip
 
@@ -50,7 +56,11 @@ Your hand stays free. Try **Durendal** to add a different tag. Hitting with the 
 
 [Watch the Stardust Dragon and all three strikes](actions.md#clip-07)
 
-### On the move
+### [Empyrean](actions.md#clip-08) and rogue lock-on
+
+In **Server Settings / Empyrean**, adjust lock-on from 0 to 4000 pixels. Normal throws default to 1600 pixels (100 tiles) and stealth strikes to 2200 pixels (137.5 tiles). At 0, manual hits still open gravity wells.
+
+### [Flight](actions.md#clip-03) and controls
 
 - **Shift + right-click** the Greaves in your inventory to toggle Stride. Do the same on the Wings to switch between flight and boots. Boot mode turns off flight, hover and fast fall.
 - **Hold Down** in midair to fall faster, even with no flight time left. Release Down to fall normally. Hold **Down + Jump** to hover on a blade. With the full set, hold **Up + Jump** to climb faster.
@@ -82,11 +92,15 @@ Your hand stays free. Try **Durendal** to add a different tag. Hitting with the 
 
 只安装天顶计划，开局就能找哥布林工匠[重铸盔甲](reforging.md)。房主可在 **天顶重铸 / 重铸规则 / 开启盔甲重铸** 中关闭这项功能。用同一角色拾取或制作天顶剑、天顶战盔、天顶胸甲、天顶护胫和天顶之翼，即可解锁全解放词缀。把鼠标移到哥布林重铸槽里的装备上，就能看到还缺哪几件。无需天顶剑印。
 
-穿齐三件盔甲，手中的天顶剑会升至天顶级，剑名前加上「全解放」。如果这把剑还带有全解放词缀，剑名末尾会出现「人剑合一」，稀有度升至专属的「全解放 · 天顶」。佩戴天顶剑印后，其他武器也会按相同格式显示，例如 **全解放 · 虚幻 太空海豚机枪**。在 **本地设置 / 外观** 中关闭 **稀有度文字流光**，天顶剑的专属称号会以金色收尾，剑名保留紫金渐变。
+穿齐三件盔甲，手中的天顶剑会升至天顶级，剑名前加上「全解放」。如果这把剑还带有全解放词缀，剑名末尾会出现「人剑合一」，稀有度升至专属的「全解放 · 天顶」。佩戴天顶剑印后，其他武器也会按相同格式显示，例如 **全解放 · 虚幻 太空海豚机枪**。在 **本地设置 / 外观** 中关闭 **稀有度文字流光**，「全解放 · 天顶」从浅紫渐变至金色，剑名以金色的「人剑合一」收尾。
 
-### 皇天锁敌
+**全解放 · 饰**每件默认增加 4% 暴击率和 4% 近战攻速。在[天顶重铸](reforging.md)里可以分别调整幸运和暴力，设为 0% 只会关闭对应加成。
 
-打开**服务端设置 / 皇天**可调整锁敌距离。普通攻击默认 1600 像素（100 格），潜伏攻击默认 2200 像素（137.5 格），可分别调整至 4000 像素。设为 0 可关闭自动锁敌，手动命中仍能触发黑洞。
+### 三种起手式
+
+- **[日耀](actions.md#clip-04)** - 先让蓄好的护盾挡下一击，再双击左或右方向键冲过敌阵。
+- **[星璇](actions.md#clip-05)** - 先开一枪，进入虚化后再开一枪。虚化中可冲刺穿过薄墙，穿梭成功后默认冷却 4 秒。
+- **[星云](actions.md#clip-06)** - 让魔法攻击接连命中，叠满三层后，增幅器周围会亮起紫星。
 
 ### 你手里的第四把鞭子
 
@@ -102,7 +116,11 @@ Your hand stays free. Try **Durendal** to add a different tag. Hitting with the 
 
 [看看星尘之龙与神影如何配合](actions.md#clip-07)
 
-### 操作
+### [皇天](actions.md#clip-08)锁敌
+
+打开**服务端设置 / 皇天**可调整锁敌距离。普通攻击默认 1600 像素（100 格），潜伏攻击默认 2200 像素（137.5 格），可分别调整至 4000 像素。设为 0 可关闭自动锁敌，手动命中仍能触发黑洞。
+
+### [飞行](actions.md#clip-03)与操作
 
 - **Shift + 右键**点击背包里的护胫切换疾行。对天顶之翼使用相同操作，可切换翼靴和跑鞋。跑鞋模式会关闭飞行、悬停和快速坠落。
 - 空中按住 **下键** 快速坠落，松开恢复正常下落。飞行时间耗尽后也能用。按住 **下 + 跳跃** 御剑悬停，穿齐天顶套后还可按住 **上 + 跳跃** 加速爬升。

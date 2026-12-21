@@ -5,31 +5,31 @@
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
 [h2]💡 Why I Made This Mod[/h2]
-Remember the chest where you left your first suit of armor? The Zenith brought your old swords back for one last battle. I wanted the armor that kept you alive to stand beside you, too.
+The Zenith brought your old swords back for one last battle. What if the armor that kept you alive could fight beside you, too?
 
 Put on the [b]Zenith Helm, Plate and Greaves[/b]. Behind you, a figure made of starlight takes up the First Fractal. Three crystals charge your guard. When the fourth lights up, you can dodge a hit and keep all three charges.
 
 [h2]✨ One Guardian, Five Answers[/h2]
 [list]
 [*][b]Solar / Melee[/b] - Dash into the fray. A Solar double guards you and crossing blades follow your swing.
-[*][b]Vortex / Ranged[/b] - Fire once and the Apparition mirrors your shot without using more ammo. Phase, then dash through a thin wall.
-[*][b]Nebula / Magic[/b] - Keep landing spells. Projectiles grow with each stack of resonance. At three stacks, violet stars orbit the amplifier.
-[*][b]Stardust / Summon[/b] - Each minion or sentry hit can prompt a lash. The Apparition cycles through Dark Harvest, Kaleidoscope and Morning Star, including their original hit effects. Use another whip for an extra tag.
+[*][b]Vortex / Ranged[/b] - The Apparition mirrors your shot at no extra ammo cost. Phase and dash through thin walls.
+[*][b]Nebula / Magic[/b] - Land spells to build resonance and grow your projectiles. At three stacks, violet stars orbit the amplifier.
+[*][b]Stardust / Summon[/b] - Minion and sentry hits prompt the Apparition to cycle through Dark Harvest, Kaleidoscope and Morning Star, including their original hit effects. Use another whip for an extra tag.
 [*][b]Empyrean / Rogue[/b] - With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url], guide a throw and open a gravity well. At full strength it swallows ordinary enemy shots.
 [/list]
 
 [h2]🎮 Getting Started[/h2]
-Show a copper helmet to the Guide. Forge each piece directly or save materials as fragments. Tap [b]Shift[/b] over your equipment to turn the page.
+Show the Guide a copper helmet. Craft directly or in stages. Hover over gear and tap [b]Shift[/b] to turn the page.
 [list]
-[*][b]Ride a blade.[/b] With Zenith Wings, hold Down to dive or Down and Jump to hover. Attack at full charge to release all six swords.
-[*][b]Cross the wall.[/b] Double-tap Down to phase, or Up with reversed controls. Double-tap left or right to dash. A successful crossing takes 4 seconds to recharge by default.
+[*][b]Ride a blade.[/b] With Zenith Wings, hold Down to dive or Down + Jump to hover. Attack at full charge to release all six swords.
+[*][b]Cross the wall.[/b] Double-tap Down to phase (Up if reversed). Double-tap left or right to dash. Crossing a wall starts a 4-second cooldown by default.
 [*][b]Keep a second Zenith.[/b] The armor unlocks the sword. Add the Zenith Sigil to unlock other eligible weapons. Crafting the Sigil consumes one Zenith.
 [*][b]Visit the Goblin.[/b] Roll 14 new modifiers. Collect Zenith, its armor set and wings to unlock Unbound rolls. Eligible rolls cost 5x for armor and 3x for weapons and accessories. Hosts can toggle armor reforging and set prices in Zenith Reforging.
-[*][b]Choose your colors.[/b] In Local Settings / Appearance, pair six resting forms with five visors. The default is D, a pointed cross with gold trim. Hiding the guardian keeps the Solar doubles visible.
+[*][b]Choose your colors.[/b] Pair six resting forms with five visors in Local Settings / Appearance. D, the gold-trimmed cross, is the default. Hiding the guardian keeps Solar doubles visible.
 [/list]
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Optional endgame gear. No required mods. Install the same version on the server and all clients. The host can tune Vanilla, Calamity, Fargo's Souls and Custom separately. Calamity recipes have a separate switch and need a reload. Debug commands start off.
+Standalone endgame gear. Match versions on clients and server. The host can tune Vanilla, Calamity, Fargo's Souls and Custom separately. Reload after changing Calamity recipes. Debug commands default to off.
 
 [hr][/hr]
 [h1]🇨🇳 天顶计划[/h1]
@@ -67,10 +67,11 @@ Optional endgame gear. No required mods. Install the same version on the server 
 [h2]💬 Project Links / 项目链接[/h2]
 💻 [url=https://github.com/AnakinHuang/ProjectZenith]GitHub / 源码[/url] / [url=https://github.com/AnakinHuang/ProjectZenith/issues]Feedback / 反馈[/url] / [url=https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/showcase.md]Gallery / 宣传画廊[/url]
 📖 [url=https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/guide.md]Guide / 指南[/url]
+🎬 [url=https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/actions.md]Gameplay / 八段实录[/url]
 🧩 [url=https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/compatibility.md]Compatibility / 兼容[/url] / 🎨 [url=https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/artwork.md]Artwork / 美术[/url]
 
 [h2]🧩 Anakin's QoL Collection / 同系列模组[/h2]
-🔗 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975]Collection / 完整合集[/url]
+🔗 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975]Collection / 创意工坊合集[/url]
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]Movement Speed Limiter 移动速度限制器[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config 模组实时配置器[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Opacity & Transparency Controller 透明度控制器[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]

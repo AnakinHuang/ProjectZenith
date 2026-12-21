@@ -1,7 +1,25 @@
 {
   "version": "1.0.0",
-  "selected": [],
-  "order": [],
+  "selected": [
+    "../assets/project_zenith/gameplay/01_ward.gif",
+    "../assets/project_zenith/gameplay/02_zenith.gif",
+    "../assets/project_zenith/gameplay/03_flight.gif",
+    "../assets/project_zenith/gameplay/04_solar.gif",
+    "../assets/project_zenith/gameplay/05_vortex.gif",
+    "../assets/project_zenith/gameplay/06_nebula.gif",
+    "../assets/project_zenith/gameplay/07_stardust.gif",
+    "../assets/project_zenith/gameplay/08_empyrean.gif"
+  ],
+  "order": [
+    "../assets/project_zenith/actions/01_ward.webp",
+    "../assets/project_zenith/actions/02_zenith.webp",
+    "../assets/project_zenith/actions/03_flight.webp",
+    "../assets/project_zenith/actions/04_solar.webp",
+    "../assets/project_zenith/actions/05_vortex.webp",
+    "../assets/project_zenith/actions/06_nebula.webp",
+    "../assets/project_zenith/actions/07_stardust.webp",
+    "../assets/project_zenith/actions/08_empyrean.webp"
+  ],
   "captures": [
     {
       "path": "../assets/project_zenith/actions/01_ward.webp",

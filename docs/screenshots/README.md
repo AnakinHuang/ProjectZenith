@@ -2,6 +2,8 @@
 
 [Project Zenith](../../README.md) / [Artwork / 美术设计](../artwork.md) / [Player guide / 玩家指南](../guide.md)
 
+[Series guide / 系列指南](../collection.md) / [Combat and flight / 战斗与飞行实录](../actions.md)
+
 ## 📸 Screenshots / 游戏截图
 
 Choose a title to watch the move at normal and half speed. Open an image for the full frame.

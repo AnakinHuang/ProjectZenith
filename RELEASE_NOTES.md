@@ -30,7 +30,9 @@ No required mods. Calamity adds rogue play and optional recipes. On a fresh setu
 
 无需其他模组。灾厄可开启盗贼机制与对应配方。房主首次配置时依次检查 Fargo 魂灵、灾厄和原版。更改配方开关后需要重载。调试指令默认关闭。
 
-[📖 Guide / 玩家指南](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/guide.md) / [📸 Gallery / 展示图](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/screenshots/README.md)
+[📖 Guide / 玩家指南](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/guide.md) / [📸 Screenshots / 游戏截图](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/screenshots/README.md)
+
+[🎬 Combat and flight / 战斗与飞行实录](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/actions.md) / [Reforging / 天顶重铸](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/reforging.md) / [Series guide / 系列指南](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/collection.md)
 
 ## 📦 Installation / 安装
 

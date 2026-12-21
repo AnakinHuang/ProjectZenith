@@ -1,6 +1,8 @@
-# Artwork / 美术设计
+# 🎨 Artwork / 美术设计
 
 [Project Zenith](../README.md) / [Player guide / 玩家指南](guide.md) / [Compatibility / 兼容](compatibility.md)
+
+[Series guide / 系列指南](collection.md) / [Artwork archive / 分层素材](assets/README.md) / [Gameplay / 游戏实录](actions.md)
 
 <div align="center">
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="../icon_workshop.png"><img src="assets/project_zenith/icon/workshop.gif" width="352" height="352" alt="Six blades in ascent / 六剑升空"></picture>

@@ -1,6 +1,8 @@
-# Compatibility / 模组兼容
+# 🧩 Compatibility / 模组兼容
 
 [Project Zenith](../README.md) / [English](#english) / [简体中文](#simplified-chinese) / [Guide / 玩家指南](guide.md)
+
+[Series guide / 系列指南](collection.md) / [Reforging / 天顶重铸](reforging.md) / [Artwork / 美术设计](artwork.md)
 
 <a id="english"></a>
 
@@ -37,6 +39,8 @@ You can keep the Celestial Shell, Moon Shell or Neptune’s Shell equipped. Even
 
 ### Checks for this build
 
+Unbound Accessory matches Lucky at the default 4% critical strike chance. We compared the in-game values with and without Calamity, including stacked accessories. LMC recognized all 79 reforging settings in the isolated check.
+
 An isolated tModLoader run called the modifier-list methods of HERO's Mod 0.4.18.1 and DragonLens 2.2. With Calamity 2.2.4 and Zenith Armor 0.8.7.6 loaded, each editor returned all 14 modifiers across compatible items. The tests invoked the editors' own selection handlers and reloaded the edited items. A graphical client check is still needed.
 
 The original equipment tests used Terraria 1.4.4.9 with tModLoader 2026.10.3.1. Calamity 2.2.4 was loaded. Tests covered the settings and item state, native armor drawing instructions, recipes and simulated wing inputs. The Fargo profile was checked separately. The live editor test used an isolated LMC fixture. Online latency, remote clients, all third-party menus and boss performance still need gameplay feedback.
@@ -65,7 +69,7 @@ The bilingual text update was checked separately in an isolated tModLoader profi
 | Fargo 魂灵 | 新配置优先选择对应预设。盗贼机制和灾厄材料仍由灾厄提供。 |
 | 装备与时装切换器 EVS | 在本地设置中开启联动后，星璇虚化时跟随 EVS 的玩家隐身不透明度。默认关闭。 |
 | Wing Slot Extra 与 Shoe Slot | 生效中的天顶副翼也能提供悬停和快速坠落。跑鞋模式可放进鞋栏。主翼仍决定飞行时间。 |
-| 召唤与 Buff 管理器 SBM 与 QoT | 套装使用装备状态图标。如果看不到某个图标，可检查两个模组的隐藏规则。 |
+| 召唤与Buff管理器 SBM 和 QoT | 套装使用装备状态图标。如果看不到某个图标，可检查两个模组的隐藏规则。 |
 | 模组实时配置器 LMC | 支持数值输入与步进调整。灾厄配方切换需要重载。 |
 
 首次选择预设时，按 Fargo 魂灵、灾厄、原版的顺序判断。手动切换预设只改变数值。穿墙、格挡与轮鞭等能力仍需满足实际触发条件。
@@ -77,6 +81,8 @@ The bilingual text update was checked separately in an isolated tModLoader profi
 天界壳、月亮贝壳和海神贝壳都可以继续戴。在启用 For the worthy 规则的世界里，即使有鱼鳃效果，空中也能御剑悬停。入水变成人鱼后照常游泳。
 
 ### 本版检查范围
+
+全解放饰品默认提供与幸运相同的 4% 暴击率。已在启用和未启用灾厄的环境中对照原版幸运，包含多件叠加的情况。隔离测试中 LMC 识别了全部 79 项重铸设置。
 
 在隔离的 tModLoader 环境调用了 HERO's Mod 0.4.18.1 和 DragonLens 2.2 的词缀列表方法。同时启用灾厄 2.2.4 和 Zenith Armor 0.8.7.6 时，两个编辑器各自在适用装备上列齐了 14 种词缀。已调用各自的点选处理方法，并将编辑后的装备存档再读回。实际图形界面仍需客户端验收。
 

@@ -9,23 +9,27 @@
 **你的旅途，由你掌控。**<br>
 *From a copper helm to a crown of stars.*
 
-![Source version](https://img.shields.io/badge/version-v1.0.0-83E5E5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v1.0.0-83E5E5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="icon_workshop.png"><img src="docs/assets/project_zenith/icon/workshop.gif" width="360" height="360" alt="Project Zenith / 天顶计划 - 六剑升空"></picture>
 
 [📖 Guide / 玩家指南](docs/guide.md) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/ProjectZenith/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/ProjectZenith/issues) / [🧩 Collection / 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-[English](#english) / [简体中文](#simplified-chinese) / [Five paths / 五职业](#paths) / [Art in motion / 从原画到像素](#art-in-motion) / [Screenshots / 游戏截图](#screenshots)
+[English](#english) / [简体中文](#simplified-chinese) / [Screenshots / 游戏截图](#screenshots) / [🧩 Compatibility / 模组兼容](docs/compatibility.md) / [🎨 Artwork / 美术设计](docs/artwork.md)
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/campaign/01_zenith.webp"><img src="docs/assets/project_zenith/campaign/01_zenith.gif" width="1080" alt="A Crown of Stars / 群星加冕"></picture>
+[Five paths / 五职业](#paths) / [From sketch to sprite / 从原画到像素](#art-in-motion) / [Reforging / 天顶重铸](docs/reforging.md)
 
 [**✦ Explore the artworks / 进入宣传画廊**](docs/showcase.md) &nbsp; | &nbsp; [Download the interactive edition / 下载交互版](https://github.com/AnakinHuang/ProjectZenith/raw/refs/heads/main/docs/Project_Zenith.html)
 
 </div>
 
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/campaign/01_zenith.webp"><img src="docs/assets/project_zenith/campaign/01_zenith.gif" width="1080" alt="A Crown of Stars / 群星加冕"></picture></p>
+
 <a id="english"></a>
 
 ## 🌐 English
 
-### Open that first chest again.
+### Remember your first chest?
 
 Remember the copper helmet you made before your first night underground? The bee armor you wore into the jungle? The four sets you forged from the pillars?
 
@@ -51,7 +55,7 @@ Forge the **Zenith Helm, Plate and Greaves**. At your back, a figure made of sta
 
 穿齐**天顶战盔、天顶胸甲与天顶护胫**。第一分形的剑尖垂向大地，神影在你身后睁开双眼。三枚结晶为格挡蓄力。当第四枚也亮起时，你可以先闪过一击，把三层护盾留给下一场交锋。
 
-- **六剑为翼。** 装备天顶之翼，空中按住下键快速坠落，再按住跳跃键，脚下的剑便会托住你。等六柄剑蓄满能量，再出手一次。
+- **六剑为翼。** 装备天顶之翼，空中单按下键快速坠落，同时按住下键和跳跃键便能御剑悬停。等六柄剑蓄满能量，再出手一次。
 - **天顶全解放。** 穿齐三件套，挥动天顶剑，金色回响应声而至。再佩戴天顶剑印，其他适用武器也能全解放。锻造剑印会消耗一把天顶剑，记得给自己留第二把。
 - **重返锻炉。** 带一顶铜头盔去问向导。你可以沿途把旧装备锻成旅途起点与终点碎片，也能备齐材料一次合成。两条路消耗相同。
 
@@ -137,9 +141,9 @@ Choose a resting form and a visor in **Local Settings / Appearance**. Hide the A
 
 ## 📸 Screenshots / 游戏截图
 
-Watch the fourth gem as you dodge a hit. The star goes dark, but all three shields stay lit.
+Watch the fourth gem go dark as you dodge. All three shields stay lit. Select a title for the full move and a half-speed replay.
 
-留意第四颗星。闪避的瞬间，星光熄灭，三枚护盾结晶依旧明亮。
+留意第四颗星。闪避的瞬间，星光熄灭，三枚护盾结晶依旧明亮。点击每段标题，可观看完整动作和半速回放。
 
 | [01 Shields and dodge / 充能与闪避](docs/actions.md#clip-01) | [02 Zenith volley / 天顶六剑](docs/actions.md#clip-02) |
 | :---: | :---: |
@@ -161,8 +165,9 @@ Watch the fourth gem as you dodge a hit. The star goes dark, but all three shiel
 
 ## 📦 Installation / 安装
 
-- 📦 [GitHub Releases / 正式版本](https://github.com/AnakinHuang/ProjectZenith/releases) - Put `ProjectZenith.tmod` in your Mods folder, enable it and reload. / 将 `ProjectZenith.tmod` 放入 Mods 文件夹，启用并重载。
+- 📦 [GitHub Releases / 正式版本](https://github.com/AnakinHuang/ProjectZenith/releases) - Until the first release, use the source build below. / 首次发布前，请按下方步骤从源码构建。
 - 🛠️ [Build from source / 从源码构建](docs/build.md) - Put the source in `ModSources/ProjectZenith` and choose Build + Reload. / 源码放到 `ModSources/ProjectZenith`，在模组开发页面构建并重载。
+- Multiplayer / 联机 - Install the same version on the server and all clients. / 服务端与所有玩家安装相同版本。
 - Terraria / tModLoader 1.4.4 Stable. Existing characters and worlds work. / 适用于泰拉瑞亚和 tModLoader 1.4.4 稳定版。已有角色和世界可以继续使用。
 
 ## 📋 Changelog & documentation / 更新日志与文档
@@ -170,6 +175,8 @@ Watch the fourth gem as you dodge a hit. The star goes dark, but all three shiel
 [CHANGELOG.md](CHANGELOG.md) / [Release notes / 发行说明](RELEASE_NOTES.md) / [Development standard / 开发规范](docs/development_standard.md) / [Release history / 发行记录](docs/releases/README.md)
 
 [Crafting and controls / 合成与操作](docs/guide.md) / [Balance / 数值预设](docs/presets.md) / [Gallery index / 图集索引](docs/screenshots/README.md) / [Artwork archive / 视觉素材](docs/assets/README.md)
+
+[Zenith Reforging / 天顶重铸](docs/reforging.md) / [Combat and flight / 战斗与飞行实录](docs/actions.md) / [Compatibility / 模组兼容](docs/compatibility.md)
 
 ## 🧩 Anakin's QoL Collection / 同系列模组
 
@@ -179,10 +186,12 @@ Watch the fourth gem as you dodge a hit. The star goes dark, but all three shiel
 
 **Your game. Your control. / 你的游戏，由你掌控。**
 
-*Six standalone mods. Choose any of the five QoL tools and add Project Zenith for optional endgame gear.*<br>
-*六个模组都能单独使用。五款工具按需挑选，想体验毕业装备与战斗能力，再加上天顶计划。*
+*Five QoL tools and an optional set of endgame gear. Each mod works on its own.*<br>
+*五款实用工具，一套可选的毕业装备。六个模组都能独立使用。*
 
 [🎮 View the collection / 查看合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+
+[📚 Compare all six / 六款模组与安装要求](docs/collection.md)
 
 </div>
 

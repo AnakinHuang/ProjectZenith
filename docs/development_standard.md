@@ -2,6 +2,8 @@
 
 [Build / 构建](build.md) / [Release history / 发行记录](releases/README.md) / [Artwork / 美术](assets/README.md)
 
+[Shared standards / 系列规范](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/development_standard.md) / [Series guide / 系列指南](collection.md)
+
 - Target tModLoader 1.4.4 Stable on both sides. Keep optional mods optional. Keep balance and crafting authority on the server, presentation on the client. / 面向 tModLoader 1.4.4 稳定版，客户端和服务端均安装。联动模组保持可选，平衡与合成由服务端管理，外观由客户端决定。
 - Keep English and Simplified Chinese keys paired. Show players seconds or milliseconds. Keep the default D visor separate from the five-frame item animation. / 中英文本地化键一一对应，玩家可见的时间使用秒或毫秒。默认 D 镜片与五帧物品动画彼此独立。
 - For code changes, use a disposable save for Build + Reload. Check standalone loading and the integrations touched. Test both facing directions, midair recovery, hover, Solar doubles and hiding the guardian after changes to drawing. / 修改代码后使用独立存档构建并重载，验证单模和受影响的联动。改绘制时测试双向持械、空中收招、悬停、日耀分身和神影隐藏。

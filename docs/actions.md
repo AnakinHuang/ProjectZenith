@@ -1,6 +1,8 @@
 # Project Zenith / 天顶计划
 
-[Home / 首页](../README.md) / [Player guide / 玩家指南](guide.md) / [Artwork / 美术图鉴](showcase.md)
+[Home / 首页](../README.md) / [Player guide / 玩家指南](guide.md) / [Concept gallery / 宣传画廊](showcase.md)
+
+[Screenshots / 实机截图](screenshots/README.md) / [Series guide / 系列指南](collection.md)
 
 ## Combat and flight / 战斗与飞行实录
 
@@ -10,7 +12,9 @@ Watch each move at normal speed, then at half speed. These clips use in-game foo
 
 <a id="clip-01"></a>
 
-### 01  Ward  /  Shields and dodge / 天顶闪避  /  第四颗宝石
+### 01  Ward / 天顶闪避
+
+**Shields and dodge / 第四颗宝石**
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/01_ward.webp"><source type="image/webp" srcset="assets/project_zenith/actions/01_ward_play.webp"><img src="assets/project_zenith/actions/01_ward.gif" width="512" alt="01  Ward  /  Shields and dodge / 天顶闪避  /  第四颗宝石"></picture>
 
@@ -22,7 +26,9 @@ The three diamonds charge first. When the fourth gem shines, one hit spends the 
 
 <a id="clip-02"></a>
 
-### 02  Zenith  /  Six-blade volley / 天顶  /  六剑齐射与回归
+### 02  Zenith / 天顶
+
+**Six-blade volley / 六剑齐射与回归**
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/02_zenith.webp"><source type="image/webp" srcset="assets/project_zenith/actions/02_zenith_play.webp"><img src="assets/project_zenith/actions/02_zenith.gif" width="512" alt="02  Zenith  /  Six-blade volley / 天顶  /  六剑齐射与回归"></picture>
 
@@ -34,7 +40,9 @@ Keep striking with the Zenith. In the close-up, watch all six blades light up an
 
 <a id="clip-03"></a>
 
-### 03  Flight  /  Boost and hover / 天顶之翼  /  悬停与神影显隐
+### 03  Flight / 天顶之翼
+
+**Boost and hover / 悬停与神影显隐**
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/03_flight.webp"><source type="image/webp" srcset="assets/project_zenith/actions/03_flight_play.webp"><img src="assets/project_zenith/actions/03_flight.gif" width="512" alt="03  Flight  /  Boost and hover / 天顶之翼  /  悬停与神影显隐"></picture>
 
@@ -46,7 +54,9 @@ Accelerate from the ground and settle into a hover. Hide the Apparition and brin
 
 <a id="clip-04"></a>
 
-### 04  Solar  /  Triple guard and dash / 日耀  /  三次格挡与冲撞
+### 04  Solar / 日耀
+
+**Triple guard and dash / 三次格挡与冲撞**
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/04_solar.webp"><source type="image/webp" srcset="assets/project_zenith/actions/04_solar_play.webp"><img src="assets/project_zenith/actions/04_solar.gif" width="512" alt="04  Solar  /  Triple guard and dash / 日耀  /  三次格挡与冲撞"></picture>
 
@@ -58,7 +68,9 @@ Three shots come from the left, right and left again. With the Zenith fully unle
 
 <a id="clip-05"></a>
 
-### 05  Vortex  /  S.D.M.G. / 星璇  /  连射、虚化与穿梭
+### 05  Vortex / 星璇
+
+**S.D.M.G. / 连射、虚化与穿梭**
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/05_vortex.webp"><source type="image/webp" srcset="assets/project_zenith/actions/05_vortex_play.webp"><img src="assets/project_zenith/actions/05_vortex.gif" width="512" alt="05  Vortex  /  S.D.M.G. / 星璇  /  连射、虚化与穿梭"></picture>
 
@@ -70,7 +82,9 @@ Fire the S.D.M.G. with your back to the tree. The Apparition fires alongside you
 
 <a id="clip-06"></a>
 
-### 06  Nebula  /  Last Prism / 星云  /  终极棱镜与三层共振
+### 06  Nebula / 星云
+
+**Last Prism / 终极棱镜与三层共振**
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/06_nebula.webp"><source type="image/webp" srcset="assets/project_zenith/actions/06_nebula_play.webp"><img src="assets/project_zenith/actions/06_nebula.gif" width="512" alt="06  Nebula  /  Last Prism / 星云  /  终极棱镜与三层共振"></picture>
 
@@ -82,7 +96,9 @@ Aim the Last Prism diagonally down while hovering. As the beams converge, keep h
 
 <a id="clip-07"></a>
 
-### 07  Stardust  /  Dragon and whips / 星尘  /  星尘之龙与三鞭
+### 07  Stardust / 星尘
+
+**Dragon and whips / 星尘之龙与三鞭**
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/07_stardust.webp"><source type="image/webp" srcset="assets/project_zenith/actions/07_stardust_play.webp"><img src="assets/project_zenith/actions/07_stardust.gif" width="512" alt="07  Stardust  /  Dragon and whips / 星尘  /  星尘之龙与三鞭"></picture>
 
@@ -94,7 +110,9 @@ The Stardust Dragon attacks, then the Apparition cycles through Dark Harvest, Ka
 
 <a id="clip-08"></a>
 
-### 08  Empyrean  /  Scarlet Devil / 皇天  /  绯红恶魔与黑洞
+### 08  Empyrean / 皇天
+
+**Scarlet Devil / 绯红恶魔与黑洞**
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/08_empyrean.webp"><source type="image/webp" srcset="assets/project_zenith/actions/08_empyrean_play.webp"><img src="assets/project_zenith/actions/08_empyrean.gif" width="512" alt="08  Empyrean  /  Scarlet Devil / 皇天  /  绯红恶魔与黑洞"></picture>
 

@@ -79,6 +79,12 @@ def links():
 def publication(version):
     md, workshop = read("README.md"), read("description_workshop.txt")
     check(f"version-v{version}-" in md, "Version badge")
+    check("](docs/collection.md)" in md, "Series guide")
+    header = md.partition('<a id="english">')[0]
+    for icon, still, side in (("icon", "icon.png", 80), ("icon/workshop", "icon_workshop.png", 360)):
+        check(f'src="docs/assets/project_zenith/{icon}.gif" width="{side}" height="{side}"' in header
+              and f'media="(prefers-reduced-motion: reduce)" srcset="{still}"' in header,
+              "Animated header with reduced-motion fallback: " + icon)
     check(re.findall(r"(?m)^\[h1\](.*?)\[/h1\]$", workshop) == [
         "Project Zenith", "🇨🇳 天顶计划"], "Workshop titles")
     bbcode(workshop)
@@ -180,6 +186,10 @@ def artwork(version):
     check(re.findall(r'src="../assets/project_zenith/gameplay/(\w+)_still\.webp"',
                      read("docs/screenshots/README.md")) == ids, "Still gallery order")
     captures = gallery["captures"]
+    check(gallery["selected"] == [item["preview"]["motion"] for item in actions]
+          and gallery["order"] == [item["path"] for item in captures], "Screenshot index and order")
+    check(len(captures) == len(actions) == len(set(gallery["selected"])) == len(set(gallery["order"])),
+          "One unique thumbnail and capture per action")
     check(len(captures) == len(actions), "Expected a still from each gameplay clip")
     for item, capture in zip(actions, captures):
         check(item["kind"] == capture["kind"] == "gameplay" and item["frames"] % 2 == 0 and

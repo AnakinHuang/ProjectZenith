@@ -2,6 +2,8 @@
 
 [Project Zenith](../README.md) / [Compatibility / 兼容](compatibility.md)
 
+[Reforging / 天顶重铸](reforging.md) / [Developer notes / 开发规范](development_standard.md)
+
 ## English
 
 1. Use tModLoader 1.4.4 Stable and its mod development setup. Put the source in a folder named `ProjectZenith` directly inside `ModSources`. The file `build.txt` belongs at the root of that folder.
