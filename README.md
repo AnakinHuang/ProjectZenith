@@ -89,9 +89,9 @@ Forge the **Zenith Helm, Plate and Greaves**. At your back, a figure made of sta
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/campaign/05_stardust.webp"><img src="docs/assets/project_zenith/campaign/05_stardust.gif" width="1080" alt="Stardust / 星尘"></picture>
 
-**Your summons strike. A whip follows.** When a minion or sentry lands a hit, the Apparition cycles through whips against targets in reach. Take a moment to dodge or add another lash of your own.
+**Your summons strike. A whip follows.** When a minion or sentry hits, the Apparition cycles through Dark Harvest, Kaleidoscope and Morning Star. Each whip deals damage and keeps its own on-hit effects. Dark Harvest speeds up your swings. Kaleidoscope and Morning Star help summons hit tagged enemies harder and crit more often. Bring a different whip to add your own tag.
 
-**你指向何处，星尘便追到何处。** 仆从与哨兵击中目标，神影便在射程内轮流挥鞭。腾出手来闪避，或者亲自再补上一鞭。星尘跟得上你的节奏。
+**你指向何处，星尘便追到何处。** 仆从或哨兵命中后，神影依次挥动暗黑收割、万花筒和晨星。每一鞭都能造成伤害，触发原版命中效果。暗黑收割让你挥得更快，万花筒和晨星让召唤物对标记目标打得更痛，也更容易暴击。换把不同的鞭子，你还能再添一道标记。
 
 ### Empyrean / 皇天 &nbsp; | &nbsp; Rogue / Calamity / 盗贼 / 需灾厄
 
@@ -107,9 +107,11 @@ Forge the **Zenith Helm, Plate and Greaves**. At your back, a figure made of sta
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/campaign/07_from_sketch_to_sprite.webp"><img src="docs/assets/project_zenith/campaign/07_from_sketch_to_sprite.gif" width="1080" alt="Concept art and draw replay / 宣传原画与游戏贴图绘制回放"></picture>
 
-The concept painting sits beside a replay of the armor's drawing instructions. Look for the four crystals and the gold cross on the visor. In-game lighting, dyes and held items change the final silhouette.
+The concept painting sits beside a replay of the armor's drawing instructions. The first three gems are shields. The fourth, a four-pointed star, lets you dodge a hit without losing a shield. In-game lighting, dyes and held items change the final silhouette.
 
-左侧是宣传原画，右侧用正式版贴图回放盔甲的绘制记录。看看神影头顶的四枚结晶，再找找镜片上方的金色尖角。游戏内的光照、染料与手持武器会影响实际观感。
+左侧是宣传原画，右侧用正式版贴图回放盔甲的绘制记录。神影头顶的前三枚结晶代表护盾。第四枚十字星亮起后，你可以闪避一次攻击，三层护盾全都保留。游戏内的光照、染料与手持武器会影响实际观感。
+
+[**Watch eight combat and flight replays / 看八段战斗与飞行动图**](docs/actions.md)
 
 [🎨 Artwork / 美术图鉴](docs/artwork.md) / [Visors / 五款镜片](docs/assets/project_zenith/gallery/05_visors.png) / [Gallery / 图集](docs/screenshots/README.md)
 

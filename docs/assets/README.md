@@ -2,6 +2,8 @@
 
 [Project Zenith](../../README.md) / [Artwork notes / 设计说明](../artwork.md) / [Gallery / 展示图](../screenshots/README.md) / [Manifest / 素材清单](manifest.json)
 
+[**Combat and flight in eight loops / 八段战斗与飞行回放**](../actions.md)
+
 [Promotional gallery / 宣传画廊](../showcase.md) / [Concept and draw replay / 原画和回放](project_zenith/campaign/07_from_sketch_to_sprite.gif)
 
 | Series list / 系列列表 | In-game mod icon / 模组图标 | Steam Workshop / 工坊封面 |

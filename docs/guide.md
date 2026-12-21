@@ -26,6 +26,20 @@ You can also bring every ingredient to the final station together. The Guide sho
 
 Shimmer returns the materials recorded when you crafted the gear, including the alternatives you chose. A staged item breaks down to its ingredients. Reforges are lost. If a required mod is missing, restore it before dismantling. Legacy items may lack a complete material record.
 
+### One more whip
+
+After a minion or sentry hits, the Apparition lashes a target in reach as soon as its whip is ready. Each swing needs a fresh hit. It tries these three whips in order and skips one if it cannot reach. You do not have to carry any of them.
+
+| Whip | What happens on a hit |
+| --- | --- |
+| Dark Harvest | Speeds up your whip swings. Summons striking the marked enemy can hit nearby enemies with dark energy. |
+| Kaleidoscope | Adds summon tag damage and a chance for summons to critically hit the marked enemy. |
+| Morning Star | Adds its own tag damage and critical strike chance for summons. |
+
+Your hand stays free. Try **Durendal** to add a different tag. Hitting with the same whip refreshes that tag. It does not give you a second copy of it.
+
+[Watch the Stardust Dragon and all three strikes](assets/project_zenith/actions/05_stardust.gif)
+
 ### On the move
 
 - **Shift + right-click** the Greaves in your inventory to toggle Stride. Do the same on the Wings to switch between flight and boots. In boot mode you cannot fly or hover with these wings.
@@ -52,6 +66,20 @@ Shimmer returns the materials recorded when you crafted the gear, including the 
 也可以攒齐所有材料，在最终制作站一次合成。替代材料可询问向导。开启灾厄配方后，盔甲还会用到相应部位的皇天套及毕业锭。配方开关与数值预设独立，切换配方后需要重载。
 
 投入微光会按制作记录返还实际使用的材料，包括自己选的替代部件。分段制作的装备会直接拆回原料。重铸词条不会保留。缺少材料所属模组时，恢复该模组后再分解。早期版本的装备可能缺少完整记录。
+
+### 你手里的第四把鞭子
+
+仆从或哨兵命中后，只要目标还在射程内，神影的鞭子一冷却好就会挥出。神影按下表顺序选鞭，够不到目标时会跳过这一把。下一鞭还得等仆从或哨兵再次命中。这三把鞭子都不用放进背包。
+
+| 鞭子 | 命中效果 |
+| --- | --- |
+| 暗黑收割 | 提高你的挥鞭速度。召唤物命中标记目标时，暗黑能量还能波及附近敌人。 |
+| 万花筒 | 召唤物攻击标记目标时，获得额外伤害和暴击几率。 |
+| 晨星 | 施加自己的标记，同样提高召唤物的伤害和暴击几率。 |
+
+试试手持**迪朗达尔**，给目标再加一种标记。重复使用同一把鞭子只会刷新对应标记，无法多叠一份。
+
+[看看星尘之龙与神影如何配合](assets/project_zenith/actions/05_stardust.gif)
 
 ### 操作
 

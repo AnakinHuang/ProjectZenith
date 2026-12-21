@@ -2,6 +2,8 @@
 
 [Project Zenith](../../README.md) / [Artwork / 美术设计](../artwork.md) / [Player guide / 玩家指南](../guide.md)
 
+[**Combat and flight in eight loops / 八段战斗与飞行回放**](../actions.md)
+
 ## Campaign paintings / 宣传原画
 
 [View the new paintings and GIFs / 查看全套新原画及动图](../showcase.md)

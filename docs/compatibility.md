@@ -32,7 +32,9 @@ If your wings will not hover, check that they are in flight mode. Shift + right-
 
 ### Checks for this build
 
-The isolated test profile used Terraria 1.4.4.9 with tModLoader 2026.10.3.1. Calamity 2.2.4 was loaded. Tests covered the settings and item state, native armor drawing instructions, recipes and simulated wing inputs. The Fargo profile was checked separately. The live editor test used an isolated LMC fixture. Online latency, remote clients, all third-party menus and boss performance still need gameplay feedback.
+The original equipment tests used Terraria 1.4.4.9 with tModLoader 2026.10.3.1. Calamity 2.2.4 was loaded. Tests covered the settings and item state, native armor drawing instructions, recipes and simulated wing inputs. The Fargo profile was checked separately. The live editor test used an isolated LMC fixture. Online latency, remote clients, all third-party menus and boss performance still need gameplay feedback.
+
+The bilingual text update was checked separately in an isolated tModLoader profile. Dark Harvest, Kaleidoscope and Morning Star each dealt damage and applied their native target effects. A second set of tests confirmed three consecutive blocks and a fourth-gem dodge that left all three shields intact.
 
 <a id="simplified-chinese"></a>
 
@@ -64,4 +66,6 @@ The isolated test profile used Terraria 1.4.4.9 with tModLoader 2026.10.3.1. Cal
 
 ### 本版检查范围
 
-隔离测试使用 Terraria 1.4.4.9 和 tModLoader 2026.10.3.1，实际加载灾厄 2.2.4。测试覆盖配置、装备状态、原生盔甲绘制指令、合成配方和模拟飞行操作。Fargo 魂灵只验证了数值预设，实时编辑使用独立的 LMC 测试组件。跨设备联机、延迟、第三方客户端界面和 Boss 实战表现还需要玩家反馈。
+装备定稿时的隔离测试使用 Terraria 1.4.4.9 和 tModLoader 2026.10.3.1，实际加载灾厄 2.2.4。测试覆盖配置、装备状态、原生盔甲绘制指令、合成配方和模拟飞行操作。Fargo 魂灵只验证了数值预设，实时编辑使用独立的 LMC 测试组件。跨设备联机、延迟、第三方客户端界面和 Boss 实战表现还需要玩家反馈。
+
+这次双语说明更新另开隔离环境复测。暗黑收割、万花筒和晨星均造成了伤害，并施加原版命中效果。连续三次格挡逐层消耗护盾，第四颗宝石触发的闪避则保留全部三层。

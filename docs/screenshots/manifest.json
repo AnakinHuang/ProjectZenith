@@ -53,49 +53,139 @@
       "kind": "concept-art",
       "motion": "../assets/project_zenith/campaign/01_zenith.gif",
       "still": "../assets/project_zenith/campaign/01_zenith.webp",
-      "bytes": 707813
+      "bytes": 629941
     },
     {
       "id": "02_solar",
       "kind": "concept-art",
       "motion": "../assets/project_zenith/campaign/02_solar.gif",
       "still": "../assets/project_zenith/campaign/02_solar.webp",
-      "bytes": 940786
+      "bytes": 928350
     },
     {
       "id": "03_vortex",
       "kind": "concept-art",
       "motion": "../assets/project_zenith/campaign/03_vortex.gif",
       "still": "../assets/project_zenith/campaign/03_vortex.webp",
-      "bytes": 740160
+      "bytes": 662183
     },
     {
       "id": "04_nebula",
       "kind": "concept-art",
       "motion": "../assets/project_zenith/campaign/04_nebula.gif",
       "still": "../assets/project_zenith/campaign/04_nebula.webp",
-      "bytes": 847937
+      "bytes": 815023
     },
     {
       "id": "05_stardust",
       "kind": "concept-art",
       "motion": "../assets/project_zenith/campaign/05_stardust.gif",
       "still": "../assets/project_zenith/campaign/05_stardust.webp",
-      "bytes": 866073
+      "bytes": 816397
     },
     {
       "id": "06_empyrean",
       "kind": "concept-art",
       "motion": "../assets/project_zenith/campaign/06_empyrean.gif",
       "still": "../assets/project_zenith/campaign/06_empyrean.webp",
-      "bytes": 845872
+      "bytes": 828105
     },
     {
       "id": "07_from_sketch_to_sprite",
       "kind": "concept-and-draw-replay",
       "motion": "../assets/project_zenith/campaign/07_from_sketch_to_sprite.gif",
       "still": "../assets/project_zenith/campaign/07_from_sketch_to_sprite.webp",
-      "bytes": 434205
+      "bytes": 403799
+    }
+  ],
+  "actions": [
+    {
+      "id": "01_solar",
+      "kind": "draw-replay",
+      "motion": "../assets/project_zenith/actions/01_solar.gif",
+      "still": "../assets/project_zenith/actions/01_solar.webp",
+      "bytes": 975153,
+      "frames": 114,
+      "width": 512,
+      "normal_ms": 4100,
+      "slow_ms": 8200
+    },
+    {
+      "id": "02_vortex",
+      "kind": "draw-replay",
+      "motion": "../assets/project_zenith/actions/02_vortex.gif",
+      "still": "../assets/project_zenith/actions/02_vortex.webp",
+      "bytes": 901835,
+      "frames": 170,
+      "width": 512,
+      "normal_ms": 5300,
+      "slow_ms": 10600
+    },
+    {
+      "id": "03_nebula",
+      "kind": "draw-replay",
+      "motion": "../assets/project_zenith/actions/03_nebula.gif",
+      "still": "../assets/project_zenith/actions/03_nebula.webp",
+      "bytes": 881244,
+      "frames": 240,
+      "width": 512,
+      "normal_ms": 6000,
+      "slow_ms": 12000
+    },
+    {
+      "id": "04_empyrean",
+      "kind": "draw-replay",
+      "motion": "../assets/project_zenith/actions/04_empyrean.gif",
+      "still": "../assets/project_zenith/actions/04_empyrean.webp",
+      "bytes": 950734,
+      "frames": 162,
+      "width": 512,
+      "normal_ms": 5800,
+      "slow_ms": 11600
+    },
+    {
+      "id": "05_stardust",
+      "kind": "draw-replay",
+      "motion": "../assets/project_zenith/actions/05_stardust.gif",
+      "still": "../assets/project_zenith/actions/05_stardust.webp",
+      "bytes": 559108,
+      "frames": 110,
+      "width": 512,
+      "normal_ms": 2750,
+      "slow_ms": 5500
+    },
+    {
+      "id": "06_zenith",
+      "kind": "draw-replay",
+      "motion": "../assets/project_zenith/actions/06_zenith.gif",
+      "still": "../assets/project_zenith/actions/06_zenith.webp",
+      "bytes": 944903,
+      "frames": 204,
+      "width": 512,
+      "normal_ms": 7300,
+      "slow_ms": 14600
+    },
+    {
+      "id": "07_flight",
+      "kind": "draw-replay",
+      "motion": "../assets/project_zenith/actions/07_flight.gif",
+      "still": "../assets/project_zenith/actions/07_flight.webp",
+      "bytes": 467956,
+      "frames": 130,
+      "width": 512,
+      "normal_ms": 3250,
+      "slow_ms": 6500
+    },
+    {
+      "id": "08_ward",
+      "kind": "draw-replay",
+      "motion": "../assets/project_zenith/actions/08_ward.gif",
+      "still": "../assets/project_zenith/actions/08_ward.webp",
+      "bytes": 943200,
+      "frames": 482,
+      "width": 512,
+      "normal_ms": 12050,
+      "slow_ms": 24100
     }
   ]
 }

@@ -2,7 +2,7 @@ Project Zenith
 Your journey. Your control.
 From a copper helm to a crown of stars.
 
-Wear all three armor pieces to summon the Zenith Apparition. It guards you, cycles whips, mirrors shots and amplifies spells. With Calamity, rogues can guide their throws and open gravity wells. Equip Zenith Wings to hover on a blade. Wear the Sigil with the set to unlock the weapon in your hand.
+Wear all three armor pieces to summon the Zenith Apparition. It guards you, mirrors shots and amplifies spells. When a minion or sentry hits, it cycles through Dark Harvest, Kaleidoscope and Morning Star with their original on-hit effects. With Calamity, rogues can guide their throws and open gravity wells. Equip Zenith Wings to hover on a blade. Wear the Sigil with the set to unlock the weapon in your hand.
 
 Ask the Guide about crafting. Forge each piece directly or collect fragments along the way. Shimmer returns the materials you used.
 
@@ -16,7 +16,7 @@ The host can tune Vanilla, Calamity, Fargo's Souls and Custom separately. Use th
 你的旅途，由你掌控。
 从第一顶铜盔，到群星加冕。
 
-穿齐三件天顶盔甲，唤出天顶神影。它为你格挡，轮流挥鞭，镜射弹幕，也能增幅魔法。启用灾厄后，盗贼还能引导投掷，唤出引力黑洞。装备天顶之翼即可御剑悬停。天顶剑印与三件套共鸣，解放你手中的武器。
+穿齐三件天顶盔甲，唤出天顶神影。它为你格挡，镜射弹幕，也能增幅魔法。仆从或哨兵命中后，神影轮用暗黑收割、万花筒和晨星，保留原版命中效果。启用灾厄后，盗贼还能引导投掷，唤出引力黑洞。装备天顶之翼即可御剑悬停。天顶剑印与三件套共鸣，解放你手中的武器。
 
 在向导处查看配方。每件装备都可以直接锻造，也可以沿途收集旅途起点与终点碎片再合成。投入微光可取回锻造材料。
 

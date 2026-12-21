@@ -16,9 +16,11 @@ The default gold-trimmed visor shines from its pointed crest to the chin. The sm
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/campaign/01_zenith.webp"><img src="assets/project_zenith/campaign/01_zenith.gif" width="1080" alt="A Crown of Stars / 群星加冕"></picture>
 
-The first concept placed a traveler in the foreground and a figure holding the First Fractal behind them. The new set of paintings keeps that arrangement. Four ward crystals now rise above the halo. A gold point turns the visor into a cross.
+The new paintings start with the equipped sprites. The visor sits behind the gold crest and runs down to the chin. The halo passes behind the Apparition. Each of the six Zenith blades turns about its grip, and the First Fractal keeps the proportions of its own blade and guard. Three diamonds show the shields. A fourth, star-shaped gem lights when a dodge is ready.
 
-最初的画里，旅人站在前景，神影双手拄着第一分形。新版原画沿用了这组身姿。四枚护盾结晶升到光环上方，眉心的金纹与镜片合成一道十字。
+这组原画从游戏里的穿戴贴图画起。金纹压住镜片的边，十字光从额心一直连到下颌。光环绕到神影身后，六柄天顶剑各自以剑柄为轴展开。第一分形单独等比放大，保留原有的刃宽和剑格。前三枚菱晶是护盾，第四枚十字星亮起，才代表闪避就绪。
+
+[Watch the three guards and the dodge / 对照三次格挡与一次闪避](actions.md)
 
 [Five class paintings / 五职业宣传原画](showcase.md) / [Interactive edition / 交互版](Project_Zenith.html)
 

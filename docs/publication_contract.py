@@ -114,6 +114,15 @@ def publication(version):
     for t in [md, workshop, changelog, plain, notes]:
         check(not any(c in t for c in "—–→←·×‘’“”"), "Use series typography")
         check(not re.search(r"Fargo\s*灵魂|\d+\s*刻|\bTBD\b|\bTODO\b", t), "Review terminology")
+    for locale, names in [
+        ("zh-Hans", ("暗黑收割", "万花筒", "晨星")),
+        ("en-US", ("Dark Harvest", "Kaleidoscope", "Morning Star"))
+    ]:
+        page = read(f"Localization/{locale}.hjson").partition("StardustInfo:")[2].partition("TravelInfo:")[0]
+        for body in [page, md, read("description.txt"), workshop, plain, read("docs/guide.md")]:
+            check(all(name in body for name in names), f"Missing Stardust whip in {locale}")
+        check(sorted(re.findall(r"\{\d+\}", page)) == ["{%d}" % i for i in range(6)],
+              f"Stardust placeholders in {locale}")
     print(f"PASS {links()} local references, five siblings, bilingual release and Workshop text")
 
 
@@ -142,12 +151,24 @@ def artwork(version):
         check(item["kind"] in {"artwork", "draw-replay"}, "Media provenance")
     campaign = gallery["campaign"]
     check(len(campaign) == 7, "Six paintings and a comparison")
-    for item in campaign:
+    actions = gallery["actions"]
+    check(len(actions) == 8, "Expected eight action replays")
+    check([entry["id"] for entry in actions] == [
+        "01_solar", "02_vortex", "03_nebula", "04_empyrean", "05_stardust",
+        "06_zenith", "07_flight", "08_ward"
+    ], "Action sequence")
+    for item in actions:
+        check(item["kind"] == "draw-replay" and item["frames"] % 2 == 0 and
+              item["frames"] >= 2 and item["slow_ms"] == item["normal_ms"] * 2,
+              "Action replay and half-speed pass " + item["id"])
+        check(item["motion"] == "../assets/project_zenith/actions/" + item["id"] + ".gif",
+              "Action replay location")
+    for item in campaign + actions:
         directory = ROOT / "docs/screenshots"
         gif = (directory / item["motion"]).read_bytes()
         check(gif.startswith(b"GIF89a") and gif.endswith(b";") and b"NETSCAPE2.0" in gif,
               "Expected looping GIF " + item["id"])
         check(len(gif) == item["bytes"] < 1_000_000, "Motion preview size " + item["id"])
         check((directory / item["still"]).is_file(), "Missing still " + item["id"])
-    print(f"PASS {len(campaign)} animated previews and their still images")
+    print(f"PASS {len(campaign)} campaign loops, {len(actions)} action replays and their stills")
     print(f"PASS {len(actual)} artwork files, {len(plates)} plates, {len(gallery['captures'])} captures")

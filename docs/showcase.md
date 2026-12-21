@@ -35,9 +35,9 @@
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/campaign/05_stardust.webp"><img src="assets/project_zenith/campaign/05_stardust.gif" width="1080" alt="Stardust / 星尘"></picture>
 
-**Your summons strike. A whip follows.** When a minion or sentry lands a hit, the Apparition cycles through whips against targets in reach. Take a moment to dodge or add another lash of your own.
+**Your summons strike. A whip follows.** When a minion or sentry hits, the Apparition cycles through Dark Harvest, Kaleidoscope and Morning Star. Each whip deals damage and keeps its own on-hit effects. Dark Harvest speeds up your swings. Kaleidoscope and Morning Star help summons hit tagged enemies harder and crit more often. Bring a different whip to add your own tag.
 
-**你指向何处，星尘便追到何处。** 仆从与哨兵击中目标，神影便在射程内轮流挥鞭。腾出手来闪避，或者亲自再补上一鞭。星尘跟得上你的节奏。
+**你指向何处，星尘便追到何处。** 仆从或哨兵命中后，神影依次挥动暗黑收割、万花筒和晨星。每一鞭都能造成伤害，触发原版命中效果。暗黑收割让你挥得更快，万花筒和晨星让召唤物对标记目标打得更痛，也更容易暴击。换把不同的鞭子，你还能再添一道标记。
 
 ### Empyrean / 皇天 &nbsp; | &nbsp; Rogue / Calamity / 盗贼 / 需灾厄
 
@@ -54,6 +54,8 @@
 Concept art and recorded sprite drawing. The gallery keeps these separate from gameplay captures.
 
 左侧为概念原画，右侧为正式贴图绘制回放。实机截图在图集里单独归档。
+
+[**Combat and flight in eight loops / 八段战斗与飞行回放**](actions.md)
 
 ## Still images and motion / 静图与动图
 

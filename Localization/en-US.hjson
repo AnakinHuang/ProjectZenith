@@ -845,7 +845,8 @@ Mods: {
 						'''
 						Range 1% to 150%, step 1%.
 						[c/E3C989:Defaults · Vanilla 75% / Calamity 75% / Fargo's Souls 94%]
-						Whip damage retained by the Apparition while you hold a summon weapon. Tags still apply.
+						Whip damage retained by the Apparition while you hold a summon weapon.
+						Dark Harvest, Kaleidoscope and Morning Star keep their on-hit effects.
 						'''
 				}
 
@@ -856,6 +857,7 @@ Mods: {
 						Range 1% to 120%, step 1%.
 						[c/E3C989:Defaults · Vanilla 50% / Calamity 50% / Fargo's Souls 63%]
 						Whip damage retained by the Apparition while you hold a different class of weapon.
+						The Apparition still cycles through Dark Harvest, Kaleidoscope and Morning Star.
 						'''
 				}
 
@@ -1319,8 +1321,9 @@ Mods: {
 			StardustInfo:
 				'''
 				The [c/89C9FF:Stardust] halo lights up with a summon weapon and a minion or sentry
-				Their hits prompt the Apparition to cycle whips within reach
-				Whip reach increases by {3}%. Whip tags still apply
+				Their hits prompt the Apparition to cycle whips in reach
+				[c/89C9FF:Dark Harvest], [c/89C9FF:Kaleidoscope] and [c/89C9FF:Morning Star] keep their on-hit effects
+				Use a different whip to add another tag. Whip reach increases by {3}%
 				Holding a summon weapon gives the Apparition {0}% whip damage and {4}% delay
 				Holding another weapon gives it {1}% whip damage and {5}% delay
 				While idle, every two minion or sentry hits can trigger an echo

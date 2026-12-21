@@ -14,7 +14,7 @@ Put on the [b]Zenith Helm, Plate and Greaves[/b]. Behind you, a figure made of s
 [*][b]Solar / Melee[/b] - Dash into the fray. A Solar double guards you and crossing blades follow your swing.
 [*][b]Vortex / Ranged[/b] - Fire once and the Apparition mirrors your shot without using more ammo. Phase, then dash through a thin wall.
 [*][b]Nebula / Magic[/b] - Keep landing spells. Projectiles grow with each stack of resonance. At three stacks, violet stars orbit the amplifier.
-[*][b]Stardust / Summon[/b] - Your minions and sentries strike. The Apparition cycles whips on nearby targets while you dodge or add a lash of your own.
+[*][b]Stardust / Summon[/b] - Each minion or sentry hit can prompt a lash. The Apparition cycles through Dark Harvest, Kaleidoscope and Morning Star, including their original hit effects. Use another whip for an extra tag.
 [*][b]Empyrean / Rogue[/b] - With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url], guide a throw and open a gravity well. At full strength it swallows ordinary enemy shots.
 [/list]
 
@@ -45,7 +45,7 @@ Optional endgame gear. No required mods. Install the same version on the server 
 [*][b]日耀 / 近战[/b] - 冲进敌阵，日耀分身为你格挡。挥剑时，两道剑痕在敌群中交错。
 [*][b]星璇 / 远程[/b] - 一发子弹，两声枪响。神影镜射不额外消耗弹药，虚化后还能冲刺穿过薄墙。
 [*][b]星云 / 魔法[/b] - 连续命中积累共振，魔弹随之变大。第三层亮起时，紫星环绕增幅器。
-[*][b]星尘 / 召唤[/b] - 仆从或哨兵命中后，神影在射程内轮流挥鞭。你可以专心走位，也可以亲自再补一鞭。
+[*][b]星尘 / 召唤[/b] - 仆从或哨兵命中后，神影轮用暗黑收割、万花筒和晨星，保留原版命中效果。你可以换把不同的鞭子再加一道标记。
 [*][b]皇天 / 盗贼[/b] - 启用[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]后，引导投刃唤出黑洞。成长至满层后，连普通敌弹也会被吞没。
 [/list]
 
