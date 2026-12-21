@@ -10,7 +10,7 @@
 
 | Series / 系列小图 | Portrait / 仓库头像 | Ascension / 六剑升空 |
 | --- | --- | --- |
-| <picture><source media="(prefers-reduced-motion: reduce)" srcset="project_zenith/icon/small.png"><img src="project_zenith/icon/small.gif" width="30" height="30" alt="Series icon / 系列小图"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="project_zenith/icon.png"><img src="project_zenith/icon.gif" width="80" height="80" alt="Zenith portrait / 天顶战盔"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="project_zenith/icon/workshop.png"><img src="project_zenith/icon/workshop.gif" width="256" height="256" alt="Ascension / 六剑升空"></picture> |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="project_zenith/icon/small.png"><img src="project_zenith/icon/small.gif" width="30" height="30" alt="Series icon / 系列小图"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="project_zenith/icon.png"><img src="project_zenith/icon.gif" width="80" height="80" alt="Zenith portrait / 天顶战盔"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="project_zenith/icon/workshop.png"><img src="project_zenith/icon/workshop.gif" width="256" alt="Ascension / 六剑升空"></picture> |
 | [30 x 30 PNG](project_zenith/icon/small.png) | [80 x 80 PNG](../../icon.png) | [512 x 512 PNG](../../icon_workshop.png) |
 
 The mod list shows the teal portrait. On GitHub the visor and chest crystal shine together, from Solar through Vortex, Nebula and Stardust to Empyrean. The gold halo and teal border gems stay still. Each portrait has its own pixel grid. The helmet item animates independently of the visor you choose to wear.

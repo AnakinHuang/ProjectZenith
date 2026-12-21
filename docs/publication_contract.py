@@ -82,7 +82,10 @@ def publication(version):
     check("](docs/collection.md)" in md, "Series guide")
     header = md.partition('<a id="english">')[0]
     for icon, still, side in (("icon", "icon.png", 80), ("icon/workshop", "icon_workshop.png", 360)):
-        check(f'src="docs/assets/project_zenith/{icon}.gif" width="{side}" height="{side}"' in header
+        src = f"docs/assets/project_zenith/{icon}.gif"
+        tag = re.search(r'<img\b[^>]*src="' + re.escape(src) + r'"[^>]*>', header)
+        check(tag and f'width="{side}"' in tag[0]
+              and ('height="80"' in tag[0] if side == 80 else 'height=' not in tag[0])
               and f'media="(prefers-reduced-motion: reduce)" srcset="{still}"' in header,
               "Animated header with reduced-motion fallback: " + icon)
     check(re.findall(r"(?m)^\[h1\](.*?)\[/h1\]$", workshop) == [
