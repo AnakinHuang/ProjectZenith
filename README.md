@@ -2,7 +2,7 @@
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="icon.png"><img src="docs/assets/project_zenith/icon.gif" width="80" height="80" alt="Project Zenith / 天顶计划"></picture>
 
-<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/project_zenith/title/dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/project_zenith/title/light.svg"><img src="docs/assets/project_zenith/title/light.svg" width="476" alt="Project Zenith 天顶计划"></picture></h1>
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/project_zenith/title/dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/project_zenith/title/light.svg"><img src="docs/assets/project_zenith/title/light.svg" width="364" alt="Project Zenith 天顶计划"></picture></h1>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/project_zenith/slogan/dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/project_zenith/slogan/light.svg"><img src="docs/assets/project_zenith/slogan/light.svg" alt="Your journey. Your control."></picture>
 
