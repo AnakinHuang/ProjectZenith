@@ -2,7 +2,7 @@
 
 [Home / 首页](../README.md) / [Player guide / 玩家指南](guide.md) / [Art notes / 美术设计](artwork.md) / [Interactive edition / 下载交互版](https://github.com/AnakinHuang/ProjectZenith/raw/refs/heads/main/docs/Project_Zenith.html)
 
-[Eight gameplay clips / 八段实录](actions.md) / [Series guide / 系列指南](collection.md)
+[▶ Stars in Accord / 星辰共鸣 (34s)](https://youtu.be/lCGtEt_K3hY) / [Eight gameplay clips / 八段实录](actions.md) / [Series guide / 系列指南](collection.md)
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/campaign/01_zenith.webp"><img src="assets/project_zenith/campaign/01_zenith.gif" width="1080" alt="A Crown of Stars / 群星加冕"></picture>
 
@@ -33,25 +33,25 @@
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/campaign/04_nebula.webp"><img src="assets/project_zenith/campaign/04_nebula.gif" width="1080" alt="Nebula / 星云"></picture>
 
-**The first violet star answers your spell.** Keep landing spells. Your projectiles swell as resonance builds. At the third stack, violet stars begin to circle the amplifier.
+**The first violet star answers your spell.** Spells grow as you land hit after hit. At three stacks, violet stars trace a path around the amplifier. At four, the last stroke closes the star and six rays meet in your hand.
 
-**第一颗紫星，回应你的咒语。** 让魔弹接连命中。共振一层层升起，魔弹随之变大。第三层亮起时，紫星环绕增幅器，连下一次施法都染上星光。
+**第一颗紫星，回应你的咒语。** 魔弹接连命中，随着共振逐渐变大。第三层，紫星绕着增幅器描出星轨。第四层，最后一笔合拢，六束星光汇于掌心。
 
 ### Stardust / 星尘 &nbsp; | &nbsp; Summon / 召唤
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/campaign/05_stardust.webp"><img src="assets/project_zenith/campaign/05_stardust.gif" width="1080" alt="Stardust / 星尘"></picture>
 
-**Your summons strike. A whip follows.** When a minion or sentry hits, the Apparition cycles through Dark Harvest, Kaleidoscope and Morning Star. Each whip deals damage and keeps its own on-hit effects. Dark Harvest speeds up your swings. Kaleidoscope and Morning Star help summons hit tagged enemies harder and crit more often. Bring a different whip to add your own tag.
+**Your summons strike. A whip follows.** The Apparition answers your summons with Dark Harvest, Kaleidoscope and Morning Star. As the scattered stardust returns, a dragon’s eye opens in the halo. The Zenith Stardust Dragon joins your own without taking a minion slot.
 
-**你指向何处，星尘便追到何处。** 仆从或哨兵命中后，神影依次挥动暗黑收割、万花筒和晨星。每一鞭都能造成伤害，触发原版命中效果。暗黑收割让你挥得更快，万花筒和晨星让召唤物对标记目标打得更痛，也更容易暴击。换把不同的鞭子，你还能再添一道标记。
+**你指向何处，星尘便追到何处。** 仆从或哨兵命中，神影挥起暗黑收割、万花筒和晨星。散落的星尘回到光环，龙眼缓缓睁开。天顶星尘龙与你的星尘龙并肩出击，不额外占用仆从栏。
 
 ### Empyrean / 皇天 &nbsp; | &nbsp; Rogue / Calamity / 盗贼 / 需灾厄
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/campaign/06_empyrean.webp"><img src="assets/project_zenith/campaign/06_empyrean.gif" width="1080" alt="Empyrean / 皇天"></picture>
 
-**All things fall inward.** Guide a throw and open a gravity well amid your enemies. A stealth strike creates a stronger well. At full strength, it periodically swallows ordinary enemy projectiles in reach.
+**All things fall inward.** Lock on, switch targets and send a gravity well into the fray. A stealth strike creates a stronger well. At full strength, it periodically swallows ordinary enemy projectiles in reach.
 
-**万物归于一点。** 引导投刃，在敌阵中打开黑洞。潜伏攻击能唤出更强的引力。等它成长至满层，连飞向你的普通敌弹也会被一批批吞没。
+**万物归于一点。** 准星合拢，锁定敌人。切换目标，投刃在敌阵中打开黑洞。潜伏攻击能唤出更强的引力。等它成长至满层，连飞向你的普通敌弹也会被一批批吞没。
 
 ## From sketch to sprite / 从原画到像素
 
@@ -61,7 +61,7 @@ Concept art and recorded sprite drawing. The gallery keeps these separate from g
 
 左侧为概念原画，右侧为正式贴图绘制回放。实机截图在图集里单独归档。
 
-[**Eight gameplay clips / 八段战斗与飞行实录**](actions.md)
+[**Gameplay stills / 实机截图**](screenshots/README.md)
 
 ## Still images and motion / 静图与动图
 

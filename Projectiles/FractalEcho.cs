@@ -78,6 +78,12 @@ public sealed class FractalEcho : ModProjectile
             Projectile.Center = target.Center + lead;
         }
     }
+    public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+    {
+        if (damageDone>0 && (uint)Projectile.owner<Main.maxPlayers && CanHitNPC(target)!=false)
+            PressureContact.Hit(Main.player[Projectile.owner],target,false);
+    }
+
     public override bool? CanDamage() => Projectile.ai[0] > 0 && Step >= 24 && Step <= 36 ? null : false;
     public override bool? CanHitNPC(NPC target) => target.whoAmI == (int)Projectile.ai[0] - 1 ? null : false;
     public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)

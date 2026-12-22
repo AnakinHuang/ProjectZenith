@@ -2,7 +2,9 @@ Project Zenith
 Your journey. Your control.
 From a copper helm to a crown of stars.
 
-Wear all three armor pieces to summon the Zenith Apparition. It guards you, mirrors shots and amplifies spells. When a minion or sentry hits, it cycles through Dark Harvest, Kaleidoscope and Morning Star with their original on-hit effects. With Calamity, rogues can guide their throws and open gravity wells. With Zenith Wings, hold Down in midair to fall faster or Down and Jump to hover on a blade. Wear the Sigil with the set to unlock the weapon in your hand.
+Wear all three armor pieces to summon the Zenith Apparition. It guards you, mirrors shots and amplifies spells. When a minion, sentry or Zenith Stardust Dragon hits, it cycles through Dark Harvest, Kaleidoscope and Morning Star with their original on-hit effects. With Calamity, rogues can track marked targets and open gravity wells. First Fractal echoes inflict Zenith Pressure, draining life and weakening enemy attacks and defense. The Zenith Sigil upgrades this effect. With Zenith Wings, hold Down in midair to fall faster or Down and Jump to hover on a blade. Wear the Sigil with the set to unlock the weapon in your hand.
+
+Sustain magic hits to complete a six-pointed star. With at least one Nebula stack, hold a magic weapon to draw a second resource from potions. Sustain summon hits to call a slot-free Zenith Stardust Dragon. In Vortex phase, the blade of your dash can strike enemies.
 
 Ask the Guide about crafting. Forge each piece directly or collect fragments along the way. Shimmer returns the materials you used.
 
@@ -18,7 +20,9 @@ The host can tune Vanilla, Calamity, Fargo's Souls and Custom separately. Use th
 你的旅途，由你掌控。
 从第一顶铜盔，到群星加冕。
 
-穿齐三件天顶盔甲，唤出天顶神影。它为你格挡，镜射弹幕，也能增幅魔法。仆从或哨兵命中后，神影轮用暗黑收割、万花筒和晨星，保留原版命中效果。启用灾厄后，盗贼还能引导投掷，唤出引力黑洞。装备天顶之翼，在空中按住下键快速坠落，同时按住下键和跳跃键御剑悬停。天顶剑印与三件套共鸣，解放你手中的武器。
+持续施法命中，绘成六芒星。星云至少一层且手持魔法武器时，生命与魔力药水可以相互转化。召唤攻击持续命中可唤出不占栏位的天顶星尘龙。星璇穿隙时，化身的剑刃也能伤敌。
+
+穿齐三件天顶盔甲，唤出天顶神影。它为你格挡，镜射弹幕，也能增幅魔法。仆从、哨兵或天顶星尘龙命中后，神影轮用暗黑收割、万花筒和晨星，保留原版命中效果。启用灾厄后，盗贼还能锁定标记的敌怪，唤出引力黑洞。第一分形回响会施加天顶威压，使敌怪持续失血、伤害降低，防御逐渐削弱。剑印可强化威压。装备天顶之翼，在空中按住下键快速坠落，同时按住下键和跳跃键御剑悬停。天顶剑印与三件套共鸣，解放你手中的武器。
 
 在向导处查看配方。每件装备都可以直接锻造，也可以沿途收集旅途起点与终点碎片再合成。投入微光可取回锻造材料。
 

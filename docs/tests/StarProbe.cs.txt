@@ -1,0 +1,848 @@
+// Build as a separate StarProbe mod with modReferences = ProjectZenith.
+// Copy this file as Checks.cs plus PressureProbe, GloveProbe and WingDepartureProbe as .cs files.
+// Use a disposable -server -nosteam profile with default settings only.
+// PostAddRecipes substitutes synthetic participants for the duration of each test.
+using System;
+using System.Linq;
+using System.Reflection;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
+using ProjectZenith.Common;
+using ProjectZenith.Items;
+using ProjectZenith.Projectiles;
+
+namespace StarProbe;
+
+public sealed partial class StarCheck : ModSystem
+{
+    int count;
+    void Check(bool value,string name) { if(!value)throw new Exception("PZ check "+name);count++; }
+    void TestNebula()
+    {
+        int t=NebulaCharge.Period;
+        NebulaCharge charge=default;
+        for(int i=1;i<=6*t;i++){
+            charge.Step(true,true);
+            Check(charge.Stage==(i==6*t ? 4 : Math.Min(3,i/t)),"magic stack "+i);
+            Check(Math.Abs(charge.Ink-Math.Max(0,(i-3*t)/(3f*t)))<.0001f,"ink");
+        }
+        float damage=charge.Damage;
+        Check(charge.Size==2,"size at full");
+        for(int i=0;i<NebulaCharge.Grace;i++)charge.Step(false);
+        Check(charge.Stage==4,"grace");
+        for(int i=1;i<=NebulaCharge.Decay*3;i++){
+            charge.Step(false);
+            Check(charge.Stage==3 && charge.Damage==damage,"unwind damage");
+            Check(Math.Abs(charge.Ink-(1-i/(NebulaCharge.Decay*3f)))<.01,"reverse");
+        }
+        for(int i=0;i<3*NebulaCharge.Decay;i++)charge.Step(false);
+        Check(charge.Energy==0,"empty");
+        for(int i=0;i<1200;i++)charge.Step(true);
+        Check(charge.Stage==1,"precharge");
+        Console.WriteLine("STAR magic 90/180/270/540, reverse and precharge OK");
+    }
+    void TestClocks(){
+        var c=new BottleClock();
+        Check(c.Drink(1,15),"first");
+        for(int i=1;i<900;i++){
+            c.Tick();Check(!c.Drink(1,15) && c.Count==1,"banked");
+        }
+        c.Tick();
+        Check(c.Count==1 && c.Left==0,"no auto heal");
+        Check(!c.Drink(1,15,false) && c.Count==1,"full resource cannot spend a stored turn");
+        Check(c.Drink(1,15) && c.Left==900 && c.Count==0,"use next");
+        c=default;
+        Check(!c.Drink(3,1) && !c.Drink(3,1) && c.Drink(3,1),"third");
+        for(int i=0;i<60;i++){c.Tick();if(i%7==0)c.Drink(3,1);}
+        Check(c.Count==3 && c.Drink(3,1),"bank group");
+        for(int i=0;i<=4;i++){
+            Check(TwinStreams.Amount(200,true,i)==new[]{0,150,150,200,250}[i],"life rate");
+            Check(TwinStreams.Amount(200,false,i)==new[]{0,50,50,80,100}[i],"mana rate");
+        }
+        var star=new StardustClock();
+        int sweeps=0;
+        for(int i=1;i<=360;i++){
+            for(int k=0;k<50;k++)star.Hit();
+            Check(star.Step(true,false)==(i==360),"hit cap");
+            if(StardustClock.Sweep(i)==1){sweeps++;Check(i==120*sweeps,"collection");}
+        }
+        Check(sweeps==3,"three flights");
+        for(int i=0;i<599;i++)Check(!star.Step(false,true),"switch grace");
+        Check(!star.Step(true,true) && star.Away==0,"switch back");
+        for(int i=0;i<600;i++)Check(star.Step(false,true)==(i==599),"dismiss after 600");
+        star=default;
+        for (int i=1;i<=719;i++) {
+            star.Hit();
+            Check(!star.Step(i%60!=0,true,false) && star.Quiet==i,"uninterrupted peace despite whip and swaps");
+        }
+        Check(!star.Step(true,true,true) && star.Quiet==0,"enemy at deadline");
+        for (int i=1;i<=720;i++) Check(star.Step(true,true,false)==(i==720),"peace timeout");
+        Console.WriteLine("STAR cooldown banking and 3 collection flights OK");
+    }
+    void TestLens(Player player, ZenithPlayer z){
+        var old=Main.netMode;int me=Main.myPlayer;
+        int held=player.heldProj;
+        var remote=typeof(ZenithPlayer).GetField("RemoteStage",BindingFlags.NonPublic|BindingFlags.Instance);
+        try{
+            player.heldProj=-1;
+            var wave=new NebulaLight();
+            var layer=new ParryLayer();
+            var actor=new Player{active=true,dead=false,whoAmI=0};
+            var armor=actor.GetModPlayer<ZenithPlayer>();
+            armor.Full=true;
+            var motion=typeof(ZenithPlayer).GetField("Motion",BindingFlags.NonPublic|BindingFlags.Instance);
+            var front=new Terraria.DataStructures.PlayerDrawSet{drawPlayer=actor};
+            var drink=actor.GetModPlayer<TwinStreams>();
+            var enqueue=typeof(TwinStreams).GetMethod("Enqueue",BindingFlags.NonPublic|BindingFlags.Instance);
+            bool Visible(){
+                bool menu=Main.gameMenu;
+                try { Main.gameMenu=false;return layer.GetDefaultVisibility(front); }
+                finally { Main.gameMenu=menu; }
+            }
+            for(int stage=1;stage<=4;stage++){
+                float last=-1;
+                for(int frame=0;frame<=NebulaLight.PulseTicks+3;frame++){
+                    wave.Tick(Math.Min(3,stage),false,stage==4,true);
+                    Check(wave.Spread>=last && wave.Spread<=1,"smooth lens edge "+frame);
+                    last=wave.Spread;
+                    // A stack pulse never requests a foreground pass on its own.
+                    // The armor lights at stages three and four still need that layer.
+                    motion.SetValue(armor,new WingMotion{Wave=wave});
+                    Check(Visible()==(stage>=3),"foreground at stack "+stage+" tick "+frame);
+                    if(frame==0)Check(wave.Progress==0,"pulse begins with stage "+stage);
+                    if(frame==NebulaLight.PulseTicks/2)Check(wave.Gleam>.99f && Math.Abs(wave.Spread-.5f)<.001f,"crest");
+                    if(frame>=NebulaLight.PulseTicks)Check(wave.Gleam==0 && wave.Progress==1,"one-shot pulse");
+                }
+            }
+            motion.SetValue(armor,default(WingMotion));
+            drink.OnEnterWorld();
+            enqueue.Invoke(drink,new object[]{true});
+            enqueue.Invoke(drink,new object[]{false});
+            for(int i=0;i<2*TwinStreams.Duration;i++){
+                Check(!Visible(),"conversion has no foreground arcs "+i);
+                drink.PostUpdate();
+            }
+            wave.Tick(3,false,false,false);
+            Check(wave.Gleam==0 && wave.Progress==1,"no false flash on loss");
+            Check(PrismWidth.Installed,"prism render hook");
+            foreach(var type in new[]{ProjectileID.WaterBolt,ProjectileID.CrystalStorm,ProjectileID.LastPrismLaser,ProjectileID.NebulaArcanum,ProjectileID.LastPrism}){
+                var p=new Projectile();p.SetDefaults(type);
+                p.owner=0;p.active=true;p.damage=50;p.whoAmI=22;
+                bool has=p.TryGetGlobalProjectile<ZenithLens>(out var lens);
+                if(type==ProjectileID.LastPrism){Check(!has,"no extra scaling for weapon");continue;}
+                Check(has,"lens filter "+type);
+                bool prism=type==ProjectileID.LastPrismLaser;
+                bool excluded=type==ProjectileID.NebulaArcanum && p.hide;
+                p.Center=new Vector2(400,400);
+                p.velocity=Vector2.UnitX;
+                p.localAI[1]=300f;
+                z.Nebula=default;
+                var sizes=new[]{1.35f,1.40f,1.45f,1.50f,2f};
+                for(int tick=0;tick<=540;tick++){
+                    if(tick>0)z.Nebula.Step(true,true);
+                    if(tick!=0 && tick!=90 && tick!=180 && tick!=270 && tick!=539 && tick!=540)continue;
+                    int stage=z.Nebula.Stage;
+                    float original=p.scale,expected=excluded?1:sizes[stage];
+                    Check(Math.Abs(ZenithLens.Factor(p)-expected)<.001f,"lens tier "+type);
+                    var box=p.Hitbox;
+                    ProjectileLoader.ModifyDamageHitbox(p,ref box);
+                    float scaleX=0;
+                    for(int i=0;i<2;i++){
+                        var light=Color.White;
+                        lens.PreDraw(p,ref light);
+                        var size=new Vector2(p.scale);
+                        PrismWidth.Apply(ref size,p);
+                        scaleX=size.X;
+                        Check(Math.Abs(size.X/original-expected)<.001f,"render X");
+                        Check(Math.Abs(size.Y/original-(prism?1:expected))<.001f,"render Y");
+                        lens.PostDraw(p,light);
+                        Check(original==p.scale,"restored draw scale");
+                    }
+                    if(prism){
+                        bool Contact(int x,int y)=>p.Colliding(p.Hitbox,new Rectangle(400+x,400+y,1,1));
+                        Check(Contact(120,12) && !Contact(120,25) && !Contact(340,0),"beam boundaries");
+                        Check(Contact(120,19)==(stage==4),"beam fringe tick "+tick);
+                    }else{
+                        if(type==ProjectileID.WaterBolt)Check(box.Width==new[]{22,22,24,24,32}[stage],"water bolt "+box.Width);
+                        if(type==ProjectileID.CrystalStorm)Check(box.Width==new[]{13,13,13,13,19}[stage],"crystal "+box.Width);
+                        if(excluded)Check(p.Hitbox==box,"hidden hitbox");
+                        Check(p.Hitbox.Center==box.Center,"centered");
+                    }
+                    Console.WriteLine($"STAR width type={type} t={tick} stage={stage} factor={expected} x={scaleX} hit={(prism?22*original*expected:box.Width)}");
+                }
+                if(!excluded){
+                    z.Nebula=default;
+                    Main.netMode=NetmodeID.MultiplayerClient;Main.myPlayer=1;
+                    for(int n=0;n<=67;n++){
+                        remote.SetValue(z,n);
+                        Check(Math.Abs(ZenithLens.Factor(p)-sizes[n==67?4:Math.Min(3,n)])<.001f,"observer stamp "+n);
+                    }
+                    Main.myPlayer=0;
+                    Check(Math.Abs(ZenithLens.Factor(p)-sizes[0])<.001f,"owner ignores stamps");
+                    Main.netMode=old;Main.myPlayer=me;
+                    z.Full=false;
+                    Check(ZenithLens.Factor(p)==1,"no set");
+                    z.Full=true;
+                }
+            }
+            Console.WriteLine("STAR lens, prism contacts, 36-tick pulse, clean foreground, remote stamps 0-67 OK");
+        }finally{
+            player.heldProj=held;
+            Main.netMode=old;Main.myPlayer=me;z.Full=true;z.Nebula=default;
+            remote.SetValue(z,0);
+        }
+    }
+    // Use both outer rays and real AI scales to distinguish the prism's own
+    // three-second focus from the mod's nine-second resonance.
+    void TestChannel(Player owner, ZenithPlayer z){
+        var prev=Main.projectile[301];
+        int held=owner.heldProj;
+        Vector2 pos=owner.position;
+        try{
+            owner.Center=new Vector2(3000,3000);
+            var prism=Main.projectile[301]=new Projectile{whoAmI=301};
+            prism.SetDefaults(ProjectileID.LastPrism);prism.owner=0;prism.active=true;
+            prism.damage=110;prism.velocity=Vector2.UnitX*30;prism.Center=owner.Center;
+            owner.heldProj=301;
+            for(int i=1;i<=540;i++){
+                z.Nebula.Step(true,true);
+                if(i!=90 && i!=180 && i!=270 && i!=539 && i!=540)continue;
+                prism.ai[0]=Math.Min(i,180);
+                foreach(int n in new[]{0,5}){
+                    var ray=new Projectile{whoAmI=302};
+                    ray.SetDefaults(ProjectileID.LastPrismLaser);ray.owner=0;ray.active=true;
+                    ray.damage=100;ray.Center=prism.Center;ray.velocity=Vector2.UnitX;ray.ai[0]=n;ray.ai[1]=301;
+                    ray.VanillaAI();
+                    var s=new Vector2(ray.scale);
+                    PrismWidth.Apply(ref s,ray);
+                    float expected=i switch {90=>21.56f,180=>44.66f,540=>61.6f,_=>46.2f};
+                    Check(Math.Abs(22*s.X-expected)<.001f && ray.Opacity>0,"prism native "+i);
+                    Check(s.Y==ray.scale && ray.localAI[1]>0,"native length");
+                    if(i>=270){
+                        bool Edge(float offset){
+                            Vector2 aim=ray.Center+ray.velocity*120;
+                            Vector2 point=aim+new Vector2(-ray.velocity.Y,ray.velocity.X)*offset;
+                            return ray.Colliding(ray.Hitbox,new Rectangle((int)point.X,(int)point.Y,1,1));
+                        }
+                        Check(Edge(20) && Edge(27)==(i==540) && !Edge(34),"focused beam contact "+i);
+                    }
+                    Console.WriteLine($"STAR prism t={i} ray={n} native={ray.scale} x={s.X} y={s.Y} width={22*s.X}");
+                }
+            }
+        }finally{
+            Main.projectile[301]=prev;
+            owner.heldProj=held;owner.position=pos;z.Nebula=default;
+        }
+    }
+    void TestStreamRays(Player p, ZenithPlayer z){
+        var rig=new CelestialRig();
+        var potion=p.GetModPlayer<TwinStreams>();
+        var queue=typeof(TwinStreams).GetMethod("Enqueue",BindingFlags.Instance|BindingFlags.NonPublic);
+        var old=p.HeldItem;
+        var saved=z.Nebula;
+        try{
+            p.inventory[p.selectedItem]=new Item(ItemID.LastPrism);
+            // Inspect the actual in-game drawing list without requiring textures.
+            Piece[] Edges(float t){
+                rig.Parts.Clear();
+                rig.OuterSeal(Vector2.Zero,1,1,1,new Vector2(96,105),1,t,30);
+                return rig.Parts.Where(v=>v.Tile==31 && v.Scale.Y==1.32f).ToArray();
+            }
+            // Sample away from each glint's wrap, where a subpixel tip gets culled.
+            var a=Edges(1.11f);var b=Edges(1.53f);
+            Check(a.Length==16 && b.Length==16,$"eight edges and eight glints {a.Length}/{b.Length}");
+            for(int i=0;i<8;i++){
+                var edge=a[2*i];var dash=a[2*i+1];
+                Check(edge==b[2*i] && dash.At!=b[2*i+1].At,"static line, moving tip");
+                Check(Math.Abs(edge.Angle-dash.Angle)<.0001f && dash.Scale.Y==edge.Scale.Y,"line width");
+                Check(Vector2.Distance(edge.At,dash.At)+dash.Scale.X*.5f<=edge.Scale.X*.5f+.01f,"stroke stays inside edge");
+            }
+            foreach(int g in new[]{1,-1}){
+                Vector2 hand=new Vector2(g*168,126*g);
+                var m=new WingMotion();
+                for(int i=0;i<36;i++){
+                    m.Update(g,0,0,false,true,20);
+                    m.Wave.Tick(3,false,true,true);
+                }
+                void Pose(float time) => rig.Back(m,g,g,time,3,true,g==1,g==1?1:0,false,
+                    offsetLens:g==1,actor:p,hand:hand);
+                bool LongRay(Piece piece) => piece.Tile==31 && piece.Scale.Y==1.16f && piece.Scale.X>100;
+                bool Tip(Piece piece) => piece.Tile==31 && piece.Scale.Y==1.68f;
+                z.Nebula=default;
+                potion.OnEnterWorld();
+                queue.Invoke(potion,new object[]{g==1});
+                queue.Invoke(potion,new object[]{g!=1});
+                for(int i=1;i<=540;i++){
+                    z.Nebula.Step(true,true);
+                    if(i==90 || i==180 || i==270 || i==539) {
+                        Pose(10);
+                        Check(!rig.Parts.Any(LongRay),"no conversion rays before closure");
+                    }
+                }
+                for(int tick=0;tick<2*TwinStreams.Duration;tick++){
+                    int age=tick%TwinStreams.Duration;
+                    bool fromLife=(tick<TwinStreams.Duration)==(g==1);
+                    if(tick==TwinStreams.Duration)for(int k=0;k<22;k++)m.Wave.Tick(3,false,true,false);
+                    Pose(10+tick/60f);
+                    Check(rig.Parts.All(x=>float.IsFinite(x.At.LengthSquared())),"finite paths");
+                    Check(!rig.Parts.Any(x=>x.Tile==31 && x.Scale.X==7 && x.Scale.Y==1.72f),"no segmented potion ring");
+                    if(age==17 || age==54)
+                        Check(rig.Parts.Any(x=>x.Tile==31 && x.Scale.Y==1.58f),"conversion ribbons remain");
+                    if(age>=5 && age<=TwinStreams.Duration-8){
+                        var rays=rig.Parts.Where(LongRay).ToArray();
+                        Check(rays.Length==6,"six conversion rays "+tick+" got "+rays.Length);
+                        foreach(var ray in rays){
+                            var axis=ray.Angle.ToRotationVector2();
+                            bool outward=Vector2.Dot(ray.At-hand,axis)>0;
+                            Check(outward==(age<TwinStreams.Duration/2),"flow at "+tick);
+                            Check(Math.Abs(2*Vector2.Distance(ray.At,hand)+.25f-ray.Scale.X)<.02f,"hand anchor");
+                            if(age<=TwinStreams.Leg || age>=TwinStreams.Return)
+                                Check((ray.Tint.R>ray.Tint.B)==(fromLife==(age<=TwinStreams.Leg)),"conversion color "+tick);
+                        }
+                        if(age==17 || age==54){
+                            var reference=rays.ToArray();
+                            foreach(int guard in new[]{40,34,28,16,7,1,0}) {
+                                rig.Back(m,g,g,10+tick/60f,3,true,g==1,g==1?1:0,false,
+                                    offsetLens:g==1,actor:p,hand:hand,blocking:guard>0,guardTicks:guard,
+                                    rush:guard==0 ? new RushPose(RushKind.Solar,g,22,24,false) : default);
+                                Check(rig.Parts.Where(LongRay).SequenceEqual(reference),"solar overlay keeps all conversion beams");
+                                Check(rig.Parts.Any(x=>x.Tile==CelestialRig.Hexagram && x.Tint.A>160),"inner seal during guard");
+                                Check(rig.Parts.Count(x=>x.Tile==31 && x.Scale.Y==1.32f && x.Scale.X>20 && x.Tint.A>100)==8,"outer seal during guard");
+                                var pair=rig.Parts.Where(x=>x.Tile==CelestialRig.SolarSeal).ToArray();
+                                Check(pair.Length==2 && pair[1].Tint.A<=pair[0].Tint.A*.22f+1,"subdued eclipse center");
+                            }
+                            Pose(10+tick/60f);
+                            var tips=rig.Parts.Where(Tip).ToArray();
+                            Check(tips.Length==6,"six moving tips");
+                            Check(tips.All(t=>Vector2.Dot(t.At-hand,t.Angle.ToRotationVector2())>0==(age<TwinStreams.Duration/2)),"moving tip direction");
+                            Check(rig.Parts.Count(v=>v.Tile==31 && v.Scale.Y==1.18f && Math.Abs(v.Scale.X-57.25f)<.01f)==6,"core spokes");
+                        }
+                    }
+                    potion.PostUpdate();
+                }
+                Pose(11.3f);
+                Check(!rig.Parts.Any(LongRay),"no residual potion rays");
+                for(int k=0;k<14;k++)m.Wave.Tick(3,false,true,true);
+                Pose(11.55f);
+                Check(rig.Parts.Count(v=>v.Tile==31 && v.Scale.Y==1.25f && v.Scale.X>100)==6,"normal beams return");
+            }
+            Console.WriteLine("STAR solar guard and dash preserve inner and outer seals and every potion ray OK");
+            Console.WriteLine("STAR single-line glints, paired conversions, both gravities, hidden spirit and idle seal OK");
+        } finally {
+            p.inventory[p.selectedItem]=old; z.Nebula=saved;potion.OnEnterWorld();
+        }
+    }
+
+    void TestPhase()
+    {
+        var rig=new CelestialRig();
+        var view=new MirrorPose(0,default,Vector2.UnitX,0,0,0,0,1);
+        foreach(int d in new[]{1,-1})foreach(int g in new[]{1,-1}){
+            WingMotion motion=default;
+            for(int i=0;i<90;i++)motion.Update(d,0,0,false,false,20);
+            foreach(int cells in new[]{0,3,6}){
+                rig.Back(motion,d,g,1,3,true,true,1,false,mirror:view,flight:new(cells,0,default,default));
+                var wings=rig.Parts.Where(p=>p.Tile==CelestialRig.Zenith).ToArray();
+                Check(wings.Length==6 && wings.Count(x=>x.Shine>=0)==cells,"wing charge intact");
+                Check(!rig.Parts.Any(p=>p.Tile==31 && Math.Abs(p.Scale.Y-1.15f)<.001f &&
+                    wings.Any(w=>Vector2.Distance(p.At,w.At+w.Angle.ToRotationVector2()*(22*w.Scale.X))<.01f)),
+                    "no mint stripe along any wing");
+                Check(rig.Parts.Any(p=>p.Tile==31) && rig.Visor.Visible,"vortex halo and visor");
+            }
+            foreach(int guard in new[]{39,30,15,1}){
+                rig.Back(motion,d,g,1,3,true,true,1,false,mirror:view,blocking:true,guardTicks:guard);
+                Check(rig.Parts.Count(v=>v.Tile==31 && v.Tint.G>v.Tint.R && v.Tint.A>10)>=24,
+                    "phase spiral survives parry");
+                var summoning=motion;
+                for (int j=0;j<12;j++) summoning.Stardust.Tick(true,true);
+                rig.Back(summoning,d,g,1,3,true,true,1,false,blocking:true,guardTicks:guard);
+                Check(rig.Parts.Any(v=>v.Tile==CelestialRig.StardustSeal && v.Tint.A>140),"star survives parry");
+                var rogue=new RogueView(1,1,true,1,1,new Vector2(70,40),new GravityWell());
+                rig.Back(motion,d,g,1,3,true,true,1,false,rogue:rogue,blocking:true,guardTicks:guard);
+                Check(rig.Parts.Any(v=>v.Tile==CelestialRig.BloodSight && v.Shine>=24*11 && v.Tint.A>120),
+                    "pinned reticle survives parry");
+                rig.Back(motion,d,g,1,3,true,true,1,false,blocking:true,guardTicks:guard);
+                var sun=rig.Parts.Where(v=>v.Tile==CelestialRig.SolarSeal).ToArray();
+                Check(sun.Length==2 && sun[0].Tint==sun[1].Tint,"unmixed solar remains intact");
+            }
+            foreach(int gate in new[]{9,15,21})foreach(int immune in new[]{0,22,36}){
+                RushPose plain=new(RushKind.Rift,d,gate,22,false);
+                var cross=plain.Cross(92,8,immune);
+                int end=Math.Max(gate+16,Math.Max(immune,22)+8);
+                Check(cross.VeilEnd==end && plain.Veil==1 && plain.Gate<0,"wall-only clock");
+                float previous=0;
+                for(int tick=gate;tick<=end;tick++){
+                    Check(cross.Veil>=previous && cross.Veil<=1 && plain.Veil==1,"monotone gate fade");
+                    if(tick<=gate+3)Check(Math.Abs(cross.Veil-.10f)<.00001f,"crossing minimum");
+                    Check(cross.Moving==plain.Moving && cross.Visible==plain.Visible &&
+                        cross.Fusion==plain.Fusion && cross.Speed==plain.Speed,"visual tail has no movement");
+                    Check(cross.Veil<1 == (tick<end),"crossing returns once");
+                    Check(cross.Transit==Math.Max(0,7+gate-tick),"portal flash unchanged");
+                    if(tick==gate || tick==gate+5 || tick==22 || tick==end){
+                        rig.Back(motion,d,g,1,3,true,true,1,false,mirror:view,rush:cross);
+                        var sword=rig.Parts.FirstOrDefault(p=>p.Tile==CelestialRig.RiftSteel);
+                        Check(Math.Abs(sword.Tint.A/255f-cross.Fusion*cross.Veil)<.005f,"actual blade opacity");
+                        Check(rig.Parts.Count(p=>p.Tile==27 && p.Tint.A>150)==4,"gems readable");
+                        if(tick==gate)Check(rig.Parts.Where(p=>p.Tile==CelestialRig.Zenith).All(p=>p.Tint.A<=26),"wing veil");
+                        if(!cross.Moving)Check(!ZenithRush.Touches(cross,Vector2.Zero,new Vector2(100,0),g,new Rectangle(0,-20,100,40)),"no lingering hit");
+                    }
+                    previous=cross.Veil;cross=cross.Next();plain=plain.Next();
+                }
+            }
+            RushPose stopped=new(RushKind.Rift,d,11,11,false);
+            Check(stopped.Veil==1 && !stopped.Moving,"solid wall");
+            var early=stopped.Cross(70,0,36);
+            for(int t=11;t<44;t++)early=early.Next();
+            Check(!early.Visible && !early.Moving && early.Veil==1 && early.Next()==default,"recovery after abrupt stop");
+        }
+        Console.WriteLine("STAR Vortex six clean blades, charge, portal, 10% minimum, both gravities, early/late and custom durations OK");
+    }
+
+    void TestDodge()
+    {
+        for(int t=0;t<=ZenithMotion.BlinkTicks;t++){
+            var cue=new System.Collections.Generic.List<Terraria.DataStructures.DrawData>{new(){color=Color.White}};
+            CelestialArt.Phase(cue,t,1,true);
+            Check(cue.Count==1 && Math.Abs(cue[0].color.A/255f-CelestialArt.BlinkOpacity(t))<.005f,"phase-only preview");
+        }
+        int mode=Main.netMode, me=Main.myPlayer;
+        var saved=Main.player[0];
+        try{
+            var tick=typeof(ZenithPlayer).GetMethod("Step",BindingFlags.Instance|BindingFlags.NonPublic);
+            var field=typeof(ZenithPlayer).GetField("dodgeFade",BindingFlags.Instance|BindingFlags.NonPublic);
+            foreach(bool extended in new[]{false,true}){
+                var p=Main.player[0]=new Player{whoAmI=0,active=true,dead=false,longInvince=extended,direction=1,gravDir=1};
+                var z=p.GetModPlayer<ZenithPlayer>();
+                z.Full=true;
+                for(int i=0;i<4*Resonance.LayerTicks;i++)z.Ward.Step(true,true);
+                Main.myPlayer=0;Main.netMode=NetmodeID.SinglePlayer;
+                int protection=extended?120:80;
+                p.hurtCooldowns[0]=155;
+                var hit=new Player.HurtInfo{Damage=10,Dodgeable=true};
+                Check(z.ConsumableDodge(hit) && p.immune && p.immuneTime==protection,"actual dodge duration");
+                Check(p.hurtCooldowns[0]==155 && p.hurtCooldowns.Skip(1).All(v=>v==protection),"keep longer protection");
+                Check(z.Ward.Charge==3 && z.Ward.Cooldown==Resonance.DodgeTicks && !z.ConsumableDodge(hit),"one charge");
+                Main.netMode=mode;Main.myPlayer=me;
+                float last=1;
+                for(int age=0;age<=protection+6;age++){
+                    var f=(DodgeFade)field.GetValue(z);
+                    Check(f.Active==(age<protection+6) && f.FocusLeft==Math.Max(0,24-age) &&
+                        f.ActionLeft==Math.Max(0,16-age),"effect and action clocks");
+                    Check(f.Opacity>=0 && f.Opacity<=1 && (age<5?f.Opacity<=last:f.Opacity>=last),"return curve");
+                    if(age==4 || age==6)Check(f.Opacity==0,"brief vanish");
+                    if(age==24)Check(f.Opacity>=.82f,"readable silhouette");
+                    if(age==protection)Check(f.Active && f.Opacity>.94f && f.Opacity<1,"slight tail");
+                    if(age==protection+6)Check(f.Opacity==1 && !f.Active,"return to own opacity");
+                    var layers=new System.Collections.Generic.List<Terraria.DataStructures.DrawData>{
+                        new(){color=Color.White},new(){color=Color.White*.5f},new(){color=Color.Transparent}};
+                    CelestialArt.DodgePhase(layers,f,1,false);
+                    Check(Math.Abs(layers[0].color.A/255f-f.Opacity)<.005f &&
+                        Math.Abs(layers[1].color.A-layers[0].color.A*.5f)<=1.1f && layers[2].color.A==0,
+                        "respect existing opacity");
+                    if(age>=24)Check(layers.Count==3,"no extra silhouettes in tail");
+                    last=f.Opacity;
+                    tick.Invoke(z,new object[]{true});
+                    Check(p.immuneTime==protection && p.hurtCooldowns[0]==155,"visual step never grants immunity");
+                }
+                var begin=typeof(ZenithPlayer).GetMethod("BeginBlink",BindingFlags.Instance|BindingFlags.NonPublic);
+                begin.Invoke(z,null);z.Full=false;tick.Invoke(z,new object[]{true});
+                Check(!((DodgeFade)field.GetValue(z)).Active,"unequip clears flash");
+                z.Full=true;begin.Invoke(z,null);tick.Invoke(z,new object[]{false});
+                Check(!((DodgeFade)field.GetValue(z)).Active,"death clears flash");
+            }
+        }finally{Main.netMode=mode;Main.myPlayer=me;Main.player[0]=saved;}
+        Console.WriteLine("STAR actual dodge 80/120, 16 pose, 24 flash, 86/126 fade, death and unequip OK");
+    }
+    void TestRush(){
+        foreach(int d in new[]{1,-1})foreach(int g in new[]{1,-1}){
+            RushPose solar=new(RushKind.Solar,d,12,24,false);
+            RushPose rift=new(RushKind.Rift,d,12,22,false);
+            bool Probe(RushPose x,int a,int b,int shift=20)=>ZenithRush.Touches(x,Vector2.Zero,new Vector2(d*shift,0),g,new Rectangle(a*d-1,g*b-1,2,2));
+            Check(Probe(solar,22,-76),"upper");
+            Check(Probe(solar,22,34),"lower");
+            Check(!Probe(solar,22,-89) && !Probe(solar,22,46),"edge");
+            Check(Probe(solar,81,-20) && !Probe(solar,102,-20),"nose");
+            Check(Probe(rift,64,-2) && !Probe(rift,64,9),"blade");
+            Check(!Probe(rift,-58,-3) && !Probe(rift,80,-3),"no amplifier");
+            Check(Probe(rift,145,-3,288),"swept");
+            Check(Probe(rift,-36,-3) && !Probe(rift,-40,6),"handle");
+            Check(!Probe(rift,-62,-3),"lens excluded");
+        }
+        Check(ZenithRush.ImpactAmount(450,true)==112 && ZenithRush.ImpactAmount(450,false)==450,"amount");
+        Console.WriteLine("STAR dash boundaries, gravity, directions, quarter OK");
+    }
+    void Catalogue(){
+        var mod=ModLoader.GetMod("ProjectZenith");
+        var array=mod.GetContent<ModItem>().OfType<ZenithRelic>().ToArray();
+        Check(array.Length==4,"relic count");
+        foreach(var relic in array) {
+            var item=new Item(relic.Type);
+            Check(item.accessory && item.value==0 && item.defense==0 && !relic.CanReforge(),"cosmetic only");
+            Check(!Main.recipe.Take(Recipe.numRecipes).Any(r=>r.createItem.type==item.type),"no recipe");
+            Check(relic.Tooltip.Value.Contains("c/999BA8:"),"gray flavor "+relic.Tooltip.Value);
+        }
+        foreach(var key in new[]{"Nebula","Stardust","Vortex"}){
+            string s=Language.GetTextValue("Mods.ProjectZenith.Pages."+key+"Info");
+            Check(!s.StartsWith("Mods."),"localized "+key);
+            if(key=="Nebula") Check(s.Contains("1-2 / 3 / 4") && !s.Contains("0-2 / 3 / 4"),"tier one gate");
+            Check(!string.Format(s,Enumerable.Range(0,18).Cast<object>().ToArray()).Contains("{"),"placeholders");
+        }
+        Console.WriteLine("STAR bilingual table and four teasers OK "+array[0].DisplayName.Value);
+    }
+    void ActualDrinks(Player p, ZenithPlayer z){
+        // The isolated server has no graphics or combat-text fonts.
+        int hpText=0,mpText=0;
+        void NoPopups(On_Player.orig_HealEffect orig,Player who,int n,bool broadcast) { if(who==p)hpText+=n; }
+        void NoManaPopups(On_Player.orig_ManaEffect orig,Player who,int n) { if(who==p)mpText+=n; }
+        On_Player.HealEffect+=NoPopups;
+        On_Player.ManaEffect+=NoManaPopups;
+        int prev=Main.myPlayer,mode=Main.netMode;
+        try{
+            Main.myPlayer=0;Main.netMode=NetmodeID.SinglePlayer;
+            p.selectedItem=0;p.inventory[0]=new Item(ItemID.LastPrism);
+            p.statLifeMax2=1200;p.statManaMax2=1200;p.statLife=100;p.statMana=20;
+            var streams=p.GetModPlayer<TwinStreams>();
+            void Drink(int itemId){
+                hpText=mpText=0;
+                var item=new Item(itemId);
+                typeof(Player).GetMethod("ApplyLifeAndOrMana",BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public)
+                    .Invoke(p,new object[]{item});
+            }
+            var age=typeof(TwinStreams).GetProperty("Age",BindingFlags.NonPublic|BindingFlags.Instance);
+            BottleClock Clock(string name)=>(BottleClock)typeof(TwinStreams).GetField(name,BindingFlags.NonPublic|BindingFlags.Instance).GetValue(streams);
+            Drink(ItemID.HealingPotion);
+            Check(p.statLife==200 && p.statMana==20,"zero red only");
+            for(int i=0;i<179;i++)z.Nebula.Step(true);
+            Drink(ItemID.ManaPotion);
+            Check(p.statLife==200 && p.statMana==120 && z.Nebula.Stage==0,"last zero tick");
+            Check(Clock("azure").Equals(default(BottleClock)) && Clock("crimson").Equals(default(BottleClock)),"zero no count or cooldown");
+            Check((int)age.GetValue(streams)==-1,"zero no visual");
+            z.Nebula.Step(true);
+            Check(z.Nebula.Stage==1,"first eligible tick");
+            p.statMana=20;p.statLife=100;
+            Drink(ItemID.HealingPotion);
+            Check(mpText==75,"mana text amount "+mpText);
+            Check(p.statMana==95,"passive red -> blue "+p.statMana);
+            int hp=p.statLife;
+            Drink(ItemID.ManaPotion);
+            Check(hpText==25,"life text amount "+hpText);
+            Check(p.statLife==hp+25,"passive blue -> red "+p.statLife+" "+hp);
+            hp=p.statLife;
+            var color=typeof(TwinStreams).GetProperty("FromLife",BindingFlags.NonPublic|BindingFlags.Instance);
+            Check((bool)color.GetValue(streams) && (int)age.GetValue(streams)==0,"red first");
+            Drink(ItemID.ManaPotion);
+            Check(p.statLife==hp && Clock("azure").Count==1,"no early proc");
+            for(int i=1;i<=900;i++){
+                streams.PostUpdate();
+                if(i==TwinStreams.Duration) Check(!(bool)color.GetValue(streams) && (int)age.GetValue(streams)==0,"second animation");
+                if(i==2*TwinStreams.Duration) Check((int)age.GetValue(streams)==-1,"queue end");
+            }
+            Check(p.statLife==hp,"no automatic health");
+            z.Nebula=default;
+            Drink(ItemID.ManaPotion);
+            Check(p.statLife==hp && Clock("azure").Count==1 && Clock("azure").Left==0,"zero preserves bank");
+            Check((int)age.GetValue(streams)==-1,"zero leaves queue empty");
+            for(int i=0;i<540;i++)z.Nebula.Step(true,true);
+            Drink(ItemID.ManaPotion);
+            Check(hpText==50,"stored potion popup");
+            Check(p.statLife==hp+50 && Clock("azure").Count==0 && Clock("azure").Left==900,"full proc");
+            z.Nebula=default;
+            hp=p.statLife;
+            Drink(ItemID.ManaPotion);
+            Check(p.statLife==hp && Clock("azure").Count==0 && Clock("azure").Left==900,"zero cannot fill bank during cooldown");
+            for(int i=1;i<=540;i++){
+                z.Nebula.Step(true,true);
+                if(i!=180 && i!=270 && i!=540)continue;
+                p.statMana=0;
+                Drink(ItemID.HealingPotion);
+                Check(p.statMana==(i==180?75:i==270?100:125),"red tiers "+i);
+            }
+            z.Full=false;p.statMana=0;
+            Drink(ItemID.HealingPotion);
+            Check(p.statMana==0,"not wearing full set");
+            z.Full=true;
+            p.inventory[0]=new Item(ItemID.Zenith);p.statMana=0;
+            Drink(ItemID.HealingPotion);
+            Check(p.statMana==0,"not magic");
+            Console.WriteLine("STAR native potion consumption, extra bank, held weapon OK");
+        }finally{On_Player.HealEffect-=NoPopups;On_Player.ManaEffect-=NoManaPopups;Main.myPlayer=prev;Main.netMode=mode;z.Nebula=default;}
+    }
+    void AutoSummon(Player p,ZenithPlayer z){
+        int prev=Main.myPlayer,mode=Main.netMode;
+        int npcSlot=9;
+        var oldDummy=Main.npc[npcSlot];
+        var rite=p.GetModPlayer<StarRite>();
+        try{
+            Main.netMode=NetmodeID.SinglePlayer;
+            Main.myPlayer=0;
+            z.Wings=false;
+            p.Center=new Vector2(3000,3000);
+            var dummy=Main.npc[npcSlot]=new NPC{whoAmI=npcSlot,active=true,friendly=false,life=10000,
+                lifeMax=10000,type=NPCID.TargetDummy,width=32,height=46};
+            dummy.Center=p.Center+new Vector2(220,0);
+            p.itemAnimation=10;
+            p.inventory[0]=new Item(ItemID.RainbowWhip);
+            var minion=new Projectile();
+            minion.SetDefaults(ProjectileID.StardustDragon1);
+            minion.active=true;minion.owner=0;minion.damage=80;minion.friendly=true;
+            minion.Center=dummy.Center;
+            var lash=new Projectile();
+            lash.SetDefaults(ProjectileID.RainbowWhip);
+            lash.active=true;lash.owner=0;lash.damage=70;lash.friendly=true;lash.Center=dummy.Center;
+            var sentry=new Projectile();
+            sentry.SetDefaults(ProjectileID.FrostHydra);
+            sentry.active=true;sentry.owner=0;sentry.damage=70;sentry.friendly=true;sentry.Center=dummy.Center;
+            Check(StarCycle.Specialist(p.HeldItem),"whip qualifies");
+            for(int t=0;t<360;t++){
+                if(t%30==0){
+                    var source=t<120 ? minion : t<240 ? sentry : lash;
+                    z.OnHitNPCWithProj(source,dummy,default,10);
+                }
+                rite.PostUpdate();
+                if ((t+1)%120==0){
+                    int flight=(int)typeof(StarRite).GetProperty("FlightTick",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(rite);
+                    Check(flight==t+1 && StardustClock.Sweep(flight)==1,"actual flight completed "+(t+1));
+                }
+                if(t==358)foreach(var a in Main.ActiveProjectiles)Check(a.ModProjectile is not ZenithDragon,"no early summon");
+            }
+            ZenithDragon dragon=null;
+            int total=0;
+            foreach(var a in Main.ActiveProjectiles)if(a.ModProjectile is ZenithDragon q){dragon=q;total++;}
+            Check(total==1,"summoned exactly one from hits "+total);
+            dragon.AI();
+            Check((int)typeof(StarRite).GetProperty("FlightTick",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(rite)==360,"arrival after first AI");
+            dragon.AI();
+            Check((int)typeof(StarRite).GetProperty("FlightTick",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(rite)==0,"no repeated arrival");
+            // Real companion hit path, native whip spawn and the in-memory
+            // projectile list. Do not require a graphics device for this test.
+            bool menu=Main.gameMenu;
+            float originalReach=p.whipRangeMultiplier;
+            var reserve=Main.maxProjectiles-8;
+            var previous=Main.projectile[reserve];
+            var aura=new StardustLight();
+            var original=p.HeldItem;
+            try{
+                Main.gameMenu=false;
+                p.whipRangeMultiplier=1f; // ResetEffects has not run on this probe player yet.
+                z.Whips.Reset(true);
+                for(int i=0;i<14;i++)aura.Update(p,true);
+                Check(aura.Level==0,"no starlight on pre-birth dragon");
+                while(dragon.Age<200)dragon.AI();
+                for(int i=0;i<14;i++)aura.Update(p,true);
+                Check(aura.Level==StardustLight.Base,"solo dragon lights armor");
+                aura.Request(p,original);
+                Check(aura.Flash>0,"solo dragon cast pulse");
+                p.inventory[0]=new Item(ItemID.Zenith);
+                for(int i=0;i<14;i++)aura.Update(p,true);
+                Check(aura.Level==0,"no idle armor for off-class");
+                p.inventory[0]=original;
+                int Swing(bool fast,int amount=20){
+                    z.Whips.Reset(true);
+                    z.OnHitNPCWithProj(dragon.Projectile,dummy,default,amount);
+                    z.Whips.Update(p,true);
+                    int interval=z.Whips.LastInterval;
+                    if(amount<=0 || dragon.Age<0){
+                        Check(interval==0,"no whip without live damage");
+                        return interval;
+                    }
+                    Projectile found=null;
+                    foreach(var a in Main.ActiveProjectiles)if(a.owner==0 && StarCycle.ItemForShot(a.type)>0)found=a;
+                    Check(found!=null && interval>0,$"actual apparition whip after dragon hit amount={amount} t={interval} live={typeof(StarCycle).GetField("live",privateMethods).GetValue(z.Whips)} range={p.whipRangeMultiplier}/{StarCycle.Reach(new Item(ItemID.ScytheWhip),p)} active={dragon.Projectile.active} cc={p.CCed}/{p.noItems}");
+                    Check(interval==StarCycle.Cadence((int)found.ai[1],fast),"dragon cadence "+interval);
+                    found.active=false;
+                    return interval;
+                }
+                Swing(false,0);
+                int slow=Swing(false);
+                Main.projectile[reserve]=minion;
+                minion.whoAmI=reserve;
+                int fast=Swing(true);
+                minion.owner=1;
+                Check(Swing(false)==slow,"ignore foreign minion");
+                Main.projectile[reserve]=sentry;
+                sentry.whoAmI=reserve;
+                Check(Swing(true)==fast && fast<slow,"sentry restores speed");
+                sentry.active=false;
+                Check(Swing(false)==slow,"dismissal throttles again");
+                p.inventory[0]=new Item(ItemID.Zenith);
+                Check(Swing(false)==slow,"same cadence as off-class");
+                p.inventory[0]=original;
+                var retire=typeof(ZenithDragon).GetMethod("Retire",privateMethods);
+                retire.Invoke(dragon,null);
+                Swing(false);
+                for(int i=0;i<14;i++)aura.Update(p,true);
+                Check(aura.Level==0,"retreat fades stardust");
+                minion.owner=0;Main.projectile[reserve]=minion;
+                z.Whips.Reset(true);
+                z.OnHitNPCWithProj(minion,dummy,default,20);
+                z.Whips.Update(p,true);
+                Check(z.Whips.LastInterval==fast,"normal minion without dragon");
+                foreach(var a in Main.ActiveProjectiles)if(a.owner==0 && StarCycle.ItemForShot(a.type)>0)a.active=false;
+                Console.WriteLine($"STAR dragon alone {slow} ticks, minion or sentry {fast}, exit and off-class OK");
+            }finally{
+                z.Whips.Reset(true);p.inventory[0]=original;
+                Main.gameMenu=menu;p.whipRangeMultiplier=originalReach;Main.projectile[reserve]=previous;
+            }
+            z.Full=false;
+            dragon.AI();
+            Check(!dragon.Projectile.active,"disarmed when unequipped");
+            Console.WriteLine("STAR minion, sentry, whip hits spawned exactly one dragon at 360 ticks, removed on unequip");
+        }finally{
+            rite.OnEnterWorld();Main.netMode=mode;Main.myPlayer=prev;
+            z.Wings=true;z.Full=true;Main.npc[npcSlot]=oldDummy;p.itemAnimation=0;
+        }
+    }
+
+    void Dragon(Player p, ZenithPlayer z){
+        p.direction=1;p.gravDir=1;p.Center=new Vector2(3000,3000);
+        p.inventory[0]=new Item(ItemID.StardustDragonStaff);
+        int a=10,b=11;
+        var oldA=Main.projectile[a];var oldB=Main.projectile[b];
+        int mode=Main.netMode;Main.netMode=NetmodeID.SinglePlayer;
+        try{
+            var vanilla=Main.projectile[a]=new Projectile{whoAmI=a};
+            vanilla.SetDefaults(ProjectileID.StardustDragon1);
+            vanilla.owner=0;vanilla.active=true;
+            var head=Main.projectile[b]=new Projectile{whoAmI=b};
+            head.SetDefaults(ModContent.ProjectileType<ZenithDragon>());
+            head.active=true;head.owner=0;head.Center=p.Center;
+            p.ownedProjectileCounts[head.type]=1;
+            var soul=(ZenithDragon)head.ModProjectile;
+            var rite=p.GetModPlayer<StarRite>();
+            var rig=new CelestialRig();
+            var m=new WingMotion();
+            m.Update(1,0,0,false,false,20);
+            var spine=(Vector2[])typeof(ZenithDragon).GetField("spine",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(soul);
+            Check(spine.Length==9 && ZenithDragon.BodyCount==7 && ZenithDragon.Tail==8,"head, seven body links and tail");
+            Check(head.usesLocalNPCImmunity && head.localNPCHitCooldown==12,"single damage clock");
+            Check(ZenithDragon.End==93 && ZenithDragon.Emergence==164,"preserve cadence");
+            int pulse=0;
+            float last=0;
+            for(int i=1;i<=224;i++){
+                rite.PostUpdate();soul.AI();
+                Check(head.active && vanilla.active,"coexist "+i);
+                Check(head.minionSlots==0 && head.friendly==(i>=73),"hit gate "+i);
+                if(i>=73)Check(soul.Colliding(head.Hitbox,head.Hitbox)==true,"head contact");
+                rig.Back(m,1,1,i/60f,3,true,true,1,false,actor:p);
+                Check(rig.Parts.All(v=>float.IsFinite(v.At.LengthSquared())),"finite");
+                if(i==52 || i==160){
+                    var before=rig.Parts.Single(v=>v.Tile==1024);
+                    rig.Back(m,1,1,i/60f,3,true,true,1,false,actor:p,blocking:true,guardTicks:25);
+                    Check(rig.Parts.Any(v=>v.Tile==1024 && v.Tint.A>0 && v.Tint.A<before.Tint.A &&
+                        v.At==before.At),"staff keeps its position behind guard");
+                }
+                if(i==210)Check(!rig.Parts.Any(v=>v.Tile==1024),"staff released");
+                for(int k=1;k<spine.Length;k++){
+                    int start=64+12*k;
+                    float v=ZenithDragon.Visibility(i,k);
+                    if(i<=start)Check(v==0,"not spawned early "+k);
+                    if(i==start+7)Check(Math.Abs(v-.5f)<.001f,"fade midpoint "+k);
+                    if(i>=start+14){
+                        Check(v==1 && float.IsFinite(spine[k].LengthSquared()),"visible "+k);
+                        float span=k==1?22:k==8?21:18;
+                        Check(Math.Abs(Vector2.Distance(spine[k-1],spine[k])-span)<.002f,"joint span "+k);
+                        var mark=new Rectangle((int)spine[k].X,(int)spine[k].Y,1,1);
+                        Check(soul.Colliding(head.Hitbox,mark)==true,"segment contact "+k);
+                    }
+                }
+                float q=(float)typeof(StarRite).GetProperty("Pulse",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(rite);
+                if(q>=.8f && last<.8f)pulse++;
+                last=q;
+            }
+            Check(pulse==7,"seven pulses "+pulse);
+            Console.WriteLine("STAR seven body segments, nine parts, 151px articulated length, seven pulses OK");
+            int dummySlot=8;
+            var beforeNPC=Main.npc[dummySlot];
+            try{
+                var dummy=Main.npc[dummySlot]=new NPC{whoAmI=dummySlot,active=true,friendly=false,life=10000,lifeMax=10000,
+                    type=NPCID.TargetDummy,width=32,height=46};
+                dummy.Center=p.Center+new Vector2(400,0);
+                p.MinionAttackTargetNPC=dummySlot;
+                int hits=0,touch=0,idle=0,maxIdle=0,headPass=0,opportunities=0,next=0;bool inside=false;
+                for(int i=0;i<600;i++){
+                    soul.AI();
+                    bool hit=soul.Colliding(head.Hitbox,dummy.Hitbox)==true;
+                    bool at=head.Hitbox.Intersects(dummy.Hitbox);
+                    if(at && !inside)headPass++;
+                    inside=at;
+                    if(hit && i>=next){opportunities++;next=i+head.localNPCHitCooldown;}
+                    if(hit) {if(touch==0)hits++;touch++;idle=0;}
+                    else {touch=0;maxIdle=Math.Max(++idle,maxIdle);}
+                }
+                Console.WriteLine($"STAR marked dummy 10s runs {hits}, largest gap {maxIdle}, head passes {headPass}, damage opportunities {opportunities}");
+                Check(headPass>=3 && opportunities>=8 && maxIdle<150,"head passes and repeat damage "+headPass);
+            }finally{Main.npc[dummySlot]=beforeNPC;p.MinionAttackTargetNPC=-1;}
+            var vh=typeof(Projectile).GetMethod("FindStardustDragonHeadOfOwner",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance);
+            var found=(Projectile)vh.Invoke(head,null);
+            Check(found==vanilla,"vanilla head lookup");
+            int initial=vanilla.identity;
+            vanilla.active=false;
+            Check(vh.Invoke(head,null)==null && head.active,"vanilla dismiss isolates custom dragon");
+            vanilla.active=true;
+            Check(vh.Invoke(head,null)==vanilla && vanilla.identity==initial,"vanilla reactivation");
+            Console.WriteLine("STAR native head lookup, separate ownership OK");
+            p.inventory[0]=new Item(ItemID.Zenith);
+            for(int i=1;i<=600;i++){
+                rite.PostUpdate();
+                Check(head.friendly==(i<600),"hold clock "+i);
+                soul.AI();
+            }
+            Check(!head.friendly && head.active && soul.CanDamage()==false,"harmless");
+            Check(ZenithDragon.Visibility(-21,8)==0 && ZenithDragon.Visibility(-21,0)==1,"tail first");
+            for(int k=0;k<9;k++){
+                int offset=(8-k)*9;
+                Check(ZenithDragon.Visibility(-offset-1,k)>.99f && ZenithDragon.Visibility(-offset-21,k)==0,"exit cadence "+k);
+            }
+            for(int tick=2;tick<93;tick++){
+                Check(head.active && !head.friendly && soul.CanDamage()==false && soul.Colliding(head.Hitbox,head.Hitbox)==false,"harmless exit tick "+tick);
+                soul.AI();
+            }
+            Check(!head.active && vanilla.active,"only zenith retired");
+            // Exercise actual pursuit, a last-tick rescue and a separate
+            // 12s idle retirement with a designated training target present.
+            try{
+                p.inventory[0]=new Item(ItemID.StardustDragonStaff);
+                rite.OnEnterWorld();
+                head=Main.projectile[b]=new Projectile{whoAmI=b};
+                head.SetDefaults(ModContent.ProjectileType<ZenithDragon>());
+                head.active=true;head.owner=0;head.Center=p.Center;
+                p.ownedProjectileCounts[head.type]=1;
+                soul=(ZenithDragon)head.ModProjectile;
+                var foe=Enemy(dummySlot);p.MinionAttackTargetNPC=dummySlot;
+                for(int i=0;i<1100;i++){rite.PostUpdate();soul.AI();}
+                Check(soul.Age>1000 && head.friendly,"summon held near enemy without attacks");
+                foe.Center=p.Center+new Vector2(1800,0);
+                for(int i=1;i<720;i++){rite.PostUpdate();soul.AI();}
+                Check(head.friendly,"no early peace exit");
+                foe.Center=p.Center+new Vector2(300,0);
+                rite.PostUpdate();soul.AI();
+                Check(head.friendly,"enemy returns on final tick");
+                foe.type=NPCID.TargetDummy;
+                for(int i=1;i<=720;i++){
+                    rite.PostUpdate();
+                    Check(head.friendly==(i<720),"training dummy cannot refresh "+i);
+                    soul.AI();
+                }
+                Check(head.active && !head.friendly && soul.CanDamage()==false,"harmless peace exit");
+                Console.WriteLine("STAR combat held, out of range, deadline recovery, 720t dummy retirement OK");
+            }finally{ Main.npc[dummySlot]=beforeNPC;p.MinionAttackTargetNPC=-1;head.active=false;rite.OnEnterWorld(); }
+            Console.WriteLine("STAR independent projectiles, seven pulses, 600t timeout, 93t harmless exit OK");
+        }finally{Main.netMode=mode;Main.projectile[a]=oldA;Main.projectile[b]=oldB;}
+    }
+
+    public override void PostAddRecipes(){
+        var old=Main.player[0];
+        try{
+            var p=Main.player[0]=new Player{whoAmI=0,active=true,dead=false};
+            var z=p.GetModPlayer<ZenithPlayer>();z.Full=true;z.Wings=true;
+            TestNebula();TestClocks();TestRush();TestPhase();TestDodge();Catalogue();TestLens(p,z);TestChannel(p,z);ActualDrinks(p,z);TestStreamRays(p,z);AutoSummon(p,z);Dragon(p,z);
+            Pressure(p,z);
+            Gloves();
+            Console.WriteLine("STAR PASS "+count);
+        }catch(Exception e){Console.WriteLine("FAILED PZ "+e);}
+        finally{Main.player[0]=old;}
+    }
+}

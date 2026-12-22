@@ -7,15 +7,15 @@ Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 [h2]💡 Why I Made This Mod[/h2]
 Your old swords fight together in the Zenith. What if your old armor fought beside you too?
 
-Put on the [b]Zenith Helm, Plate and Greaves[/b]. Behind you, a figure made of starlight takes up the First Fractal. Three crystals charge your guard. When the fourth lights up, you can dodge a hit and keep all three charges.
+Put on the [b]Zenith Helm, Plate and Greaves[/b]. Behind you, a figure made of starlight takes up the First Fractal. Three crystals charge your guard. When the fourth lights up, you can dodge a hit and keep all three charges. Echoes inflict Zenith Pressure. The Sigil strengthens it.
 
 [h2]✨ One Guardian, Five Answers[/h2]
 [list]
 [*][b]Solar / Melee[/b] - Dash into the fray. A Solar double guards you and crossing blades follow your swing.
-[*][b]Vortex / Ranged[/b] - The Apparition mirrors your shot at no extra ammo cost. Phase and dash through thin walls.
-[*][b]Nebula / Magic[/b] - Land spells to build resonance and grow your projectiles. At three stacks, violet stars orbit the amplifier.
-[*][b]Stardust / Summon[/b] - Minion and sentry hits prompt the Apparition to cycle through Dark Harvest, Kaleidoscope and Morning Star, including their original hit effects. Use another whip for an extra tag.
-[*][b]Empyrean / Rogue[/b] - With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url], guide a throw and open a gravity well. At full strength it swallows ordinary enemy shots.
+[*][b]Vortex / Ranged[/b] - The Apparition mirrors your shot at no extra ammo cost. Phase and cut through enemies and thin walls.
+[*][b]Nebula / Magic[/b] - Sustained hits close the star at four stacks. With a magic weapon and at least one stack, mana potions also heal and healing potions restore mana.
+[*][b]Stardust / Summon[/b] - The Apparition wields Dark Harvest, Kaleidoscope and Morning Star. Sustain hits to call a slot-free Zenith Stardust Dragon.
+[*][b]Empyrean / Rogue[/b] - With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url], mark your target and open a gravity well. At full strength it swallows ordinary enemy shots.
 [/list]
 
 [h2]🎮 Getting Started[/h2]
@@ -39,15 +39,15 @@ Standalone. Match client and server versions. Tune Vanilla, Calamity, Fargo's So
 [h2]💡 开发初衷[/h2]
 还记得第一只箱子放在哪儿吗？那顶陪你下过矿洞的铜盔，也许还躺在里面。天顶剑让一路挥过的剑再度并肩。我也想让那些替你挡过伤害的盔甲，陪你再战一次。
 
-穿齐[b]天顶战盔、天顶胸甲与天顶护胫[/b]。第一分形的剑尖垂向大地，神影在你身后睁开双眼。三枚结晶为格挡蓄力。第四枚亮起时，你可以先闪过一击，保留三层护盾。
+穿齐[b]天顶战盔、天顶胸甲与天顶护胫[/b]。第一分形的剑尖垂向大地，神影在你身后睁开双眼。三枚结晶为格挡蓄力。第四枚亮起时，你可以先闪过一击，保留三层护盾。回响施加天顶威压，剑印使其全解放。
 
 [h2]✨ 一位神影，五种回应[/h2]
 [list]
 [*][b]日耀 / 近战[/b] - 冲进敌阵，日耀分身为你格挡。挥剑时，两道剑痕在敌群中交错。
-[*][b]星璇 / 远程[/b] - 一发子弹，两声枪响。神影镜射不额外消耗弹药，虚化后还能冲刺穿过薄墙。
-[*][b]星云 / 魔法[/b] - 连续命中积累共振，魔弹随之变大。第三层亮起时，紫星环绕增幅器。
-[*][b]星尘 / 召唤[/b] - 仆从或哨兵命中后，神影轮用暗黑收割、万花筒和晨星，保留原版命中效果。你可以换把不同的鞭子再加一道标记。
-[*][b]皇天 / 盗贼[/b] - 启用[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]后，引导投刃唤出黑洞。成长至满层后，连普通敌弹也会被吞没。
+[*][b]星璇 / 远程[/b] - 一发子弹，两声枪响。神影镜射不额外消耗弹药，虚化后可化剑穿敌，越过薄墙。
+[*][b]星云 / 魔法[/b] - 持续命中，四层成星。至少一层且手持法器时，喝红药回蓝，喝蓝药回血。
+[*][b]星尘 / 召唤[/b] - 神影轮用暗黑收割、万花筒和晨星。持续命中唤出不占栏位的天顶星尘龙。
+[*][b]皇天 / 盗贼[/b] - 启用[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]后，锁定目标，投刃唤出黑洞。成长至满层后，连普通敌弹也会被吞没。
 [/list]
 
 [h2]🎮 使用方式[/h2]

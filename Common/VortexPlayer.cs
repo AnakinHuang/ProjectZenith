@@ -40,6 +40,18 @@ public sealed class VortexDisplay : ModConfig
     public bool HideApparition;
 
     [DefaultValue(true), BackgroundColor(43, 80, 94, 224)]
+    public bool ShowRogueLock = true;
+
+    [DefaultValue(true), BackgroundColor(43, 80, 94, 224)]
+    public bool HaloReticle = true;
+
+    [DefaultValue(true), BackgroundColor(43, 80, 94, 224)]
+    public bool ShowPressure = true;
+
+    [DefaultValue(true), BackgroundColor(43, 80, 94, 224)]
+    public bool PressureInRow = true;
+
+    [DefaultValue(true), BackgroundColor(43, 80, 94, 224)]
     public bool RarityShimmer = true;
 
     public override void OnChanged()

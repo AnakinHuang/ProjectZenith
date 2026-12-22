@@ -12,17 +12,27 @@ public struct NebulaCharge
     public static int Period => Tuning.Gear.MagicTicks;
     public static int Grace => Tuning.Gear.MagicGrace;
     public static int Decay => Tuning.Gear.MagicDecay;
-    public static int Max => 3*Period;
+    public static int Max => 6*Period;
     private int manaFraction;
     private int halfUnits, hot;
     private bool pendingHit;
     public int Energy => halfUnits / 2;
     internal void ConfirmHit() => pendingHit = true;
     public int Rest { get; private set; }
-    public int Stage => Math.Min(3,Energy / Period);
+    public int Stage => Energy >= Max ? 4 : Math.Min(3,Energy / Period);
+    public float Ink => Math.Clamp((halfUnits - Max) / (float)Max, 0f, 1f);
+    // Six segments use the old resource clock. The final three form one continuous stroke.
+    private int decayRemainder;
     public float Damage => 1f+(Tuning.Gear.MagicBase + (Tuning.Gear.MagicMax-Tuning.Gear.MagicBase) *
-        (Stage switch { 1=>.2f, 2=>.6f, 3=>1f, _=>0f }))/100f;
-    public float Size => 1f+(Tuning.Gear.SizeBase+Stage*(Tuning.Gear.SizeMax-Tuning.Gear.SizeBase)/3f)/100f;
+        (Stage switch { 1=>.2f, 2=>.6f, >=3=>1f, _=>0f }))/100f;
+    public float Size => SizeAt(Stage);
+    internal static float SizeAt(int stage)
+    {
+        var gear = Tuning.Gear;
+        float bonus = stage == 4 ? Math.Max(gear.SizeMax,gear.PrismSize)
+            : gear.SizeBase + stage*(gear.SizeMax-gear.SizeBase)/3f;
+        return 1f + bonus/100f;
+    }
     public bool Casting { get; private set; }
     private bool pulse;
     internal void Begin() => pulse = true;
@@ -84,7 +94,7 @@ public struct NebulaCharge
         bool confirmed = hot > 0;
         if (confirmed) hot--;
         if (active && confirmed) {
-            Rest = 0;
+            Rest = decayRemainder = 0;
             halfUnits = Math.Min(Max * 2, halfUnits + 2);
             return;
         }
@@ -97,6 +107,15 @@ public struct NebulaCharge
         // Lost contact while still casting has already used its grace.
         // On release, keep the accepted 60 + 30/60/90 decay timeline.
         if (active) Rest = Math.Max(Rest, Grace - 1);
+        if (halfUnits > Max) {
+            if (++Rest <= Grace) return;
+            // Erase at a constant path speed, even when Period is not divisible by Decay.
+            decayRemainder += 2 * Period;
+            halfUnits = Math.Max(Max, halfUnits - decayRemainder / Decay);
+            decayRemainder %= Decay;
+            if (halfUnits == Max) Rest = Grace;
+            return;
+        }
         if (++Rest >= Grace + Decay) {
             halfUnits = Math.Max(floor, halfUnits - Period * 2);
             Rest = halfUnits == floor ? 0 : Grace;

@@ -63,6 +63,7 @@ internal static class GearText
         int gloveType=Forge.Elemental?.Type??ItemID.FireGauntlet;
         if(cached==g && language==Language.ActiveCulture && seed==Main.getGoodWorld &&
             earth==ZenithRelease.EarthTuning && rogue==Empyrean.Available && glove==gloveType)return summary;
+        string elementNote=PressureElements.Registered ? "\n"+Text("PressureElements") : "";
         cached=g;language=Language.ActiveCulture;seed=Main.getGoodWorld;glove=gloveType;
         earth=ZenithRelease.EarthTuning;rogue=Empyrean.Available;
         string common=Text("SetBonus",g.SetPower,g.LifeRate,g.SetMinions,g.SetSentries,g.WhipReach,
@@ -72,15 +73,17 @@ internal static class GearText
         // Keep the set bonus useful to other mods which read Player.setBonus.
         summary=common+"\n"+sword;
         var tabs=new List<Page>(6) {
-            new(Text("Pages.General"),common+"\n"+Text("Pages.CommonEcho",Seconds(g.OtherWait),Seconds(g.OtherChannel)),Ice),
+            new(Text("Pages.General"),common+"\n"+Text("Pages.CommonEcho",Seconds(g.OtherWait),Seconds(g.OtherChannel),PressureState.DamagePerSecond(false),elementNote),Ice),
             new(Text("Pages.Solar"),Text("Pages.SolarInfo",g.Impact,Seconds(g.SunIFrames),Seconds(g.DashWait),Seconds(g.BladeWait),
                 Seconds(g.BladeChannel),Seconds(ZenithRelease.PulsePeriod))+"\n"+sword,new(255,173,99)),
             new(Text("Pages.Vortex"),Text("Pages.VortexInfo",g.Mirror,g.PhaseMirror,g.PhasePower,g.PhaseCrit,
                 g.PhaseVelocity,g.PhaseAggro,g.RiftSeconds,Seconds(g.RiftIFrames)),new(116,239,188)),
             new(Text("Pages.Nebula"),Text("Pages.NebulaInfo",g.MagicBase,g.MagicMax,g.SizeBase,g.SizeMax,
-                Seconds(g.MagicTicks),Seconds(g.MagicTicks*2),Seconds(g.MagicGrace),Seconds(g.MagicDecay),g.MagicHP,g.MagicMP),new(226,162,255)),
+                Seconds(g.MagicTicks),Seconds(g.MagicTicks*2),Seconds(g.MagicGrace),Seconds(g.MagicDecay),g.MagicHP,g.MagicMP,
+                Seconds(3*g.MagicTicks),Seconds(3*g.MagicDecay),System.Math.Max(g.PrismSize,g.SizeMax),g.PrismCrit,
+                g.CrimsonBottles,g.CrimsonDelay,g.AzureBottles,g.AzureDelay),new(226,162,255)),
             new(Text("Pages.Stardust"),Text("Pages.StardustInfo",g.WhipPower,g.MixedPower,Seconds(g.CompanionWait),
-                g.WhipReach,g.WhipInterval,g.HybridInterval),new(137,201,255))
+                g.WhipReach,g.WhipInterval,g.HybridInterval,g.DragonPower),new(137,201,255))
         };
         if(rogue)tabs.Add(new(Text("Pages.Empyrean"),Text("Empyrean",g.Stealth,g.StealthRegen,g.RogueSpeed,g.StealthPower,
             Seconds(g.DodgeAdvance),Seconds(g.WardAdvance),g.Pulse,g.StealthPulse,g.Collapse,g.StealthCollapse,
@@ -93,7 +96,8 @@ internal static class GearText
                 g.HealCap*3/4,g.HealCap,g.BladeDamage,g.ZenithRecovery),Gold)
         ];
         seal=[
-            new(Text("Pages.Glove"),Text("SigilGlove",Lang.GetItemNameValue(glove),g.GauntletBonus)+"\n"+
+            new(Text("Pages.Glove"),Text("SigilGlove",Lang.GetItemNameValue(glove),g.GauntletBonus,PressureState.DamagePerSecond(true),elementNote)+"\n"+
+                (SigilGauntlet.Linked ? Text("SigilMix")+"\n" : SigilGauntlet.FireLinked ? Text("SigilFire")+"\n" : "")+
                 Text("Pages.GloveInfo",100+g.SigilBoost,g.ZenithRecovery),Gold),
             new(Text("Pages.Unbound"),Text("SigilRule",100+g.SigilBoost,Seconds(Resonance.SigilPeriod),g.HasteLimit)+"\n"+
                 Text("Pages.UnboundInfo",Seconds(Resonance.Hasted(Resonance.SigilPeriod,10000))),new(208,188,255)),

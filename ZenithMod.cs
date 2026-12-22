@@ -9,12 +9,17 @@ namespace ProjectZenith;
 
 public sealed class ZenithMod : Mod
 {
-    internal static ModKeybind ToggleKey;
+    internal static ModKeybind ToggleKey, RogueToggle, RogueNext;
     public override void Load()
     {
-        if (!Main.dedServ) ToggleKey = KeybindLoader.RegisterKeybind(this, "ToggleApparition", "None");
+        if (Main.dedServ) return;
+        if (ModLoader.HasMod("CalamityMod")) {
+            RogueToggle=KeybindLoader.RegisterKeybind(this,"ToggleRogueLock","OemComma");
+            RogueNext=KeybindLoader.RegisterKeybind(this,"NextRogueTarget","OemPeriod");
+        }
+        ToggleKey = KeybindLoader.RegisterKeybind(this, "ToggleApparition", "None");
     }
-    public override void Unload() => ToggleKey = null;
+    public override void Unload() => ToggleKey = RogueToggle = RogueNext = null;
 
     // Editors can enumerate all loaded IDs or ask for compatible IDs on a
     // specific item. Never return the mutable internal list or sample a roll.
@@ -81,6 +86,21 @@ public sealed class ZenithMod : Mod
     {
         try {
             switch (reader.ReadByte()) {
+                case 18:
+                    EmpyreanPlayer.ReceiveControl(reader,whoAmI);
+                    break;
+                case 17:
+                    SolarResponse.Receive(reader.ReadByte(),whoAmI);
+                    break;
+                case 16:
+                    PressureContact.Receive(reader,whoAmI);
+                    break;
+                case 15 when Main.netMode == NetmodeID.MultiplayerClient && whoAmI >= Main.maxPlayers:
+                    StarRite.Receive(reader);
+                    break;
+                case 14:
+                    TwinStreams.Receive(reader,whoAmI);
+                    break;
                 case 1:
                     int owner = reader.ReadByte(), layers = reader.ReadByte(), side = reader.ReadSByte();
                     bool server = Main.netMode == NetmodeID.Server;
@@ -131,7 +151,7 @@ public sealed class ZenithMod : Mod
                     break;
                 case 7 when Main.netMode == NetmodeID.MultiplayerClient && whoAmI >= Main.maxPlayers:
                     int caster = reader.ReadByte(), stage = reader.ReadByte();
-                    if (caster < Main.maxPlayers && caster != Main.myPlayer && stage <= 3)
+                    if (caster < Main.maxPlayers && caster != Main.myPlayer && stage <= 67)
                         Main.player[caster].GetModPlayer<ZenithPlayer>().RemoteStage = stage;
                     break;
                 case 5 when Main.netMode == NetmodeID.MultiplayerClient && whoAmI >= Main.maxPlayers:

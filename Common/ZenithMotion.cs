@@ -216,9 +216,36 @@ public readonly record struct Cut(Vector2 Grip, Vector2 Axis, float Tilt, float 
 {
     public Vector2 Tip => Grip + Axis * 56f;
 }
+// The flash, the time during which it takes over the apparition's pose,
+// and the faint tint during immunity are separate. Advance only on game ticks.
+public readonly record struct DodgeFade(int Age, int Duration)
+{
+    public const int Tail=6, Takeover=16;
+    public static int Protection(bool extended) => extended ? 120 : 80;
+    public static DodgeFade Start(bool extended) => new(0, Protection(extended)+Tail);
+    public bool Active => Age<Duration;
+    public int ActionLeft => Active ? Math.Max(0,Takeover-Age) : 0;
+    public int FocusLeft => Active ? Math.Max(0,ZenithMotion.BlinkTicks-Age) : 0;
+    public DodgeFade Next() => Age+1<Duration ? this with { Age=Age+1 } : default;
+    internal static float FocusOpacity(int age) => age<4 ? 1-ZenithMotion.Ease(age/4f)
+        : ZenithMotion.Ease((age-6f)/(ZenithMotion.BlinkTicks-6f));
+    public float Opacity {
+        get {
+            if (!Active) return 1;
+            // Keep the fast four-tick disappearance. Return most of the
+            // outline in 0.4 s, then let the last cool glint fade out.
+            float focus=FocusOpacity(Age);
+            if (Age<4) return focus;
+            return .82f*focus
+                +.08f*ZenithMotion.Ease((Age-Takeover)/(float)(Duration-Takeover))
+                +.10f*ZenithMotion.Ease((Age-Duration+16f)/16f);
+        }
+    }
+}
+
 public static class ZenithMotion
 {
-    public const int ParryTicks = 40, EchoSteps = 60, BlinkTicks = 16;
+    public const int ParryTicks = 40, EchoSteps = 60, BlinkTicks = 24;
     public const int BladeTicks = 22;
     public static int AdvanceBlade(int current, bool surge) =>
         Math.Clamp(current + (surge ? 1 : -1), 0, BladeTicks);

@@ -103,10 +103,10 @@ public sealed partial class CelestialArt
         var cache=info.DrawDataCache;
         var p=info.drawPlayer;
         var pose=rush.Pose;
-        if(pose.Fusion>0) {
+        if(pose.Silhouette<1) {
             // Fade actual wearer layers only. Attached swords, charging
             // gems and in-flight wing blades each keep a separate alpha.
-            float fade=1-pose.Fusion;
+            float fade=pose.Silhouette;
             int start=info.shadow==0?phase.ArmorBegin:0;
             int end=info.shadow==0?Math.Min(phase.ArmorEnd,cache.Count):cache.Count;
             for(int i=start;i<end;i++) {

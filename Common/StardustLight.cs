@@ -16,8 +16,9 @@ public struct StardustLight
     public const int FadeTicks=12, PulseTicks=12, Base=5, Bank=18;
     private int fade, remaining, pending;
     public readonly float Presence => ZenithMotion.Ease(fade/(float)FadeTicks);
-    public readonly float Flash => remaining<=0 ? 0 :
-        remaining==PulseTicks ? .50f : ZenithMotion.Ease(remaining/9f);
+    private float dragonPulse;
+    public readonly float Flash => Math.Max(dragonPulse,remaining<=0 ? 0 :
+        remaining==PulseTicks ? .50f : ZenithMotion.Ease(remaining/9f));
     public readonly float Power => Math.Max(Presence,Flash);
     public readonly int Level => (int)MathF.Round(Base*Power+(9-Base)*Flash);
 
@@ -30,12 +31,16 @@ public struct StardustLight
         return false;
     }
 
+    private static bool Lit(Player owner) =>
+        owner.GetModPlayer<StarRite>().DragonPresent || HasCompanion(owner);
+
     public void Update(Player owner,bool full)
     {
         bool worn=full && owner.active && !owner.dead && !Main.gameMenu;
         bool specialist=worn && StarCycle.Specialist(owner.HeldItem);
         if(!specialist)pending=0;
-        Tick(worn,specialist && HasCompanion(owner));
+        Tick(worn,specialist && Lit(owner));
+        dragonPulse=worn ? owner.GetModPlayer<StarRite>().Pulse : 0;
     }
 
     // UseAnimation runs before the first summon exists. Hold the event
@@ -43,7 +48,7 @@ public struct StardustLight
     public void Request(Player owner,Item held)
     {
         if(!StarCycle.Specialist(held))return;
-        if(HasCompanion(owner)){pending=0; Trigger(held);}
+        if(Lit(owner)){pending=0; Trigger(held);}
         else pending=20;
     }
 

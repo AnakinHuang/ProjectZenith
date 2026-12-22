@@ -4,7 +4,8 @@
 
 | Version / 版本 | Title / 主题 | Notes / 说明 |
 | --- | --- | --- |
-| v1.0.1 | All Six Blades / 六剑归位 | [Release notes / 发行说明](../../RELEASE_NOTES.md) / [Workshop change notes / 工坊更新日志](../../changelog.txt) / [Verification / 校验](v1.0.1.json) |
+| v1.1.0 | Stars in Accord / 星辰共鸣 | [Release notes / 发行说明](../../RELEASE_NOTES.md) / [Workshop change notes / 工坊更新日志](../../changelog.txt) / [Trailer / 预告片](https://youtu.be/lCGtEt_K3hY) / [Verification / 校验](v1.1.0.json) |
+| v1.0.1 | All Six Blades / 六剑归位 | [Release notes / 发行说明](v1.0.1.md) / [Workshop change notes / 工坊更新日志](v1.0.1.txt) / [Verification / 校验](v1.0.1.json) |
 | v1.0.0 | A Crown of Stars / 群星加冕 | [Release notes / 发行说明](v1.0.0.md) / [Workshop change notes / 工坊更新日志](v1.0.0.txt) / [Verification / 校验](v1.0.0.json) |
 
 The table tracks source versions. Download published binaries from GitHub Releases. A source ZIP is for developers. Only the matching `.tmod` goes in Mods.

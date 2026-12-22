@@ -13,7 +13,7 @@ public sealed partial class CelestialRig
 
     // A charge sustains fire for the vanguard's lifetime. Residual
     // orange armor tint alone cannot start or prolong a burst.
-    private static ArmorLight ChargeFire(in RushPose dash) => new(Plume.Solar,.90f*dash.Blaze);
+    private static ArmorLight ChargeFire(in RushPose dash) => new(Plume.Solar,.92f*dash.Blaze);
 
     private static ArmorLight PlateAura(in WingMotion m, float block, in RushPose dash, float rogue, float phase, float mirrorFlash, ArmorForm passive)
     {
@@ -57,7 +57,15 @@ public sealed partial class CelestialRig
             if (variant == 2) alpha *= .76f;
         }
         if (light.Style == Plume.Vortex && alpha < 1f/255f) return;
-        Parts.Add(new Piece(ArmorFlare, at, Vector2.One, 0, flip,
+        // Match the existing Nebula visor / shoulder / greave footprints.
+        // Solar's shoulder frame has 60 opaque-equivalent pixels versus
+        // 47-49 in the two other banks. Keep the seam as the scale origin.
+        Vector2 size=light.Style==Plume.Solar ? variant switch {
+            0=>new Vector2(.95f,.98f),
+            1=>new Vector2(.84f,.96f),
+            _=>new Vector2(.91f,.98f)
+        } : Vector2.One;
+        Parts.Add(new Piece(ArmorFlare, at, size, 0, flip,
             (crimson ? new Color(255,76,108) : Color.White) * Math.Clamp(alpha, 0f, 1f), index));
     }
 
@@ -110,7 +118,7 @@ public sealed partial class CelestialRig
         var light = PlateAura(m,block,dash,rogue,phase,mirrorFlash,passive);
         bool vortex = light.Style == Plume.Vortex;
         float ink = vortex && phase>0 ? MathF.Sqrt(Math.Clamp(phaseVisibility,0f,1f)) : 1-.32f*phase;
-        float weight = light.Power * (1-dash.Fusion) * ink;
+        float weight = light.Power * dash.Silhouette * ink;
         if (weight < 1f/255f) return;
         light = light with { Power = weight };
         int frame = (int)(time*20f);

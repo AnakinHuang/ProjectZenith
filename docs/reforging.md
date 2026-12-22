@@ -12,7 +12,7 @@ The Goblin can reforge non-vanity armor from Terraria and other mods with Projec
 
 The **Goblin Tinkerer** can roll class armor modifiers from the start. To unlock all nine **Unbound** rolls, collect the following five items on the same character. You can pick them up or craft them in any order.
 
-**哥布林工匠**从开局就能重铸职业盔甲词缀。同一角色按任意顺序拾取或制作以下五件装备，即可解锁全部九种**全解放**词缀的随机重铸。
+**哥布林工匠** 从开局就能重铸职业盔甲词缀。同一角色按任意顺序拾取或制作以下五件装备，即可解锁全部九种 **全解放** 词缀的随机重铸。
 
 | Weapon / 武器 | Armor / 盔甲 | Wings / 翅膀 |
 | --- | --- | --- |
@@ -139,4 +139,4 @@ Turn off **Animate rarity text** under **Local Settings / Appearance** for a sti
 
 **Zenith Reforging** is shared by the four server profiles. Set all three stages to 100% to start at full strength. Set a price to 100% to keep the usual cost. Turning off armor reforging or setting a weapon or accessory chance to zero stops new rolls and preserves existing gear.
 
-**天顶重铸**由四套服务端预设共用。将三个阶段都设为 100% 即可从开局获得完整强度。将价格设为 100% 即可恢复原价。关闭盔甲重铸，或将武器、饰品几率设为 0，可停止相应的新词缀抽取，已有装备仍然有效。
+**天顶重铸** 由四套服务端预设共用。将三个阶段都设为 100% 即可从开局获得完整强度。将价格设为 100% 即可恢复原价。关闭盔甲重铸，或将武器、饰品几率设为 0，可停止相应的新词缀抽取，已有装备仍然有效。

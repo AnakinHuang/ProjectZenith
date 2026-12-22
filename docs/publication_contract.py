@@ -55,12 +55,22 @@ def bbcode(value):
 
 def links():
     count = 0
-    for doc in [*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md")]:
+    for doc in [*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md"), ROOT / "docs/Project_Zenith.html"]:
         value = read(doc)
+        if doc.suffix == ".md":
+            for line in value.splitlines():
+                parts = line.split("**")
+                check(len(parts) % 2 and all(t and t == t.strip() for t in parts[1::2]),
+                      f"Broken bold markup in {doc.name}: {line[:48]}")
+        if doc.suffix == ".html":
+            value = re.sub(r'data:image/[^;]+;base64,[a-zA-Z0-9+/=]+', '', value)
         refs = re.findall(r'\]\(([^)]+)\)|(?:src|srcset|href)="([^"]+)"', value)
         for md, html in refs:
             ref = md or html
-            if ref.startswith(REPOSITORY + "/blob/main/"):
+            if ref.startswith(REPOSITORY + "/raw/refs/heads/main/"):
+                ref = ref.split("/raw/refs/heads/main/", 1)[1]
+                parent = ROOT
+            elif ref.startswith(REPOSITORY + "/blob/main/"):
                 ref = ref.split("/blob/main/", 1)[1]
                 parent = ROOT
             elif ref.startswith(("https://", "http://")):
@@ -109,11 +119,16 @@ def publication(version):
     check(re.findall(r"(?m)^### (\w+) / (\w+) &nbsp;", showcase) == list(zip(forms, names)),
           "Class order in the campaign gallery")
     check("](docs/showcase.md#paths)" in md and 'id="paths"' in showcase and
-          re.findall(r'campaign/(\d+)_\w+\.gif"', md) == ["01", "07"] and
+          "assets/project_zenith/campaign/" not in md and
           re.findall(r'campaign/(\d+)_\w+\.gif"', showcase) == [f"{n:02}" for n in range(1, 8)],
-          "Keep the five class paintings in the gallery and the opening and comparison on the homepage")
-    check(all(f"](#{anchor})" in header for anchor in ("screenshots", "installation"))
-          and "](docs/screenshots/README.md)" in header, "Gameplay, stills and installation shortcuts")
+          "Keep all seven paintings in the dedicated gallery")
+    check(all(f"](#{anchor})" in header for anchor in
+              ("english", "simplified-chinese", "screenshots", "installation"))
+          and "](docs/screenshots/README.md)" in md, "Language, gameplay, stills and installation shortcuts")
+    check(len([row for row in header.splitlines() if row.startswith("[")]) == 2,
+          "Keep the two series navigation rows")
+    local = re.findall(r'\]\((docs/[^)]+)\)', md)
+    check(len(local) == len(set(local)), "Repeated documentation link on the homepage")
     check(re.findall(r"(?m)^\[\*\]\[b\](\w+) / ", workshop) == forms + names,
           "Class order in Workshop description")
     for local in re.findall(re.escape(REPOSITORY) + r"/blob/main/([^\]]+)\]", workshop):
@@ -164,8 +179,17 @@ def publication(version):
         page = read(f"Localization/{locale}.hjson").partition("StardustInfo:")[2].partition("TravelInfo:")[0]
         for body in [page, showcase, read("description.txt"), workshop, original, read("docs/guide.md")]:
             check(all(name in body for name in names), f"Missing Stardust whip in {locale}")
-        check(sorted(re.findall(r"\{\d+\}", page)) == ["{%d}" % i for i in range(6)],
+        check(sorted(re.findall(r"\{\d+\}", page)) == ["{%d}" % i for i in range(7)],
               f"Stardust placeholders in {locale}")
+        locale_text = read(f"Localization/{locale}.hjson")
+        nebula = locale_text.partition("NebulaInfo:")[2].partition("StardustInfo:")[0]
+        check(sorted(map(int, re.findall(r"\{(\d+)\}", nebula))) == list(range(18)), f"Nebula fields in {locale}")
+        check("1-2 / 3 / 4" in nebula and "0-2 / 3 / 4" not in locale_text,
+              f"Twin Streams minimum stack in {locale}")
+        for entry in ["PrismCrit", "PrismSize", "CrimsonBottles", "CrimsonDelay", "AzureBottles", "AzureDelay",
+                      "DragonPower", "ZenithMirage", "ZenithRune", "ZenithPact", "ZenithScroll"]:
+            check(locale_text.count(entry + ": {") == 1, f"Missing or duplicate {entry} in {locale}")
+        check(locale_text.count("ZenithDragon.DisplayName:") == 1, f"Dragon name in {locale}")
     print(f"PASS {links()} local references, five siblings, bilingual release and Workshop text")
 
 
@@ -173,7 +197,7 @@ def artwork(version):
     assets = ROOT / "docs/assets"
     manifest = json.loads(read("docs/assets/manifest.json"))
     actual = {p.relative_to(assets).as_posix(): digest(p)
-              for p in assets.rglob("*") if p.suffix in {".png", ".svg", ".gif", ".webp"}}
+              for p in assets.rglob("*") if p.suffix in {".png", ".svg", ".gif", ".webp", ".jpg"}}
     check(actual == manifest, "Artwork manifest drift")
     for rel, stem in (("README.md", "docs/assets/collection/background"),
                       ("docs/collection.md", "assets/collection/background"),
@@ -204,7 +228,20 @@ def artwork(version):
     for p in assets.rglob("*.svg"):
         check(ET.parse(p).getroot().tag.endswith("svg"), f"Invalid SVG {p}")
     gallery = json.loads(read("docs/screenshots/manifest.json"))
-    check(gallery["version"] == version, "Gallery version")
+    check(gallery["version"] == gallery["mediaFromVersion"] == version, "Gameplay version")
+    trailer = gallery["trailer"]
+    video = trailer["url"]
+    check(re.fullmatch(r"https://youtu\.be/[\w-]{11}", video), "Invalid trailer URL")
+    for page in ("README.md", "RELEASE_NOTES.md", "docs/actions.md", "docs/showcase.md",
+                 "docs/screenshots/README.md", "docs/Project_Zenith.html", "docs/collection.md",
+                 "docs/assets/README.md"):
+        check(read(page).count(video) == 1, f"Expected one current trailer in {page}")
+    thumb = (ROOT / "docs/screenshots" / trailer["thumbnail"]).resolve()
+    check(thumb == brand / "trailer.jpg" and thumb.read_bytes().startswith(b"\xff\xd8\xff") and
+          f"](assets/project_zenith/trailer.jpg)]({video})" in read("docs/actions.md"),
+          "The approved trailer thumbnail must link to the video")
+    check("v" + version + "</div>" in read("docs/Project_Zenith.html"),
+          "Interactive gallery footer version")
     plates = gallery["plates"]
     check(len({item["sha256"] for item in plates}) == 6, "Expected six distinct plates")
     for item in plates:
@@ -228,6 +265,13 @@ def artwork(version):
           "Action page order")
     check(re.findall(r'src="../assets/project_zenith/gameplay/(\w+)_still\.webp"',
                      read("docs/screenshots/README.md")) == ids, "Still gallery order")
+    for page, folder, suffix in (("README.md", "gameplay", "_still"), ("docs/actions.md", "actions", "")):
+        pictures = re.findall(r"<picture>(.*?)</picture>", read(page))
+        for name in ids:
+            stem = f"assets/project_zenith/{folder}/{name}"
+            check(any("prefers-reduced-motion: reduce" in pic and stem + suffix + ".webp" in pic and
+                      stem + ".gif" in pic for pic in pictures),
+                  f"Missing reduced-motion still for {name} in {page}")
     captures = gallery["captures"]
     check(gallery["selected"] == [item["preview"]["motion"] for item in actions]
           and gallery["order"] == [item["path"] for item in captures], "Screenshot index and order")

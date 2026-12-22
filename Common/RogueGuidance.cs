@@ -99,6 +99,8 @@ public sealed class RogueGuidance : GlobalProjectile
     {
         if (Group==null || turn<=0 || p.numUpdates!=0) return;
         Player owner=Main.player[p.owner];
+        var state=owner.GetModPlayer<EmpyreanPlayer>();
+        if (!state.Guidance) { turn=0; return; }
         bool enhanced=Group.Charged;
         if (++age>(enhanced?150:90) || owner.dead || !owner.active ||
             !owner.GetModPlayer<ZenithPlayer>().Full || owner.heldProj==p.whoAmI ||
@@ -106,6 +108,8 @@ public sealed class RogueGuidance : GlobalProjectile
             turn=0; return;
         }
         if (age<=(enhanced?3:6) || p.velocity.LengthSquared()<.01f) return;
+        int chosen=state.Selected(enhanced);
+        if (chosen>=0) target=chosen;
         if (!Empyrean.Valid(owner,target,Empyrean.LockRange(enhanced))) {
             if ((age-1)%6!=0 && age!=4) return;
             target=Empyrean.Pick(owner,Group.Aim,enhanced,p.tileCollide);
@@ -149,7 +153,7 @@ public sealed class RogueGuidance : GlobalProjectile
             Group=data.StartRemote(weapon,seq);
             if (Group==null) return;
             Group.Aim=aim;
-            Group.Lock=Empyrean.Valid(owner,id,Empyrean.LockRange(charged))?id:-1;
+            Group.Lock=data.Guidance && Empyrean.Valid(owner,id,Empyrean.LockRange(charged))?id:-1;
         }
         if (!resolved || Group.Echo || Group.Sequence!=seq || Group.Weapon!=weapon ||
             p.ModProjectile?.Name.Contains("Holdout")==true) return;

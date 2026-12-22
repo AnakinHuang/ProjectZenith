@@ -5,6 +5,8 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent;
+using Terraria.ID;
 
 namespace ProjectZenith.Common;
 
@@ -22,8 +24,23 @@ public struct NebulaLight
     public float Hand => palm / 9f;
     public float Power => ring / 9f;
     public float Seal => ZenithMotion.Ease((ring - 6f) / 3f);
-    public void Tick(int level, bool hidden)
+    public int Closure { get; private set; }
+    // One pulse per caster, shared by all their shots. Extra projectile updates,
+    // drawing twice, and newly spawned bolts cannot restart it.
+    public const int PulseTicks = 36;
+    private int pulseLeft;
+    public float Progress => 1f - pulseLeft/(float)PulseTicks;
+    public float Spread => ZenithMotion.Ease(Progress);
+    public float Gleam => pulseLeft <= 0 ? 0f : MathF.Sin(MathHelper.Pi*Progress);
+
+    public float Beams { get; private set; }
+    public void Tick(int level, bool hidden, bool closed=false, bool casting=false)
     {
+        if (level > Level || (closed && Closure == 0)) pulseLeft = PulseTicks;
+        else if (pulseLeft > 0) pulseLeft--;
+        if (level == 0 || (!closed && Closure > 0) || level < Level) pulseLeft = 0;
+        Closure = closed ? Math.Min(30,Closure+1) : 0;
+        Beams = Math.Clamp(Beams + (closed && casting ? 1f/12 : -1f/18),0,1);
         if (level != Level) { Level = Math.Clamp(level,0,3); Age = 0; }
         if (Age < 60) Age++;
         int stage = Level * 3;
@@ -59,6 +76,43 @@ public sealed partial class CelestialArt
         float span = Math.Clamp(Math.Max(p.width,p.height)*p.scale + 10, 14f, 56f);
         Main.EntitySpriteDraw(seal.Value,p.Center-Main.screenPosition+Vector2.UnitY*p.gfxOffY,
             new Rectangle(33,0,33,33),shade*strength,0,new Vector2(16.5f),span/33f,SpriteEffects.None,0);
+    }
+
+    // The hitbox grows immediately. A short highlight sweeps out past the
+    // bright center, where it can still be seen against the focused Prism.
+    internal static void LensPulse(Projectile p, float factor)
+    {
+        if (Main.dedServ || Main.gameMenu || factor <= 1f || p.Opacity <= 0) return;
+        var wave = Main.player[p.owner].GetModPlayer<ZenithPlayer>().Motion.Wave;
+        float power = wave.Gleam * p.Opacity;
+        if (power <= 0) return;
+        bool prism = p.type == ProjectileID.LastPrismLaser;
+        Vector2 center = p.Center - Main.screenPosition + Vector2.UnitY*p.gfxOffY;
+        float spread = wave.Spread;
+        Color tip = wave.Closure > 0 ? new Color(255,222,140,210) : new Color(138,234,255,200);
+        Color tint = Color.Lerp(new Color(211,130,255,178),tip,spread) * (.98f*power);
+        void Mark(Vector2 at,float angle,float length,float width) =>
+            Main.EntitySpriteDraw(TextureAssets.MagicPixel.Value, at, new Rectangle(0,0,1,1),
+                tint, angle, new Vector2(.5f), new Vector2(length,width), SpriteEffects.None, 0);
+        if (prism) {
+            // One pair per prism even with six superimposed rays. Use only
+            // the existing beam length, including when firing into a wall.
+            float length = p.localAI[1];
+            if (!float.IsFinite(length) || length < 8f || p.velocity.LengthSquared() < .001f) return;
+            Vector2 along = p.velocity.SafeNormalize(Vector2.UnitX);
+            float travel = Math.Min(320f,length);
+            float span = Math.Min(travel,32f + 55f*power);
+            Vector2 mid = center + along*(span*.5f + (travel-span)*spread);
+            Vector2 offset = new Vector2(-along.Y,along.X) * ((11f*p.scale*factor+5f)*(.60f+.46f*spread));
+            Mark(mid+offset,along.ToRotation(),span,3.2f);
+            Mark(mid-offset,along.ToRotation(),span,3.2f);
+        } else {
+            Vector2 radius = (new Vector2(p.width,p.height)*(.5f*factor)+new Vector2(4f))*(.55f+.55f*spread);
+            for (int i=0;i<4;i++) {
+                float angle = MathHelper.PiOver2*i + .35f*(1f-spread);
+                Mark(center+angle.ToRotationVector2()*radius,angle+MathHelper.PiOver2,3+4*power,2.3f);
+            }
+        }
     }
 
     // Crops correspond to the native pivots in Master/Nebula.cjs.
@@ -152,6 +206,6 @@ public sealed partial class CelestialRig
             }
         }
         if (full>0)
-            Add(Hexagram,center,aperture,0,full*aperture*(.87f+.13f*pulse));
+            Add(Hexagram,center,aperture,MathHelper.Pi/3*g*ZenithMotion.Ease(hue.Closure/26f),full*aperture*(.87f+.13f*pulse));
     }
 }

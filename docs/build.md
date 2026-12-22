@@ -18,4 +18,8 @@
 3. 首次检查可仅启用天顶计划。核对五行欢迎语与 Shift 翻页，切换神影显示和调试模式。多人模式应无法领取测试装备。
 4. 保留一份生效的模组。重编译后文件校验值可能变化，核对发行包时请使用原始构建。
 
-[Offline verification / 离线校验](development_standard.md)
+## Verify a checkout / 检查源码
+
+Run `python docs/check_release.py` from the repository root. To verify a downloaded build, append `--tmod` and the path to `ProjectZenith.tmod`. Only use `--check-publish-source` on the original build machine.
+
+在仓库根目录运行 `python docs/check_release.py`。核对下载的安装包时，追加 `--tmod` 和 `ProjectZenith.tmod` 的路径。仅在原始构建电脑上使用 `--check-publish-source`。

@@ -25,9 +25,9 @@ Project Zenith runs on its own. The server selects the combat profile and recipe
 | Remote reforging | Standard reforge requests use the same character unlock and odds as the Goblin. The mod handling the request sets the price. |
 | The Stars Above | Bury the Light can roll Unbound Unreal wherever the ordinary Unreal modifier is available. Tested with The Stars Above 2.2.0.0. |
 | Tools and hybrid weapons | Each upgrade follows the ordinary modifier on the item, including exclusions set by other mods. Items without a prefix pool stay unchanged. |
-| Calamity | Rogue mechanics join the set. Calamity recipes use Draedon's Forge. The server can switch to vanilla recipes and reload. |
+| Calamity | Rogue mechanics join the set. Zenith Pressure uses the five elemental modifiers when supported. Calamity recipes use Draedon's Forge. The server can switch to vanilla recipes and reload. |
 | Fargo's Souls | A dedicated profile is selected first on a fresh configuration. Calamity still controls rogue mechanics and its own recipes. |
-| Equipment & Vanity Switch | In Local Settings, turn on the optional EVS link to use its invisible-player opacity during Vortex phase. This starts off. |
+| Equipment & Vanity Switch | The optional opacity link in Local Settings applies EVS opacity during Vortex phase. Under Calamity, the EVS server option for stacking glove speed also includes the Zenith Sigil. |
 | Wing Slot Extra and Shoe Slot | A functional secondary pair of Zenith Wings can provide hover and fast fall. Boot mode fits the shoe slot. The active wings still own flight time. |
 | Summon & Buff Manager and Quality of Terraria | SBM 5.0.2 recognizes all five Zenith indicators as armor buffs. If an icon is hidden, check the filters in both mods. |
 | Live Mod Config | Numeric settings support direct entry and steps. The Calamity recipe switch requires a reload. |
@@ -40,7 +40,11 @@ If your wings will not hover, check that they are in flight mode. Shift + right-
 
 You can keep the Celestial Shell, Moon Shell or Neptune’s Shell equipped. Even with Gills active in a For the worthy world, you can hover in the air. The merfolk form keeps its swimming controls underwater.
 
-### Checks for this build
+### Stars in Accord (v1.1.0)
+
+This release was checked in standalone and Calamity setups. The checks covered the two tiers of Zenith Pressure, glove stacking and the six-blade volley. [Watch the updated combat clips](actions.md) or [compare the damage values](guide.md#pressure-en).
+
+### Earlier compatibility checks
 
 Unbound Accessory matches Lucky at the default 4% critical strike chance. We compared the in-game values with and without Calamity, including stacked accessories. LMC recognized all 79 reforging settings in the isolated check.
 
@@ -73,9 +77,9 @@ The bilingual text update was checked separately in an isolated tModLoader profi
 | 远程重铸 | 使用标准重铸请求时，角色解锁条件和几率与哥布林相同，收费由发起重铸的模组决定。 |
 | The Stars Above | 埋葬光明能出普通虚幻时，也能出全解放·虚幻。已在 The Stars Above 2.2.0.0 验证。 |
 | 工具与多职业武器 | 每种全解放词缀沿用对应普通词缀的条件，保留其他模组对该物品的禁用规则。没有词缀池的物品保持原样。 |
-| 灾厄 | 增加盗贼机制。灾厄配方在嘉登熔炉完成，房主可关闭该配方并重载。 |
+| 灾厄 | 增加盗贼机制。支持五系结算时，天顶威压会响应元素弱点与抗性。灾厄配方在嘉登熔炉完成，房主可关闭该配方并重载。 |
 | Fargo 魂灵 | 新配置优先选择对应预设。盗贼机制和灾厄材料仍由灾厄提供。 |
-| 装备与时装切换器 EVS | 在本地设置中开启联动后，星璇虚化时跟随 EVS 的玩家隐身不透明度。默认关闭。 |
+| 装备与时装切换器 EVS | 本地设置中的透明度联动默认关闭。开启后，星璇虚化沿用 EVS 隐身透明度。启用灾厄时，天顶剑印也遵循 EVS 服务端的手套攻速叠加设置。 |
 | Wing Slot Extra 与 Shoe Slot | 生效中的天顶副翼也能提供悬停和快速坠落。跑鞋模式可放进鞋栏。主翼仍决定飞行时间。 |
 | 召唤与Buff管理器 SBM 和 QoT | SBM 5.0.2 会把五个天顶套状态图标归入盔甲组。如果看不到某个图标，可检查两个模组的隐藏规则。 |
 | 模组实时配置器 LMC | 支持数值输入与步进调整。灾厄配方切换需要重载。 |
@@ -88,7 +92,11 @@ The bilingual text update was checked separately in an isolated tModLoader profi
 
 天界壳、月亮贝壳和海神贝壳都可以继续戴。在启用 For the worthy 规则的世界里，即使有鱼鳃效果，空中也能御剑悬停。入水变成人鱼后照常游泳。
 
-### 本版检查范围
+### 星辰共鸣 (v1.1.0)
+
+本版分别在独立运行和启用灾厄的环境核对了两档天顶威压、手套攻速叠加与六剑齐射。[观看本版实录](actions.md)或[查看威压数值](guide.md#pressure-zh)。
+
+### 历次兼容性检查
 
 全解放饰品默认提供与幸运相同的 4% 暴击率。已在启用和未启用灾厄的环境中对照原版幸运，包含多件叠加的情况。隔离测试中 LMC 识别了全部 79 项重铸设置。
 

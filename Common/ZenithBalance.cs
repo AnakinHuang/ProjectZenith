@@ -341,6 +341,30 @@ public sealed partial class ZenithBalance : ModConfig
     [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(73, 57, 99, 224)]
     public int SizeMax { get => Current.SizeMax; set => Current.SizeMax=value; }
 
+    [Range(0,200), Increment(1), SliderColor(211,153,248)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(73, 57, 99, 224)]
+    public int PrismSize { get => Current.PrismSize; set => Current.PrismSize=value; }
+
+    [Range(0,100), Increment(1), SliderColor(211,153,248)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(73, 57, 99, 224)]
+    public int PrismCrit { get => Current.PrismCrit; set => Current.PrismCrit=value; }
+
+    [Range(1,10), Increment(1), SliderColor(211,153,248)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(73, 57, 99, 224)]
+    public int CrimsonBottles { get => Current.CrimsonBottles; set => Current.CrimsonBottles=value; }
+
+    [Range(0,120), Increment(1), SliderColor(211,153,248)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(73, 57, 99, 224)]
+    public int CrimsonDelay { get => Current.CrimsonDelay; set => Current.CrimsonDelay=value; }
+
+    [Range(1,10), Increment(1), SliderColor(211,153,248)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(73, 57, 99, 224)]
+    public int AzureBottles { get => Current.AzureBottles; set => Current.AzureBottles=value; }
+
+    [Range(0,120), Increment(1), SliderColor(211,153,248)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(73, 57, 99, 224)]
+    public int AzureDelay { get => Current.AzureDelay; set => Current.AzureDelay=value; }
+
     [Range(500,4000), Increment(1), SliderColor(211,153,248)]
     [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(73, 57, 99, 224)]
     [Milliseconds]
@@ -398,6 +422,10 @@ public sealed partial class ZenithBalance : ModConfig
     [Range(1,150), Increment(1), SliderColor(128,201,255)]
     [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(45, 70, 105, 224)]
     public int WhipPower { get => Current.WhipPower; set => Current.WhipPower=value; }
+
+    [Range(1,3000), Increment(1), SliderColor(128,201,255)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(45, 70, 105, 224)]
+    public int DragonPower { get => Current.DragonPower; set => Current.DragonPower=value; }
 
     [Range(1,120), Increment(1), SliderColor(128,201,255)]
     [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(45, 70, 105, 224)]
@@ -609,7 +637,7 @@ public sealed class GearProfile
             PlatePower=25, LegPower=15, SetPower=30, HelmCrit=12,
             PlateCrit=12, LegCrit=12, Life=80, LifeRate=20,
             WardLow=35, WardHigh=55, BladeScale=150, ReturnScale=50,
-            OtherScale=100, MeleeSpeed=25, Impact=225, PhasePower=20,
+            OtherScale=100, MeleeSpeed=25, DragonPower=110, Impact=225, PhasePower=20,
             Mana=180, ManaSave=35, MagicBase=20, HelmMinions=3,
             SetMinions=5, LegSentries=1, SetSentries=2, BladeDamage=150,
             HealCap=18, ZenithScale=85,
@@ -619,7 +647,7 @@ public sealed class GearProfile
             PlatePower=38, LegPower=25, SetPower=62, HelmCrit=20,
             PlateCrit=20, LegCrit=20, Life=188, LifeRate=38,
             WardLow=50, WardHigh=81, BladeScale=281, ReturnScale=94,
-            OtherScale=188, MeleeSpeed=44, MeleeSize=44, Impact=563,
+            OtherScale=188, MeleeSpeed=44, MeleeSize=44, DragonPower=275, Impact=563,
             AmmoSave=38, Mirror=63, PhaseMirror=81, PhasePower=31,
             PhaseCrit=19, PhaseVelocity=25, Mana=375, ManaSave=56,
             MagicBase=31, MagicMax=63, SizeBase=44, SizeMax=63,
@@ -750,6 +778,18 @@ public sealed class GearProfile
     public int SizeBase = 35;
     [DefaultValue(50)]
     public int SizeMax = 50;
+    [DefaultValue(100)]
+    public int PrismSize = 100;
+    [DefaultValue(10)]
+    public int PrismCrit = 10;
+    [DefaultValue(1)]
+    public int CrimsonBottles = 1;
+    [DefaultValue(0)]
+    public int CrimsonDelay = 0;
+    [DefaultValue(1)]
+    public int AzureBottles = 1;
+    [DefaultValue(15)]
+    public int AzureDelay = 15;
     [DefaultValue(90)]
     public int MagicTicks = 90;
     [DefaultValue(60)]
@@ -772,6 +812,8 @@ public sealed class GearProfile
     public int WhipReach = 35;
     [DefaultValue(70)]
     public int WhipPower = 75;
+    [DefaultValue(220)]
+    public int DragonPower = 220;
     [DefaultValue(35)]
     public int MixedPower = 50;
     [DefaultValue(100)]
@@ -881,6 +923,12 @@ public sealed class GearProfile
         MagicMax=Math.Clamp(MagicMax,0,200);
         SizeBase=Math.Clamp(SizeBase,0,150);
         SizeMax=Math.Clamp(SizeMax,0,200);
+        PrismSize=Math.Clamp(PrismSize,0,200);
+        PrismCrit=Math.Clamp(PrismCrit,0,100);
+        CrimsonBottles=Math.Clamp(CrimsonBottles,1,10);
+        CrimsonDelay=Math.Clamp(CrimsonDelay,0,120);
+        AzureBottles=Math.Clamp(AzureBottles,1,10);
+        AzureDelay=Math.Clamp(AzureDelay,0,120);
         MagicTicks=Math.Clamp(MagicTicks,30,240);
         MagicGrace=Math.Clamp(MagicGrace,10,240);
         MagicDecay=Math.Clamp(MagicDecay,5,120);
@@ -891,6 +939,7 @@ public sealed class GearProfile
         LegSentries=Math.Clamp(LegSentries,0,10);
         SetSentries=Math.Clamp(SetSentries,0,20);
         WhipReach=Math.Clamp(WhipReach,0,150);
+        DragonPower=Math.Clamp(DragonPower,1,3000);
         WhipPower=Math.Clamp(WhipPower,1,150);
         MixedPower=Math.Clamp(MixedPower,1,120);
         WhipInterval=Math.Clamp(WhipInterval,50,300);

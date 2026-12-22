@@ -51,7 +51,7 @@ public sealed class ZenithLens : GlobalProjectile
         if (owner == null || !MagicHit(owner, p) || owner.heldProj >= 0 && owner.heldProj == p.whoAmI) return 1f;
         if (p.type == ProjectileID.LastPrismLaser && !PrismWidth.Installed) return 1f;
         var state = owner.GetModPlayer<ZenithPlayer>();
-        return state.Full ? state.Nebula.Size : 1f;
+        return state.Full ? NebulaCharge.SizeAt(state.LensStage) : 1f;
     }
 
     public override bool? Colliding(Projectile p, Rectangle projHitbox, Rectangle targetHitbox)
@@ -90,8 +90,15 @@ public sealed class ZenithLens : GlobalProjectile
     public override void PostDraw(Projectile projectile, Color lightColor)
     {
         // tML calls PostDraw even if another PreDraw cancels drawing.
+        if (projectile.type == ProjectileID.LastPrismLaser) {
+            if (!Main.dedServ && projectile.ai[0] == 0f)
+                CelestialArt.LensPulse(projectile,Factor(projectile));
+            return;
+        }
         if (savedScale == 0f) return;
+        float factor = projectile.scale / savedScale;
         projectile.scale = savedScale;
         savedScale = 0f;
+        CelestialArt.LensPulse(projectile,factor);
     }
 }

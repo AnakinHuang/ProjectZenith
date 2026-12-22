@@ -30,7 +30,7 @@ public sealed class WeaponOrigin : GlobalProjectile
     }
 
     private static bool Forbidden(Projectile p) =>
-        p.ModProjectile is FractalEcho || MirrorSource.Projection(p) || p.type == ProjectileID.ScytheWhipProj ||
+        p.ModProjectile is FractalEcho or ZenithDragon || MirrorSource.Projection(p) || p.type == ProjectileID.ScytheWhipProj ||
         p.npcProj || p.trap || p.hostile || StarCycle.ItemForShot(p.type) != 0 &&
         (p.minion || p.sentry || p.aiStyle == -1 && NativeLash.Own(p));
 
@@ -63,14 +63,15 @@ public sealed class StrikeObserver : ModSystem
         Player owner = Main.player[playerNumber];
         if (!owner.active || owner.dead) return false;
         var state = owner.GetModPlayer<ZenithPlayer>();
-        if (!state.Full && !state.Wings) return false;
+        if (!state.Full && !state.Wings && !state.Sigil) return false;
         long saved = reader.BaseStream.Position;
         try {
             int victim = reader.ReadInt16();
             if ((uint)victim < Main.maxNPCs && reader.Read7BitEncodedInt() > 0 &&
                 CombatContact.Valid(Main.npc[victim]))
             {
-                state.Contacts.Record(victim);
+                if (state.Full || state.Wings) state.Contacts.Record(victim);
+                if (state.Full || state.Sigil) owner.GetModPlayer<PressureContact>().Record(Main.npc[victim]);
                 if (Empyrean.Available && state.Full)
                     owner.GetModPlayer<EmpyreanPlayer>().Receipts.Record(victim);
             }
@@ -135,7 +136,7 @@ internal sealed class CombatContact
         bool magic = match && NebulaCharge.IsSpell(item) && (shot == null || ZenithLens.MagicHit(owner,shot));
         if (Main.netMode == NetmodeID.MultiplayerClient) {
             if (state.Full && magic) state.Nebula.ConfirmHit();
-            bool current = state.Full && match && (item.channel || magic);
+            bool current = state.Full && match && (item.channel || magic || StarCycle.Specialist(item));
             if (!(state.Wings || current) || !AllowReport(Main.GameUpdateCount, current)) return;
             ZenithMod.ReportWeapon(target.whoAmI, match ? item.type : 0, shot?.type ?? 0);
             return;
@@ -148,6 +149,7 @@ internal sealed class CombatContact
         if (state.Wings) state.Volley.Hit(state.Player, target);
         if (!heldSource || !state.Full) return;
         if (magic) state.Nebula.ConfirmHit();
+        if (StarCycle.Specialist(state.Player.HeldItem)) state.Player.GetModPlayer<StarRite>().Hit(target);
         ZenithStrike.ChannelHit(state.Player, target);
     }
 
@@ -160,7 +162,7 @@ internal sealed class CombatContact
             weapon < 0 || weapon != 0 && weapon != state.Player.HeldItem.type ||
             projectile < 0 || projectile == 0 && weapon == 0 ||
             projectile != 0 && (!ContentSamples.ProjectilesByType.TryGetValue(projectile,out var sample) ||
-            sample.ModProjectile is FractalEcho or MirrorBolt || sample.trap || sample.npcProj || sample.hostile ||
+            sample.ModProjectile is FractalEcho or MirrorBolt or ZenithDragon || sample.trap || sample.npcProj || sample.hostile ||
             sample.type == ProjectileID.ScytheWhipProj || sample.minion || sample.sentry ||
             ProjectileID.Sets.MinionShot[projectile] || ProjectileID.Sets.SentryShot[projectile])) return;
         // Projectiles always follow their vanilla strike, never carry a
@@ -200,7 +202,8 @@ internal sealed class CombatContact
     internal void Sync(ZenithPlayer state, int to = -1)
     {
         if (Main.netMode != NetmodeID.Server) return;
-        int stage = state.Nebula.Stage;
+        // 63 intermediate lengths plus the exact closing tick. Keep the owner's clock local.
+        int stage = state.Nebula.Stage == 4 ? 67 : state.Nebula.Stage + (int)(63 * state.Nebula.Ink);
         if (to < 0 && stage == sentStage) return;
         if (to < 0) sentStage = stage;
         ZenithMod.SendStage(state.Player.whoAmI, stage, to);

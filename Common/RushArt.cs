@@ -20,17 +20,22 @@ public sealed partial class CelestialRig
 
     // A bow shock around the lead double and the shoulder of the
     // original apparition. Keep the center open so the armor stays legible.
+    internal const float LeadingBottom=34;
+    internal static float LeadingHeight(float y,float carry) => Math.Max(46,Math.Max(32,-y+30)*carry+12);
+    internal static float LeadingNose(float age) => 59+MathF.Sin(age*.6f)*1.8f;
+    internal static float SwordExtent(float mix) => .56f+.44f*mix;
+    internal static float SwordTip(float size) => 38.8f*size*RiftSize;
     private void Backdraft(RushPose surge,int gravity,Vector2 bodyAnchor,float carry)
     {
         float power=surge.Wake,age=surge.Tick;
         int d=surge.Side;
         float inertial=ZenithMotion.Ease((age+2)/8f);
         float extension=(.50f+.5f*inertial)*surge.Factor;
-        float top=Math.Max(32,-bodyAnchor.Y+30)*carry;
-        float low=34, high=Math.Max(46,top+12);
+        float top=LeadingHeight(bodyAnchor.Y,carry)-12;
+        float low=LeadingBottom, high=top+12;
         float middle=(low-high)*.5f;
         float radius=(low+high)*.5f;
-        float nose=59+MathF.Sin(age*.6f)*1.8f;
+        float nose=LeadingNose(age);
         Vector2 Arc(float a,float shift) => V(new Vector2(
             (nose+shift)*MathF.Cos(a)-22*MathF.Pow(MathF.Abs(MathF.Sin(a)),3),middle+radius*MathF.Sin(a)),d,gravity);
         for(int i=-11;i<11;i++){
@@ -231,12 +236,12 @@ public sealed partial class CelestialRig
     {
         int d=dash.Side;
         float alpha=mix*dash.Veil;
-        float size=.56f+.44f*mix;
+        float size=SwordExtent(mix);
         var at=new Vector2(-d*Pommel*(1-size),0);
         int shine=((int)(time*24f))&15;
         Parts.Add(new Piece(dash.Gilded?RiftGold:RiftSteel,at,new Vector2(size*RiftSize),
             MathHelper.PiOver4*d*g,Reflect(d,g),Color.White*alpha,dash.Gilded?shine:-1));
-        var tip=at+new Vector2(38.8f*d*size*RiftSize,0);
+        var tip=at+new Vector2(d*SwordTip(size),0);
         float pulse=.5f+.5f*MathF.Sin(time*36f);
         Add(30,tip,.43f+.12f*pulse,0,alpha*.92f);
         // A pair of tightly swept leading edges and a short white point.

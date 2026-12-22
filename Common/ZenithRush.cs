@@ -40,9 +40,17 @@ public readonly record struct RushPose(RushKind Kind,int Side,int Tick,int End,b
     public float Lean => Kind==RushKind.Solar ?
         ZenithMotion.Ease((Math.Min(Tick+1,End+1))/6f)*(1-ZenithMotion.Ease((Tick-End)/10f)) : 0;
     public float Fusion => Kind==RushKind.Rift ? ZenithMotion.Ease(Math.Min(Tick+1,End+1)/(float)Merge)*Out : 0;
-    public float Veil => Transit>0 ? 1-.72f*ZenithMotion.Ease(Transit/(float)Crossing) : 1;
-    public RushPose Cross(float distance,float rise=0) =>
-        this with { Transit=Crossing,Span=distance,Gate=Tick,Rise=rise };
+    // Transit is the short flash at the portal. Only a committed crossing
+    // starts the separate opacity clock. It cannot lengthen Moving or Fusion.
+    public const int VeilHold=3, VeilTail=8, VeilMinimum=16;
+    public int VeilEnd { get; private init; }
+    public float Veil => Tick>=VeilEnd ? 1f : .10f+.90f*ZenithMotion.Ease(
+        (Tick-Gate-VeilHold)/(float)Math.Max(1,VeilEnd-Gate-VeilHold));
+    public float Silhouette => (1-Fusion)*Veil;
+    public RushPose Cross(float distance,float rise=0) => Cross(distance,rise,RiftTime);
+    public RushPose Cross(float distance,float rise,int protection) =>
+        this with { Transit=Crossing,Span=distance,Gate=Tick,Rise=rise,
+            VeilEnd=Math.Max(Tick+VeilMinimum,Math.Max(End,protection)+VeilTail) };
     // Observers use the replicated dash clock and span until they have
     // their own local sample. No world coordinates travel in this packet.
     public float TraceLength(int since=0) {
@@ -50,7 +58,7 @@ public readonly record struct RushPose(RushKind Kind,int Side,int Tick,int End,b
         for(int i=since;i<=Math.Min(Tick,End-1);i++)length+=i==Gate?Span:SpeedAt(i);
         return length;
     }
-    public RushPose Next() => Visible ? this with { Tick=Tick+1, Transit=Math.Max(0,Transit-1) } : default;
+    public RushPose Next() => Visible || Tick<VeilEnd ? this with { Tick=Tick+1, Transit=Math.Max(0,Transit-1) } : default;
     // Fixed durations, including the push-off and the braking steps. A
     // single multiplier affects both peak speed and integrated distance.
     public int WallTiles => RiftPath.Allowance(Bonus);
@@ -144,7 +152,10 @@ public sealed class ZenithRush : ModPlayer
     }
     private void Begin(int side,bool rift,bool gold)
     {
-        Pose=new(rift?RushKind.Rift:RushKind.Solar,side,0,rift?RushPose.RiftTime:RushPose.SolarTime,rift&&gold,Bonus:GearBonus,StartHeat:rift?0:Pose.Flame);
+        var state=Player.GetModPlayer<ZenithPlayer>();
+        float heat=rift ? 0 : Math.Max(Pose.Flame,state.Sun.Heat);
+        state.Sun.Interrupt();
+        Pose=new(rift?RushKind.Rift:RushKind.Solar,side,0,rift?RushPose.RiftTime:RushPose.SolarTime,rift&&gold,Bonus:GearBonus,StartHeat:heat);
         startPoint=exitPoint=Player.position;
         Wait=Recovery;
         struck.Clear();
@@ -232,7 +243,7 @@ public sealed class ZenithRush : ModPlayer
         Player.gfxOffY=0;
         WallWait=RiftDelay;
         exitPoint=plan.Exit;
-        Pose=a.Cross(distance,before.Y-plan.Exit.Y);
+        Pose=a.Cross(distance,before.Y-plan.Exit.Y,RiftFrames);
         Prints.Clear();
         Notify(1);
         if(Main.netMode==NetmodeID.MultiplayerClient)
@@ -241,21 +252,61 @@ public sealed class ZenithRush : ModPlayer
 
     // Native dash hit pipeline. One contact per health pool and no impact
     // projectiles to feed mirror fire, echoes, whip tags or wing charge.
+    // Sample the movement segment, including a committed wall crossing. The
+    // shape lives in the same sole-anchored model space as the player layer.
+    public static bool Touches(RushPose pose,Vector2 from,Vector2 to,int gravity,Rectangle target,
+        float high=67f)
+    {
+        Vector2 delta=to-from;
+        if (!pose.Moving || !float.IsFinite(delta.LengthSquared()) || delta.LengthSquared()>1024*1024) return false;
+        bool blade=pose.Kind==RushKind.Rift;
+        float size=CelestialRig.SwordExtent(pose.Fusion);
+        float hilt=-CelestialRig.Pommel*(1-size);
+        float low=CelestialRig.LeadingBottom;
+        float nose=CelestialRig.LeadingNose(pose.Tick);
+        Vector2 half=target.Size()*(.5f/Regalia.Size);
+        int steps=Math.Max(1,(int)Math.Ceiling(delta.Length()/5));
+        for(int i=0;i<=steps;i++) {
+            var p=Regalia.Local(target.TopLeft()+target.Size()*.5f-Vector2.Lerp(from,to,i/(float)steps),gravity);
+            float x=p.X*pose.Side,y=p.Y*gravity;
+            float left=x-half.X,right=x+half.X;
+            if(blade) {
+                // Diagonal 56px cell projected onto the blade axis. The four
+                // spans cover the point, edge, flared guard and thin handle.
+                float scale=size*CelestialRig.RiftSize;
+                float near=(left-hilt)/scale,far=(right-hilt)/scale;
+                float side=(MathF.Abs(y)-half.Y)/scale;
+                if (near<=38.8f && far>=36 && side<=3.5f ||
+                    near<=36 && far>=0 && side<=6.2f ||
+                    near<=0 && far>=-23 && side<=10.8f ||
+                    near<=-23 && far>=-36 && side<=3.7f) return true;
+                continue;
+            }
+            float u=Math.Max(0,MathF.Abs(y-(low-high)*.5f)-half.Y)/((low+high)*.5f);
+            if (u>1 || right < -14) continue;
+            float edge=nose*MathF.Sqrt(1-u*u)-22*u*u*u;
+            if (left<=Math.Max(0,edge)+1.5f) return true;
+        }
+        return false;
+    }
+    public static int ImpactAmount(int solar,bool blade) => blade ? Math.Max(1,solar/4) : solar;
     private void Impact()
     {
         Vector2 distance=Player.position-before;
-        if(MathF.Abs(distance.X)>48||MathF.Abs(distance.Y)>64)return;
-        var box=Player.Hitbox;
-        box.Inflate(5,4);
-        box.X+=Pose.Side*5;
+        bool blade=Pose.Kind==RushKind.Rift;
+        if (blade && distance.X*Pose.Side<=.01f) return;
+        if ((MathF.Abs(distance.X)>48 || MathF.Abs(distance.Y)>64) && !(blade && Pose.Tick==Pose.Gate)) return;
+        var z=Player.GetModPlayer<ZenithPlayer>();
+        float high=CelestialRig.LeadingHeight(z.Motion.Follow.Y+1.25f*MathF.Sin(Main.GlobalTimeWrappedHourly*3),z.Carrier);
+        var from=before+Player.Size*.5f;
         foreach(var npc in Main.ActiveNPCs){
             if(npc.friendly || npc.townNPC || npc.dontTakeDamage || npc.immortal || npc.CountsAsACritter ||
-                !npc.CanBeChasedBy(Player) || !box.Intersects(npc.Hitbox) ||
-                !Player.CanNPCBeHitByPlayerOrPlayerProjectile(npc,null) || !Player.CanHit(npc))continue;
+                !npc.CanBeChasedBy(Player) || !Touches(Pose,from,Player.Center,(int)Player.gravDir,npc.Hitbox,high) ||
+                !Player.CanNPCBeHitByPlayerOrPlayerProjectile(npc,null) || !(blade && Pose.Gate==Pose.Tick) && !Player.CanHit(npc))continue;
             if(!struck.Add(npc.realLife>=0?npc.realLife:npc.whoAmI))continue;
             var melee=DamageClass.Melee;
-            int damage=(int)Player.GetTotalDamage(melee).ApplyTo(ImpactDamage);
-            float kb=Player.GetTotalKnockback(melee).ApplyTo(12);
+            int damage=ImpactAmount((int)Player.GetTotalDamage(melee).ApplyTo(ImpactDamage),blade);
+            float kb=Player.GetTotalKnockback(melee).ApplyTo(blade ? 3 : 12);
             Player.ApplyDamageToNPC(npc,damage,kb,Pose.Side,Main.rand.Next(100)<Player.GetTotalCritChance(melee),melee);
         }
     }
@@ -264,7 +315,7 @@ public sealed class ZenithRush : ModPlayer
     {
         if(!Owner)return;
         if(stepped && Pose.Moving && Equipped) {
-            if(Pose.Kind==RushKind.Solar)Impact();
+            Impact();
             if(brake){Player.velocity.X=0;Finish();}
         }
         // The equipment icon is refreshed with the other three-piece
@@ -302,7 +353,7 @@ public sealed class ZenithRush : ModPlayer
                 mode!=(actor.Pose.Kind==RushKind.Solar?0:actor.Pose.Gilded?2:1))return;
             if(action==1){
                 if(actor.Pose.Kind!=RushKind.Rift||actor.WallWait>0)return;
-                actor.Pose=actor.Pose.Cross(span*2f);
+                actor.Pose=actor.Pose.Cross(span*2f,0,RiftFrames);
                 actor.WallWait=RiftDelay;
                 actor.Prints.Clear();
             }else actor.Finish();

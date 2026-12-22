@@ -1,0 +1,243 @@
+// Isolated default-profile test. Restore the temporary in-memory EVS switch
+// in finally. No live configuration or profile is written.
+using System;
+using System.Linq;
+using System.Reflection;
+using Terraria;
+using Terraria.ModLoader;
+using Terraria.ID;
+using ProjectZenith.Items;
+using ProjectZenith.Common;
+namespace StarProbe;
+
+public sealed partial class StarCheck
+{
+    void Gloves()
+    {
+        const BindingFlags shared=BindingFlags.Static|BindingFlags.NonPublic|BindingFlags.Public;
+        int slot=Main.maxNPCs-15,mode=Main.netMode,me=Main.myPlayer,start=count;
+        var owner=Main.player[0];var prev=Main.npc[slot];
+        object config=null;FieldInfo toggle=null;bool prior=false;
+        try{
+            Main.netMode=NetmodeID.SinglePlayer;Main.myPlayer=0;
+            int h=BuffID.OnFire3,fire=ItemID.FireGauntlet,stone=ItemID.MagmaStone,mech=ItemID.MechanicalGlove;
+            int seal=ModContent.ItemType<ZenithSigil>();
+            bool has=ModLoader.TryGetMod("CalamityMod",out var cal);
+            int top=has ? cal.Find<ModItem>("ElementalGauntlet").Type:0, mix=has ? cal.Find<ModBuff>("ElementalMix").Type:0;
+            var template=has ? cal.Find<ModPlayer>("CalamityPlayer"):null;
+            bool stackable=ModLoader.TryGetMod("EquipmentVanitySwitch",out var evs) && has;
+            var evsPlayer=stackable ? evs.Find<ModPlayer>("FunctionalArmorSetPlayer"):null;
+            MethodInfo apply=null;
+            if(stackable){
+                var cfg=evs.Code.GetType("EquipmentVanitySwitch.Common.EVSServerConfig");
+                config=typeof(ModContent).GetMethods(shared).Single(m=>m.Name=="GetInstance" && m.IsGenericMethod && m.GetParameters().Length==0).MakeGenericMethod(cfg).Invoke(null,null);
+                toggle=cfg.GetField("StackCalamityGloves");prior=(bool)toggle.GetValue(config);
+                apply=evs.Code.GetType("EquipmentVanitySwitch.Common.Functional.CalamityEquipment").GetMethod("Apply",shared);
+            }
+            Player Player1()=>Main.player[0]=new Player{active=true,dead=false,whoAmI=0};
+            var flag=typeof(NPC).GetMethod("UpdateNPC_BuffSetFlags",privateMethods);
+            var regen=typeof(NPC).GetMethod("UpdateNPC_BuffApplyDOTs",privateMethods);
+            int Drain(NPC n){
+                n.lifeRegenCount=1000;
+                flag.Invoke(n,new object[]{true});
+                n.lifeRegen=0;regen.Invoke(n,null);
+                return -n.lifeRegen/2;
+            }
+            int Raw(params int[] ids){
+                var n=Enemy(slot);foreach(int id in ids)n.AddBuff(id,240,true);
+                return Drain(n);
+            }
+            Player1();
+            int hell=Raw(h),normal=Raw(BuffID.OnFire),both=Raw(h,BuffID.OnFire);
+            Check(hell>0 && Raw(h,h)==hell,"one dot per ID");
+            Check(both==normal+hell && Raw(BuffID.OnFire,h)==both,"normal and Hellfire both orders");
+            int elemental=has ? Raw(mix) : 0;
+            if(has)Check(elemental>0 && Raw(mix,h)==elemental+hell && Raw(h,mix)==elemental+hell,"Mix plus Hellfire");
+            Console.WriteLine($"GLOVES independent DoT per second On Fire {normal}, Hellfire {hell}, Mix {elemental}, sum {both+elemental}");
+            // Compare to the damage actually inflicted by the corresponding glove.
+            // The test measures each baseline separately on the same NPC type.
+            int baseline=has ? elemental : hell;
+            int strong=baseline*6/5;
+            Check(baseline==(has ? 200 : 15) && strong==(has ? 240 : 18),"glove reference DPS");
+            var wearer=Main.player[0].GetModPlayer<ZenithPlayer>();
+            wearer.Full=true;
+            var echo=new Projectile();
+            echo.SetDefaults(ModContent.ProjectileType<ProjectZenith.Projectiles.FractalEcho>());
+            echo.owner=0;echo.active=true;echo.ai[0]=slot+1;
+            var affected=Enemy(slot);Resistances(affected);var neighbor=Main.npc[slot-1];
+            foreach(bool upgrade in new[]{false,true}){
+                wearer.Sigil=upgrade;
+                int expected=upgrade ? strong : baseline;
+                echo.ModProjectile.OnHitNPC(affected,default,100);
+                Check(PressureState.Affected(affected,out var mark) && mark.Dps==expected,"echo to glove match");
+                int total=0,lifeBefore=affected.life;
+                affected.lifeRegenCount=0;
+                // Let Terraria apply real damage across the 60 updates.
+                // Dedicated mode skips the client combat font.
+                int previousMode=Main.netMode;
+                try{
+                    Main.netMode=NetmodeID.Server;
+                    for(int i=0;i<60;i++){
+                        flag.Invoke(affected,new object[]{true});
+                        affected.lifeRegen=0;
+                        regen.Invoke(affected,null);
+                        total-=affected.lifeRegen;
+                    }
+                }finally{Main.netMode=previousMode;}
+                int lost=lifeBefore-affected.life;
+                Console.WriteLine($"REFERENCE tier={upgrade} expected={expected} lost={lost} carry={affected.lifeRegenCount}");
+                Check(total==120*expected,"60 ticks of pressure against neutral NPC");
+                Check(lost==expected && affected.lifeRegenCount==0,"one-second real damage");
+                int combined=Drain(affected);
+                var other=Enemy(slot-1);Resistances(other);
+                try{
+                    echo.ai[0]=slot;
+                    echo.ModProjectile.OnHitNPC(other,default,100);
+                    other.AddBuff(has ? mix : h,240,true);
+                    Check(Drain(other)==combined+baseline,"separate source keeps its own drain");
+                }finally{Main.npc[slot-1]=neighbor;echo.ai[0]=slot+1;}
+                var text=typeof(ZenithPlayer).Assembly.GetType("ProjectZenith.Common.GearText");
+                text.GetMethod("Set",shared).Invoke(null,null);
+                var pages=(Array)text.GetField(upgrade ? "seal":"armor",shared).GetValue(null);
+                var page=pages.GetValue(0);
+                var body=(string)page.GetType().GetProperty("Body").GetValue(page);
+                Check(body.Contains("每秒造成 "+expected+" 伤害") || body.Contains("dealing "+expected+" damage per second"),"actual localized tooltip "+body);
+                Check((body.Contains("五系弱点") || body.Contains("all five elements"))==has,"localized five-element hint");
+                Console.WriteLine($"REFERENCE {(has ? "Elemental Mix" : "Hellfire")} {baseline} | unbound {upgrade} | measured {lost} | tooltip OK");
+            }
+            if(has){
+                var id=ModContent.BuffType<ProjectZenith.Buffs.ZenithPressure>();
+                var data=(Array)cal.Code.GetType("CalamityMod.Systems.Collections.CalamityBuffSets").GetField("DebuffDataset").GetValue(null);
+                var entry=data.GetValue(id);
+                Check(entry!=null && data.GetValue(mix)!=entry,"distinct Calamity pressure slot");
+                foreach(var key in new[]{"Heat","Cold","Sickness","Water","Electric"}){
+                    var scale=entry.GetType().GetField(key+"DebuffScaling");
+                    Check((float)scale.GetValue(entry)==.2f && (float)scale.GetValue(data.GetValue(mix))==0f,"element weight and untouched Mix "+key);
+                }
+                foreach(var kind in Elements.Append("all")){
+                    foreach(bool weak in new[]{true,false}){
+                        var control=Enemy(slot);Resistances(control,kind,weak);
+                        control.AddBuff(mix,240,true);
+                        Check(Drain(control)==elemental,"original Elemental Mix intact "+kind);
+                        foreach(bool tier in new[]{false,true}){
+                            var sample=Enemy(slot);Resistances(sample,kind,weak);
+                            wearer.Sigil=tier;
+                            echo.ModProjectile.OnHitNPC(sample,default,100);
+                            Drain(sample);
+                            int baseDps=tier?strong:baseline;
+                            float actual=sample.GetGlobalNPC<PressureState>().CurrentDps;
+                            Console.WriteLine($"ELEMENT {kind} weak={weak} tier={tier} base={baseDps} effective={actual} regen={sample.lifeRegen}");
+                            Check(actual*2==-sample.lifeRegen && (weak ? actual>baseDps : actual<baseDps),"element applies once "+kind);
+                            if(kind!="all")Check(Math.Abs(actual-baseDps*(weak?1.2f:.9f))<.51f,"single vulnerability weight "+kind);
+                        }
+                    }
+                }
+                // Calamity itself applies The Amalgam on a projectile hit. Its
+                // own extra debuffs must not inflate the number on the PZ seal.
+                var accessory=cal.Find<ModItem>("TheAmalgam");
+                accessory.UpdateAccessory(Main.player[0],false);
+                Main.player[0].TryGetModPlayer(template,out ModPlayer beneficiary);
+                foreach(bool tier in new[]{false,true}){
+                    wearer.Sigil=tier;
+                    var target=Enemy(slot);Resistances(target);
+                    echo.ModProjectile.OnHitNPC(target,default,100);
+                    beneficiary.OnHitNPCWithProj(echo,target,default,100);
+                    Drain(target);
+                    var power=target.GetGlobalNPC<PressureState>().CurrentDps;
+                    Console.WriteLine($"ELEMENT TheAmalgam tier={tier} effective={power} total lifeRegen={target.lifeRegen}");
+                    Check(Math.Abs(power-3*(tier?strong:baseline))<.51f,"Calamity gear affects each channel once");
+                    var slime=Enemy(slot);
+                    echo.ModProjectile.OnHitNPC(slime,default,100);
+                    int standard=Drain(slime);
+                    Console.WriteLine($"ELEMENT BlueSlime tier={tier} effective={slime.GetGlobalNPC<PressureState>().CurrentDps}");
+                    Check(standard==(tier?259:216),"slime heat weakness and sickness resistance");
+                }
+                // Two NPCs use one registered ID without sharing their tier.
+                try{
+                    var first=Enemy(slot);Resistances(first);
+                    var second=Enemy(slot-1);Resistances(second);
+                    wearer.Sigil=false;echo.ModProjectile.OnHitNPC(first,default,100);
+                    wearer.Sigil=true;echo.ai[0]=slot;echo.ModProjectile.OnHitNPC(second,default,100);
+                    Check(Drain(second)==strong && Drain(first)==baseline && Drain(second)==strong,"simultaneous tiers");
+                    first.immortal=true;
+                    Check(Drain(first)==0,"invulnerable target takes no elemental drain");
+                    first.immortal=false;
+                    var integration=ModContent.GetInstance<PressureElements>();
+                    integration.Unload();
+                    try{
+                        Check(data.GetValue(id)==null && data.GetValue(mix)!=null,"unregister owns only PZ");
+                        Check(Drain(first)==200 && Drain(second)==240,"flat fallback, no second elemental drain");
+                        Check(first.GetGlobalNPC<PressureState>().CurrentDps==200 &&
+                            second.GetGlobalNPC<PressureState>().CurrentDps==240,"flat tooltip");
+                        Resistances(second,"all",true);
+                        Check(Drain(second)==240,"no hidden weakness multiplier in fallback");
+                        Resistances(second);
+                    }finally{integration.PostSetupContent();}
+                    Check(Drain(first)==baseline && Drain(second)==strong,"restored elemental registration");
+                    Console.WriteLine("ELEMENT isolated fallback 200 / 240, native restored 200 / 240");
+                }finally{Main.npc[slot-1]=neighbor;echo.ai[0]=slot+1;}
+                strong=259; // Pair uses a normal Blue Slime.
+            }
+            var allowed=typeof(Terraria.UI.ItemSlot).GetMethod("AccCheck_ForPlayer",shared);
+            void Pair(bool stack,float speed,int drain,params int[] ids){
+                toggle?.SetValue(config,stack);
+                var p=Player1();var n=Enemy(slot);p.inventory[0]=new Item(ItemID.TerraBlade);
+                var items=ids.Select(x=>new Item(x)).ToArray();
+                for(int i=0;i<items.Length;i++){
+                    if(i>0)Check(!(bool)allowed.Invoke(null,new object[]{p,p.armor,items[i],3+i}),"native slot "+items[i].Name);
+                    p.armor[3+i]=items[i];
+                    p.ApplyEquipFunctional(items[i],false);
+                }
+                p.GetModPlayer<PressureContact>().PostUpdateEquips();
+                if(stackable && p.TryGetModPlayer(evsPlayer,out ModPlayer observer))apply.Invoke(null,new object[]{observer});
+                typeof(Player).GetMethod("StatusToNPC",privateMethods).Invoke(p,new object[]{ItemID.TerraBlade,slot});
+                if(has && p.TryGetModPlayer(template,out ModPlayer role)){
+                    var t=role.GetType();
+                    t.GetMethod("NPCDebuffs",privateMethods).Invoke(role,new object[]{n,true,false,false,false,false,false,false,false,false});
+                    t.GetMethod("OtherBuffEffects",privateMethods).Invoke(role,null);
+                }
+                int penalty=Drain(n);
+                float bonus=(p.GetAttackSpeed(DamageClass.Melee)-1)*100;
+                string key=string.Join("+",items.Select(x=>x.Name));
+                Console.WriteLine($"GLOVES {key} stack={stack} melee speed {bonus:0.##}% damage {(p.GetDamage(DamageClass.Melee).Additive-1)*100:0.##}% DoT {penalty}");
+                Check(Math.Abs(bonus-speed)<.01f,"speed "+key+" actual "+bonus);
+                Check(penalty==drain,"debuffs "+key+" actual "+penalty);
+                Check(PressureState.Affected(n,out _)==ids.Contains(seal),"seal proc "+key);
+            }
+            if(!has){
+                Pair(false,24,hell,fire,mech);
+                Pair(false,12,hell,stone,fire);
+                Pair(false,15,strong,seal);
+                Pair(false,27,strong+hell,seal,fire);
+                Pair(false,27,strong+hell,fire,seal);
+                Pair(false,27,strong,mech,seal);
+                Pair(false,15,strong+hell,seal,stone);
+            }else{
+                Pair(false,14,hell,mech,fire);
+                Pair(false,15,elemental+hell,fire,top);
+                Pair(false,15,elemental+hell,top,fire);
+                Pair(false,18.75f,strong,seal);
+                Pair(false,18.75f,strong+elemental,seal,top);
+                Pair(false,18.75f,strong+elemental,top,seal);
+                Pair(false,18.75f,strong+hell,fire,seal);
+                Pair(false,18.75f,strong+elemental+hell,seal,top,fire);
+                if(stackable){
+                    Pair(true,26,hell,mech,fire);
+                    Pair(true,29,hell+elemental,top,fire);
+                    Pair(true,18.75f,strong,seal);
+                    Pair(true,30.75f,strong,seal,mech);
+                    Pair(true,32.75f,strong+hell,fire,seal);
+                    Pair(true,33.75f,strong+elemental,top,seal);
+                    Pair(true,33.75f,strong+elemental,seal,top);
+                    Pair(true,47.75f,strong+elemental+hell,seal,top,fire);
+                    Pair(true,59.75f,strong+elemental+hell,mech,fire,top,seal);
+                    Pair(false,18.75f,strong+elemental+hell,mech,fire,top,seal);
+                }
+            }
+            Console.WriteLine("STAR GLOVES PASS "+(count-start));
+        }finally{
+            toggle?.SetValue(config,prior);
+            Main.player[0]=owner;Main.npc[slot]=prev;Main.netMode=mode;Main.myPlayer=me;
+        }
+    }
+}

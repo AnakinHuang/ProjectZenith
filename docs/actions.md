@@ -4,11 +4,17 @@
 
 [Screenshots / 实机截图](screenshots/README.md) / [Series guide / 系列指南](collection.md)
 
+## Stars in Accord / 星辰共鸣
+
+[![Play the 34-second gameplay trailer on YouTube / 点击播放 34 秒实机预告片](assets/project_zenith/trailer.jpg)](https://youtu.be/lCGtEt_K3hY)
+
+*Select the image to play the 34-second trailer on YouTube. / 点击封面，在 YouTube 观看 34 秒实机预告片。*
+
 ## Combat and flight / 战斗与飞行实录
 
-Watch each move at normal speed, then at half speed. These clips use in-game footage. Short cuts skip repeated attacks and waiting. The close-ups in 02 and 07 show the same moment as the wider view.
+Each gameplay clip plays at normal speed, then at half speed. Short cuts skip repeated attacks and waiting. The close-ups in 02 and 07 show the same moment as the wider view.
 
-八段画面都录自游戏。每段先原速播放，再半速回看。重复攻击和等待有所剪短。第 02、07 段左侧看全景，右侧同步放大人物动作。
+八段实录均先原速播放，再半速回看。重复攻击和等待有所剪短。第 02、07 段左侧看全景，右侧同步放大人物动作。
 
 <a id="clip-01"></a>
 
@@ -16,7 +22,7 @@ Watch each move at normal speed, then at half speed. These clips use in-game foo
 
 **Shields and dodge / 第四颗宝石**
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/01_ward.webp"><source type="image/webp" srcset="assets/project_zenith/actions/01_ward_play.webp"><img src="assets/project_zenith/actions/01_ward.gif" width="512" alt="01  Ward  /  Shields and dodge / 天顶闪避  /  第四颗宝石"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/01_ward.webp"><source type="image/webp" srcset="assets/project_zenith/actions/01_ward_play.webp"><img src="assets/project_zenith/actions/01_ward.gif" width="640" alt="01  Ward  /  Shields and dodge / 天顶闪避  /  第四颗宝石"></picture>
 
 The three diamonds charge first. When the fourth gem shines, one hit spends the dodge. Watch the four-pointed star go dark while the three shields stay lit.
 
@@ -30,7 +36,7 @@ The three diamonds charge first. When the fourth gem shines, one hit spends the 
 
 **Six-blade volley / 六剑齐射与回归**
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/02_zenith.webp"><source type="image/webp" srcset="assets/project_zenith/actions/02_zenith_play.webp"><img src="assets/project_zenith/actions/02_zenith.gif" width="512" alt="02  Zenith  /  Six-blade volley / 天顶  /  六剑齐射与回归"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/02_zenith.webp"><source type="image/webp" srcset="assets/project_zenith/actions/02_zenith_play.webp"><img src="assets/project_zenith/actions/02_zenith.gif" width="640" alt="02  Zenith  /  Six-blade volley / 天顶  /  六剑齐射与回归"></picture>
 
 Keep striking with the Zenith. In the close-up, watch all six blades light up and fan out. They launch in pairs, then return to your back.
 
@@ -44,11 +50,11 @@ Keep striking with the Zenith. In the close-up, watch all six blades light up an
 
 **Boost and hover / 悬停与神影显隐**
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/03_flight.webp"><source type="image/webp" srcset="assets/project_zenith/actions/03_flight_play.webp"><img src="assets/project_zenith/actions/03_flight.gif" width="512" alt="03  Flight  /  Boost and hover / 天顶之翼  /  悬停与神影显隐"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/03_flight.webp"><source type="image/webp" srcset="assets/project_zenith/actions/03_flight_play.webp"><img src="assets/project_zenith/actions/03_flight.gif" width="640" alt="03  Flight  /  Boost and hover / 天顶之翼  /  悬停与神影显隐"></picture>
 
-Accelerate from the ground and settle into a hover. Hide the Apparition and bring it back. The blade beneath your feet keeps you aloft.
+Jump, boost upward and settle onto a blade. Drift one way to hide the Apparition, then the other to bring it back. Watch the brief drop before the dive.
 
-加速升空，转入御剑悬停。神影隐去又现身，脚下的剑始终托着你。
+轻跃后加速升空，御剑悬停。来回平移间，神影隐去又现身。松开悬停，先自由下落一小段，再加速俯冲。
 
 [WebP](assets/project_zenith/actions/03_flight_play.webp) / [GIF](assets/project_zenith/actions/03_flight.gif) / [Still / 静图](assets/project_zenith/actions/03_flight.webp) / [Borderless GIF / 无边框动图](assets/project_zenith/gameplay/03_flight.gif)
 
@@ -58,7 +64,7 @@ Accelerate from the ground and settle into a hover. Hide the Apparition and brin
 
 **Triple guard and dash / 三次格挡与冲撞**
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/04_solar.webp"><source type="image/webp" srcset="assets/project_zenith/actions/04_solar_play.webp"><img src="assets/project_zenith/actions/04_solar.gif" width="512" alt="04  Solar  /  Triple guard and dash / 日耀  /  三次格挡与冲撞"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/04_solar.webp"><source type="image/webp" srcset="assets/project_zenith/actions/04_solar_play.webp"><img src="assets/project_zenith/actions/04_solar.gif" width="640" alt="04  Solar  /  Triple guard and dash / 日耀  /  三次格挡与冲撞"></picture>
 
 Three shots come from the left, right and left again. With the Zenith fully unleashed, the Apparition turns to block each one. Watch the shield gems go dark, then follow the charge to the left.
 
@@ -72,11 +78,11 @@ Three shots come from the left, right and left again. With the Zenith fully unle
 
 **S.D.M.G. / 连射、虚化与穿梭**
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/05_vortex.webp"><source type="image/webp" srcset="assets/project_zenith/actions/05_vortex_play.webp"><img src="assets/project_zenith/actions/05_vortex.gif" width="512" alt="05  Vortex  /  S.D.M.G. / 星璇  /  连射、虚化与穿梭"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/05_vortex.webp"><source type="image/webp" srcset="assets/project_zenith/actions/05_vortex_play.webp"><img src="assets/project_zenith/actions/05_vortex.gif" width="640" alt="05  Vortex  /  S.D.M.G. / 星璇  /  连射、虚化与穿梭"></picture>
 
-Fire the S.D.M.G. with your back to the tree. The Apparition fires alongside you. Enter Vortex stealth, keep shooting, then turn and slip through the trunk.
+The Apparition mirrors the S.D.M.G. as you fire. Keep shooting in Vortex stealth, then turn and cut through the wooden wall. Only the blade deals damage during the dash.
 
-背靠树干，用太空海豚机枪连射。神影也举枪开火。进入星璇虚化后继续射击，最后回身穿过树干。
+太空海豚机枪连射，神影同步开火。虚化后继续射击，随后回身化剑，穿过木墙。穿梭时只有剑身能造成伤害。
 
 [WebP](assets/project_zenith/actions/05_vortex_play.webp) / [GIF](assets/project_zenith/actions/05_vortex.gif) / [Still / 静图](assets/project_zenith/actions/05_vortex.webp) / [Borderless GIF / 无边框动图](assets/project_zenith/gameplay/05_vortex.gif)
 
@@ -84,13 +90,13 @@ Fire the S.D.M.G. with your back to the tree. The Apparition fires alongside you
 
 ### 06  Nebula / 星云
 
-**Last Prism / 终极棱镜与三层共振**
+**Last Prism / 终极棱镜与四层共振**
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/06_nebula.webp"><source type="image/webp" srcset="assets/project_zenith/actions/06_nebula_play.webp"><img src="assets/project_zenith/actions/06_nebula.gif" width="512" alt="06  Nebula  /  Last Prism / 星云  /  终极棱镜与三层共振"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/06_nebula.webp"><source type="image/webp" srcset="assets/project_zenith/actions/06_nebula_play.webp"><img src="assets/project_zenith/actions/06_nebula.gif" width="640" alt="06  Nebula  /  Last Prism / 星云  /  终极棱镜与四层共振"></picture>
 
-Aim the Last Prism diagonally down while hovering. As the beams converge, keep hitting the target. Watch the amplifier behind you glow violet as resonance reaches three stacks.
+Keep the Last Prism on target. At three stacks the amplifier traces a six-pointed star. The final stroke closes the fourth stack and six rays converge on your hand. Watch Twin Streams run along them in red and blue.
 
-悬在半空，向斜下方引导终极棱镜。光束逐渐合一，持续命中让共振叠至三层，身后的增幅器亮起紫光。
+御剑悬停，让终极棱镜持续命中。第三层亮起，增幅器开始勾勒外六芒星。最后一笔合拢，第四层共振生效，六束光汇向掌心。留意双生星流沿光束流转的红与蓝。
 
 [WebP](assets/project_zenith/actions/06_nebula_play.webp) / [GIF](assets/project_zenith/actions/06_nebula.gif) / [Still / 静图](assets/project_zenith/actions/06_nebula.webp) / [Borderless GIF / 无边框动图](assets/project_zenith/gameplay/06_nebula.gif)
 
@@ -98,13 +104,13 @@ Aim the Last Prism diagonally down while hovering. As the beams converge, keep h
 
 ### 07  Stardust / 星尘
 
-**Dragon and whips / 星尘之龙与三鞭**
+**Twin dragons and whips / 双龙与三鞭**
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/07_stardust.webp"><source type="image/webp" srcset="assets/project_zenith/actions/07_stardust_play.webp"><img src="assets/project_zenith/actions/07_stardust.gif" width="512" alt="07  Stardust  /  Dragon and whips / 星尘  /  星尘之龙与三鞭"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/07_stardust.webp"><source type="image/webp" srcset="assets/project_zenith/actions/07_stardust_play.webp"><img src="assets/project_zenith/actions/07_stardust.gif" width="640" alt="07  Stardust  /  Twin dragons and whips / 星尘  /  双龙与三鞭"></picture>
 
-The Stardust Dragon attacks, then the Apparition cycles through Dark Harvest, Kaleidoscope and Morning Star. Each whip keeps its original on-hit effects. Wield a different whip, such as Durendal, to add another tag.
+Follow the stardust back to the halo. The Apparition raises its staff and the Zenith Stardust Dragon emerges beside your first dragon, taking no extra minion slots. Dark Harvest, Kaleidoscope and Morning Star keep their original on-hit effects.
 
-星尘之龙发起攻击，神影接着轮挥暗黑收割、万花筒和晨星。三把鞭子都保留原版命中效果。你可以另持迪朗达尔等其他鞭子，再添一道标记。
+星尘回流，光环中的龙眼睁开。神影举杖，天顶星尘龙逐节现身，与原版星尘龙并肩追击，不额外占用仆从栏。神影轮挥暗黑收割、万花筒和晨星，保留三鞭各自的命中效果。
 
 [WebP](assets/project_zenith/actions/07_stardust_play.webp) / [GIF](assets/project_zenith/actions/07_stardust.gif) / [Still / 静图](assets/project_zenith/actions/07_stardust.webp) / [Borderless GIF / 无边框动图](assets/project_zenith/gameplay/07_stardust.gif)
 
@@ -114,10 +120,10 @@ The Stardust Dragon attacks, then the Apparition cycles through Dark Harvest, Ka
 
 **Scarlet Devil / 绯红恶魔与黑洞**
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/08_empyrean.webp"><source type="image/webp" srcset="assets/project_zenith/actions/08_empyrean_play.webp"><img src="assets/project_zenith/actions/08_empyrean.gif" width="512" alt="08  Empyrean  /  Scarlet Devil / 皇天  /  绯红恶魔与黑洞"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/08_empyrean.webp"><source type="image/webp" srcset="assets/project_zenith/actions/08_empyrean_play.webp"><img src="assets/project_zenith/actions/08_empyrean.gif" width="640" alt="08  Empyrean  /  Scarlet Devil / 皇天  /  绯红恶魔与黑洞"></picture>
 
-Scarlet Devil opens a gravity well on impact. Kills inside it feed its growth. The clip cuts ahead to the collapse. Rogue effects require Calamity.
+Watch the reticle close on the target before Scarlet Devil strikes. Kills feed the gravity well. The camera pulls back to show its collapse. Rogue combat requires Calamity.
 
-绯红恶魔命中，黑洞随之张开。在引力范围内击杀敌怪，黑洞就会长大。片中略去中间的等待，直接看它坍缩。盗贼能力需要灾厄模组。
+准星在目标身上合拢。绯红恶魔命中，黑洞随击杀逐渐扩大。镜头拉远，直至黑洞坍缩。盗贼战斗能力需要灾厄模组。
 
 [WebP](assets/project_zenith/actions/08_empyrean_play.webp) / [GIF](assets/project_zenith/actions/08_empyrean.gif) / [Still / 静图](assets/project_zenith/actions/08_empyrean.webp) / [Borderless GIF / 无边框动图](assets/project_zenith/gameplay/08_empyrean.gif)

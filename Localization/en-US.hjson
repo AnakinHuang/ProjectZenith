@@ -77,6 +77,26 @@ Mods: {
 						'''
 				}
 
+				ShowRogueLock: {
+					Label: Show Empyrean target
+					Tooltip: Gold accents signal a ready stealth strike. Hiding the marker keeps guidance enabled. Bind the toggle in Controls.
+				}
+
+				HaloReticle: {
+					Label: Use the Empyrean halo reticle
+					Tooltip: The default halo reticle focuses inward. Gold marks light up at all four tips when a stealth strike is ready. Turn this off for corner blades.
+				}
+
+				ShowPressure: {
+					Label: Show Zenith Pressure seals
+					Tooltip: Show a seal near the lower right of the enemy or in Calamity's debuff row. Hover over a separate seal or hold Shift over the enemy for details.
+				}
+
+				PressureInRow: {
+					Label: Prefer Calamity's debuff row
+					Tooltip: Let Calamity arrange Pressure with the other debuffs when it draws a row. Disable to always use the separate seal.
+				}
+
 				RarityShimmer: {
 					Label: Animate rarity text
 					Tooltip:
@@ -1514,7 +1534,7 @@ Mods: {
 				}
 
 				SizeMax: {
-					Label: Full projectile size bonus (%)
+					Label: Third-stack size bonus (%)
 					Tooltip:
 						'''
 						Range 0% to 200%, step 1%.
@@ -1524,12 +1544,42 @@ Mods: {
 						'''
 				}
 
+				PrismSize: {
+					Label: Fourth-stack size bonus (%)
+					Tooltip: 0-200%, default 100%. Magic projectiles and Last Prism beams keep at least the third-stack bonus.
+				}
+
+				PrismCrit: {
+					Label: Fourth-stack magic crit (points)
+					Tooltip: 0-100, default 10. Adds percentage points to magic hits, including active beams.
+				}
+
+				CrimsonBottles: {
+					Label: Life to mana bottles
+					Tooltip: 1-10, default 1. Hold a magic weapon at 1-2 / 3 / 4 Nebula stacks to restore mana equal to 75% / 100% / 125% of the healing potion.
+				}
+
+				CrimsonDelay: {
+					Label: Life to mana cooldown (s)
+					Tooltip: 0-120s, default 0s. Store at most one use during cooldown. Trigger on the next valid drink.
+				}
+
+				AzureBottles: {
+					Label: Mana to life bottles
+					Tooltip: 1-10, default 1. Hold a magic weapon at 1-2 / 3 / 4 Nebula stacks to restore life equal to 25% / 40% / 50% of the mana potion.
+				}
+
+				AzureDelay: {
+					Label: Mana to life cooldown (s)
+					Tooltip: 0-120s, default 15s. Store at most one use during cooldown. Trigger on the next valid drink.
+				}
+
 				MagicTicks: {
 					Label: Resonance per layer (ms)
 					Tooltip:
 						'''
 						Range 500 to 4000 ms, default [c/E3C989:1500 ms (1.5s)].
-						Time to gain one stack while casting and landing hits.
+						Time per stack for the first three. The fourth takes three more intervals.
 						Casting without a hit takes twice as long and can build only one stack.
 						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
 						'''
@@ -1550,7 +1600,7 @@ Mods: {
 					Tooltip:
 						'''
 						Range 83 to 2000 ms, default [c/E3C989:500 ms (0.5s)].
-						Time to lose each stack once the grace period ends.
+						Fade time per regular stack. The fourth stroke unwinds over three intervals.
 						[c/AAAAAA:1000 ms = 1 second. The game uses the closest available time, about 17 ms per step.]
 						'''
 				}
@@ -1636,6 +1686,11 @@ Mods: {
 						'''
 				}
 
+				DragonPower: {
+					Label: Zenith Stardust Dragon base damage
+					Tooltip: 1-3000. Vanilla 110 / Calamity 220 / Fargo's Souls 275. Uses summon damage and costs no minion slots.
+				}
+
 				MixedPower: {
 					Label: Whip damage with other weapons (%)
 					Tooltip:
@@ -1662,7 +1717,7 @@ Mods: {
 					Tooltip:
 						'''
 						Range 50% to 300%, default [c/E3C989:100%], step 1%.
-						Scales the Apparition’s base whip delay with other weapons.
+						Scales the Apparition’s base whip delay with other weapons or a lone Zenith Dragon.
 						100% keeps this mode’s usual delay. Lower values mean faster swings.
 						'''
 				}
@@ -2147,6 +2202,26 @@ Mods: {
 					'''
 			}
 
+			ZenithMirage: {
+				DisplayName: Zenith Mirage
+				Tooltip: "[c/999BA8:When the first arrow pierced the sky, its shadow stayed behind to guard the stars.]"
+			}
+
+			ZenithRune: {
+				DisplayName: Zenith Rune
+				Tooltip: "[c/999BA8:The last star wrote its name in light. Six rays still trace the letters.]"
+			}
+
+			ZenithPact: {
+				DisplayName: Zenith Pact
+				Tooltip: "[c/999BA8:The dragon gave the heavens six scales and kept one promise for the mortal who called.]"
+			}
+
+			ZenithScroll: {
+				DisplayName: Zenith Scroll
+				Tooltip: "[c/999BA8:Night took the seal. When the scroll opens, even the moon will forget your name.]"
+			}
+
 			ZenithSigil: {
 				DisplayName: Zenith Sigil
 				Tooltip: "[c/E3C989:“The seal of Zenith awakens every blade.”]"
@@ -2174,6 +2249,8 @@ Mods: {
 				Attacks summon [c/83E5E5:First Fractal echoes] near enemies
 				Non-melee weapons usually echo every two attacks. Base delay {0}s
 				Channeled weapons must hit. Base delay {1}s
+				Echoes inflict [c/83E5E5:Zenith Pressure] for 4s, dealing {2} damage per second{3}
+				Enemy damage falls by 5%. Defense loss builds toward 12
 				'''
 			SolarInfo:
 				'''
@@ -2182,6 +2259,7 @@ Mods: {
 				Melee and true melee swings trigger a cross slash. Base delay {3}s
 				Channeled weapons must hit. Base delay {4}s
 				Zenith releases a golden echo every [c/E3C989:{5}s] while swinging
+				Melee hits briefly reveal the Solar form, up to once every 3s
 				'''
 			VortexInfo:
 				'''
@@ -2192,26 +2270,35 @@ Mods: {
 				Ranged shots travel {4}% faster and aggro drops by {5}
 				[c/74EFBC:Vortex Rift] lets you dash through walls in phase. Dash immunity {7}s
 				After crossing, wait [c/E3C989:{6}s] to cross again. You can still dash
+				The blade hits each target once per dash for 25% of Solar impact damage
 				'''
 			NebulaInfo:
 				'''
-				Land hits for [c/E2A2FF:{4}s] per stack of Nebula resonance, up to three
-				Casting without a hit builds one stack in {5}s
-				Gain {0}% to {1}% extra magic damage and {2}% to {3}% projectile size
-				Stop casting or miss for {6}s and stacks fade every {7}s
-				Hold a magic weapon to restore {8} life and {9} mana per stack each second
-				Matching Nebula bonuses do not stack. [c/E2A2FF:Violet sparks] mark three stacks
+				Land hits for [c/E2A2FF:{4}s] per stack, then another {10}s after three to close the star
+				Without hits, prime one stack in {5}s. Stopping grants {6}s of grace
+				The outer star unwinds over {11}s, then one stack fades every {7}s
+				First three stacks grant {0}% to {1}% extra magic damage and {2}% to {3}% normal bolt size
+				[c/E2A2FF:Fourth stack] +{12}% normal bolt and prism width, +{13} points of magic crit
+				Hold a magic weapon to gain {8} life and {9} mana per stack each second
+				Only the stronger Nebula recovery applies
+				[c/E2A2FF:Twin Streams] Hold a magic weapon at 1-2 / 3 / 4 stacks
+				Healing potions restore 75% / 100% / 125% as mana every {14} drinks, {15}s cooldown
+				Mana potions restore 25% / 40% / 50% as life every {16} drinks, {17}s cooldown
+				Each can bank one use for the next valid drink after cooldown
 				'''
 			StardustInfo:
 				'''
-				The [c/89C9FF:Stardust] halo lights up with a summon weapon and a minion or sentry
+				Holding a summon weapon lights [c/89C9FF:Stardust] armor and halo with a minion, sentry or Zenith Dragon
 				Their hits prompt the Apparition to cycle whips in reach
 				[c/89C9FF:Dark Harvest], [c/89C9FF:Kaleidoscope] and [c/89C9FF:Morning Star] keep their on-hit effects
 				Use a different whip to add another tag. Whip reach increases by {3}%
 				Holding a summon weapon gives the Apparition {0}% whip damage and {4}% delay
 				Holding another weapon gives it {1}% whip damage and {5}% delay
+				A lone Zenith Dragon uses the other weapon delay. Damage still follows your held weapon
 				While idle, every two minion or sentry hits can trigger an echo
 				Minimum time between these echoes [c/E3C989:{2}s]
+				Hold a whip or summon weapon and sustain hits for 6s to call the [c/89C9FF:Zenith Stardust Dragon]
+				Seven body segments, {6} base damage, no slot cost. Leaves after 10s off class or 12s without nearby enemies
 				'''
 			TravelInfo:
 				'''
@@ -2247,6 +2334,11 @@ Mods: {
 		}
 
 		Buffs: {
+			ZenithPressure: {
+				DisplayName: Zenith Pressure
+				Description: Losing life and dealing less damage as defense erodes
+			}
+
 			RiftCooldown: {
 				DisplayName: Vortex Rift
 				Description: Dash through walls in Vortex phase
@@ -2300,6 +2392,7 @@ Mods: {
 		}
 
 		Projectiles: {
+			ZenithDragon.DisplayName: Zenith Stardust Dragon
 			FractalEcho.DisplayName: Fractal Echo
 			MirrorBolt.DisplayName: Mirror Bolt
 		}
@@ -2326,6 +2419,7 @@ Mods: {
 		Empyrean:
 			'''
 			[c/FF8398:Lock-on]  Normal {15}  ·  Stealth {16}
+			Use Controls to bind lock-on and target cycling
 			Gain {0} maximum [c/FF8398:stealth] and {1}% faster recovery
 			Gain {2}% rogue projectile speed and {3}% stealth strike damage
 			The first hit of a stealth strike cuts dodge cooldown by {4}s
@@ -2360,11 +2454,22 @@ Mods: {
 			[c/E3C989:{0}%] increased damage and [c/E3C989:{1}%] increased critical strike chance
 			Grants {2} extra sentry slots and a {3}% chance to save ammo
 			'''
+		PressureElements: Weaknesses, resistances and gear modify all five elements
+		PressureUnbound: Unbound · Zenith Pressure
+		PressureHint:
+			'''
+			{0}s left  ·  {1} damage per second
+			Damage dealt -{2}%   Defense -{3}
+			'''
+		SigilFire: Replaces the Fire Gauntlet's Hellfire with Unbound · Zenith Pressure
+		SigilMix: Replaces the Elemental Gauntlet's Elemental Mix with Unbound · Zenith Pressure
 		SigilGlove:
 			'''
 			Inherits the effects of [c/83E5E5:{0}]
 			Increases its scalable bonuses by [c/E3C989:{1}%]
-			Cannot be worn with its base glove
+			Can be worn with other gloves. Melee speed follows your active mods
+			Echoes inflict [c/E3C989:Unbound · Zenith Pressure] for 6s, dealing {2} damage per second{3}
+			Enemy damage falls by 10%. Defense loss builds toward 24
 			'''
 		SigilRule:
 			'''
@@ -2448,14 +2553,23 @@ Mods: {
 		BodyOpacity: Apparition body opacity {0}%. Use /pz opacity to cycle or specify 0 to 100
 		NebulaStatus:
 			'''
-			[c/E2A2FF:Nebula resonance] {0}/3 · Magic damage {1}% · Projectile size and beam width {2}%
+			[c/E2A2FF:Nebula resonance] {0}/4 · Magic damage {1}% · Projectile size and beam width {2}%
 			Extra recovery per second · {3} life and {4} mana
 			'''
 		TurnBody: Turn A · The Apparition faces the enemy. Its halo and blades follow you. Use /pz turn to switch
 		TurnLinked: Turn B · Follow the apparition except when phased, casting or hidden. Use /pz turn to switch
 		CenteredLens: Magic amplifier centered. Use /pz lens to move it behind you
 		OffsetLens: Magic amplifier offset behind you. Use /pz lens to center it
-		Keybinds.ToggleApparition.DisplayName: Toggle apparition
+
+		Keybinds: {
+			ToggleRogueLock.DisplayName: Empyrean · Toggle rogue lock-on
+			NextRogueTarget.DisplayName: Empyrean · Cycle rogue targets
+			ToggleApparition.DisplayName: Toggle apparition
+		}
+
+		RogueOn: Empyrean lock-on enabled
+		RogueOff: Empyrean lock-on off. Aim freely.
+		RogueNone: No other visible targets in range.
 		Breath: Breathe underwater
 		SeedBreath: Set breathing disabled in this world
 		StrideOff: "[c/AAAAAA:Stride off] · Keeps all combat bonuses"

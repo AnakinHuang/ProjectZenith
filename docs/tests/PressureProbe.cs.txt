@@ -1,0 +1,471 @@
+// Compile with StarProbe.cs.txt, not inside the released mod.
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
+using ProjectZenith.Buffs;
+using ProjectZenith.Common;
+using ProjectZenith.Items;
+using ProjectZenith.Projectiles;
+
+namespace StarProbe;
+
+public sealed partial class StarCheck
+{
+    const BindingFlags privateMethods=BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public;
+    void TestRows(Mod mod,NPC n,NPC segment,PressureState mark){
+        bool menu=Main.gameMenu;
+        var display=ModContent.GetInstance<VortexDisplay>();
+        var list=(System.Collections.Generic.List<(string,Predicate<NPC>)>)mod.Code.GetType("CalamityMod.NPCs.CalamityGlobalNPC")
+            .GetField("moddedDebuffTextureList",BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic).GetValue(null);
+        int start=list.Count;
+        var consume=typeof(PressureState).GetMethod("ConsumeRow",privateMethods);
+        bool Take()=>(bool)consume.Invoke(mark,null);
+        try{
+            Main.gameMenu=false;
+            var system=ModContent.GetInstance<TargetArt>();
+            typeof(TargetArt).GetMethod("RegisterSeals",privateMethods).Invoke(system,new object[]{mod});
+            Check(list.Count==start+2,"Calamity native icon registration");
+            var (a,teal)=list[start];var (b,gold)=list[start+1];
+            Check(a.EndsWith("PressureTeal") && b.EndsWith("PressureGold"),"two seal textures");
+            Check(teal(n) && !gold(n) && !teal(segment) && Take() && !Take(),"one teal row claim, no segment");
+            display.PressureInRow=false;
+            Check(!teal(n) && !gold(n) && !Take(),"independent display");
+            display.PressureInRow=true;display.ShowPressure=false;
+            Check(!teal(n) && !gold(n),"hidden");
+            display.ShowPressure=true;
+            var state=typeof(PressureState).GetProperty("Unbound");
+            state.SetValue(mark,true);
+            Check(!teal(n) && gold(n) && Take() && !Take(),"gold row only");
+            state.SetValue(mark,false);
+            Console.WriteLine("STAR Calamity registered both row predicates, body fallback and suppression OK");
+        }finally{
+            display.ShowPressure=true;display.PressureInRow=true;Main.gameMenu=menu;
+            list.RemoveRange(start,list.Count-start);
+        }
+    }
+
+    static NPC Enemy(int slot){
+        var n=Main.npc[slot]=new NPC{whoAmI=slot};
+        n.SetDefaults(NPCID.BlueSlime);
+        n.active=true;n.defense=50;n.life=n.lifeMax=100000;n.friendly=n.immortal=n.dontTakeDamage=false;
+        n.Center=Main.player[0].Center+new Vector2(80,0);
+        return n;
+    }
+    static readonly string[] Elements={"Heat","Cold","Sickness","Water","Electricity"};
+    static GlobalNPC Resistances(NPC n,string element=null,bool weak=true){
+        if(!ModLoader.TryGetMod("CalamityMod",out var mod))return null;
+        n.TryGetGlobalNPC(mod.Find<GlobalNPC>("CalamityGlobalNPC"),out GlobalNPC role);
+        foreach(string type in Elements)
+            role.GetType().GetField("VulnerableTo"+type).SetValue(role,
+                element==type || element=="all" ? (bool?)weak : null);
+        return role;
+    }
+    static void Advance(NPC n,int amount){
+        var update=typeof(NPC).GetMethod("UpdateNPC_BuffSetFlags",privateMethods);
+        var clear=typeof(NPC).GetMethod("UpdateNPC_BuffClearExpiredBuffs",privateMethods);
+        for(int t=0;t<amount;t++){
+            n.GetGlobalNPC<PressureState>().ResetEffects(n);
+            update.Invoke(n,new object[]{true});
+            clear.Invoke(n,null);
+        }
+    }
+    static void Mirror(NPC local,NPC remote,Projectile shot=null,Projectile clientShot=null){
+        using var ms=new MemoryStream();
+        using var flags=new MemoryStream();
+        using var output=new BinaryWriter(ms);
+        var bits=new BitWriter();
+        int mode=Main.netMode;
+        try{
+            Main.netMode=NetmodeID.Server;
+            if(shot==null)local.GetGlobalNPC<PressureState>().SendExtraAI(local,bits,output);
+            else shot.GetGlobalProjectile<PressureShot>().SendExtraAI(shot,bits,output);
+            bits.Flush(new BinaryWriter(flags));ms.Position=flags.Position=0;
+            Main.netMode=NetmodeID.MultiplayerClient;
+            var packed=new BitReader(new BinaryReader(flags));
+            if(shot==null)remote.GetGlobalNPC<PressureState>().ReceiveExtraAI(remote,packed,new BinaryReader(ms));
+            else clientShot.GetGlobalProjectile<PressureShot>().ReceiveExtraAI(clientShot,packed,new BinaryReader(ms));
+            if(ms.Position!=ms.Length)throw new Exception("packet remainder");
+        }finally{Main.netMode=mode;}
+    }
+    void FireGlove(Player p,ZenithPlayer z,int a)
+    {
+        var proc=p.GetModPlayer<PressureContact>();
+        var item=typeof(Player).GetMethod("StatusToNPC",privateMethods);
+        var shot=typeof(Projectile).GetMethod("StatusNPC",privateMethods);
+        var proj=new Projectile();proj.SetDefaults(ProjectileID.FinalFractal);proj.owner=0;
+        proj.noEnchantments=false;
+        int fire=BuffID.OnFire3;
+        NPC Victim(){var n=Enemy(a);n.buffImmune[fire]=false;return n;}
+        void Strike()=>item.Invoke(p,new object[]{ItemID.TerraBlade,a});
+        void Beam()=>shot.Invoke(proj,new object[]{a});
+        z.Full=z.Sigil=false;
+        p.magmaStone=true;proc.PostUpdateEquips();
+        var n=Victim();Strike();
+        Check(n.HasBuff(fire) && !PressureState.Affected(n,out _),"native Fire Gauntlet");
+        n=Victim();Beam();
+        Check(n.HasBuff(fire) && !PressureState.Affected(n,out _),"native fire beam");
+        p.magmaStone=false;
+        ModContent.GetInstance<ZenithSigil>().UpdateAccessory(p,false);
+        proc.PostUpdateEquips();
+        Check(p.magmaStone && p.autoReuseGlove && p.meleeScaleGlove && p.kbGlove,"fire stats retained");
+        n=Victim();Strike();
+        Check(!n.HasBuff(fire) && PressureState.Affected(n,out var one) && one.Unbound,"sigil item only");
+        n=Victim();Beam();
+        Check(!n.HasBuff(fire) && PressureState.Affected(n,out var two) && two.Unbound,"sigil beam only");
+        n=Victim();proj.noEnchantments=true;Beam();
+        Check(!n.HasBuff(fire) && !PressureState.Affected(n,out _),"honor noEnchantments");
+        proj.noEnchantments=false;proj.DamageType=DamageClass.Ranged;Beam();
+        Check(!n.HasBuff(fire) && !PressureState.Affected(n,out _),"no ranged fire");
+        n=Victim();n.AddBuff(fire,80,true);Strike();
+        Check(n.HasBuff(fire) && n.buffTime[n.FindBuffIndex(fire)]==80 && PressureState.Affected(n,out _),"unrelated fire unchanged");
+        n=Victim();p.magmaStone=true;proc.PostUpdateEquips();Strike();
+        Check(n.HasBuff(fire) && PressureState.Affected(n,out _),"coexisting magma stone");
+        p.magmaStone=false;z.Sigil=false;z.Full=true;
+        Console.WriteLine("STAR native Fire Gauntlet, melee/projectile, noEnchantments, independent Hellfire and Magma Stone OK");
+    }
+
+    void MeleeSun(Player p,ZenithPlayer z,int a)
+    {
+        var rush=p.GetModPlayer<ZenithRush>();
+        var n=Enemy(a);
+        var kind=typeof(ZenithPlayer);
+        var clock=kind.GetField("Sun",privateMethods);
+        var flash=kind.GetField("Flash",privateMethods);
+        var tick=kind.GetMethod("Step",privateMethods);
+        var heat=kind.GetProperty("SolarHeat",privateMethods);
+        SolarResponse Current()=>(SolarResponse)clock.GetValue(z);
+        void Step()=>tick.Invoke(z,new object[]{true});
+        void Reset(){clock.SetValue(z,default(SolarResponse));flash.SetValue(z,0);}
+        bool wings=z.Wings;z.Wings=false;z.Full=true;
+        var old=p.inventory[0];var previous=rush.Pose;
+        var pose=typeof(ZenithRush).GetProperty("Pose",privateMethods);
+        pose.SetValue(rush,default(RushPose));
+        bool immune=p.immune;int immuneTime=p.immuneTime;
+        try{
+            Reset();p.inventory[0]=new Item(ItemID.TerraBlade);
+            void Swing(int amount=5)=>z.OnHitNPCWithItem(p.HeldItem,n,default,amount);
+            Swing(0);Check(Current().Left==0,"no damage");
+            p.inventory[0]=new Item(ItemID.Megashark);Swing();Check(Current().Left==0,"no gun");
+            p.inventory[0]=new Item(ItemID.TerraBlade);
+            Swing();Check(Current().Left==54 && Current().Delay==180,"first melee");
+            Check(p.immune==immune && p.immuneTime==immuneTime && (int)flash.GetValue(z)==0 && !rush.Pose.Visible,"no defense or motion");
+            for(int i=1;i<=180;i++){
+                Step();Swing();
+                Check(Current().Left==(i==180?54:Math.Max(0,54-i)),"solar cadence "+i);
+                if(i==12)Check(Current().Heat==1f,"warmed");
+                if(i==53)Check(Current().Heat<.1f,"cooling");
+            }
+            Reset();
+            p.inventory[0]=new Item(ItemID.Zenith);p.inventory[0].channel=false;
+            var projectile=new Projectile();projectile.SetDefaults(ProjectileID.FinalFractal);
+            projectile.owner=0;projectile.damage=100;projectile.active=true;
+            var echo=new Projectile();echo.SetDefaults(ModContent.ProjectileType<FractalEcho>());echo.owner=0;echo.damage=10;
+            z.OnHitNPCWithProj(echo,n,default,50);
+            Check(Current().Left==0,"no recursive echo");
+            z.OnHitNPCWithProj(projectile,n,default,50);
+            Check(Current().Left==54,"native Zenith projectile");
+            for(int i=0;i<13;i++)Step();
+            kind.GetMethod("BeginParry",privateMethods).Invoke(z,new object[]{1});
+            Check(Current().Left==0 && (int)flash.GetValue(z)==ZenithMotion.ParryTicks && (float)heat.GetValue(z)>.99f,"guard takeover");
+            for(int i=0;i<41;i++){Step();Swing();Check(Current().Left==0,"no replay after guard");}
+            Reset();Swing();for(int i=0;i<12;i++)Step();
+            typeof(ZenithRush).GetMethod("Begin",privateMethods).Invoke(rush,new object[]{1,false,false});
+            Check(Current().Left==0 && rush.Pose.Moving && rush.Pose.Flame>.99f,"dash takeover");
+            Reset();Swing();
+            Check(Current().Left==0,"dash wins");
+            pose.SetValue(rush,default(RushPose));Reset();Swing();
+            z.Full=false;Step();Check(Current().Left==0 && Current().Delay==0,"removed");
+            Console.WriteLine("STAR Solar melee, Zenith, no whiffs, 180-tick cadence, real guard and dash takeover OK");
+        }finally{
+            z.Full=true;z.Wings=wings;p.inventory[0]=old;Reset();pose.SetValue(rush,previous);
+        }
+    }
+
+    void NetworkContacts(Player p,ZenithPlayer z,int a){
+        var contact=p.GetModPlayer<PressureContact>();
+        var type=typeof(PressureContact);
+        var launch=type.GetMethod("Launched",privateMethods);
+        var record=type.GetMethod("Record",privateMethods);
+        var receive=type.GetMethod("Receive",BindingFlags.Static|BindingFlags.NonPublic);
+        int mode=Main.netMode;
+        void Launch()=>launch.Invoke(contact,new object[]{a});
+        void Report(bool glove=false){
+            using var r=new BinaryReader(new MemoryStream(new byte[]{(byte)a,(byte)(glove?1:0)}));
+            receive.Invoke(null,new object[]{r,0});
+        }
+        void Native(NPC n)=>record.Invoke(contact,new object[]{n});
+        try{
+            contact.OnEnterWorld();z.Sigil=false;z.Full=true;
+            var n=Enemy(a);
+            Main.netMode=NetmodeID.Server;
+            Native(n);Report();Check(!PressureState.Affected(n,out _),"needs matching launch");
+            contact.OnEnterWorld();Launch();Report();Check(!PressureState.Affected(n,out _),"needs actual strike");
+            Native(n);Check(PressureState.Affected(n,out var one) && !one.Unbound,"report before native");
+            n=Enemy(a);Launch();Native(n);Report();
+            Check(PressureState.Affected(n,out var two) && !two.Unbound,"native before report");
+            z.Sigil=true;Native(n);Report();
+            Check(!two.Unbound,"one ticket per launch");
+            Launch();Report();Check(two.Unbound,"tier from server");
+            Native(n);n=Enemy(a);Launch();Report();
+            Check(!PressureState.Affected(n,out _),"old receipt on new NPC");
+            z.Full=false;z.Sigil=false;Native(n);Report(true);
+            Check(!PressureState.Affected(n,out _),"no glove equipped");
+            z.Sigil=true;Report(true);
+            Check(PressureState.Affected(n,out _)==(SigilGauntlet.Linked || SigilGauntlet.FireLinked),"optional server glove");
+            Console.WriteLine("STAR contact order, launch, slot identity and server tier OK");
+        }finally{Main.netMode=mode;z.Sigil=false;z.Full=true;contact.OnEnterWorld();}
+    }
+
+    void Pressure(Player p,ZenithPlayer z){
+        int mode=Main.netMode,me=Main.myPlayer,baseline=count;
+        int a=Main.maxNPCs-6,b=a+1,c=b+1;
+        var sa=Main.npc[a];var sb=Main.npc[b];var sc=Main.npc[c];
+        int id=ModContent.BuffType<ZenithPressure>();
+        var item=p.inventory[0];
+        try{
+            Main.netMode=NetmodeID.SinglePlayer;Main.myPlayer=0;
+            var n=Enemy(a);var segment=Enemy(b);var other=Enemy(c);
+            segment.realLife=a;
+            var mark=n.GetGlobalNPC<PressureState>();
+            var proj=new Projectile();
+            proj.SetDefaults(ModContent.ProjectileType<FractalEcho>());proj.owner=0;proj.active=true;proj.ai[0]=a+1;
+            void Echo(NPC target,int damage=100){
+                proj.ai[0]=target.whoAmI+1;
+                proj.ModProjectile.OnHitNPC(target,default,damage);
+            }
+            z.Sigil=false;z.Full=false;
+            Echo(n);Check(!n.HasBuff(id),"no armor");
+            z.Full=true;Echo(n,0);Check(!n.HasBuff(id),"zero hit");
+            n.buffImmune[id]=true;Echo(n);Check(!n.HasBuff(id),"immunity");n.buffImmune[id]=false;
+            Echo(segment);
+            Check(PressureState.Affected(n,out _) && !segment.HasBuff(id) && PressureState.Affected(segment,out _),"one worm");
+            Check(TargetArt.SealOffset(18,24,1).X>18 && TargetArt.SealOffset(18,24,1).Y>=0,"small seal beside target");
+            Check(TargetArt.SealOffset(130,200,1)==new Vector2(42,21) &&
+                TargetArt.SealOffset(130,200,-1)==new Vector2(42,-21),"large seal inside, gravity");
+            var rig=new CelestialRig();
+            rig.WearerLights(default,1,1,0,1);
+            var sun=rig.Parts.ToArray();
+            rig.WearerLights(default,1,1,0,0,form:ArmorForm.Nebula);
+            var cold=rig.Parts.ToArray();
+            Check(sun.Length==5 && cold.Length==5,"same five seams");
+            for(int j=0;j<5;j++){
+                Check(sun[j].At==cold[j].At && sun[j].Scale.X<1 &&
+                    Math.Abs(.64f*sun[j].Tint.A-cold[j].Tint.A)<=1,"solar plume scale and alpha");
+            }
+            if(ModLoader.TryGetMod("CalamityMod",out var displayMod))TestRows(displayMod,n,segment,mark);
+            Check(PressureState.Remaining(n)==240 && !mark.Unbound && mark.Erosion==0,"base duration");
+            int damage=5;n.lifeRegen=15;
+            var native=Resistances(n);
+            native?.UpdateLifeRegen(n,ref damage);
+            mark.UpdateLifeRegen(n,ref damage);
+            bool calLoaded=ModLoader.HasMod("CalamityMod");
+            int expectedBase=calLoaded ? 200 : 15;
+            int expectedStrong=calLoaded ? 240 : 18;
+            Check(mark.Dps==expectedBase && n.lifeRegen==-2*expectedBase && damage==Math.Max(5,expectedBase/5),"base dot and existing display floor");
+            segment.lifeRegen=0;segment.GetGlobalNPC<PressureState>().UpdateLifeRegen(segment,ref damage);
+            Check(segment.lifeRegen==0,"no segment dot");
+            Advance(n,120);
+            Check(mark.Age==120 && mark.Erosion==6 && PressureState.Remaining(n)==120,"half time "+mark.Age+"/"+PressureState.Remaining(n));
+            Echo(n);
+            Check(mark.Age==120 && PressureState.Remaining(n)==240,"keep exposure");
+            var hit=new NPC.HitModifiers();
+            mark.ModifyIncomingHit(segment,ref hit);
+            Check(hit.Defense.Flat==-6 && segment.defense==50,"armor partial");
+            var hurt=new Player.HurtModifiers();
+            mark.ModifyHitPlayer(segment,p,ref hurt);
+            Check(Math.Abs(hurt.FinalDamage.ApplyTo(100)-95)<.001,"base output");
+            z.Sigil=true;Echo(n);
+            Check(mark.Unbound && mark.Erosion==12 && mark.Age==120 && PressureState.Remaining(n)==360,"tier upgrade");
+            Check(n.buffType.Count(x=>x==id)==1,"one slot");
+            Advance(n,150);
+            z.Sigil=false;Echo(segment);
+            Check(mark.Unbound && mark.Age==270 && PressureState.Remaining(n)==210,"no weaker refresh");
+            n.lifeRegen=-8;damage=0;native?.UpdateLifeRegen(n,ref damage);mark.UpdateLifeRegen(n,ref damage);
+            Check(mark.Dps==expectedStrong && n.lifeRegen==-8-2*expectedStrong && damage==expectedStrong/(calLoaded?5:6),"strong dot and foreign drain");
+            n.defense=3;hit=new NPC.HitModifiers();mark.ModifyIncomingHit(n,ref hit);
+            Check(hit.Defense.Flat==-3 && n.defense==3,"defense floor");
+            n.defense=9999;hit=new NPC.HitModifiers();mark.ModifyIncomingHit(n,ref hit);
+            Check(hit.Defense.Flat==0,"super armor");n.defense=50;
+            Mirror(n,other);
+            Check(PressureState.Affected(other,out var m) && m.Unbound && m.Age==270 && PressureState.Remaining(other)==210,"late join");
+            var bullet=new Projectile();bullet.SetDefaults(ProjectileID.DeathLaser);bullet.active=true;
+            bullet.GetGlobalProjectile<PressureShot>().OnSpawn(bullet,segment.GetSource_FromAI());
+            var child=new Projectile();child.SetDefaults(ProjectileID.DeathLaser);
+            child.GetGlobalProjectile<PressureShot>().OnSpawn(child,bullet.GetSource_FromAI());
+            float Shot(Projectile s){
+                var f=new Player.HurtModifiers();
+                s.GetGlobalProjectile<PressureShot>().ModifyHitPlayer(s,p,ref f);
+                return f.FinalDamage.ApplyTo(100);
+            }
+            Check(Math.Abs(Shot(bullet)-90)<.001 && Math.Abs(Shot(child)-90)<.001,"inherited source");
+            var remote=new Projectile();remote.SetDefaults(ProjectileID.DeathLaser);
+            Check(Shot(remote)==100,"unrelated");
+            Mirror(null,null,bullet,remote);
+            Check(Math.Abs(Shot(remote)-90)<.001,"hostile projectile transfer");
+            child.trap=true;Check(Shot(child)==100,"trap");child.trap=false;
+            Advance(n,210);Check(!PressureState.Affected(n,out _) && Shot(bullet)==100,"expires");
+            Mirror(n,other);Check(!other.HasBuff(id),"network clear");
+            Echo(n);Check(mark.Age==0 && !mark.Unbound && PressureState.Remaining(n)==240,"restart");
+            int prior=0;
+            for(int j=0;j<45;j++){
+                Advance(n,120);Echo(n);
+                Check(mark.Erosion>=prior && mark.Erosion<=12,"soft cap "+j);
+                prior=mark.Erosion;
+            }
+            Check(mark.Erosion==12,"long fight");
+            var oldMark=mark;
+            n=Enemy(a);Echo(n);Check(Shot(bullet)==100,"slot reuse");
+            Check(n.GetGlobalNPC<PressureState>()!=oldMark,"entity identity");
+            for(int i=1;i<=9;i++){
+                var small=LockPose.At(10,10,i,false,0);var giant=LockPose.At(800,400,i,true,0);
+                Check(small.X>=24 && small.Y>=24 && giant.X<=74 && giant.Y<=68 && giant.Charged,"lock bounds");
+                Check(small.Focus>=0 && small.Focus<=6 && (i<8 || small.Focus==6),"halo focus");
+                if(i>=8)Check(small.X==24 && giant.X==64 && giant.Y==58,"settle");
+            }
+            var flag=typeof(VortexDisplay).GetField(nameof(VortexDisplay.HaloReticle));
+            Check(new VortexDisplay().HaloReticle &&
+                flag.GetCustomAttribute<System.ComponentModel.DefaultValueAttribute>()?.Value is true,
+                "halo enabled on creation and reset");
+            var arms=Enumerable.Range(0,4).Select(LockPose.HaloArm).ToArray();
+            Check(arms.Select(v=>v.Axis).Distinct().Count()==4 && arms[1]==(Vector2.UnitY,0f),
+                "four distinct tips, unchanged bottom");
+            foreach(var arm in arms){
+                Check(arm.Axis.LengthSquared()==1 && Vector2.DistanceSquared(
+                    Vector2.UnitY.RotatedBy(arm.Rotation),arm.Axis)<.00001f,"gold wing points outward");
+            }
+            foreach(int g in new[]{1,-1}){
+                Check(TargetArt.SealOffset(40,40,g)==new Vector2(36,2*g),"regular seal unchanged");
+                Check(TargetArt.SealOffset(40,40,g,31)==new Vector2(36,25*g),"clear of right badge");
+                Check(TargetArt.SealOffset(800,400,g,67.5f)==new Vector2(42,21*g),"distant seal unchanged");
+            }
+            Console.WriteLine("STAR halo default, four outward badges and independent seal spacing OK");
+            Check(!Empyrean.Valid(p,n.whoAmI,0),"zero range");
+            Console.WriteLine("STAR pressure, exposure, shared segments, output, projectile source, wire state and lock geometry OK");
+            if(ModLoader.TryGetMod("CalamityMod",out var cal)){
+                Check(SigilGauntlet.Linked,"Calamity gate");
+                var template=cal.Find<ModPlayer>("CalamityPlayer");
+                if(!p.TryGetModPlayer(template,out ModPlayer role))throw new Exception("CalamityPlayer template");
+                var method=role.GetType().GetMethod("NPCDebuffs",privateMethods);
+                int mix=cal.Find<ModBuff>("ElementalMix").Type;
+                void Strike(NPC target,bool melee=true,bool noFlask=false){
+                    method.Invoke(role,new object[]{target,melee,false,false,false,false,false,false,false,noFlask});
+                }
+                n=Enemy(a);n.buffImmune[mix]=false;
+                z.Sigil=false;z.Full=false;
+                cal.Find<ModItem>("ElementalGauntlet").UpdateAccessory(p,false);
+                Strike(n);
+                Check(n.HasBuff(mix) && !n.HasBuff(id),"original glove stays native");
+                ModContent.GetInstance<ZenithSigil>().UpdateAccessory(p,false);
+                Strike(n);
+                Check(n.HasBuff(mix) && PressureState.Affected(n,out var coexist) && coexist.Unbound,"keeps existing independent mix");
+                n=Enemy(a);n.buffImmune[mix]=false;
+                Strike(n,true,true);Check(!n.HasBuff(mix) && !n.HasBuff(id),"no flask");
+                Strike(n,false);Check(!n.HasBuff(mix) && !n.HasBuff(id),"not melee");
+                Strike(n);
+                Check(!n.HasBuff(mix) && PressureState.Affected(n,out var full) && full.Unbound,"sigil glove only");
+                z.Sigil=false;z.Full=true;
+                p.inventory[0]=new Item(ItemID.ThrowingKnife);p.inventory[0].DamageType=Empyrean.Rogue;
+                var archer=p.GetModPlayer<EmpyreanPlayer>();
+                var kind=archer.GetType();
+                kind.GetField("sight",privateMethods).SetValue(archer,a);
+                kind.GetField("marked",privateMethods).SetValue(archer,n.GetGlobalNPC<PressureState>());
+                kind.GetField("lockAge",privateMethods).SetValue(archer,8);
+                bool Mark(NPC enemy)=>(bool)kind.GetMethod("Marker",privateMethods).Invoke(archer,new object[]{enemy,null});
+                Check(Mark(n) && !Mark(other),"single sight");
+                n.friendly=true;Check(!Mark(n),"friendly");n.friendly=false;
+                p.inventory[0]=new Item(ItemID.Zenith);Check(!Mark(n),"weapon swap");
+                p.inventory[0]=new Item(ItemID.ThrowingKnife); p.inventory[0].DamageType=Empyrean.Rogue;
+                var choose=kind.GetMethod("Choose",privateMethods);
+                var selected=kind.GetMethod("Selected",privateMethods);
+                int Pick()=>(int)selected.Invoke(archer,new object[]{false});
+                int aim=p.MinionAttackTargetNPC;
+                choose.Invoke(archer,new object[]{false,-1});
+                Check(!Mark(n) && Pick()<0,"toggle clears pin and sight");
+                Vector2 muzzle=p.Center, v=new(7,2); int type=ProjectileID.ThrowingKnife,dmg=30; float kb=2;
+                archer.ModifyShootStats(p.HeldItem,ref muzzle,ref v,ref type,ref dmg,ref kb);
+                Check(v==new Vector2(7,2),"no launch correction while disabled");
+                choose.Invoke(archer,new object[]{true,a});
+                Check(Pick()==a,"manual target");
+                segment=Enemy(b); segment.realLife=a;
+                other=Enemy(c); other.Center=p.Center+new Vector2(130,0);
+                var next=kind.GetMethod("Next",privateMethods);
+                int Switch(Vector2 cursor)=>(int)next.Invoke(archer,new object[]{cursor,false});
+                Check(Switch(other.Center)==c,"hover alternative skips linked parts");
+                choose.Invoke(archer,new object[]{true,c});
+                Check(Switch(n.Center)==a && aim==p.MinionAttackTargetNPC,"cycle wraps, summon mark untouched");
+                other.friendly=true;Check(Pick()==-1,"invalid pin released");other.friendly=false;
+                other=Enemy(c);Check(Pick()==-1,"pin ignores recycled NPC slot");
+                choose.Invoke(archer,new object[]{true,-1});
+                // Use an actual modded throwing weapon to exercise shot correction.
+                var weapon=cal.GetContent<ModItem>().First(x=>x.Item.shoot>0 &&
+                    !x.Item.channel && Empyrean.Weapon(x.Item));
+                p.inventory[0]=new Item(weapon.Type);
+                choose.Invoke(archer,new object[]{true,a});
+                archer.ModifyShootStats(p.HeldItem,ref muzzle,ref v,ref type,ref dmg,ref kb);
+                Check(Math.Abs(v.Y)<.001f && Math.Abs(v.Length()-MathF.Sqrt(53))<.001f,"manual launch keeps speed");
+                choose.Invoke(archer,new object[]{false,-1});
+                v=new Vector2(7,2);
+                kind.GetMethod("Start",privateMethods).Invoke(archer,new object[]{p.HeldItem});
+                archer.ModifyShootStats(p.HeldItem,ref muzzle,ref v,ref type,ref dmg,ref kb);
+                var group=kind.GetField("Group",privateMethods).GetValue(archer);
+                Check(v==new Vector2(7,2) && (int)group.GetType().GetField("Lock",privateMethods).GetValue(group)==-1,
+                    "disabled launch stays on cursor");
+                var guidance=new RogueGuidance();
+                typeof(RogueGuidance).GetField("Group",privateMethods).SetValue(guidance,group);
+                var turn=typeof(RogueGuidance).GetField("turn",privateMethods);
+                turn.SetValue(guidance,1f);
+                var moving=new Projectile{owner=p.whoAmI,numUpdates=0,velocity=v};
+                guidance.PostAI(moving);
+                Check((float)turn.GetValue(guidance)==0 && moving.velocity==v,"disabled mid-flight steering");
+                var spawn=typeof(ZenithStrike).GetMethod("Spawn",BindingFlags.Static|BindingFlags.NonPublic);
+                void Manual(Vector2 where,int expected){
+                    var existing=Main.projectile.Where(x=>x!=null && x.active).Select(x=>x.whoAmI).ToHashSet();
+                    spawn.Invoke(null,new object[]{p,where,EchoSource.Other,64,a,false,true,false,false});
+                    var shot=Main.projectile.Single(x=>x!=null && x.active && x.ModProjectile is FractalEcho && !existing.Contains(x.whoAmI));
+                    Check(shot.ai[0]==expected+1,"free echo only at cursor "+expected);
+                    shot.timeLeft=ZenithMotion.EchoSteps-25;
+                    Check((shot.ModProjectile.CanDamage()!=false)==(expected>=0),"manual echo hit window");
+                    shot.active=false;
+                }
+                other.Center=p.Center+new Vector2(173,0);
+                Manual(other.Center,c);
+                Manual(p.Center+new Vector2(260,80),-1);
+                Console.WriteLine("STAR free throw cursor echo hits intended NPC and ignores nearby NPC on miss OK");
+                void Send(int sender,int owner,bool enable,int slot){
+                    using var buf=new MemoryStream();
+                    using var writer=new BinaryWriter(buf);
+                    writer.Write((byte)18);writer.Write((byte)owner);writer.Write(enable);writer.Write((short)slot);
+                    buf.Position=0;
+                    archer.Mod.HandlePacket(new BinaryReader(buf),sender);
+                }
+                int oldNet=Main.netMode,oldWho=Main.myPlayer;
+                try {
+                    Main.netMode=NetmodeID.Server; Main.myPlayer=255;
+                    Send(1,0,true,a);Check(Pick()==-1,"no cross-player selection");
+                    Main.netMode=NetmodeID.MultiplayerClient;Main.myPlayer=1;
+                    Send(255,0,true,a);Check(Pick()==a,"remote lock");
+                    Send(255,0,false,-1);Check(Pick()==-1,"remote release");
+                }finally{Main.netMode=oldNet;Main.myPlayer=oldWho;}
+                archer.OnEnterWorld();
+                p.inventory[0]=new Item(ItemID.Zenith);
+                Console.WriteLine("STAR rogue toggle, pin, hover, wrap and slot reuse OK");
+                Console.WriteLine("STAR Calamity real glove, legacy Mix, gate, independent Mix and single sight OK");
+            }else{
+                Check(!SigilGauntlet.Linked && SigilGauntlet.FireLinked,"no optional dependency");
+                FireGlove(p,z,a);
+            }
+            MeleeSun(p,z,a);
+            NetworkContacts(p,z,a);
+            Console.WriteLine("STAR PRESSURE PASS "+(count-baseline));
+        }finally{
+            Main.myPlayer=me;Main.netMode=mode;Main.npc[a]=sa;Main.npc[b]=sb;Main.npc[c]=sc;
+            z.Full=true;z.Sigil=false;p.inventory[0]=item;
+        }
+    }
+}

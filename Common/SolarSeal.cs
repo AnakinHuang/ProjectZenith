@@ -21,7 +21,7 @@ public sealed partial class CelestialRig
     // A single projected face for both sockets. In profile the plume on
     // the helmet covers the exact center. Raise the eclipse alone into
     // the visible arch. The prominence layer stays seated on the gold rim.
-    private void Eclipse(Piece ring, int guardTicks, RushPose dash, float power)
+    private void Eclipse(Piece ring, int guardTicks, RushPose dash, float power,float centerInk)
     {
         float open = ((ring.Tile-Halo)%8)/7f;
         float side = (ring.Flip & SpriteEffects.FlipHorizontally)!=0 ? -1 : 1;
@@ -44,6 +44,6 @@ public sealed partial class CelestialRig
         var rim = ring.Scale*new Vector2(.50f+.50f*open,.94f);
         var core = ring.Scale*new Vector2(.71f+.29f*open,.74f+.26f*open);
         Parts.Add(new Piece(SolarSeal,Seat(0),rim,ring.Angle,flip,ink,frame));
-        Parts.Add(new Piece(SolarSeal,Seat(-8.55f*(1-open)),core,ring.Angle,flip,ink,frame+SealBank));
+        Parts.Add(new Piece(SolarSeal,Seat(-8.55f*(1-open)),core,ring.Angle,flip,ink*centerInk,frame+SealBank));
     }
 }

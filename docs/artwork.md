@@ -22,9 +22,11 @@ The new paintings start with the equipped sprites. The visor sits behind the gol
 
 这组原画从游戏里的穿戴贴图画起。金纹压住镜片的边，十字光从额心一直连到下颌。光环绕到神影身后，六柄天顶剑各自以剑柄为轴展开。第一分形单独等比放大，保留原有的刃宽和剑格。前三枚菱晶是护盾，第四枚十字星亮起，才代表闪避就绪。
 
-[Guards and dodge in action / 实机对照三次格挡与一次闪避](actions.md)
+[Dodge / 天顶闪避](actions.md#clip-01) / [Guard and dash / 日耀格挡与冲撞](actions.md#clip-04)
 
-[Five class paintings / 五职业宣传原画](showcase.md) / [Interactive edition / 交互版](Project_Zenith.html)
+[Five class paintings / 五职业宣传原画](showcase.md) / [Interactive edition / 下载交互版](https://github.com/AnakinHuang/ProjectZenith/raw/refs/heads/main/docs/Project_Zenith.html)
+
+<a id="art-in-motion"></a>
 
 ## From sketch to sprite / 从原画到像素
 
@@ -40,13 +42,13 @@ The left panel is concept art. The right panel replays the mod's recorded draw c
 
 Choose a palette in **Local Settings / Appearance**. Choosing Vortex leaves you visible until you activate phase. You can wear Empyrean colors even without Calamity.
 
-在**本地设置 / 外观**里挑选常驻配色。选择星璇色后，只有主动开启虚化才会隐身。未启用灾厄也能选择皇天色。
+在 **本地设置 / 外观** 里挑选常驻配色。选择星璇色后，只有主动开启虚化才会隐身。未启用灾厄也能选择皇天色。
 
 ## Visor style / 镜片样式
 
 Choose **Visor style** directly below the resting form in **Local Settings / Appearance**. D is the default. The classic T remains available. Existing settings keep any saved style. A and B have a symmetrical cross. C and D have a pointed crest. A and C use a dark rim, while B and D extend the gold trim. Your choice applies to the wearer's helmet on your screen. The Apparition keeps its own design.
 
-在**本地设置 / 外观**里，**镜片样式**就在**常驻盔甲形态**下方。默认使用 D 款「尖角金纹」，也可选经典 T 形。已有配置会保留明确保存的样式。A、B 是上下对称的十字，C、D 的上端收成尖角。A、C 用黑边，B、D 把眉间的金纹延伸到镜片上缘。此选项只改变本机显示的本体头盔，神影保留原貌。
+在 **本地设置 / 外观** 里，**镜片样式** 就在 **常驻盔甲形态** 下方。默认使用 D 款「尖角金纹」，也可选经典 T 形。已有配置会保留明确保存的样式。A、B 是上下对称的十字，C、D 的上端收成尖角。A、C 用黑边，B、D 把眉间的金纹延伸到镜片上缘。此选项只改变本机显示的本体头盔，神影保留原貌。
 
 ![Five visors / 五款镜片](assets/project_zenith/gallery/05_visors.png)
 
@@ -70,6 +72,14 @@ The resting guardian can fade away while its Solar double steps forward to block
 
 隐藏背后的常驻神影后，日耀分身仍会在格挡和冲撞时现身。为看清动作，图中单独展示了冲撞和穿隙图层。展示图使用本模组像素素材和绘制指令回放，实机观感还会受到光照、染料和手持物品影响。
 
+## Stars in Accord / 星辰共鸣
+
+At three Nebula stacks the outer star begins to take shape. When the final stroke meets the first, six rays converge on the casting hand. In Stardust, follow the motes back to the eye in the halo. The Apparition raises its staff and a second dragon unfurls, one segment at a time.
+
+星云第三层亮起，外六芒星从第一笔开始生长。首尾相接的那一刻，六束光汇于掌心。星尘的光点沿着相反的方向回到光环，龙眼睁开，神影举杖，第二条龙逐节展开。
+
+[Last Prism / 终极棱镜](actions.md#clip-06) / [Twin dragons / 双龙同游](actions.md#clip-07)
+
 ## Empyrean / 皇天
 
 ![Gravity well growth / 黑洞成长](assets/project_zenith/gallery/06_empyrean.png)
@@ -84,4 +94,4 @@ The gold halo frames the helm. The visor and chest crystal take on the same colo
 
 金色光环托起战盔。五职业的光芒依次点亮十字镜片与胸前晶石，边框上的宝石始终泛着天顶青。
 
-[Icon gallery / 图标与分层素材](assets/README.md) / [D visor / D 款战盔](assets/project_zenith/icon/helmet_d.png) / [Artwork and branding / 美术与品牌](../ARTWORK_LICENSE.md)
+[D visor / D 款战盔](assets/project_zenith/icon/helmet_d.png) / [Artwork and branding / 美术与品牌](../ARTWORK_LICENSE.md)

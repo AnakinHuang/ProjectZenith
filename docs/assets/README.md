@@ -4,7 +4,7 @@
 
 [Series guide / 系列指南](../collection.md) / [Shared frames / 系列边框](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/assets/README.md)
 
-[**Eight gameplay clips / 八段战斗与飞行实录**](../actions.md)
+[▶ Stars in Accord / 星辰共鸣](https://youtu.be/lCGtEt_K3hY) / [Trailer thumbnail / 预告封面](project_zenith/trailer.jpg) / [Eight gameplay clips / 八段实录](../actions.md)
 
 [Promotional gallery / 宣传画廊](../showcase.md) / [Concept and draw replay / 原画和回放](project_zenith/campaign/07_from_sketch_to_sprite.gif)
 

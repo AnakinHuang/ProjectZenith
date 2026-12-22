@@ -76,7 +76,7 @@ public sealed class ZenithStrike : GlobalItem
         if (kind is EchoSource.Zenith or EchoSource.None ||
             !state.Ward.Begin(kind,Main.GameUpdateCount,item.type,true,seal,owner.GetWeaponAttackSpeed(item))) return;
         Spawn(owner,target.Center,kind,owner.GetWeaponDamage(item),
-            target.DistanceSQ(owner.Center) <= Range*Range ? target.whoAmI : -1,single:seal);
+            target.DistanceSQ(owner.Center) <= Range*Range ? target.whoAmI : -1,single:seal,channelHit:true);
     }
 
     internal static bool Companion(Projectile proj) =>
@@ -107,6 +107,7 @@ public sealed class ZenithStrike : GlobalItem
         }
         if (source == null || source.owner != owner.whoAmI || !Companion(source)) return;
         if (Main.netMode == NetmodeID.Server && local == null && !state.Contacts.Consume(victim)) return;
+        if (state.Full) owner.GetModPlayer<StarRite>().Hit(npc);
         if (state.Wings) state.Volley.Hit(owner, npc);
         if (!state.Full || owner.itemAnimation > 0 || owner.controlUseItem || !InCompanionRange(owner,npc)) return;
         if (Main.netMode == NetmodeID.Server) state.RelayMark(victim);
@@ -140,13 +141,23 @@ public sealed class ZenithStrike : GlobalItem
     }
 
     private static void Spawn(Player owner, Vector2 point, EchoSource kind, int damage, int target = -1,
-        bool charged=false,bool rogue=false,bool single=false)
+        bool charged=false,bool rogue=false,bool single=false,bool channelHit=false)
     {
         var p = owner.GetModPlayer<ZenithPlayer>();
         Vector2 reach = point - owner.Center;
         if (!float.IsFinite(reach.LengthSquared()))
             reach = new Vector2(owner.direction * 200f, 0);
         float lockRange = rogue ? Empyrean.LockRange(charged) : Range;
+        bool manual=false;
+        if (rogue || channelHit && Empyrean.Weapon(owner.HeldItem)) {
+            var guide=owner.GetModPlayer<EmpyreanPlayer>();
+            // A hit-bound echo belongs to the actual victim. A free throw
+            // can only cut the enemy under the original, unclamped cursor.
+            manual=!guide.Guidance;
+            if (manual && !channelHit) target=-1;
+            if (!manual && rogue && target<0) target=guide.Selected(charged);
+        }
+        var cursor=point.ToPoint();
         float detection = Math.Max(DetectionRange, lockRange);
         float cursorRange = lockRange > 0 ? lockRange : Range;
         if (reach.LengthSquared() > cursorRange * cursorRange)
@@ -165,6 +176,8 @@ public sealed class ZenithStrike : GlobalItem
                 if (distance > detection * detection) continue;
                 detected = true;
                 if (lockRange <= 0 || distance > lockRange * lockRange) continue;
+                if (manual && (!npc.Hitbox.Contains(cursor) || !Collision.CanHitLine(
+                    owner.Center,1,1,npc.position,npc.width,npc.height))) continue;
                 if (kind == EchoSource.Zenith && scan.Intersects(npc.Hitbox)) {
                     // Reservoir sampling gives each nearby enemy an equal chance on each pulse.
                     if (Main.rand.Next(++candidates) == 0) target = npc.whoAmI;
@@ -172,7 +185,7 @@ public sealed class ZenithStrike : GlobalItem
                 }
                 if (candidates > 0) continue;
                 float d = npc.DistanceSQ(point);
-                if (d >= nearest || (d > 360f * 360f && !scan.Intersects(npc.Hitbox))) continue;
+                if (d >= nearest || (!manual && d > 360f * 360f && !scan.Intersects(npc.Hitbox))) continue;
                 nearest = d;
                 target = npc.whoAmI;
             }
@@ -204,6 +217,7 @@ public sealed class ZenithStrike : GlobalItem
             if ((uint)index >= Main.maxProjectiles || Main.netMode != NetmodeID.Server) return;
             var echo = Main.projectile[index];
             if (!echo.active || echo.type != ModContent.ProjectileType<FractalEcho>() || echo.owner != owner.whoAmI) return;
+            owner.GetModPlayer<PressureContact>().Launched(target);
             echo.ai[0] = target + 1;
             echo.ai[1] = dir;
             echo.ai[2] = pose;

@@ -17,6 +17,7 @@ public sealed class StarCycle
     private readonly Item[] weapons = new Item[3];
     private int next, quiet, victim, species, live, slot = -1, identity, gap;
     private float credit;
+    private bool dragonHit;
     private StarSwing view;
     private ulong lastTick = ulong.MaxValue;
 
@@ -50,6 +51,7 @@ public sealed class StarCycle
     }
     public void Reset(bool clearTimer) {
         live = quiet = next = 0;
+        dragonHit=false;
         AimSlot = slot = -1;
         view = default;
         if (clearTimer) { credit = gap = LastInterval = 0; lastTick = ulong.MaxValue; }
@@ -57,8 +59,9 @@ public sealed class StarCycle
 
     // Catch actual companion hits even while the wearer is attacking.
     // No extra charge, echo or damage can come from this notification.
-    public void Mark(Player owner, NPC target) {
+    public void Mark(Player owner, NPC target, bool dragon=false) {
         if (target == null || (uint)target.whoAmI >= Main.maxNPCs || !ZenithStrike.InCompanionRange(owner,target)) return;
+        dragonHit=dragon;
         victim = target.whoAmI;
         species = target.type;
         live = Memory;
@@ -106,10 +109,16 @@ public sealed class StarCycle
         lastTick = Main.GameUpdateCount;
         if (quiet>0 && --quiet==0) next=0; // Open a fresh encounter with Dark Harvest.
         bool summon = Specialist(owner.HeldItem);
+        bool dragon=owner.GetModPlayer<StarRite>().DragonPresent;
+        if (dragonHit && !dragon) live=0;
+        // Only cadence changes. Weapon damage still follows the held class.
+        // Re-evaluate during recovery so adding a minion accelerates the next
+        // swing without granting a free strike or resetting existing credit.
+        bool fast=summon && (!dragon || (gap>0 || live>0) && StardustLight.HasCompanion(owner));
         if (gap > 0) {
             // Fractional progress keeps a last-moment switch from refunding
             // the slower part of a mixed-class cooldown.
-            credit += 1f/Cadence(gap,summon);
+            credit += 1f/Cadence(gap,fast);
             if (credit >= .99999f) { gap=0; credit=0; }
         }
         if (live <= 0) return;
@@ -145,7 +154,7 @@ public sealed class StarCycle
             live=0; // One encounter must be renewed by another real hit.
             next=(i+1)%3;
             gap=duration; credit=0;
-            LastInterval=Cadence(duration,summon);
+            LastInterval=Cadence(duration,fast);
             return;
         }
     }

@@ -1,3 +1,4 @@
+using System;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -64,13 +65,24 @@ public sealed class ZenithPlayer : ModPlayer
     public readonly WingVolley Volley = new();
     internal readonly CombatContact Contacts = new();
     internal int RemoteStage;
-    internal int Flash, BlockSide, Glow, Blink;
+    internal bool Observer => Main.netMode == NetmodeID.MultiplayerClient && Player.whoAmI != Main.myPlayer;
+    // Stamps 3 through 66 are positions on the outer star, all at tier III.
+    internal int LensStage => !Observer ? Nebula.Stage : RemoteStage == 67 ? 4 : Math.Min(3,RemoteStage);
+    internal float Stroke => Observer ? Math.Clamp((RemoteStage-3)/64f,0,1) : Nebula.Ink;
+    internal int Flash, BlockSide, Glow;
+    private DodgeFade dodgeFade;
+    internal int Blink => dodgeFade.ActionLeft;
+    internal SolarResponse Sun;
+    internal bool SolarBusy => Flash>0 || Blink>0 || Player.GetModPlayer<ZenithRush>().Pose.Visible;
+    internal int SolarFrame => Flash>0 ? Flash : Sun.Frame;
+    internal float SolarHeat => Math.Max(CelestialRig.BlockHeat(SolarFrame),Sun.Handoff(Flash));
     private ParryDirection incoming;
     internal void BeginBlink()
     {
+        Sun.Interrupt();
         Flash = 0;
         Motion.Dash = default;
-        Blink = ZenithMotion.BlinkTicks;
+        dodgeFade = DodgeFade.Start(Player.longInvince);
     }
     internal bool BlockAwake;
     public int BladeCharge { get; private set; }
@@ -80,6 +92,7 @@ public sealed class ZenithPlayer : ModPlayer
         // Latch the blade finish for the entire response, even if the
         // owner's attack finishes while the hands are still recoiling.
         BlockAwake = Glow > 0 || Player.HeldItem.type == ItemID.Zenith && Player.itemAnimation > 0;
+        Sun.Interrupt(guard:true);
         ParryCharge = BladeCharge;
         BlockSide = side;
         Flash = ZenithMotion.ParryTicks;
@@ -87,7 +100,6 @@ public sealed class ZenithPlayer : ModPlayer
     internal int PreviewLayers, PreviewBloom;
     private int lastBloom;
     internal float WardGrowth => Full ? Resonance.Bloom(OwnsWard ? Ward.BloomTicks : PreviewBloom) : 0;
-    internal float ParryHeat => CelestialRig.BlockHeat(Flash);
     internal int VortexFacing {
         get {
             var pose = Player.GetModPlayer<VortexPlayer>().View;
@@ -138,11 +150,24 @@ public sealed class ZenithPlayer : ModPlayer
     public override void OnHitNPCWithItem(Item item, NPC target, NPC.HitInfo hit, int damageDone)
     {
         if (Full && !Player.dead && damageDone > 0) Focus.Observe(Player,target);
-        if (damageDone > 0 && item.type == Player.HeldItem.type) Contacts.WeaponHit(this,target);
+        if (damageDone > 0 && item.type == Player.HeldItem.type) {
+            SolarResponse.Hit(this,target);
+            Contacts.WeaponHit(this,target);
+        }
     }
 
     public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
     {
+        if (proj.ModProjectile is Projectiles.ZenithDragon soul) {
+            // A real dragon hit can call the apparition. It must not feed
+            // the echo clock, wing volley or the next dragon's charge.
+            if (Full && Player.active && !Player.dead && damageDone>0 && proj.active &&
+                proj.friendly && !proj.hostile && proj.owner==Player.whoAmI &&
+                Player.whoAmI==Main.myPlayer && soul.CanDamage()!=false &&
+                Player.GetModPlayer<StarRite>().Spirit==soul)
+                Whips.Mark(Player,target,dragon:true);
+            return;
+        }
         if (Full && !Player.dead && proj.owner == Player.whoAmI && damageDone > 0 &&
             !proj.trap && proj.type != ProjectileID.ScytheWhipProj &&
             proj.ModProjectile is not Projectiles.FractalEcho && !Projectiles.MirrorSource.Projection(proj) && (proj.aiStyle != -1 || !NativeLash.Own(proj))) {
@@ -152,11 +177,12 @@ public sealed class ZenithPlayer : ModPlayer
         if (!(Full || Wings) || Player.dead || damageDone <= 0 || proj.owner != Player.whoAmI ||
             !WeaponOrigin.Accept(proj)) return;
         if (!ZenithStrike.Companion(proj)) {
+            SolarResponse.Hit(this,target,proj);
             Contacts.WeaponHit(this,target,proj);
             return;
         }
         bool idle = Player.itemAnimation <= 0 && !Player.controlUseItem;
-        if ((!idle && !Wings) || (Player.whoAmI != Main.myPlayer && !TerraBotWard.Owns(Player))) return;
+        if ((!idle && !Wings && !(Full && StarCycle.Specialist(Player.HeldItem))) || (Player.whoAmI != Main.myPlayer && !TerraBotWard.Owns(Player))) return;
         if (idle) ReceiveMark(target);
         if (Main.netMode == NetmodeID.MultiplayerClient) {
             if (companionTimer > 0) return;
@@ -233,8 +259,10 @@ public sealed class ZenithPlayer : ModPlayer
         PreviewLayers = PreviewBloom = lastBloom = syncTimer = 0;
         sent = -1;
         Carrier = 0;
+        Sun=default;
         linkFraction = BonusTick = NextCut = 0;
-        BladeCharge = ParryCharge = Flash = Glow = Blink = 0;
+        BladeCharge = ParryCharge = Flash = Glow = 0;
+        dodgeFade=default;
         BlockAwake = HoverInput = NativeHover = false;
     }
 
@@ -254,8 +282,8 @@ public sealed class ZenithPlayer : ModPlayer
         if (!Main.dedServ)
             Motion.Stardust.Update(Player,Full);
         if (Full && Player.active && !Player.dead && !Main.dedServ && !Main.gameMenu)
-            Motion.Wave.Tick(Main.netMode == NetmodeID.MultiplayerClient && Player.whoAmI != Main.myPlayer
-                ? RemoteStage : Nebula.Stage,Main.LocalPlayer.GetModPlayer<ZenithPlayer>().Hidden);
+            Motion.Wave.Tick(Math.Min(3,LensStage),
+                Main.LocalPlayer.GetModPlayer<ZenithPlayer>().Hidden,Stroke>=1,Motion.Charging);
         obstacleJump.FinishStep(Player, Wings);
         Volley.Tick(Player, Wings);
         Focus.Tick(Player,Full);
@@ -279,6 +307,7 @@ public sealed class ZenithPlayer : ModPlayer
     public override void UpdateDead() { HoverInput = NativeHover = false; ResetOffense(); Whips.Reset(true); Focus.Reset(); obstacleJump.Reset(); ClearRelease(); Volley.Clear(Player); Step(false); }
     private void Step(bool alive)
     {
+        Sun.Tick(alive && Full,alive && Full && SolarBusy);
         if (!alive || !Full) Nebula = default;
         int rate=alive && Full ? LinkPercent : 0;
         linkFraction=rate>0 ? linkFraction+rate : 0;
@@ -325,13 +354,13 @@ public sealed class ZenithPlayer : ModPlayer
             ParryCharge = ZenithMotion.AdvanceBlade(ParryCharge, BlockAwake);
             Flash--;
         }
-        if (Blink > 0) Blink--;
+        if (dodgeFade.Active) dodgeFade=dodgeFade.Next();
         if (Glow > 0) Glow--;
         if (aimTimer > 0) aimTimer--;
         if (companionTimer > 0) companionTimer--;
         if (markRelayTimer > 0) markRelayTimer--;
         if (!Full || !alive) { companion = default; markRelayTimer = 0; incoming=default; }
-        if (!Full || !alive) { BladeCharge = ParryCharge = Flash = Glow = Blink = Motion.Departure = 0; PreviewLayers = PreviewBloom = 0; }
+        if (!Full || !alive) { dodgeFade=default; BladeCharge = ParryCharge = Flash = Glow = Motion.Departure = 0; PreviewLayers = PreviewBloom = 0; }
         if (!alive || !(Full || Wings)) lastAim = 0;
         // Peers run the short visual countdown locally. Never infer a real
         // charge from it. Resync on progress jumps and once per 15 ticks.
@@ -362,8 +391,13 @@ public sealed class ZenithPlayer : ModPlayer
             else if (Motion.Aerial.Active)
                 CelestialArt.Flight(drawInfo.DrawDataCache, Motion.Aerial, Motion.Aerial.RestArms(Player));
             var phase=Player.GetModPlayer<VortexPlayer>();
-            float heat=System.Math.Max(rush.Pose.Flame,ParryHeat);
-            if (heat>0) CelestialArt.SolarWear(drawInfo.DrawDataCache,heat);
+            float heat=System.Math.Max(rush.Pose.Flame,SolarHeat);
+            if (heat>0) {
+                CelestialArt.SolarWear(drawInfo.DrawDataCache,heat);
+                // The solar texture owns the hue, phase still owns opacity.
+                if (phase.Blend>0) CelestialArt.VortexWear(drawInfo.DrawDataCache,Player,phase.Blend,
+                    phase.ArmorBegin,phase.ArmorEnd);
+            }
             else {
                 int starlight=Motion.Stardust.Level;
                 float red=Player.GetModPlayer<EmpyreanPlayer>().View.Wear*(1-rush.Pose.Fusion);
@@ -375,7 +409,7 @@ public sealed class ZenithPlayer : ModPlayer
                     phase.ArmorBegin,phase.ArmorEnd);
                 else if(starlight==0)CelestialArt.WearColors(drawInfo.DrawDataCache, Motion.Wave);
                 var form=ArmorTheme.Passive(ModContent.GetInstance<VortexDisplay>().DefaultForm,
-                    Motion,ParryHeat,rush.Pose,red,phase.Blend);
+                    Motion,SolarHeat,rush.Pose,red,phase.Blend);
                 if(form!=ArmorForm.Zenith) CelestialArt.WearTheme(drawInfo.DrawDataCache,form);
             }
             CelestialArt.Dress(ref drawInfo);
@@ -384,12 +418,12 @@ public sealed class ZenithPlayer : ModPlayer
         if (!Main.dedServ && drawInfo.shadow == 0f && ReferenceEquals(drawInfo.drawPlayer, Player) &&
             Player.HeldItem.type == ItemID.Zenith && ReferenceEquals(boundBlade, Player.HeldItem) && Released(Player.HeldItem))
             CelestialArt.GildHeld(drawInfo.DrawDataCache, GoldAge);
-        if (Blink <= 0) return;
+        if (!dodgeFade.Active) return;
         // Run after the player layers have finished. Only the small focus
         // flash is added after the fade. Shadow passes do not clone it.
-        CelestialArt.Phase(drawInfo.DrawDataCache, Blink, Player.direction, drawInfo.shadow != 0f);
-        if (Main.dedServ || drawInfo.shadow != 0f || CelestialArt.Rig == null) return;
-        CelestialArt.Rig.Blink(Blink, (int)Player.gravDir);
+        CelestialArt.DodgePhase(drawInfo.DrawDataCache, dodgeFade, Player.direction, drawInfo.shadow != 0f);
+        if (dodgeFade.FocusLeft==0 || Main.dedServ || drawInfo.shadow != 0f || CelestialArt.Rig == null) return;
+        CelestialArt.Rig.Blink(dodgeFade.FocusLeft, (int)Player.gravDir);
         CelestialArt.EmitPlayer(drawInfo.Position + Player.Size * .5f - Main.screenPosition, drawInfo.DrawDataCache,(int)Player.gravDir);
     }
 
@@ -431,14 +465,25 @@ public sealed class ZenithPlayer : ModPlayer
     // field, and the First Fractal echo retains its own independent budget.
     public override void ModifyHitNPCWithProj(Projectile proj, NPC target, ref NPC.HitModifiers modifiers)
     {
-        if (Full && ZenithLens.MagicHit(Player, proj))
+        if (Full && ZenithLens.MagicHit(Player, proj)) {
             modifiers.SourceDamage *= Nebula.Damage;
+            // A channelled beam snapshots its crit before the seal closes. Roll the
+            // extra points only in the remaining probability space, once per hit.
+            int remaining = 100 - Math.Clamp(proj.CritChance,0,100);
+            if (Nebula.Stage == 4 && remaining > 0 && Tuning.Gear.PrismCrit > 0 &&
+                Main.rand.Next(remaining) < Tuning.Gear.PrismCrit) modifiers.SetCrit();
+        }
     }
 
     public override void ModifyHitNPCWithItem(Item item, NPC target, ref NPC.HitModifiers modifiers)
     {
-        if (Full && Player.active && !Player.dead && NebulaCharge.IsSpell(item))
+        if (Full && Player.active && !Player.dead && NebulaCharge.IsSpell(item)) {
             modifiers.SourceDamage *= Nebula.Damage;
+            if (Nebula.Stage == 4 && Tuning.Gear.PrismCrit > 0) {
+                int remaining = 100 - Math.Clamp(Player.GetWeaponCrit(item),0,100);
+                if (remaining>0 && Main.rand.Next(remaining)<Tuning.Gear.PrismCrit) modifiers.SetCrit();
+            }
+        }
     }
 
     // The held instance and only its own tooltip can see the bonuses.
@@ -522,7 +567,7 @@ public sealed class ZenithPlayer : ModPlayer
             return false;
         // Use the Hallowed duration without taking a vanilla Holy Protection
         // buff or shortening immunity already held in any boss channel.
-        int ticks = Player.longInvince ? 120 : 80;
+        int ticks = DodgeFade.Protection(Player.longInvince);
         Player.immune = true;
         Player.immuneTime = System.Math.Max(ticks, Player.immuneTime);
         for (int i = 0; i < Player.hurtCooldowns.Length; i++)
@@ -593,6 +638,11 @@ public sealed class ZenithPlayer : ModPlayer
     public override void ProcessTriggers(TriggersSet triggersSet)
     {
         if (ZenithMod.ToggleKey?.JustPressed == true) Toggle();
+        if (!Full || Player.dead || Player.whoAmI!=Main.myPlayer || Main.drawingPlayerChat ||
+            Main.editSign || Main.editChest || Main.blockInput || !Empyrean.Weapon(Player.HeldItem)) return;
+        var rogue=Player.GetModPlayer<EmpyreanPlayer>();
+        if (ZenithMod.RogueToggle?.JustPressed==true) rogue.Control(true);
+        else if (ZenithMod.RogueNext?.JustPressed==true) rogue.Control(false);
     }
     public override void SaveData(TagCompound tag)
     {

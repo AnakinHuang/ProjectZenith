@@ -1,14 +1,14 @@
-# Project Zenith v1.0.1 presets / 天顶计划 v1.0.1 四套预设
+# Project Zenith v1.1.0 presets / 天顶计划 v1.1.0 四套预设
 
 [Project Zenith](../README.md) / [Player guide / 玩家指南](guide.md) / [Reforging / 天顶重铸](reforging.md)
 
-The server keeps 92 values for each profile. On first use, the game looks for Fargo's Souls, then Calamity, then falls back to Vanilla. Custom starts with Calamity values. Reforging settings are shared. Local appearance choices never change damage.
+The server keeps 99 values for each profile. On first use, the game looks for Fargo's Souls, then Calamity, then falls back to Vanilla. Custom starts with Calamity values. Reforging settings are shared. Local appearance choices never change damage.
 
-每套预设独立保存 92 个参数。首次配置时，服务端依次检查 Fargo 魂灵和灾厄，均未启用时选择原版。自定义以灾厄数值为起点。四套预设共用重铸设置。客户端外观选项不影响伤害。
+每套预设独立保存 99 个参数。首次配置时，服务端依次检查 Fargo 魂灵和灾厄，均未启用时选择原版。自定义以灾厄数值为起点。四套预设共用重铸设置。客户端外观选项不影响伤害。
 
 | Reading the tables / 读表提示 | English | 简体中文 |
 | --- | --- | --- |
-| Fargo | Across 52 power settings, the Fargo profile averages 25.34% above Calamity after rounding. | 52 项强度参数取整后，Fargo 魂灵比灾厄平均高 25.34%。 |
+| Fargo | 52 defaults differ from Calamity. Their individual percentage increases average 25.82% after rounding the settings. Actual damage depends on the build. | 与灾厄有差异的 52 项默认值，按取整后的数值逐项计算增幅，平均为 25.82%。实际伤害还取决于配装。 |
 | Zenith / 天顶剑 | 1150 means 1.15 times Earth's theoretical DPS with the same armor, no Sigil and no echoes on either weapon. Actual fights vary. | 1150 表示天顶剑理论秒伤为无限大地的 1.15 倍。两者穿同一套盔甲、不戴剑印，均不计回响。实战表现会有差异。 |
 | Time / 时间 | 1000 ms equals 1 second. Equipment tooltips show effective times in seconds. | 1000 毫秒等于 1 秒。装备提示按实际生效时间换算成秒。 |
 
@@ -100,14 +100,24 @@ The server keeps 92 values for each profile. On first use, the game looks for Fa
 | 战盔魔力上限加成 / Mana from helm | 180 | 300 | 375 | 300 | 0 - 600 |
 | 魔法耗魔降低（%） / Magic mana cost reduction (%) | 35 | 45 | 56 | 45 | 0 - 95 |
 | 初始魔法增伤（%） / Initial magic damage bonus (%) | 20 | 25 | 31 | 25 | 0 - 150 |
-| 满层魔法增伤（%） / Max stack magic damage bonus (%) | 50 | 50 | 63 | 50 | 0 - 200 |
+| 三至四层魔法增伤（%） / Magic damage at stacks 3 and 4 (%) | 50 | 50 | 63 | 50 | 0 - 200 |
 | 基础魔弹尺寸加成（%） / Initial projectile size bonus (%) | 35 | 35 | 44 | 35 | 0 - 150 |
-| 满层魔弹尺寸加成（%） / Full projectile size bonus (%) | 50 | 50 | 63 | 50 | 0 - 200 |
-| 共振每层充能（毫秒） / Resonance per layer (ms) | 1500 | 1500 | 1500 | 1500 | 500 - 4000 |
+| 三层魔弹尺寸加成（%） / Third-stack size bonus (%) | 50 | 50 | 63 | 50 | 0 - 200 |
+| 四层魔弹尺寸加成（%） / Fourth-stack size bonus (%) | 100 | 100 | 100 | 100 | 0 - 200 |
+| 四层魔法暴击率加成（百分点） / Fourth-stack magic crit (points) | 10 | 10 | 10 | 10 | 0 - 100 |
+| 生命转魔力所需瓶数 / Life to mana bottles | 1 | 1 | 1 | 1 | 1 - 10 |
+| 生命转魔力冷却（秒） / Life to mana cooldown (s) | 0 | 0 | 0 | 0 | 0 - 120 |
+| 魔力转生命所需瓶数 / Mana to life bottles | 1 | 1 | 1 | 1 | 1 - 10 |
+| 魔力转生命冷却（秒） / Mana to life cooldown (s) | 15 | 15 | 15 | 15 | 0 - 120 |
+| 前三层每层充能（毫秒） / Time per stack, 1 to 3 (ms) | 1500 | 1500 | 1500 | 1500 | 500 - 4000 |
 | 共振保留时间（毫秒） / Resonance grace period (ms) | 1000 | 1000 | 1000 | 1000 | 167 - 4000 |
 | 共振每层消散时间（毫秒） / Time per stack lost (ms) | 500 | 500 | 500 | 500 | 83 - 2000 |
 | 每层每秒生命恢复 / Life per layer per second | 3 | 3 | 4 | 3 | 0 - 30 |
 | 每层每秒魔力恢复 / Mana per layer per second | 10 | 10 | 12 | 10 | 0 - 60 |
+
+The fourth stack takes as long as the first three combined. At the defaults, the third stack arrives at 4.5 seconds and the fourth at 9 seconds. Damage stops rising at three stacks. [See the fourth stack and Twin Streams](guide.md#streams-en).
+
+第四层的充能时间等于前三层之和。默认 4.5 秒达到三层，9 秒达到四层。伤害加成止于第三层。[查看星云第四层与双生星流](guide.md#streams-zh)。
 
 ## 星尘 / 召唤与挥鞭 / Stardust / Summons and whips
 
@@ -119,6 +129,7 @@ The server keeps 92 values for each profile. On first use, the game looks for Fa
 | 套装额外哨兵栏位 / Sentries from set | 2 | 4 | 6 | 4 | 0 - 20 |
 | 鞭长加成（%） / Whip range (%) | 35 | 35 | 44 | 35 | 0 - 150 |
 | 召唤武器挥鞭伤害（%） / Whip damage with summons (%) | 75 | 75 | 94 | 75 | 1 - 150 |
+| 天顶星尘龙基础伤害 / Zenith Stardust Dragon base damage | 110 | 220 | 275 | 220 | 1 - 3000 |
 | 其他武器挥鞭伤害（%） / Whip damage with other weapons (%) | 50 | 50 | 63 | 50 | 1 - 120 |
 | 召唤武器挥鞭间隔（%） / Whip delay with summons (%) | 100 | 100 | 100 | 100 | 50 - 300 |
 | 其他武器挥鞭间隔（%） / Whip delay with other weapons (%) | 100 | 100 | 100 | 100 | 50 - 300 |

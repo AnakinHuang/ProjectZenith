@@ -38,6 +38,104 @@ public sealed class EmpyreanPlayer : ModPlayer
     ulong lastServerThrow=ulong.MaxValue;
     int wardDelay, sight=-1, scan, hold;
     float wear, point, focus;
+    private PressureState marked;
+    private int lockAge;
+    private bool enhancedLock;
+    internal bool Guidance {get; private set;}=true;
+    private int pinned=-1;
+    private int hoveredRoot=-1;
+    private PressureState pin;
+    private bool Reachable(int id,bool enhanced)
+    {
+        if (!Empyrean.Valid(Player,id,Empyrean.LockRange(enhanced))) return false;
+        NPC n=Main.npc[id];
+        return Collision.CanHitLine(Player.Center,1,1,n.position,n.width,n.height);
+    }
+    internal int Selected(bool enhanced) =>
+        Guidance && Empyrean.Valid(Player,pinned,Empyrean.LockRange(enhanced)) &&
+        Main.npc[pinned].GetGlobalNPC<PressureState>()==pin ? pinned : -1;
+    private int Acquire(Vector2 aim,bool enhanced,int previous=-1)
+    {
+        if (!Guidance) return -1;
+        int id=Selected(enhanced);
+        if (id>=0 && Reachable(id,enhanced)) return id;
+        return Empyrean.Pick(Player,aim,enhanced,true,previous);
+    }
+    private static int Root(int id) => (uint)id<Main.maxNPCs && Main.npc[id].realLife>=0 ?
+        Main.npc[id].realLife : id;
+    // Prefer a deliberate mouse-over, otherwise wrap through NPC slots.
+    // Skip the rest of the same worm and never touch the summon target.
+    private int Next(Vector2 aim,bool enhanced)
+    {
+        int current=Empyrean.Valid(Player,sight,Empyrean.LockRange(enhanced)) ? sight : -1;
+        int first=-1,root=Root(current),hovered=-1;
+        for (int i=1;i<=Main.maxNPCs;i++) {
+            int id=(current+i)%Main.maxNPCs;
+            if (Root(id)==root || !Reachable(id,enhanced)) continue;
+            if (first<0) first=id;
+            if (Main.npc[id].Hitbox.Contains(aim.ToPoint())) { hovered=id; break; }
+        }
+        // Keeping the cursor still must not bounce between just two NPCs.
+        if (hovered>=0) {
+            int previous=hoveredRoot;
+            hoveredRoot=Root(hovered);
+            if (hoveredRoot!=previous) return hovered;
+        } else if (current<0 || !Main.npc[current].Hitbox.Contains(aim.ToPoint())) hoveredRoot=-1;
+        return first;
+    }
+    private void Choose(bool enabled,int id)
+    {
+        Guidance=enabled;
+        pinned=enabled ? id : -1;
+        pin=pinned>=0 ? Main.npc[pinned].GetGlobalNPC<PressureState>() : null;
+        sight=pinned;
+        marked=null; lockAge=scan=0; focus=0;
+        if (Group!=null) Group.Lock=sight;
+    }
+    internal void Control(bool toggle)
+    {
+        if (toggle) { hoveredRoot=-1; Choose(!Guidance,-1); }
+        else {
+            if (!Guidance) { Main.NewText(GearText.Text("RogueOff"),Color.Silver); return; }
+            int id=Next(Cursor,Empyrean.Ready(Player) || hold>0 && Group?.Charged==true);
+            if (id<0) { Main.NewText(GearText.Text("RogueNone"),Color.Silver); return; }
+            Choose(true,id);
+        }
+        if (toggle) Main.NewText(GearText.Text(Guidance ? "RogueOn" : "RogueOff"),
+            Guidance ? new Color(255,172,148) : Color.Silver);
+        if (Main.netMode==NetmodeID.MultiplayerClient) SendControl();
+    }
+    private void SendControl(int to=-1,int ignore=-1)
+    {
+        var packet=Mod.GetPacket();
+        packet.Write((byte)18); packet.Write((byte)Player.whoAmI);
+        packet.Write(Guidance); packet.Write((short)pinned); packet.Send(to,ignore);
+    }
+    internal static void ReceiveControl(BinaryReader r,int sender)
+    {
+        int owner=r.ReadByte(); bool enabled=r.ReadBoolean(); int id=r.ReadInt16();
+        bool server=Main.netMode==NetmodeID.Server;
+        if (!Empyrean.Available || owner>=Main.maxPlayers || id < -1 || id>=Main.maxNPCs ||
+            (server ? sender!=owner : Main.netMode!=NetmodeID.MultiplayerClient || sender<Main.maxPlayers ||
+                owner==Main.myPlayer)) return;
+        var player=Main.player[owner];
+        if (!player.active) return;
+        var state=player.GetModPlayer<EmpyreanPlayer>();
+        if (id>=0 && (!enabled || player.dead || !state.State.Full || !Empyrean.Weapon(player.HeldItem) ||
+            !state.Reachable(id,Empyrean.Ready(player) || state.Group?.Charged==true))) return;
+        state.Choose(enabled,id);
+        if (server) state.SendControl(-1,owner);
+    }
+    internal bool Marker(NPC n,out LockPose pose)
+    {
+        pose=default;
+        if (!Guidance || n.whoAmI!=sight || Player.whoAmI!=Main.myPlayer || lockAge<=0 ||
+            !State.Full || !Empyrean.Weapon(Player.HeldItem) ||
+            marked!=n.GetGlobalNPC<PressureState>() ||
+            !Empyrean.Valid(Player,sight,Empyrean.LockRange(enhancedLock))) return false;
+        pose=LockPose.At(n.width,n.height,lockAge,enhancedLock,Main.GlobalTimeWrappedHourly);
+        return true;
+    }
     Vector2 path;
     public RogueView View {get; private set;}
     public bool StealthChannel => Group is {Channel:true,Charged:true} && Group.Weapon==Player.HeldItem.type;
@@ -53,7 +151,7 @@ public sealed class EmpyreanPlayer : ModPlayer
         if (!Local) return;
         if (++serial==0) serial=1;
         Group=Make(item,serial);
-        Group.Lock=Empyrean.Pick(Player,Group.Aim,Empyrean.Ready(Player),true,sight);
+        Group.Lock=Acquire(Group.Aim,Empyrean.Ready(Player),sight);
         sight=Group.Lock;
         scan=4;
         Pose(Group);
@@ -70,7 +168,7 @@ public sealed class EmpyreanPlayer : ModPlayer
     public override void ModifyShootStats(Item item,ref Vector2 position,ref Vector2 velocity,
         ref int type,ref int damage,ref float knockback)
     {
-        if (!State.Full || !Local || !Empyrean.Launched(item)) return;
+        if (!Guidance || !State.Full || !Local || !Empyrean.Launched(item)) return;
         if (Group==null || Group.Weapon!=item.type) Start(item);
         var g=Group;
         if (!Empyrean.Valid(Player,g.Lock,Empyrean.LockRange(Empyrean.Ready(Player))) ||
@@ -85,7 +183,7 @@ public sealed class EmpyreanPlayer : ModPlayer
     void Pose(ThrowGroup g)
     {
         hold=23;
-        if (Empyrean.Valid(Player,g.Lock,Empyrean.LockRange(g.Echo ? g.Charged : Empyrean.Ready(Player)))) {
+        if (Guidance && Empyrean.Valid(Player,g.Lock,Empyrean.LockRange(g.Echo ? g.Charged : Empyrean.Ready(Player)))) {
             sight=g.Lock;
             State.Focus.Observe(Player,Main.npc[sight],true);
         }
@@ -111,8 +209,9 @@ public sealed class EmpyreanPlayer : ModPlayer
         if (!State.Full || !Player.active || Player.dead || g.Echo) return;
         g.Charged|=stealth;
         g.Echo=true;
-        if (!Empyrean.Valid(Player,g.Lock,Empyrean.LockRange(g.Charged)))
-            g.Lock=Empyrean.Pick(Player,g.Aim,g.Charged);
+        if (!Guidance) g.Lock=-1;
+        else if (!Empyrean.Valid(Player,g.Lock,Empyrean.LockRange(g.Charged)))
+            g.Lock=Acquire(g.Aim,g.Charged);
         Pose(g);
         if (Main.netMode!=NetmodeID.MultiplayerClient)
             ZenithStrike.ThrowEcho(Player,g.Weapon,g.Power,g.Lock,g.Charged,g.Channel,g.Aim);
@@ -170,10 +269,15 @@ public sealed class EmpyreanPlayer : ModPlayer
         packet.Write((byte)12); packet.Write((byte)Player.whoAmI); Well.Write(packet);
         packet.Send(to);
     }
-    public override void SyncPlayer(int toWho,int fromWho,bool newPlayer) => SendWell(toWho);
+    public override void SyncPlayer(int toWho,int fromWho,bool newPlayer)
+    {
+        SendWell(toWho);
+        if (Main.netMode==NetmodeID.Server && (!Guidance || pinned>=0)) SendControl(toWho);
+    }
     private void ClearTarget()
     {
-        Group=null; sight=-1; hold=scan=0; wear=point=focus=0; View=default;
+        hoveredRoot=pinned=-1; pin=null;
+        Group=null; sight=-1; marked=null; lockAge=0; hold=scan=0; wear=point=focus=0; View=default;
         path=default;
     }
     private void ResetSession()
@@ -181,6 +285,7 @@ public sealed class EmpyreanPlayer : ModPlayer
         ClearTarget();
         Receipts.Reset();
         Well.ResetSession();
+        Guidance=true;
         serial = 0;
         lastServerThrow = ulong.MaxValue;
         wardDelay = 0;
@@ -200,20 +305,32 @@ public sealed class EmpyreanPlayer : ModPlayer
         Well.Tick(Player,worn);
         if (wardDelay>0) wardDelay=System.Math.Max(0,wardDelay-1-(worn?Player.GetModPlayer<ZenithPlayer>().BonusTick:0));
         if (!worn) { ClearTarget(); return; }
-        if (Main.dedServ) return;
         bool held=Empyrean.Weapon(Player.HeldItem);
+        if (!held) hoveredRoot=-1;
+        if (pinned>=0 && (!held || Selected(true)<0 && Selected(false)<0)) { pin=null; pinned=-1; }
+        if (Main.dedServ) return;
         if (held && Player.whoAmI==Main.myPlayer) Empyrean.KeepMeter(Player);
         bool ready=held && Empyrean.Ready(Player);
         bool enhanced=ready || hold>0 && Group?.Charged==true;
         float range=Empyrean.LockRange(enhanced);
-        if (held && (--scan<=0 || sight>=0 && !Empyrean.Valid(Player,sight,range))) {
-            sight=Empyrean.Pick(Player,Cursor,enhanced,true,sight);
+        if (held && Guidance && (--scan<=0 || sight>=0 && !Empyrean.Valid(Player,sight,range))) {
+            if (pinned>=0 && !Reachable(pinned,enhanced)) {
+                pinned=-1; pin=null;
+                if (Main.netMode==NetmodeID.MultiplayerClient && Local) SendControl();
+            }
+            sight=Acquire(Cursor,enhanced,sight);
             scan=5;
         }
         if (hold>0) hold--;
         if (!held) { sight=-1; hold=0; }
         if (held && Player.itemAnimation>0) hold=Math.Max(hold,12);
-        bool lockOn=Empyrean.Valid(Player,sight,range);
+        bool lockOn=Guidance && Empyrean.Valid(Player,sight,range);
+        if (Player.whoAmI==Main.myPlayer) {
+            var now=lockOn ? Main.npc[sight].GetGlobalNPC<PressureState>() : null;
+            lockAge=now==null ? 0 : now!=marked ? 1 : Math.Min(8,lockAge+1);
+            marked=now;
+            enhancedLock=enhanced;
+        }
         if (held && hold>0) path=(lockOn?Main.npc[sight].Center:Cursor)-Player.Center;
         wear=Math.Clamp(wear+(held?1:-1)/18f,0,1);
         point=Math.Clamp(point+(hold>0?1/9f:-1/14f),0,1);
