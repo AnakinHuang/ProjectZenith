@@ -91,13 +91,13 @@ public sealed partial class CelestialRig
         float lead=23+(age switch {0=>42,1=>32,2=>18,_=>0})*factor;
         return new Vector2(lead*side,(-9+5*ZenithMotion.Ease(age/5f))*g);
     }
-    public void SunGuard(RushPose surge,int g,int tier,float time,int charge)
+    public void SunGuard(RushPose surge,int g,int tier,float time,int charge,float visibility=1f)
     {
         Parts.Clear();
-        if(surge.Blaze<=0)return;
+        if(surge.Blaze<=0 || visibility<=0)return;
         int d=surge.Side;
         float age=surge.Tick;
-        float light=surge.Out*(.48f+.43f*ZenithMotion.Ease((age+1)/3f));
+        float light=visibility*surge.Out*(.48f+.43f*ZenithMotion.Ease((age+1)/3f));
         var pivot=Vanguard(surge.Tick,d,g,surge.Factor);
         const float size=.95f;
         Vector2 Edge(float moment,float reach){

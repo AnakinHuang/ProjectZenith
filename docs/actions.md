@@ -6,6 +6,10 @@
 
 ## Stars in Accord / 星辰共鸣
 
+Recorded in v1.1.0. See the [summoner guide](guide.md#dragon-en) for the updated dragon entrance and recall in v1.1.1.
+
+本页实录拍摄于 v1.1.0。v1.1.1 的天顶星尘龙出场与退场变化见[召唤师指南](guide.md#dragon-zh)。
+
 [![Play the 34-second gameplay trailer on YouTube / 点击播放 34 秒实机预告片](assets/project_zenith/trailer.jpg)](https://youtu.be/lCGtEt_K3hY)
 
 *Select the image to play the 34-second trailer on YouTube. / 点击封面，在 YouTube 观看 34 秒实机预告片。*

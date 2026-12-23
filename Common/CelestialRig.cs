@@ -49,15 +49,6 @@ public sealed partial class CelestialRig
         return pivot;
     }
 
-    internal static Vector2 DragonGate(Player p)
-    {
-        int g=(int)p.gravDir;
-        if (Main.dedServ) return p.Center+new Vector2(-22*p.direction,-64*g);
-        var z=p.GetModPlayer<ZenithPlayer>();
-        var anchor=HaloCenter(z.Motion,Main.GlobalTimeWrappedHourly,ZenithMotion.Ease(z.Carrier),0,false);
-        return p.Center+Regalia.World(V(anchor,1,g),g);
-    }
-
     public void Back(WingMotion m, int dir, int gravity, float time, int tier, bool full,
         bool wings, float transfer, bool awake, int bladeCharge = -1, bool offsetLens = false,
         WingFlight flight = default, StarSwing whip = default, bool blocking = false, int focus = 0, float bodyOpacity = 1f,
@@ -74,7 +65,8 @@ public sealed partial class CelestialRig
         int rigStart=Parts.Count;
         float fade=mirror.Phase;
         int jade=(int)MathF.Round(fade*9);
-        if (blocking || m.Cast > 0) mirror=mirror with { Raise=0 };
+        float cover=blocking ? (guardTicks>0 ? GuardCover(guardTicks) : 1) : 0;
+        if (cover>0 || m.Cast>0) mirror=mirror with { Raise=m.Cast>0 ? 0 : mirror.Raise*(1-cover) };
         bool firing=mirror.Visible;
         bool ready = full && tier >= 4;
         tier = Math.Clamp(tier, 0, 3);
@@ -97,11 +89,11 @@ public sealed partial class CelestialRig
         bool magic = full && m.Cast > 0 && holding;
         if (!holding) m.Cast=0;
         var waveLight = full ? m.Wave : default;
-        float red = full ? rogue.Wear*(1-mix) : 0;
+        float red = full ? rogue.Wear : 0;
         // Pointing and engraving use the same projection, but only the
         // gesturing hand yields to a block. The reticle stays seated.
-        float projection = magic || firing || rush.Visible ? 0 : rogue.Point*red;
-        float point = blocking ? 0 : projection;
+        float projection = magic || firing ? 0 : rogue.Point*red;
+        float point = projection*(1-cover);
         // Only borrow the projection geometry. Do not start a spell,
         // fill empty sockets, generate mana or consume the wing volley.
         if (projection>0) m.Cast=projection;
@@ -111,14 +103,36 @@ public sealed partial class CelestialRig
         // Phase borrows A only for the attachment projection. The underlying
         // B turn keeps tracking the apparition, ready for a smooth return.
         var ring = HaloCenter(m, time, carry, aperture, offsetLens, fade);
-        var wardAnchor=ring;
+        // The star gate stays at the shared projectile origin through
+        // the last link. If another class takes the rack, leave a fading
+        // star rim behind, exactly where the mouth was before the split.
+        float transferStar=rite?.Transfer ?? 0;
+        float dial=rite?.Dial ?? 0;
+        // Match the preview's 49 px of headroom before opening the gate.
+        // Until the twelfth mark only the height changes. Keep the full
+        // sideways transfer for the eye, including with a hidden carrier.
+        float liftDial=ZenithMotion.Ease(dial);
+        var ceremonyRing=ring-Vector2.UnitY*((28-9*carry)*liftDial);
+        if(transferStar>0)ceremonyRing=Vector2.Lerp(ceremonyRing,rite.Dock,transferStar);
+        // Passive Vortex can remain on while holding a whip. Its spiral
+        // shares one halo. Only a lens or a moving rack needs a second rim.
+        float separateGate=Math.Max(aperture,mix);
+        ring=Vector2.Lerp(ceremonyRing,ring,separateGate);
+        float starFace=Math.Max(liftDial,transferStar)*(1-separateGate);
+        // Keep the four guard gems above the emerging neck, including
+        // while a rift borrows the swords below it.
+        var wardAnchor=Vector2.Lerp(ring,ceremonyRing,Math.Max(liftDial,transferStar));
+        wardAnchor.Y-=MathHelper.Lerp(dial*12,29,transferStar);
+        // Only the rack travels to the pommel. Preserve the coordinates
+        // used by active seals, targeting and the streams' exchange point.
+        var classRing=ring;
         if(mix>0)ring=Vector2.Lerp(ring,new Vector2(-rush.Side*Pommel,0),mix);
         // Only an actively charging lens can leave cones at empty grips.
         // A volley on its own, a folding lens and the palm tail leave none.
         float conePower = magic && m.Charging ? aperture*(1-mix) : 0f;
         var rackView = m.OnCarrier(carry,fade);
         if (rite!=null && !magic && projection==0 && !firing)
-            rackView.Cast=Math.Max(rackView.Cast,rite.Pose*(1-mix));
+            rackView.Cast=Math.Max(rackView.Cast,rite.Pose*(1-separateGate));
         if (wings || conePower > 0 || flight.Active) {
             // An echo can launch on the very same tick. Only the volley
             // steers the blades until they have returned to the rack.
@@ -146,10 +160,10 @@ public sealed partial class CelestialRig
             }
             // The centered lens sits behind the helm. Carry the charge along
             // the actual sword axes so it also reads outside the silhouette.
-            if (magic && mix==0 && (wings || conePower > 0)) {
+            if (magic && mix<1 && (wings || conePower > 0)) {
                 float wave = ChargePhase(m.CastAge);
                 float sweep = ZenithMotion.Ease(wave / .74f);
-                float strength = .86f * m.Cast * MathF.Sin(MathHelper.Pi * sweep);
+                float strength = .86f * m.Cast * MathF.Sin(MathHelper.Pi * sweep) * returning;
                 if (strength > .01f) {
                     foreach (WingBlade sword in rack) {
                         var axis = V(sword.Angle.ToRotationVector2(), 1, gravity);
@@ -163,17 +177,23 @@ public sealed partial class CelestialRig
         // Keep the running lens and a phase dash legible while a previous
         // item fades away. The crest can also ride the hidden, wingless ring.
         int ringIndex=-1;
-        float dust=stars.Power*(1-mix)*(1-aperture);
-        if (carry > 0 || wings || magic || ready || mix>0 || dust>0 || red>0 || inlay>0 || eclipse>0)
+        float dust=stars.Power*(1-aperture);
+        float starlight=Math.Max(transferStar,dial);
+        if (carry > 0 || wings || magic || ready || mix>0 || dust>0 || red>0 || inlay>0 || eclipse>0 || starlight>0)
         {
-            float yaw = ZenithMotion.Side(rackView) * (1 - ZenithMotion.Aperture(m))*(1-mix);
+            float tilt=ZenithMotion.Side(rackView)*(1-ZenithMotion.Aperture(rackView))*(1-starFace);
+            float yaw=tilt*(1-mix);
             // The gold bevel and blue inlay share a single reflected face.
             // Leave both wing banks and the center of rotation untouched.
             var face = flip | (yaw > 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
-            int slot = (ready ? RadiantHalo : Halo) + (int)MathF.Round(MathHelper.Lerp(ZenithMotion.HaloFrame(rackView),7,mix));
+            int baseSlot=ready ? RadiantHalo : Halo;
+            int faceFrame=(int)MathF.Round(MathHelper.Lerp(ZenithMotion.HaloFrame(rackView),7,starFace));
+            int slot=baseSlot+(int)MathF.Round(MathHelper.Lerp(faceFrame,7,mix));
             float brightness = ready ? .96f + .04f * MathF.Sin(time * 4f) : wings ? .98f : Math.Max(carry, m.Cast);
-            if (!wings && !ready) brightness=Math.Max(brightness,eclipse);
+            if (!wings && !ready) brightness=Math.Max(brightness,Math.Max(eclipse,starlight));
             brightness=Math.Max(Math.Max(brightness,mix),Math.Max(inlay,Math.Max(dust,red)))*rush.Veil;
+            if (starlight>0)
+                StarHaze(V(ceremonyRing,1,gravity),36+12*transferStar,new Color(89,146,255),.22f*starlight+.14f*transferStar);
             Add(slot, V(ring, 1, gravity), 1f - .12f * compact*(1-mix), -.095f * yaw * gravity * m.Run, brightness, face);
             ringIndex=Parts.Count-1;
             if(inlay>0)Parts[ringIndex]=Parts[ringIndex] with {Growth=inlay};
@@ -184,40 +204,65 @@ public sealed partial class CelestialRig
                 VortexRing(V(ring,1,gravity),yaw,1f-.12f*compact*(1-mix),gravity,time,fade*brightness*(1-.74f*dust));
             }
             else if (waveLight.Ring>0) Parts[^1] = Parts[^1] with { Palette = waveLight.Ring };
+            var readout=ringPiece;
+            float detailPower=Math.Max(aperture,Math.Max(dust,red));
+            if(mix>0 && detailPower>0) {
+                // Keep the original perspective, even at full fusion. A
+                // ceremony already supplies its own rim when the two split.
+                readout=ringPiece with {
+                    At=V(classRing,1,gravity), Scale=new Vector2(1-.12f*compact),
+                    Angle=-.095f*tilt*gravity*m.Run, Tile=baseSlot+faceFrame,
+                    Flip=flip|(tilt>0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None),
+                    Tint=Color.White*MathHelper.Lerp(brightness,.78f,mix)
+                };
+                float rim=.65f*detailPower*mix*(1-starlight);
+                if(rim>.001f)Parts.Add(readout with {Tint=Color.White*rim,Growth=0});
+            }
             if(dust>.001f) {
-                Constellation(ringPiece,time,stars,dust*(1-red));
-                Motes(ringPiece,time,gravity,dust*(1-red)*(.76f+.24f*stars.Flash),false);
+                var chart=readout;
+                if(starlight>0 && separateGate>0) {
+                    float split=separateGate*starlight;
+                    chart=readout with {
+                        At=V(Vector2.Lerp(classRing,ceremonyRing,starlight),1,gravity),
+                        Tile=baseSlot+(int)MathF.Round(MathHelper.Lerp(faceFrame,7,split)),
+                        Angle=readout.Angle*(1-split),
+                        Tint=Color.Lerp(readout.Tint,Color.White*.86f,split)
+                    };
+                }
+                Constellation(chart,time,stars,dust*(1-red));
+                Motes(chart,time,gravity,dust*(1-red)*(.76f+.24f*stars.Flash),false);
             }
             if(magic && waveLight.Level==3)
-                Motes(ringPiece,time,gravity,waveLight.Seal*aperture*(1-mix),true);
-            if(red>.001f)Orbit(ringPiece,time,rogue,aperture*projection);
+                Motes(readout,time,gravity,waveLight.Seal*aperture,true);
+            if(red>.001f)Orbit(readout,time,rogue,aperture*projection);
             if (eclipse>0) {
                 // Let the rim and armor report the block. A live class keeps
                 // its readout, including during the post-hit solar afterglow.
                 float detail = Math.Max(magic ? aperture : 0, Math.Max(fade,Math.Max(dust,red)));
-                if (rite!=null && (rite.Charge>0 || rite.Pose>0)) detail=1;
+                if (starlight>0) detail=1;
                 FadeMotif(firstMotif,.16f*eclipse);
                 Eclipse(ringPiece,guardTicks,rush,eclipse,1-.80f*detail);
             }
         }
         if (mix>0)RiftSword(rush,gravity,time,mix);
-        int fadeFrom=Parts.Count;
-        if (magic && mix<1)
-            Lens(ring, gravity, m.CastAge, aperture, waveLight);
-        if (wearer!=null && mix<1) {
-            var origin=V(ring,1,gravity);
+        if (magic)
+            Lens(classRing, gravity, m.CastAge, aperture, waveLight);
+        if (wearer!=null) {
+            var origin=V(classRing,1,gravity);
+            // The palm becomes the core of the travelling blade. Neither
+            // a conversion nor a running cast restarts on reformation.
+            hand=Vector2.Lerp(hand,Vector2.Zero,mix);
             var pulse=StreamPulse.Sample(actor.GetModPlayer<TwinStreams>());
             if (magic && stroke>0) {
                 float beams=stroke>=1 ? waveLight.Beams : 0;
-                // The silhouette pass below fades every ray together during rift fusion.
-                const float visible=1;
-                OuterSeal(origin,gravity,stroke,visible,hand,beams,time,waveLight.Closure,1-pulse.Power);
+                OuterSeal(origin,gravity,stroke,1,hand,beams,time,waveLight.Closure,1-pulse.Power);
                 // During the grace period the seal can still be closed even
                 // after the ordinary casting beams have faded.
-                if (stroke>=1 && pulse.Power>0) StreamRays(pulse,origin,gravity,hand,visible);
+                if (stroke>=1 && pulse.Power>0) StreamRays(pulse,origin,gravity,hand,1);
             }
             Streams(pulse,origin,V(body,1,gravity),dir,gravity,carry);
         }
+        int fadeFrom=Parts.Count;
         SkyBlade(m, dir, gravity, full ? carry : 0f, body);
         bool activeWhip = full && whip.Active;
         int chest = full && (focus == 1 || focus == -1) ? focus : dir;
@@ -268,12 +313,12 @@ public sealed partial class CelestialRig
                         Parts[i]=piece with {Growth=growth};
                 }
             }
-            if (sight && optic>0 && fade>0 && !blocking && (!magic || optic<1) && bodyOpacity>0 && (carry>0 || firing)) {
+            if (sight && optic>0 && fade>0 && cover<1 && (!magic || optic<1) && bodyOpacity>0 && (carry>0 || firing)) {
                 // Use the actual projected helmet transform, including flight pitch.
                 for (int i=firstPlate;i<Parts.Count;i++) {
                     Piece helmet=Parts[i];
                     if (helmet.Tile is < 4 or > 7) continue;
-                    Visor = VisorTrace.Aim(helmet,chest,gravity,mirror,carry,sightPoint,time,optic*returning);
+                    Visor = VisorTrace.Aim(helmet,chest,gravity,mirror,carry,sightPoint,time,optic*returning*(1-cover));
                     break;
                 }
             }
@@ -312,8 +357,10 @@ public sealed partial class CelestialRig
                 }
             }
             if(red>0) Cinders(V(body,1,gravity),chest,gravity,time,red*(1-heat)*bodyLight*MathF.Sqrt(bodyOpacity),true,m.Aerial.HeadLift);
-            SpiritLights(firstPlate,chest,gravity,time,PlateAura(m,guardHeat,rush,rogue.Wear,fade,mirror.Flash,passive),
-                bodyLight*MathF.Sqrt(Math.Clamp(bodyOpacity,0f,1f)));
+            var strobe=PlateAura(m,guardHeat,rush,rogue.Wear,fade,mirror.Flash,passive,out var fire);
+            float opacity=bodyLight*MathF.Sqrt(Math.Clamp(bodyOpacity,0f,1f));
+            SpiritLights(firstPlate,chest,gravity,time,strobe,opacity);
+            if(fire.Power>0)SpiritLights(firstPlate,chest,gravity,time,fire,opacity);
             if (activeWhip) {
                 Lash(V(body,1,gravity),dir,gravity,tier,m.Run,whip,separate);
                 // The sweep includes the grip, afterimage and sword, but
@@ -325,15 +372,20 @@ public sealed partial class CelestialRig
                 }
             }
         }
-        if (rite!=null)
-            StarCeremony(rite,V(ring,1,gravity),V(body,1,gravity),chest,gravity,carry,1-aperture,guardHeat);
         // Fade the restored silhouette in step with the blade. Keep the
         // entrance echoes and the four status gems readable throughout.
         if(returning<1)for(int i=fadeFrom;i<Parts.Count;i++)Parts[i]=Parts[i] with {Tint=Parts[i].Tint*returning};
+        if (rite!=null) {
+            float ghost=starlight*Math.Max(separateGate,1-returning);
+            if(ghost>.001f)
+                Add(Halo+7,V(ceremonyRing,1,gravity),1,0,.86f*ghost,flip);
+            StarCeremony(rite,V(ceremonyRing,1,gravity),V(body,1,gravity),chest,gravity,
+                returning*(1-aperture),guardHeat);
+        }
         if(heat>0)SolarPalette(rigStart,Parts.Count,heat);
         if (full) {
             if(stars.Level>0 && heat<=0)StellarPalette(rigStart,stars.Level);
-            if(red>0 && heat<=0) Crimson(rigStart,red);
+            if(red>0 && heat<=0) Crimson(rigStart,red*(1-mix));
             if(passive!=ArmorForm.Zenith)TintCommon(rigStart,passive);
             // Resolve once, after all class transitions. The four stones
             // share the halo's exact atlas step, including solar half-tones.
@@ -459,7 +511,7 @@ public sealed partial class CelestialRig
         Spark(inward ? exit : entry,.75f-.4f*coverage,power*(1-coverage),hue);
     }
 
-    public void Focus(WingMotion m, int dir, int gravity, float time, float transfer, bool offsetLens, Vector2 hand, int focus = 0)
+    public void Focus(WingMotion m, int dir, int gravity, float time, float transfer, bool offsetLens, Vector2 hand, int focus = 0, float phase = 0, float visibility = 1)
     {
         Parts.Clear();
         if (m.FlowTick <= 0 || !float.IsFinite(hand.LengthSquared())) return;
@@ -474,7 +526,7 @@ public sealed partial class CelestialRig
         float arrival = WingMotion.PlayerArrival(carry);
         float local = age - arrival;
         if (age < WingMotion.InletTicks) {
-            var ring = V(HaloCenter(m, time, carry, ZenithMotion.Ease(m.Cast), offsetLens), 1, gravity);
+            var ring = V(HaloCenter(m, time, carry, ZenithMotion.Ease(m.Cast), offsetLens, phase), 1, gravity);
             float progress = ZenithMotion.Ease(age / (float)WingMotion.InletTicks);
             var head = Vector2.Lerp(ring, inlet, progress);
             Thread(Vector2.Lerp(ring, head, .38f), head, .94f, false,m.Wave.Power);
@@ -489,6 +541,7 @@ public sealed partial class CelestialRig
         }
         if (m.PalmTail > 0)
             Palm(hand, m.PalmTail - 1 - arrival - WingMotion.BodyTicks,m.Wave.Hand);
+        if(visibility<1)FadeMotif(0,1-visibility);
     }
 
     private void Palm(Vector2 hand, float age, float hue)

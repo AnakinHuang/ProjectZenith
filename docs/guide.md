@@ -79,9 +79,11 @@ Wear the full set, hold a magic weapon and use Quick Heal or Quick Mana. At zero
 
 Each percentage uses the potion's potency. By default a healing potion can restore mana every time, while life from a mana potion has a 15-second cooldown. Each direction can store one use. It triggers on the next valid drink after cooldown. A mixed potion counts once, with healing taking priority.
 
+<a id="dragon-en"></a>
+
 ### Zenith Stardust Dragon
 
-Hold a summon weapon or whip and keep landing hits. Your minions and sentries count too. The halo gathers dust at 2, 4 and 6 seconds. The Zenith Stardust Dragon emerges head first, followed by seven body segments and a tail. Your original Stardust Dragon stays beside it. It follows your designated target without taking a minion slot. Hold a summon weapon or whip near enemies to keep it without attacking. The dragon leaves after 10 seconds off class or 12 consecutive seconds without enemies in pursuit range, whichever happens first. Swapping back only resets the class timer. Training dummies do not extend combat. After the timeout it deals no damage while fading tail first. Removing the set or dying dismisses it immediately.
+Hold a summon weapon or whip and keep landing hits. Your minions and sentries count too. The halo rises above the helm. One arc lights up every half second, and stardust arrives at 2, 4 and 6 seconds. When all twelve arcs are lit, the halo moves back and the dragon's eye opens. The Zenith Stardust Dragon swims out of the eye head first, followed by seven body segments and a tail. Your original Stardust Dragon stays beside it. It follows your designated target without taking a minion slot. Hold a summon weapon or whip near enemies to keep it without attacking. The dragon leaves after 10 seconds off class or 12 consecutive seconds without enemies in pursuit range, whichever happens first. Swapping back only resets the class timer. Training dummies do not extend combat. After the timeout it deals no damage while returning to the halo tail first. Removing the set or dying dismisses it immediately.
 
 ### Solar and Vortex dashes
 
@@ -194,9 +196,11 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 
 转化量按药水效力计算。默认每次喝生命药水都能额外回蓝，魔力药水额外回血有 15 秒冷却。两个方向各能攒一次，冷却结束后等下次有效饮用时触发。混合药水优先按生命药水结算一次。
 
+<a id="dragon-zh"></a>
+
 ### 天顶星尘龙
 
-手持鞭子或召唤武器持续命中，仆从与哨兵命中也有效。光环在第 2、4、6 秒各回收一次星尘。龙首、七节龙身和龙尾依次显形，可与原版星尘龙共存。龙魂跟随指定目标，不占仆从栏。只要攻击范围内有敌人，持鞭或召唤武器即可维持龙魂，无需主动攻击。换职业满 10 秒或连续 12 秒无敌人，任一条件成立便退场。换回只重置职业计时，木桩不算敌人。超时当帧停伤，从尾至首消散。死亡或卸下套装立即解除。
+手持鞭子或召唤武器持续命中，仆从与哨兵命中也有效。光环抬至盔顶上方，每半秒点亮一格，在第 2、4、6 秒各回收一次星尘。十二格亮齐后，光环后移，龙眼睁开，龙首、七节龙身和龙尾依次从阵中游出，可与原版星尘龙共存。龙魂跟随指定目标，不占仆从栏。只要攻击范围内有敌人，持鞭或召唤武器即可维持龙魂，无需主动攻击。换职业满 10 秒或连续 12 秒无敌人，任一条件成立便退场。换回只重置职业计时，木桩不算敌人。超时当帧停伤，从尾至首逐节回到光环。死亡或卸下套装立即解除。
 
 ### 日耀冲撞与星璇穿隙
 
@@ -238,9 +242,9 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 
 ## Dormant relics / 沉睡的饰品
 
-You may spot Zenith Mirage, Zenith Rune, Zenith Pact and Zenith Scroll in an item browser. These four relics have lore but no abilities, recipes or drops in v1.1.0.
+You may spot Zenith Mirage, Zenith Rune, Zenith Pact and Zenith Scroll in an item browser. These four relics have lore but no abilities, recipes or drops in v1.1.1.
 
-在物品浏览器里，你或许已经见过天顶幻术、天顶符文、天顶契约和天顶卷轴。四件饰品的传说已经写下，力量还在沉睡。v1.1.0 中它们没有实际效果，也无法通过合成或掉落获得。
+在物品浏览器里，你或许已经见过天顶幻术、天顶符文、天顶契约和天顶卷轴。四件饰品的传说已经写下，力量还在沉睡。v1.1.1 中它们没有实际效果，也无法通过合成或掉落获得。
 
 ## Optional debugging / 可选调试
 

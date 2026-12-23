@@ -75,13 +75,15 @@ public struct StardustLight
 
 public sealed partial class CelestialArt
 {
-    private static Asset<Texture2D> stellarBody,stellarSuit,stellarWing,stellarSeal;
+    private static Asset<Texture2D> stellarBody,stellarSuit,stellarWing,stellarSeal,stellarBloom;
+    internal static Texture2D StarBloom => stellarBloom.Value;
     private static void LoadStardust()
     {
         stellarBody=ModContent.Request<Texture2D>("ProjectZenith/Art/StardustSpirit");
         stellarSuit=ModContent.Request<Texture2D>("ProjectZenith/Art/StardustArmor");
         stellarWing=ModContent.Request<Texture2D>("ProjectZenith/Art/StardustWings");
         stellarSeal=ModContent.Request<Texture2D>("ProjectZenith/Art/StardustSeal");
+        stellarBloom=ModContent.Request<Texture2D>("ProjectZenith/Art/StardustBloom");
     }
     internal static void StarWear(List<DrawData> draws,int level)
     {

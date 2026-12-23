@@ -8,7 +8,12 @@ namespace ProjectZenith.Common;
 
 public sealed partial class CelestialRig
 {
-    internal const int AstralStaff = 1024;
+    internal const int AstralStaff = 1024, StarMist = 1025, StarDial = 1026;
+    private void StarHaze(Vector2 center,float radius,Color tint,float opacity)
+    {
+        if(opacity>.005f)
+            Parts.Add(new Piece(StarMist,center,new Vector2(radius/32),0,SpriteEffects.None,tint*opacity));
+    }
     private static readonly Color Pearl=new(255,232,177), Aether=new(129,240,255);
     // Two triangles joined at their lower crossing. Each of the eighteen
     // equal subsegments is traversed exactly once, in either direction.
@@ -162,71 +167,125 @@ public sealed partial class CelestialRig
         Glint(ring,new Color(255,229,255),10,pulse.Join);
     }
 
-    private void StarCeremony(StarRite rite,Vector2 ring,Vector2 body,int d,int g,float carry,float visible,float guardHeat)
+    private void StarArc(Vector2 center,float radius,float start,float span,int gravity,Color tint,float alpha,
+        int steps,float yScale=1,float width=1.1f)
     {
-        int age=rite.Age,charge=rite.Charge;
-        if(visible<=0 || (charge==0 && (age==-1 && rite.Spirit==null || age>=StarRite.CeremonyEnd)))return;
-        float dial=visible*(age>=0?1-ZenithMotion.Ease(age/36f):Math.Min(1,charge/15f));
-        if(dial>0)for(int i=0;i<12;i++){
-            var a=V((MathHelper.PiOver2+i*MathHelper.Pi/6).ToRotationVector2(),1,g);
-            var mark=ring+a*23;
-            float q=age>=0 ? 1 : Math.Clamp((charge-30*i)/30f,0,1);
-            Ray(mark,new Vector2(-a.Y,a.X),6,1.55f,Color.Lerp(new Color(83,100,152),Aether,q)*dial);
-            if(q==1)Glint(mark,Pearl,1.55f,dial*.85f);
+        if(alpha<=.01f || span<=0)return;
+        Vector2 Point(float angle) => center+new Vector2(MathF.Cos(angle),gravity*yScale*MathF.Sin(angle))*radius;
+        var prev=Point(start);
+        for(int j=1;j<=steps;j++){
+            var next=Point(start+span*j/steps);
+            Stroke(prev,next,tint,alpha,width);
+            prev=next;
         }
+    }
+
+    private void GatherStars(StarRite rite,Vector2 ring,int g,float visible)
+    {
         int flight=rite.FlightTick;
         float travel=StardustClock.Sweep(flight);
-        if(rite.Drawing && rite.Scatter>0 && travel==0){
-            var hit=Regalia.Local(rite.Source-rite.Player.Center,g);
+        if(visible<=0 || travel<=0 && (!rite.Drawing || rite.Scatter==0))return;
+        var start=Regalia.Local(rite.Source-rite.Player.Center,g);
+        if(travel==0){
             float f=1-rite.Scatter/22f;
             for(int i=0;i<6;i++){
                 var delta=(i*MathHelper.Pi/3+.38f).ToRotationVector2();
-                var motes=hit+delta*(5+18*ZenithMotion.Ease(f))+new Vector2(0,(7*f*f-3)*g);
+                var motes=start+delta*(5+18*ZenithMotion.Ease(f))+new Vector2(0,(7*f*f-3)*g);
                 Stroke(motes-delta*3,motes,Pearl,(1-f)*visible);
                 Glint(motes,i%2==0?Aether:Pearl,1.5f,(1-f)*visible);
             }
-        }
-        if(travel>0){
-            var start=Regalia.Local(rite.Source-rite.Player.Center,g);
-            for(int j=0;j<13;j++){
-                Vector2 destination=ring+V(((flight-1)/StardustClock.Interval*MathHelper.TwoPi/3+j*.13f).ToRotationVector2()*22,1,g);
-                Vector2 mid=(start+destination)*.5f+new Vector2(MathF.Cos(j*5)*31,(-96+j%5*28)*g);
-                Vector2 Point(float u){
-                    float t=ZenithMotion.Ease((u-.016f*j)/(1-.016f*j));
-                    return Vector2.Lerp(Vector2.Lerp(start,mid,t),Vector2.Lerp(mid,destination,t),t);
-                }
-                var pos=Point(travel);
-                var tint=j%4==0 ? Pearl : Aether;
-                Stroke(Point(travel-.045f),pos,tint,.64f*visible);
-                Glint(pos,tint,j%4==0?2:1,visible);
-            }
-        }
-        if(age<0) {
-            if(rite.Spirit!=null) Glint(ring,Aether,4,MathF.Sin(-age*MathHelper.Pi/ZenithDragon.End)*visible);
             return;
         }
-        float eye=ZenithMotion.Ease((age+1)/12f)*(1-ZenithMotion.Ease((age-ZenithDragon.Birth)/15f))*visible;
-        float flash=MathF.Sin(MathHelper.Pi*Math.Clamp((age-39)/32f,0,1));
-        if(eye>0) {
-            Vector2 last=ring+new Vector2(15,0);
-            for(int i=1;i<=16;i++){
-                float t=i*MathHelper.Pi/8;
-                var point=ring+new Vector2(MathF.Cos(t)*15,MathF.Sin(t)*(8+flash*2)*eye);
-                Stroke(last,point,Pearl,eye,1.45f);
-                last=point;
+        int batch=(flight-1)/StardustClock.Interval;
+        var port=ring+V((MathHelper.PiOver2+(batch+1)*MathHelper.TwoPi/3).ToRotationVector2()*26,1,g);
+        // Stagger the departure, never the arrival. Every streak reaches
+        // one of the three ports on exactly the fourth, eighth or last mark.
+        for(int j=0;j<13;j++){
+            float u=Math.Clamp((travel-.016f*j)/(1-.016f*j),0,1);
+            if(u<=0)continue;
+            var bend=Vector2.Lerp(start,port,.55f)+new Vector2(42*MathF.Cos(batch+j),(-96+117*(j%5)/4f)*g);
+            Vector2 Point(float q){
+                float t=ZenithMotion.Ease((q-.04f)/.96f);
+                return Vector2.Lerp(Vector2.Lerp(start,bend,t),Vector2.Lerp(bend,port,t),t);
             }
-            Ray(ring,Vector2.UnitY,15*eye,3,new Color(36,129,225)*eye);
-            Ray(ring,Vector2.UnitY,12*eye,1.25f,Aether*eye);
-            Glint(ring,Color.White,3+flash*3,eye);
+            var pos=Point(u);
+            Stroke(Point(u-.043f),pos,j%4==0?Pearl:new Color(91,156,255),.60f*visible*Math.Min(1,u*8),1.05f);
+            if(j%4==0)Glint(pos,j%8==0?Aether:Pearl,1.7f,.96f*visible);
+            else Ray(pos,Vector2.UnitY,2,1,Aether*visible);
+        }
+    }
+
+    private void DragonEye(Vector2 ring,int g,float eye,float full,float flash)
+    {
+        float height=10*full+2*flash;
+        var navy=new Color(18,34,74);
+        for(int y=0;y<=height;y++){
+            float f=y/height;
+            float span=f<.75f ? 32-22*f : 62*(1-f);
+            Ray(ring+Vector2.UnitY*y,Vector2.UnitX,span,1.15f,navy*eye);
+            if(y>0)Ray(ring-Vector2.UnitY*y,Vector2.UnitX,span,1.15f,navy*eye);
+        }
+        Span<Vector2> outline=stackalloc Vector2[] {
+            new(-16,0),new(-7,-.81f),new(0,-1),new(9,-.71f),
+            new(16,0),new(8,.72f),new(0,1),new(-8,.72f),new(-16,0)
+        };
+        var prev=ring+outline[0];
+        for(int i=1;i<outline.Length;i++){
+            var next=ring+outline[i]*new Vector2(1,height*g);
+            Stroke(prev,next,Pearl,eye,2);
+            prev=next;
+        }
+        StarArc(ring,8,0,MathHelper.TwoPi,g,Aether,eye,16,height*.1f);
+        for(int i=-2;i<=2;i++)Ray(ring+Vector2.UnitX*i,Vector2.UnitY,(18-6*Math.Abs(i))*full,1.2f,Aether*eye);
+        Glint(ring,Color.White,3+flash*5,eye);
+    }
+
+    private void StarCeremony(StarRite rite,Vector2 ring,Vector2 body,int d,int g,float carrier,float guardHeat)
+    {
+        int age=rite.Age,charge=rite.Charge;
+        if(charge==0 && (rite.Spirit==null || age>=StarRite.CeremonyEnd))return;
+        float visible=Math.Max(carrier,Math.Max(rite.Transfer,rite.Dial));
+        if(visible<=.001f)return;
+        float during=ZenithMotion.Ease((age-31)/30f)*(1-ZenithMotion.Ease((age-161)/35f));
+        if(rite.Dial>0) {
+            // The exit alpha and bloom are baked together. One snapped
+            // origin keeps all twelve marks registered as the carrier moves.
+            var flip=g<0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
+            Parts.Add(new Piece(StarDial,ring,Vector2.One,0,flip,
+                Color.White*(age<0 ? rite.Dial : 1f),rite.DialFrame));
+        }
+        GatherStars(rite,ring,g,visible);
+        if(age<0){
+            if(rite.Spirit!=null){
+                float w=MathF.Sin(-age*MathHelper.Pi/ZenithDragon.End)*visible;
+                StarArc(ring,27+3*w,0,MathHelper.TwoPi,g,Aether,.59f*w,32);
+                Glint(ring,Aether,4,w);
+            }
+            return;
+        }
+        float full=ZenithMotion.Ease(age/12f);
+        float eye=full*(1-ZenithMotion.Ease((age-65)/15f))*visible;
+        float flash=MathF.Sin(MathHelper.Pi*Math.Clamp((age-39)/31f,0,1));
+        if(eye>.01f)DragonEye(ring,g,eye,full,flash);
+        if(during>.01f){
+            StarHaze(ring,29,Aether,.42f*during*visible);
+            StarArc(ring,17+13*during,0,MathHelper.TwoPi,g,Aether,.69f*during*visible,40);
+            StarArc(ring,33+2*MathF.Sin(18+age*.05f),0,MathHelper.TwoPi,g,Pearl,.42f*during*visible,40);
+        }
+        float pulse=rite.Pulse;
+        if(pulse>.03f){
+            StarArc(ring,19+8*pulse,0,MathHelper.TwoPi,g,Aether,.58f*pulse*visible,32);
+            Glint(V(new Vector2(-8,-12),d,g),Color.White,3,.79f*pulse*carrier);
         }
         // The staff is an independent spectral arm on the rear layer.
         // Dim it behind the foreground block without skipping a pose.
+        d=rite.Spirit.GateSide;
         float fade=rite.StaffOpacity*(1-.48f*guardHeat);
-        float arm=ZenithMotion.Ease(age/14f)*fade*visible;
+        float arm=ZenithMotion.Ease(age/14f)*fade*carrier;
         if(arm<=0)return;
         float lift=ZenithMotion.Ease((age-17)/30f),sweep=ZenithMotion.Ease((age-ZenithDragon.Birth-1)/29f);
         float angle=MathHelper.Lerp(-.65f,-2.08f,lift)+1.58f*sweep;
-        Vector2 shoulder=body+V(new Vector2(10,-10),d,g);
+        Vector2 shoulder=body+V(new Vector2(11,-10),d,g);
         Vector2 palm=body+V(new Vector2(34-10*lift+12*sweep,-9-31*lift+21*sweep),d,g);
         Vector2 elbow=Vector2.Lerp(shoulder,palm,.54f)+V(new Vector2(5,4),d,g);
         void Limb(Vector2 a, Vector2 b,int tile){
@@ -239,21 +298,22 @@ public sealed partial class CelestialRig
         for(int i=0;i<19;i++){
             float t=(age-4-i%7*2)/22f;
             if(t<=0 || t>=1)continue;
-            var origin=ring+(i*MathHelper.TwoPi/19).ToRotationVector2()*21;
+            var origin=ring+(i*MathHelper.TwoPi/19).ToRotationVector2()*23;
             var pos=Vector2.Lerp(origin,palm,t)-new Vector2(0,MathF.Sin(t*MathHelper.Pi)*(10+i%5*3)*g);
             Glint(pos,i%5!=0?Aether:Pearl,1.45f,arm);
         }
-        float make=ZenithMotion.Ease((age-8)/27f);
+        float make=ZenithMotion.Ease((age-8)/27f)*rite.StaffOpacity;
         var axis=V(angle.ToRotationVector2(),d,g);
         if(make>0){
             var flip=d*g<0?SpriteEffects.FlipVertically:SpriteEffects.None;
             Parts.Add(new Piece(AstralStaff,palm,new Vector2(make,1),axis.ToRotation(),flip,Color.White*(arm*make)));
             var tip=palm+axis*(37*make)+V(new Vector2(0,3).RotatedBy(angle),d,g);
             Stroke(ring,tip,Aether,.78f*arm*flash);
+            Glint(Vector2.Lerp(ring,tip,.5f),Color.White,3,arm*flash);
             Glint(tip,Aether,3+flash*3,arm*make);
         }
         Parts.Add(new Piece(28,palm,Vector2.One,axis.ToRotation(),SpriteEffects.None,Color.White*arm,Palette:StardustLight.Bank+8));
-        if(fade<1)for(int j=0;j<12;j++)
-            Glint(palm+(j*4.25f).ToRotationVector2()*(28*(1-fade)+j*.42f),Aether,1,MathF.Sin(fade*MathHelper.Pi));
+        if(rite.StaffOpacity<1)for(int j=0;j<18;j++)
+            Glint(palm+(j*4.25f).ToRotationVector2()*(28*(1-rite.StaffOpacity)+j*.42f),Aether,1,MathF.Sin(rite.StaffOpacity*MathHelper.Pi)*carrier);
     }
 }

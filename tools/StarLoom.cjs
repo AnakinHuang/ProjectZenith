@@ -315,3 +315,44 @@ for(const [id,title] of ['Mirage','Rune','Pact','Scroll'].entries()){
  for(const x of [4,26])for(const y of [4,26])pixel(x,y,sun,1,2,2);
  save('Buffs/ZenithPressure.png',icon);
 }
+
+// RC2 uses a linear radial falloff. Store a single neutral mask for the
+// entrance and the nine articulated sprites. The game supplies the ink.
+{
+ const mist=img(64,64);
+ for(let y=0;y<64;y++)for(let x=0;x<64;x++){
+  const v=Math.max(0,1-Math.hypot(x-31.5,y-31.5)/32);
+  if(v<=0)continue;
+  const offset=4*(64*y+x);
+  mist.data.fill(255,offset,offset+3);
+  mist.data[offset+3]=Math.round(255*v);
+ }
+ save('Art/StardustBloom.png',mist);
+}
+
+// The original twelve RC2 arcs are pixel paths, not rotated line segments.
+// Each mark rests for 24 ticks and writes for six. Cache only distinct
+// frames, then the 42 ticks in which the twelve tips flare and dissolve.
+{
+ // A faint tip touches the last row during the dissolve. Leave a
+ // transparent texel around every crop for filtered screen scales.
+ const dial=raster(12*66,10*66);
+ for(let frame=0;frame<=114;frame++){
+  const h=[33+frame%12*66,33+floor(frame/12)*66];
+  const age=frame<=72?0:frame-72+10;
+  const r=27+2*ease((age/60-.52)/.5),alpha=1-ease((age/60-.17)/.7);
+  for(let i=0;i<12;i++){
+   const angle=pi/2+i*pi/6+.034,u=clamp((frame-6*i)/6);
+   circle(h,r,'#536498',.61*alpha,.072,angle);
+   if(u<=0)continue;
+   circle(h,r,sky,alpha,.072*u,angle);
+   const tip=polar(h,r,angle+.43*u),[x,y]=tip;
+   // Pixel centers sample the preview's small radial gradient.
+   for(let v=floor(y-3.3);v<=ceil(y+3.3);v++)
+    for(let k=floor(x-3.3);k<=ceil(x+3.3);k++)
+     pixel(k,v,gold,.35*.94*alpha*(1-hypot(k+.5-x,v+.5-y)/3.3));
+   spark(tip,1.65,gold,.94*alpha);
+  }
+ }
+ save('Art/StardustDial.png',dial);
+}

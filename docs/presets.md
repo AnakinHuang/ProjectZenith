@@ -1,4 +1,4 @@
-# Project Zenith v1.1.0 presets / 天顶计划 v1.1.0 四套预设
+# Project Zenith v1.1.1 presets / 天顶计划 v1.1.1 四套预设
 
 [Project Zenith](../README.md) / [Player guide / 玩家指南](guide.md) / [Reforging / 天顶重铸](reforging.md)
 

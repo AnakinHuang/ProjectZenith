@@ -15,11 +15,12 @@ public sealed partial class CelestialRig
     // orange armor tint alone cannot start or prolong a burst.
     private static ArmorLight ChargeFire(in RushPose dash) => new(Plume.Solar,.92f*dash.Blaze);
 
-    private static ArmorLight PlateAura(in WingMotion m, float block, in RushPose dash, float rogue, float phase, float mirrorFlash, ArmorForm passive)
+    private static ArmorLight PlateAura(in WingMotion m, float block, in RushPose dash, float rogue, float phase, float mirrorFlash, ArmorForm passive, out ArmorLight fire)
     {
-        if (block > 0) return new(Plume.Solar, block);
-        if (dash.Blaze > 0) return ChargeFire(dash);
-        float weight = (1 - dash.Flame) * (1 - rogue);
+        // One fire pass even when a block catches a running charge. Leave
+        // room for the underlying class while the solar light fades in/out.
+        fire=new(Plume.Solar,Math.Max(block,ChargeFire(dash).Power));
+        float weight = (1-Math.Max(block,Math.Max(dash.Flame,dash.Blaze))) * (1-rogue);
         if (m.Stardust.Power > 0)
             return new(Plume.Stardust, weight * m.Stardust.Power * (.92f + .08f * m.Stardust.Flash));
         if (m.Wave.Level == 3)
@@ -115,7 +116,14 @@ public sealed partial class CelestialRig
     {
         Parts.Clear();
         var passive=ArmorTheme.Passive(form,m,block,dash,rogue,phase);
-        var light = PlateAura(m,block,dash,rogue,phase,mirrorFlash,passive);
+        var light = PlateAura(m,block,dash,rogue,phase,mirrorFlash,passive,out var fire);
+        WearerSeams(m,dir,gravity,time,dash,phase,phaseVisibility,light);
+        if(fire.Power>0)WearerSeams(m,dir,gravity,time,dash,phase,phaseVisibility,fire);
+    }
+
+    private void WearerSeams(in WingMotion m,int dir,int gravity,float time,
+        RushPose dash,float phase,float phaseVisibility,ArmorLight light)
+    {
         bool vortex = light.Style == Plume.Vortex;
         float ink = vortex && phase>0 ? MathF.Sqrt(Math.Clamp(phaseVisibility,0f,1f)) : 1-.32f*phase;
         float weight = light.Power * dash.Silhouette * ink;

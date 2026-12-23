@@ -13,6 +13,11 @@ public sealed partial class CelestialRig
     public static float BlockHeat(int left) => left<=0 ? 0 :
         ZenithMotion.Ease((ZenithMotion.ParryTicks-left+1)/7f)*ZenithMotion.Ease(left/14f);
 
+    // Hand the foreground to the real block as it rises. The class
+    // anchor keeps its own clock even when the hands are fully occupied.
+    internal static float GuardCover(int left) => left<=0 ? 0 :
+        ZenithMotion.Ease((ZenithMotion.ParryTicks-left+1)/3f)*ZenithMotion.Ease(left/8f);
+
     private void ParrySparks(Vector2 at,Vector2 axis,float age,int side,int gravity)
     {
         if(age<2 || age>=24)return;

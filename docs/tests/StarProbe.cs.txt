@@ -314,6 +314,20 @@ public sealed partial class StarCheck : ModSystem
                                 var pair=rig.Parts.Where(x=>x.Tile==CelestialRig.SolarSeal).ToArray();
                                 Check(pair.Length==2 && pair[1].Tint.A<=pair[0].Tint.A*.22f+1,"subdued eclipse center");
                             }
+                            foreach(int frame in new[]{0,6,10,16,23,30,36}){
+                                var rift=new RushPose(RushKind.Rift,g,frame,22,false);
+                                rig.Back(m,g,g,10+tick/60f,3,true,g==1,g==1?1:0,false,
+                                    offsetLens:g==1,actor:p,hand:hand,blocking:true,guardTicks:27,rush:rift);
+                                Check(rig.Parts.Any(x=>x.Tile==CelestialRig.Hexagram && x.Tint.A>160),"inner seal during Rift");
+                                Check(rig.Parts.Count(x=>x.Tile==31 && x.Scale.Y==1.32f && x.Scale.X>20 && x.Tint.A>100)==8,"outer seal during Rift");
+                                var tip=hand*(1-rift.Fusion);
+                                var six=rig.Parts.Where(x=>x.Tile==31 && x.Scale.Y==1.16f && x.Tint.A>0).ToArray();
+                                Check(six.Length==6,"all six rays in fusion");
+                                for(int k=0;k<six.Length;k++){
+                                    var vertex=2*reference[k].At-hand;
+                                    Check(Vector2.Distance(six[k].At,(vertex+tip)*.5f)<.002f,"stationary vertex, palm to blade");
+                                }
+                            }
                             Pose(10+tick/60f);
                             var tips=rig.Parts.Where(Tip).ToArray();
                             Check(tips.Length==6,"six moving tips");
@@ -334,6 +348,88 @@ public sealed partial class StarCheck : ModSystem
         } finally {
             p.inventory[p.selectedItem]=old; z.Nebula=saved;potion.OnEnterWorld();
         }
+    }
+
+    void TestDialAndOverlays(Player p)
+    {
+        var rig=new CelestialRig();
+        var rite=p.GetModPlayer<StarRite>();
+        const BindingFlags hidden=BindingFlags.Instance|BindingFlags.NonPublic;
+        var clock=typeof(StarRite).GetField("Clock",hidden);
+        var cover=typeof(CelestialRig).GetMethod("GuardCover",BindingFlags.Static|BindingFlags.NonPublic);
+        const int dial=1026;
+        try{
+            rite.OnEnterWorld();
+            var c=new StardustClock();
+            for(int n=1;n<=540;n++){
+                if(n<=360)c.Hit();
+                c.Step(n<=360,false);
+                clock.SetValue(rite,c);
+                int tick=n<=360?n:360-2*(n-360);
+                int frame=Enumerable.Range(0,12).Sum(i=>Math.Clamp(tick-30*i-24,0,6));
+                foreach(int g in new[]{-1,1}){
+                    bool reverse=g<0;
+                    var run=new RushPose(RushKind.Rift,1,n%36,22,false);
+                    rig.Back(default,1,g,1,3,true,!reverse,reverse?0:1,false,
+                        actor:p,blocking:true,guardTicks:23,rush:run);
+                    var marks=rig.Parts.Where(v=>v.Tile==dial).ToArray();
+                    Check(marks.Length==(tick==0?0:1),"one dial until empty");
+                    if(tick==0)continue;
+                    Check(marks[0].Shine==frame && marks[0].Palette==0 && marks[0].Tint.A>0,"arc phase and ink");
+                    Check(((int)marks[0].Flip==2)==reverse,"reflected arcs");
+                    if(tick>=15){
+                        Check(marks[0].Tint.A==255,"no veil on arc tips");
+                        if(tick%30==0){
+                            var ready=new WingMotion();
+                            for(int i=0;i<40;i++)ready.Update(1,0,0,false,false,20);
+                            rig.Back(ready,1,g,1,3,true,!reverse,reverse?0:1,false,actor:p);
+                            var center=rig.Parts.Single(v=>v.Tile==dial).At;
+                            var ring=rig.Parts.Single(v=>v.Tile==CelestialRig.Halo+7);
+                            Check(ring.At==center && (reverse ? -center.Y*g : ready.Follow.Y-center.Y*g)>47,"face on, clear of helmet");
+                            var phase=new MirrorPose(0,default,Vector2.UnitX,0,0,0,0,1);
+                            rig.Back(ready,1,g,1,3,true,!reverse,reverse?0:1,false,
+                                actor:p,mirror:phase,blocking:true,guardTicks:25);
+                            var shared=rig.Parts.Single(v=>v.Tile>=CelestialRig.Halo && v.Tile<CelestialRig.SweepFrame);
+                            Check(shared.At==rig.Parts.Single(v=>v.Tile==dial).At,"idle phase shares one charging halo");
+                        }
+                    }
+                }
+            }
+        }finally{ rite.OnEnterWorld(); }
+        foreach(int d in new[]{-1,1})foreach(int g in new[]{-1,1}){
+            var m=new WingMotion();
+            for(int i=0;i<36;i++)m.Update(d,0,0,false,false,20);
+            var rogue=new RogueView(1,1,true,1,1,new Vector2(90*d,25*g),new GravityWell());
+            var phase=new MirrorPose(0,default,new Vector2(d,0),0,0,0,0,1);
+            var summon=m;
+            for(int j=0;j<12;j++)summon.Stardust.Tick(true,true);
+            Piece Pin()=>rig.Parts.Single(v=>v.Tile==CelestialRig.BloodSight && v.Shine>=24*11);
+            rig.Back(m,d,g,2,3,true,true,1,false,rogue:rogue,offsetLens:true);
+            var point=Pin();
+            rig.Back(summon,d,g,2,3,true,true,1,false);
+            var star=rig.Parts.Single(v=>v.Tile==CelestialRig.StardustSeal);
+            foreach(var kind in new[]{RushKind.Solar,RushKind.Rift}){
+                for(int i=0;i<=68;i++){
+                    int left=Math.Max(0,40-i);
+                    var r=new RushPose(kind,-d,i,kind==RushKind.Solar?24:22,false);
+                    float foreground=1-(float)cover.Invoke(null,new object[]{left});
+                    rig.SunGuard(r,g,3,2,10,foreground);
+                    Check((rig.Parts.Count>0)==(foreground>0 && r.Blaze>0),"vanguard yields to real block");
+                    rig.Back(m,d,g,2,3,true,true,1,false,rogue:rogue,offsetLens:true,rush:r,blocking:left>0,guardTicks:left);
+                    Check(Vector2.Distance(Pin().At,point.At)<.001f && Pin().Tint.A>100,"no focus jump on dash");
+                    rig.Back(summon,d,g,2,3,true,true,1,false,rush:r,blocking:left>0,guardTicks:left);
+                    Check(rig.Parts.Any(v=>v.Tile==star.Tile && v.At==star.At && v.Tint.A>100),"summon seal stays put");
+                    rig.Back(m,d,g,2,3,true,true,1,false,mirror:phase,rush:r,blocking:left>0,guardTicks:left);
+                    Check(rig.Parts.All(v=>float.IsFinite(v.At.LengthSquared())),"phase finite");
+                    if(foreground==0 || r.Silhouette==0)Check(!rig.Visor.Visible,"hidden helm has no visor");
+                    if(i==68)Check(rig.Visor.Visible,"visor returns after both actions");
+                    rig.WearerLights(summon,d,g,2,CelestialRig.BlockHeat(left),r);
+                    Check(rig.Parts.Count(v=>v.Tile==CelestialRig.ArmorFlare && v.Shine>=144 && v.Shine<216)<=5,"one solar light per seam");
+                    if(r.Silhouette==0)Check(rig.Parts.Count==0,"no floating armor fire");
+                }
+            }
+        }
+        Console.WriteLine("STAR RC2 360-tick / 12-arc charge, reverse decay, five-class guard, Solar and Rift overlaps OK");
     }
 
     void TestPhase()
@@ -606,6 +702,14 @@ public sealed partial class StarCheck : ModSystem
                     int flight=(int)typeof(StarRite).GetProperty("FlightTick",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(rite);
                     Check(flight==t+1 && StardustClock.Sweep(flight)==1,"actual flight completed "+(t+1));
                 }
+                if(t==119 || t==239){
+                    var sourceField=typeof(StarRite).GetField("Source",BindingFlags.Instance|BindingFlags.NonPublic);
+                    var before=(Vector2)sourceField.GetValue(rite);
+                    dummy.Center+=new Vector2(77,23);
+                    z.OnHitNPCWithProj(lash,dummy,default,10);
+                    Check(before==(Vector2)sourceField.GetValue(rite),"arrival ignores new hit "+t);
+                    dummy.Center-=new Vector2(77,23);
+                }
                 if(t==358)foreach(var a in Main.ActiveProjectiles)Check(a.ModProjectile is not ZenithDragon,"no early summon");
             }
             ZenithDragon dragon=null;
@@ -693,6 +797,101 @@ public sealed partial class StarCheck : ModSystem
         }finally{
             rite.OnEnterWorld();Main.netMode=mode;Main.myPlayer=prev;
             z.Wings=true;z.Full=true;Main.npc[npcSlot]=oldDummy;p.itemAnimation=0;
+        }
+    }
+
+    void Procession(Player p,ZenithPlayer z){
+        int mode=Main.netMode,slot=11;
+        var old=Main.projectile[slot];
+        var origin=p.Center;
+        var held=p.inventory[0];
+        int facing=p.direction;
+        float gravity=p.gravDir;
+        var rite=p.GetModPlayer<StarRite>();
+        const BindingFlags hidden=BindingFlags.Instance|BindingFlags.NonPublic;
+        int type=ModContent.ProjectileType<ZenithDragon>();
+        int owned=p.ownedProjectileCounts[type];
+        try{
+            Main.netMode=NetmodeID.SinglePlayer;
+            foreach(int g in new[]{1,-1})foreach(int d in new[]{1,-1}){
+                rite.OnEnterWorld();
+                p.direction=d;p.gravDir=g;p.Center=new Vector2(3000);
+                p.inventory[0]=new Item(ItemID.StardustDragonStaff);
+                var head=Main.projectile[slot]=new Projectile{whoAmI=slot};
+                head.SetDefaults(type);
+                head.active=true;head.owner=0;head.Center=p.Center;
+                p.ownedProjectileCounts[type]=1;
+                var soul=(ZenithDragon)head.ModProjectile;
+                var spine=(Vector2[])typeof(ZenithDragon).GetField("spine",hidden).GetValue(soul);
+                var tangent=(Vector2[])typeof(ZenithDragon).GetField("tangent",hidden).GetValue(soul);
+                var rig=new CelestialRig{WorldView=true};
+                var m=new WingMotion();
+                var over=new System.Collections.Generic.List<int>();
+                soul.DrawBehind(slot,new(),new(),new(),over,new());
+                Check(head.hide && over.Single()==slot,"single layer above wearer");
+                bool Halo(Piece q)=>q.Tile>=CelestialRig.Halo && q.Tile<CelestialRig.SweepFrame && q.Tint.A>0;
+                Vector2 Gate(int sign,int age){
+                    float time=age<0 ? 20-age/60f : 6+age/60f;
+                    return p.Center+Regalia.World(new Vector2(-55*sign,g*(-79+1.6f*MathF.Sin(time*2.35f))),g);
+                }
+                void Dock(int sign,RushPose rush,bool block,bool hiddenRig=false){
+                    rig.Back(m,p.direction,g,soul.Age/60f+6,3,true,!hiddenRig,hiddenRig?0:1,false,
+                        offsetLens:true,blocking:block,rush:rush,guardTicks:block?25:0,actor:p);
+                    Check(rig.Parts.Any(q=>Halo(q) && Vector2.Distance(p.Center+Regalia.World(q.At,g),Gate(sign,soul.Age))<.003f),
+                        "halo and projectile share dock "+soul.Age+" "+rush.Kind);
+                    if(soul.Age>0) {
+                        var dial=rig.Parts.Where(v=>v.Tile==1026).ToArray();
+                        Check(dial.Length==(soul.Age<=52 ? 1 : 0),"single 42-tick dissolve");
+                        if(dial.Length>0)Check(dial[0].Shine==Math.Max(72,soul.Age+62) && dial[0].Palette==0,"no double tint on arc exit");
+                    }
+                    Check(rig.Parts.All(q=>float.IsFinite(q.At.LengthSquared()+q.Scale.LengthSquared()+q.Angle)),"pose finite");
+                }
+                // Distance from the eye on each first visible frame in the RC2 reference.
+                float[] atMouth={1.567f,0,0,0,.259f,.954f,1.476f,2.406f,.218f};
+                for(int t=1;t<=207;t++){
+                    p.direction=t>=75 ? -d : d;
+                    p.Center+=new Vector2(t is >=95 and <=119 ? 26 : 2,MathF.Sin(t*.3f)*4*g);
+                    m.Update(p.direction,6,1,true,false,20);
+                    rite.PostUpdate();soul.AI();
+                    if(t>=8 && t<=174){
+                        Dock(d,default,false);
+                        Dock(d,new RushPose(RushKind.Solar,d,t%24,24,false),true);
+                        Dock(d,new RushPose(RushKind.Rift,-d,t%36,22,false),false,true);
+                    }
+                    if(t>=64 && t<=174){
+                        for(int i=0;i<=8;i++){
+                            Check(Math.Abs(tangent[i].LengthSquared()-1)<.001f,"tangent");
+                            if(i>0)Check((spine[i-1].X-spine[i].X)*d>=-.001f,"continuous neck");
+                            if(t==65+12*i)Check(Math.Abs(Vector2.Distance(spine[i],Gate(d,t))-atMouth[i])<.10f,"first pixel at mouth "+i);
+                        }
+                    }
+                }
+                var start=spine.ToArray();
+                typeof(ZenithDragon).GetMethod("Retire",hidden).Invoke(soul,null);
+                Check(!head.friendly && soul.CanDamage()==false,"damage off on first retreat frame");
+                for(int t=2;t<93;t++){
+                    if(t==11)p.direction=d;
+                    p.Center+=new Vector2(3,0);
+                    rite.PostUpdate();soul.AI();
+                    if(t>=8)Dock(-d,new RushPose(t%2==0?RushKind.Solar:RushKind.Rift,d,t%23,22,false),t%2==0);
+                    for(int i=0;i<=8;i++){
+                        float u=1-ZenithDragon.Visibility(-t,i);
+                        var point=Vector2.Lerp(start[i],Gate(-d,-t),u)-Vector2.UnitY*(g*29*MathF.Sin(MathHelper.Pi*u));
+                        Check(Vector2.Distance(spine[i],point)<.003f,"tail-first arc "+i+" at "+t);
+                    }
+                }
+                soul.AI();
+                Check(!head.active,"retirement finished");
+                var transfer=typeof(StarRite).GetProperty("Transfer",hidden);
+                for(int t=0;t<=8;t++){
+                    Check(Math.Abs((float)transfer.GetValue(rite)-ZenithMotion.Ease(1-t/8f))<.001f,"rim settles "+t);
+                    rite.PostUpdate();
+                }
+            }
+            Console.WriteLine("STAR RC2 shared gate, full turns, both gravities, Solar block / dash, Vortex, wingless, tail arcs and recovery OK");
+        }finally{
+            p.direction=facing;p.gravDir=gravity;p.Center=origin;p.inventory[0]=held;
+            p.ownedProjectileCounts[type]=owned;Main.projectile[slot]=old;rite.OnEnterWorld();Main.netMode=mode;
         }
     }
 
@@ -838,7 +1037,7 @@ public sealed partial class StarCheck : ModSystem
         try{
             var p=Main.player[0]=new Player{whoAmI=0,active=true,dead=false};
             var z=p.GetModPlayer<ZenithPlayer>();z.Full=true;z.Wings=true;
-            TestNebula();TestClocks();TestRush();TestPhase();TestDodge();Catalogue();TestLens(p,z);TestChannel(p,z);ActualDrinks(p,z);TestStreamRays(p,z);AutoSummon(p,z);Dragon(p,z);
+            TestNebula();TestClocks();TestRush();TestPhase();TestDodge();Catalogue();TestLens(p,z);TestChannel(p,z);ActualDrinks(p,z);TestStreamRays(p,z);TestDialAndOverlays(p);AutoSummon(p,z);Procession(p,z);Dragon(p,z);
             Pressure(p,z);
             Gloves();
             Console.WriteLine("STAR PASS "+count);

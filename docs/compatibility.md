@@ -40,6 +40,10 @@ If your wings will not hover, check that they are in flight mode. Shift + right-
 
 You can keep the Celestial Shell, Moon Shell or Neptune’s Shell equipped. Even with Gills active in a For the worthy world, you can hover in the air. The merfolk form keeps its swimming controls underwater.
 
+### Through the Halo (v1.1.1)
+
+We checked the Zenith Stardust Dragon with Project Zenith alone, with Calamity, and with Calamity and the five QoL mods together. The checks covered interrupted charge, turning, reversed gravity, Solar blocks and dashes, Vortex travel and the moment damage stops on recall.
+
 ### Stars in Accord (v1.1.0)
 
 This release was checked in standalone and Calamity setups. The checks covered the two tiers of Zenith Pressure, glove stacking and the six-blade volley. [Watch the updated combat clips](actions.md) or [compare the damage values](guide.md#pressure-en).
@@ -92,9 +96,13 @@ The bilingual text update was checked separately in an isolated tModLoader profi
 
 天界壳、月亮贝壳和海神贝壳都可以继续戴。在启用 For the worthy 规则的世界里，即使有鱼鳃效果，空中也能御剑悬停。入水变成人鱼后照常游泳。
 
+### 游龙入阵 (v1.1.1)
+
+分别在单独启用天顶计划、搭配灾厄、搭配灾厄和五款系列模组的环境中检查了天顶星尘龙。检查覆盖充能中断、转身、反重力、日耀格挡和冲撞、星璇穿隙，以及退场时停止造成伤害的时机。
+
 ### 星辰共鸣 (v1.1.0)
 
-本版分别在独立运行和启用灾厄的环境核对了两档天顶威压、手套攻速叠加与六剑齐射。[观看本版实录](actions.md)或[查看威压数值](guide.md#pressure-zh)。
+v1.1.0 分别在独立运行和启用灾厄的环境核对了两档天顶威压、手套攻速叠加与六剑齐射。[观看本版实录](actions.md)或[查看威压数值](guide.md#pressure-zh)。
 
 ### 历次兼容性检查
 

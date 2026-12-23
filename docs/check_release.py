@@ -44,7 +44,13 @@ def main():
           "Source or game resources differ from the accepted build inputs")
     print(f"PASS ProjectZenith v{version}, {len(files)} source and resource files")
     publication(version)
-    artwork(version)
+    # Hotfixes may keep an earlier gameplay reel. Verify it against the
+    # exact source release, including its gallery footer and media manifest.
+    media_version = release.get("mediaFromVersion", version)
+    if media_version != version:
+        origin = json.loads(read(f"docs/releases/v{media_version}.json"))
+        check(origin["version"] == media_version, "Unknown source for recorded gameplay")
+    artwork(media_version)
     if args.tmod:
         audit(args.tmod, release, props, args.check_publish_source)
         check(args.tmod.stat().st_size == release["bytes"] and digest(args.tmod) == release["sha256"],
