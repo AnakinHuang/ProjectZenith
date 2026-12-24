@@ -15,7 +15,7 @@
 
 [🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/ProjectZenith/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/ProjectZenith/issues) / [🧩 Collection / 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-[English](#english) / [简体中文](#simplified-chinese) / [▶ Trailer / 预告片 (34s)](https://youtu.be/lCGtEt_K3hY) / [📸 Screenshots / 游戏截图](#screenshots) / [📦 Installation / 安装](#installation)
+[English](#english) / [简体中文](#simplified-chinese) / [▶ v1.1.0 Trailer / 预告片 (34s)](https://youtu.be/lCGtEt_K3hY) / [📸 Screenshots / 游戏截图](#screenshots) / [📦 Installation / 安装](#installation)
 
 </div>
 
@@ -51,7 +51,7 @@ Hold the Last Prism on target and watch the Apparition draw a star. Keep fightin
 
 ## 📸 Screenshots / 游戏截图
 
-[Eight clips at full and half speed / 八段原速与慢放](docs/actions.md) &nbsp; | &nbsp; [Full-size stills / 高清静帧](docs/screenshots/README.md) &nbsp; | &nbsp; [Concept gallery / 宣传画廊](docs/showcase.md#paths)
+[v1.2.0 gameplay / 八段原速与慢放](docs/actions.md) &nbsp; | &nbsp; [Full-size stills / 高清静帧](docs/screenshots/README.md) &nbsp; | &nbsp; [Concept gallery / 宣传画廊](docs/showcase.md#paths)
 
 | [01 Shields and dodge / 充能与闪避](docs/actions.md#clip-01) | [02 Zenith volley / 天顶六剑](docs/actions.md#clip-02) |
 | :---: | :---: |

@@ -4,21 +4,17 @@
 
 [Screenshots / 实机截图](screenshots/README.md) / [Series guide / 系列指南](collection.md)
 
-## Stars in Accord / 星辰共鸣
-
-Recorded in v1.1.0. See the [summoner guide](guide.md#dragon-en) for the updated dragon entrance and recall in v1.2.0.
-
-本页实录拍摄于 v1.1.0。v1.2.0 的天顶星尘龙出场与退场变化见[召唤师指南](guide.md#dragon-zh)。
+## v1.1.0 / Stars in Accord / 星辰共鸣
 
 [![Play the 34-second gameplay trailer on YouTube / 点击播放 34 秒实机预告片](assets/project_zenith/trailer.jpg)](https://youtu.be/lCGtEt_K3hY)
 
 *Select the image to play the 34-second trailer on YouTube. / 点击封面，在 YouTube 观看 34 秒实机预告片。*
 
-## Combat and flight / 战斗与飞行实录
+## v1.2.0 / Through the Halo / 游龙入阵
 
-Each gameplay clip plays at normal speed, then at half speed. Short cuts skip repeated attacks and waiting. The close-ups in 02 and 07 show the same moment as the wider view.
+All eight clips were captured in-game in v1.2.0. Each plays at normal speed, then at half speed. Short cuts skip repeated attacks and waiting. The close-ups in 02 and 07 show the same moment as the wider view.
 
-八段实录均先原速播放，再半速回看。重复攻击和等待有所剪短。第 02、07 段左侧看全景，右侧同步放大人物动作。
+以下八段均取自 v1.2.0 实机画面，先原速播放，再半速回看。重复攻击和等待有所剪短。第 02、07 段左侧看全景，右侧同步放大人物动作。
 
 <a id="clip-01"></a>
 
@@ -56,9 +52,9 @@ Keep striking with the Zenith. In the close-up, watch all six blades light up an
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/03_flight.webp"><source type="image/webp" srcset="assets/project_zenith/actions/03_flight_play.webp"><img src="assets/project_zenith/actions/03_flight.gif" width="640" alt="03  Flight  /  Boost and hover / 天顶之翼  /  悬停与神影显隐"></picture>
 
-Jump, boost upward and settle onto a blade. Drift one way to hide the Apparition, then the other to bring it back. Watch the brief drop before the dive.
+Jump, boost upward and settle onto a blade. Watch the Apparition fade after the first glide and return after the second. A short free fall leads into the dive.
 
-轻跃后加速升空，御剑悬停。来回平移间，神影隐去又现身。松开悬停，先自由下落一小段，再加速俯冲。
+轻跃后加速升空，御剑悬停。向左滑行，停稳后神影隐去。再向右滑行，神影重新现身。最后松开悬停，自由下落一小段，再加速俯冲。
 
 [WebP](assets/project_zenith/actions/03_flight_play.webp) / [GIF](assets/project_zenith/actions/03_flight.gif) / [Still / 静图](assets/project_zenith/actions/03_flight.webp) / [Borderless GIF / 无边框动图](assets/project_zenith/gameplay/03_flight.gif)
 
@@ -112,9 +108,9 @@ Keep the Last Prism on target. At three stacks the amplifier traces a six-pointe
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/actions/07_stardust.webp"><source type="image/webp" srcset="assets/project_zenith/actions/07_stardust_play.webp"><img src="assets/project_zenith/actions/07_stardust.gif" width="640" alt="07  Stardust  /  Twin dragons and whips / 星尘  /  双龙与三鞭"></picture>
 
-Follow the stardust back to the halo. The Apparition raises its staff and the Zenith Stardust Dragon emerges beside your first dragon, taking no extra minion slots. Dark Harvest, Kaleidoscope and Morning Star keep their original on-hit effects.
+Follow the stardust back to the halo. As the Apparition raises its staff, the [Zenith Stardust Dragon](guide.md#dragon-en) slips through the eye, one segment at a time. It flies alongside your first dragon without taking a minion slot. Watch the halo draw it back at the end. Dark Harvest, Kaleidoscope and Morning Star keep their original on-hit effects.
 
-星尘回流，光环中的龙眼睁开。神影举杖，天顶星尘龙逐节现身，与原版星尘龙并肩追击，不额外占用仆从栏。神影轮挥暗黑收割、万花筒和晨星，保留三鞭各自的命中效果。
+星尘回流，光环后移，龙眼睁开。神影举杖，[天顶星尘龙](guide.md#dragon-zh)从龙眼中逐节游出，与原版星尘龙并肩追击，不额外占用仆从栏。留意片尾，它又游回了光环。神影轮挥暗黑收割、万花筒和晨星，保留三鞭各自的命中效果。
 
 [WebP](assets/project_zenith/actions/07_stardust_play.webp) / [GIF](assets/project_zenith/actions/07_stardust.gif) / [Still / 静图](assets/project_zenith/actions/07_stardust.webp) / [Borderless GIF / 无边框动图](assets/project_zenith/gameplay/07_stardust.gif)
 

@@ -4,9 +4,9 @@
 
 [Series guide / 系列指南](../collection.md) / [Combat and flight / 战斗与飞行实录](../actions.md)
 
-## 📸 v1.1.0 / Stars in Accord / 星辰共鸣
+## 📸 v1.2.0 / Through the Halo / 游龙入阵
 
-[▶ Watch the trailer / 观看预告片 (34s)](https://youtu.be/lCGtEt_K3hY)
+[▶ v1.1.0 trailer / 星辰共鸣预告片 (34s)](https://youtu.be/lCGtEt_K3hY)
 
 Choose a title to watch the move at normal and half speed. Open an image for the full frame.
 
