@@ -84,7 +84,7 @@ public sealed partial class CelestialArt : ModSystem
         panoply=visorStyles=null;
         Rig = null;
         bloodBody=bloodSuit=bloodWing=bloodSight=bloodMist=bloodWell=bloodCorona=null;
-        stellarBody=stellarSuit=stellarWing=stellarSeal=stellarBloom=null;
+        stellarBody=stellarSuit=stellarWing=stellarSeal=null;
         verdant=veil=optic=sunSpirit=sunArmor=sunHalfSpirit=sunHalfArmor=solarStride=riftEcho=astralStaff=stellarDial=null;
         spectrum = regalia = seal = null;
         sky = flightArmor = null;
@@ -351,10 +351,6 @@ public sealed partial class CelestialArt : ModSystem
             else if(i==CelestialRig.StarDial){
                 sprite=stellarDial.Value;
                 area=new Rectangle(part.Shine%12*66+1,part.Shine/12*66+1,64,64);
-                origin=new Vector2(32);
-            }
-            else if(i==CelestialRig.StarMist){
-                sprite=StarBloom;
                 origin=new Vector2(32);
             }
             else if(i==CelestialRig.StardustSeal){

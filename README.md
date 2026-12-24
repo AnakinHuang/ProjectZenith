@@ -9,7 +9,7 @@
 **你的旅途，由你掌控。**<br>
 *From a copper helm to a crown of stars.*
 
-![Source version](https://img.shields.io/badge/version-v1.2.0-83E5E5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v1.2.1-83E5E5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="icon_workshop.png"><img src="docs/assets/project_zenith/icon/workshop.gif" width="360" alt="Project Zenith / 天顶计划 - 六剑升空"></picture>
 
@@ -51,7 +51,7 @@ Hold the Last Prism on target and watch the Apparition draw a star. Keep fightin
 
 ## 📸 Screenshots / 游戏截图
 
-[v1.2.0 gameplay / 八段原速与慢放](docs/actions.md) &nbsp; | &nbsp; [Full-size stills / 高清静帧](docs/screenshots/README.md) &nbsp; | &nbsp; [Concept gallery / 宣传画廊](docs/showcase.md#paths)
+[v1.2 gameplay / 八段原速与慢放](docs/actions.md) &nbsp; | &nbsp; [Full-size stills / 高清静帧](docs/screenshots/README.md) &nbsp; | &nbsp; [Concept gallery / 宣传画廊](docs/showcase.md#paths)
 
 | [01 Shields and dodge / 充能与闪避](docs/actions.md#clip-01) | [02 Zenith volley / 天顶六剑](docs/actions.md#clip-02) |
 | :---: | :---: |

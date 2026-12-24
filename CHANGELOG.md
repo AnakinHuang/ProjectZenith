@@ -1,5 +1,15 @@
 # 📋 Changelog
 
+## 1.2.1 - Starlight in the Scales
+
+- Removed the pale discs behind the Zenith Stardust Dragon and its summoning halo. The dragon's eye, twelve markers and sparks along the scales remain visible.
+- Summoning, combat and recall keep their original timing. Damage and hit detection are unchanged.
+
+### 🇨🇳 中文更新日志
+
+- 移除天顶星尘龙各节和召唤光环背后的白色光斑，保留龙眼、十二刻度和鳞间星芒。
+- 召唤、追击和回阵的节奏保持不变，伤害与命中判定不变。
+
 ## 1.2.0 - Through the Halo
 
 - In Local Settings / Appearance, turn on Reduce effects to keep the six blades, halo, shield gems and Stardust dial while hiding the Apparition and elaborate transitions. Disable effects hides those remaining layers too. Armor, attacks, the dragon and target indicators stay visible.

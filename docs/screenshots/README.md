@@ -4,7 +4,7 @@
 
 [Series guide / 系列指南](../collection.md) / [Combat and flight / 战斗与飞行实录](../actions.md)
 
-## 📸 v1.2.0 / Through the Halo / 游龙入阵
+## 📸 v1.2 / Through the Halo / 游龙入阵
 
 [▶ v1.1.0 trailer / 星辰共鸣预告片 (34s)](https://youtu.be/lCGtEt_K3hY)
 

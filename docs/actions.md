@@ -10,11 +10,11 @@
 
 *Select the image to play the 34-second trailer on YouTube. / 点击封面，在 YouTube 观看 34 秒实机预告片。*
 
-## v1.2.0 / Through the Halo / 游龙入阵
+## v1.2 / Through the Halo / 游龙入阵
 
-All eight clips were captured in-game in v1.2.0. Each plays at normal speed, then at half speed. Short cuts skip repeated attacks and waiting. The close-ups in 02 and 07 show the same moment as the wider view.
+Clip 07 shows the dragon in v1.2.1. The other seven clips were recorded in v1.2.0. Each plays at normal speed, then at half speed. Short cuts skip repeated attacks and waiting. The close-ups in 02 and 07 show the same moment as the wider view.
 
-以下八段均取自 v1.2.0 实机画面，先原速播放，再半速回看。重复攻击和等待有所剪短。第 02、07 段左侧看全景，右侧同步放大人物动作。
+第 07 段为 v1.2.1 的天顶星尘龙实录，其他七段录于 v1.2.0。每段先原速播放，再半速回看。重复攻击和等待有所剪短。第 02、07 段左侧看全景，右侧同步放大人物动作。
 
 <a id="clip-01"></a>
 

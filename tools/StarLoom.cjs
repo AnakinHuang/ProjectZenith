@@ -316,20 +316,6 @@ for(const [id,title] of ['Mirage','Rune','Pact','Scroll'].entries()){
  save('Buffs/ZenithPressure.png',icon);
 }
 
-// RC2 uses a linear radial falloff. Store a single neutral mask for the
-// entrance and the nine articulated sprites. The game supplies the ink.
-{
- const mist=img(64,64);
- for(let y=0;y<64;y++)for(let x=0;x<64;x++){
-  const v=Math.max(0,1-Math.hypot(x-31.5,y-31.5)/32);
-  if(v<=0)continue;
-  const offset=4*(64*y+x);
-  mist.data.fill(255,offset,offset+3);
-  mist.data[offset+3]=Math.round(255*v);
- }
- save('Art/StardustBloom.png',mist);
-}
-
 // The original twelve RC2 arcs are pixel paths, not rotated line segments.
 // Each mark rests for 24 ticks and writes for six. Cache only distinct
 // frames, then the 42 ticks in which the twelve tips flare and dissolve.

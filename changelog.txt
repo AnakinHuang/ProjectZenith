@@ -1,17 +1,9 @@
-v1.2.0 - Through the Halo
+v1.2.1 - Starlight in the Scales
 
-- In Local Settings / Appearance, turn on Reduce effects to keep the six blades, halo, shield gems and Stardust dial while hiding the Apparition and elaborate transitions. Disable effects hides those remaining layers too. Armor, attacks, the dragon and target indicators stay visible.
-- Both switches start off. Disable effects takes priority. Each player can choose independently. With both off, the original choreography plays with less repeated work on wing paths, Solar flames, Nebula beams and dragon joints.
-- Twelve arcs light up around the halo over six seconds. Stardust flows in at 2, 4 and 6 seconds. A new hit can no longer pull an incoming trail toward a different target.
-- At full charge the halo moves back and the dragon's eye opens. The head, seven body segments and tail follow one curve out of the eye, even if you turn, block with Solar or dash through a wall.
-- When the dragon times out, damage stops immediately. The tail leads the way back into the halo, followed by each segment and the head.
-- Blocking and dashing now blend with class effects. The Nebula seal, potion trails and Rogue focus stay in place as the swords move.
+- Removed the pale discs behind the Zenith Stardust Dragon and its summoning halo. The dragon's eye, twelve markers and sparks along the scales remain visible.
+- Summoning, combat and recall keep their original timing. Damage and hit detection are unchanged.
 
-v1.2.0 - 游龙入阵
+v1.2.1 - 星落鳞间
 
-- 跑图或战斗掉帧时，可以在「本地设置 / 外观」开启「精简特效」。神影、分身和复杂转场会收起，六剑、光环、护盾宝石和星尘进度仍然可见。开启「关闭特效」会连这些也一起隐藏，保留盔甲、攻击本体、天顶星尘龙和目标提示。
-- 两项默认关闭，同时开启时以「关闭特效」为准。联机时各自选择，战斗数值与判定不变。完整模式沿用原有演出，减少六剑轨迹、日耀火弧、星云光束和龙身关节的重复计算。
-- 六秒内，光环外的十二道弧光依次点亮。第 2、4、6 秒各回收一次星尘。途中命中其他目标时，已经飞向光环的星屑会沿原来的轨迹飞完。
-- 蓄满后光环后移，龙眼睁开。龙首、七节龙身和龙尾沿同一条弧线从阵中游出。转身、日耀格挡、冲撞或星璇穿墙时，龙身仍与阵心对齐。
-- 龙魂超时后立即停止造成伤害。龙尾先回到光环，龙身逐节跟上，最后收回龙首。
-- 格挡和冲刺时，护甲光效平滑交接。星云法阵、双生星流和皇天聚焦在六剑离位时仍与光环对齐。
+- 移除天顶星尘龙各节和召唤光环背后的白色光斑，保留龙眼、十二刻度和鳞间星芒。
+- 召唤、追击和回阵的节奏保持不变，伤害与命中判定不变。

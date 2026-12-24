@@ -8,12 +8,7 @@ namespace ProjectZenith.Common;
 
 public sealed partial class CelestialRig
 {
-    internal const int AstralStaff = 1024, StarMist = 1025, StarDial = 1026;
-    private void StarHaze(Vector2 center,float radius,Color tint,float opacity)
-    {
-        if(opacity>.005f)
-            Parts.Add(new Piece(StarMist,center,new Vector2(radius/32),0,SpriteEffects.None,tint*opacity));
-    }
+    internal const int AstralStaff = 1024, StarDial = 1026;
     private static readonly Color Pearl=new(255,232,177), Aether=new(129,240,255);
     // Two triangles joined at their lower crossing. Each of the eighteen
     // equal subsegments is traversed exactly once, in either direction.
@@ -276,7 +271,6 @@ public sealed partial class CelestialRig
         float flash=MathF.Sin(MathHelper.Pi*Math.Clamp((age-39)/31f,0,1));
         if(eye>.01f)DragonEye(ring,g,eye,full,flash);
         if(during>.01f){
-            StarHaze(ring,29,Aether,.42f*during*visible);
             StarArc(ring,17+13*during,0,MathHelper.TwoPi,g,Aether,.69f*during*visible,40);
             StarArc(ring,33+2*MathF.Sin(18+age*.05f),0,MathHelper.TwoPi,g,Pearl,.42f*during*visible,40);
         }

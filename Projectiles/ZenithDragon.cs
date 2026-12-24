@@ -281,17 +281,13 @@ public sealed class ZenithDragon : ModProjectile
         }
         int age=Age;
         bool full=VortexDisplay.CurrentDetail==EffectDetail.Full;
-        var bloom=full ? CelestialArt.StarBloom : null;
-        // Use the same projected joints for bloom, connectors and sprites.
+        // Keep connectors, scales and star glints on the same projected joints.
         // Never retain screen coordinates across cameras or simulation ticks.
         Span<Vector2> screen=stackalloc Vector2[Tail+1];
         Span<float> alpha=stackalloc float[Tail+1];
         for(int i=Tail;i>=0;i--){
             float a=alpha[i]=Visibility(age,i);
             screen[i]=spine[i]-Main.screenPosition+adjustment*(age<0?1-a:1);
-            if(!full || a<=.001f)continue;
-            Main.EntitySpriteDraw(bloom,screen[i],null,new Color(71,156,255)*(.23f*a),
-                0,new Vector2(32),20f/32,SpriteEffects.None);
         }
         for(int i=Tail;i>=1;i--){
             float a=alpha[i]*alpha[i-1];
@@ -328,8 +324,6 @@ public sealed class ZenithDragon : ModProjectile
             }
             else if(Age<=DragonProcession.Released && DragonProcession.Sample(Age,i).AtMouth)
             {
-                Main.EntitySpriteDraw(bloom,pos,null,new Color(132,250,255)*(.7f*glow),
-                    0,new Vector2(32),17f/32,SpriteEffects.None);
                 Spark(pos,Color.White*glow,4);
             }
         }

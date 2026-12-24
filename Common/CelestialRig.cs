@@ -192,8 +192,6 @@ public sealed partial class CelestialRig
             float brightness = ready ? .96f + .04f * MathF.Sin(time * 4f) : wings ? .98f : Math.Max(carry, m.Cast);
             if (!wings && !ready) brightness=Math.Max(brightness,Math.Max(eclipse,starlight));
             brightness=Math.Max(Math.Max(brightness,mix),Math.Max(inlay,Math.Max(dust,red)))*rush.Veil;
-            if (starlight>0)
-                StarHaze(V(ceremonyRing,1,gravity),36+12*transferStar,new Color(89,146,255),.22f*starlight+.14f*transferStar);
             Add(slot, V(ring, 1, gravity), 1f - .12f * compact*(1-mix), -.095f * yaw * gravity * m.Run, brightness, face);
             ringIndex=Parts.Count-1;
             if(inlay>0)Parts[ringIndex]=Parts[ringIndex] with {Growth=inlay};
