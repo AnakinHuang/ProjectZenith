@@ -332,7 +332,8 @@ public sealed class ZenithPlayer : ModPlayer
                     Full && viewer.LinkedTurn ? VortexFacing : 0);
             else Motion = default;
 
-            bool shown = manifested && alive && !Player.invis && Flash == 0 && Blink == 0;
+            bool shown = manifested && alive && !Player.invis && Flash == 0 && Blink == 0 &&
+                VortexDisplay.CurrentDetail==EffectDetail.Full;
             bool attacking = shown && !Player.CCed && !Player.noItems &&
                 (Player.itemAnimation > 0 || Player.channel && Player.controlUseItem) &&
                 ZenithStrike.Classify(Player.HeldItem) != EchoSource.None;
@@ -387,6 +388,16 @@ public sealed class ZenithPlayer : ModPlayer
         if (Player.invis || !Player.active || Player.dead) return;
         if (!Main.dedServ && ReferenceEquals(drawInfo.drawPlayer, Player)) {
             var rush=Player.GetModPlayer<ZenithRush>();
+            var settings=ModContent.GetInstance<VortexDisplay>();
+            if (settings.Detail!=EffectDetail.Full) {
+                rush.Prints.Clear();
+                // Retain the equipped sprites, visor, dye and resting palette.
+                // A rift never fades the player when its replacement is hidden.
+                if (settings.DefaultForm!=ArmorForm.Zenith)
+                    CelestialArt.WearTheme(drawInfo.DrawDataCache,settings.DefaultForm);
+                CelestialArt.Dress(ref drawInfo);
+                return;
+            }
             if(rush.Pose.Lean>0)CelestialArt.Launch(drawInfo.DrawDataCache,rush.Pose,Player);
             else if (Motion.Aerial.Active)
                 CelestialArt.Flight(drawInfo.DrawDataCache, Motion.Aerial, Motion.Aerial.RestArms(Player));
@@ -435,7 +446,8 @@ public sealed class ZenithPlayer : ModPlayer
             phase.ArmorBegin=0;
             phase.ArmorEnd=int.MaxValue;
         }
-        if(Full&&!Main.gameMenu&&!drawInfo.headOnlyRender&&!Player.dead&&!Player.invis&&ReferenceEquals(drawInfo.drawPlayer,Player)){
+        if(Full&&!Main.gameMenu&&!drawInfo.headOnlyRender&&!Player.dead&&!Player.invis&&
+            ReferenceEquals(drawInfo.drawPlayer,Player) && VortexDisplay.CurrentDetail==EffectDetail.Full){
             if(Player.GetModPlayer<ZenithRush>().Pose.Lean>0)SolarStride.Prepare(ref drawInfo);
             else if(Motion.Aerial.Active)FlightArmor.Prepare(ref drawInfo,Motion.Aerial);
         }
@@ -632,8 +644,8 @@ public sealed class ZenithPlayer : ModPlayer
         SetHidden(!Hidden,true);
         if (!Main.dedServ && Player.whoAmI==Main.myPlayer)
             ModContent.GetInstance<VortexDisplay>().HideApparition=Hidden;
-        Main.NewText(Terraria.Localization.Language.GetTextValue(
-            Hidden ? "Mods.ProjectZenith.Hide" : "Mods.ProjectZenith.Show"), new Color(135, 244, 231));
+        string key=VortexDisplay.CurrentDetail!=EffectDetail.Full ? "EffectsHidden" : Hidden ? "Hide" : "Show";
+        Main.NewText(Terraria.Localization.Language.GetTextValue("Mods.ProjectZenith."+key), new Color(135, 244, 231));
     }
     public override void ProcessTriggers(TriggersSet triggersSet)
     {

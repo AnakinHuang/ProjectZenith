@@ -100,10 +100,14 @@ public sealed class FractalEcho : ModProjectile
 
     public override bool PreDraw(ref Color lightColor)
     {
-        bool hidden = Main.LocalPlayer.GetModPlayer<ZenithPlayer>().Hidden;
-        bool volley = Kind == EchoSource.Zenith || Main.player[Projectile.owner].ownedProjectileCounts[Type] > 4;
-        CelestialArt.Rig.Echo(Step, Variant, Direction, Pose % 4, hidden,
-            Kind is EchoSource.Zenith or EchoSource.Blade or EchoSource.Return, volley, unbound: Kind == EchoSource.Zenith);
+        bool awake=Kind is EchoSource.Zenith or EchoSource.Blade or EchoSource.Return;
+        if (VortexDisplay.CurrentDetail==EffectDetail.Full) {
+            bool hidden = Main.LocalPlayer.GetModPlayer<ZenithPlayer>().Hidden;
+            bool volley = Kind == EchoSource.Zenith || Main.player[Projectile.owner].ownedProjectileCounts[Type] > 4;
+            CelestialArt.Rig.Echo(Step,Variant,Direction,Pose%4,hidden,awake,volley,unbound:Kind==EchoSource.Zenith);
+        } else {
+            CelestialArt.Rig.EchoBlade(Step,Variant,Direction,awake);
+        }
         CelestialArt.Emit(Projectile.Center - Main.screenPosition);
         return false;
     }

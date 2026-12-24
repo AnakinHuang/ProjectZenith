@@ -37,7 +37,7 @@ public sealed class SolarAfterglow : GlobalProjectile
     {
         if(fading) {
             uint age=unchecked(Main.GameUpdateCount-start);
-            if(age>=18 || !p.hostile || p.friendly)fading=false;
+            if(age>=18 || !p.hostile || p.friendly || VortexDisplay.CurrentDetail!=EffectDetail.Full)fading=false;
             else lightColor*=.35f+.65f*ZenithMotion.Ease(((float)age-6f)/12f);
         }
         return true;

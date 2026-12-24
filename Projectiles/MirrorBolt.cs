@@ -380,6 +380,10 @@ public sealed class MirrorBolt : ModProjectile
         var rim = (flags&8)!=0 ? new Color(22,248,165) : new Color(49,217,233);
         var ice = new Color(215,255,246);
         float angle=Projectile.rotation;
+        if (VortexDisplay.CurrentDetail!=EffectDetail.Full) {
+            if (!blast) Stroke(at,angle,Shape==Arsenal.Bow ? 24 : 11,2,ice);
+            return;
+        }
         if (blast) {
             float t=1-Projectile.timeLeft/10f;
             for(int i=0;i<12;i++) {

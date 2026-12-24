@@ -25,7 +25,7 @@ Show the Guide a copper helmet. Craft directly or in stages. Hover over gear and
 [*][b]Cross the wall.[/b] Double-tap Down to phase (Up if reversed). Double-tap left or right to dash. Crossing a wall starts a 4-second cooldown by default.
 [*][b]Keep a second Zenith.[/b] The armor unlocks the sword. Add the Zenith Sigil to unlock other eligible weapons. Crafting the Sigil consumes one Zenith.
 [*][b]Visit the Goblin.[/b] Roll 14 new modifiers. Collect Zenith, its armor set and wings to unlock Unbound rolls. Eligible rolls cost 5x for armor and 3x for weapons and accessories. Hosts can toggle armor reforging and set prices in Zenith Reforging.
-[*][b]Choose your colors.[/b] Pair six resting forms with five visors in Local Settings / Appearance. D, the gold-trimmed cross, is the default. Hiding the guardian keeps Solar doubles visible.
+[*][b]Local Settings / Appearance.[/b] Pick from six forms and five visors. If frames drop, try Reduce effects or Disable effects. Both start off.
 [/list]
 
 [h2]🛠️ Stability & Compatibility[/h2]
@@ -57,7 +57,7 @@ Standalone. Match client and server versions. Tune Vanilla, Calamity, Fargo's So
 [*][b]星璇穿隙。[/b]双击下键切换虚化，反转套装按键时改用上键。双击左或右方向键冲刺，成功穿墙后默认冷却 4 秒。
 [*][b]留好第二把剑。[/b]穿齐三件套即可让天顶剑全解放。再佩戴剑印，其他适用武器也能全解放。锻造剑印会消耗一把天顶剑。
 [*][b]哥布林重铸。[/b]新增 14 种词缀。集齐天顶剑、三件天顶盔甲和天顶之翼，解锁全解放词缀。能抽到新词缀时，盔甲默认 5 倍价，武器和饰品 3 倍。房主可在「天顶重铸」里调价、开关盔甲重铸。
-[*][b]挑选你的天顶。[/b]在本地设置的「外观」里自由搭配六种常驻形态和五款镜片，默认使用 D 款尖角金纹。隐藏神影后，日耀分身依旧可见。
+[*][b]本地设置的「外观」。[/b]自由搭配六种形态和五款镜片。掉帧时可选「精简特效」或「关闭特效」，两项默认关闭。
 [/list]
 
 [h2]🛠️ 稳定性与兼容性[/h2]

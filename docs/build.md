@@ -23,3 +23,9 @@
 Run `python docs/check_release.py` from the repository root. To verify a downloaded build, append `--tmod` and the path to `ProjectZenith.tmod`. Only use `--check-publish-source` on the original build machine.
 
 在仓库根目录运行 `python docs/check_release.py`。核对下载的安装包时，追加 `--tmod` 和 `ProjectZenith.tmod` 的路径。仅在原始构建电脑上使用 `--check-publish-source`。
+
+## Visual regression checks / 画面回归检查
+
+Copy the five files alongside [StarProbe.cs.txt](tests/StarProbe.cs.txt), including that file to a disposable mod that references ProjectZenith. Change each extension from .cs.txt to .cs. Run in an isolated server profile with default settings. The probes check both switches, both directions of gravity, wing charge, combat and the dragon sequence. Keep this test mod out of your normal Mods folder.
+
+将 [StarProbe.cs.txt](tests/StarProbe.cs.txt) 及同目录下另四份文件复制到一个引用 ProjectZenith 的独立测试模组中，将扩展名从 .cs.txt 改为 .cs。在独立服务端环境用默认设置运行，检查两个特效开关、正反重力、六剑充能、战斗和龙魂出入阵。日常游玩无需安装测试模组。

@@ -186,7 +186,7 @@ def publication(version):
         check(sorted(map(int, re.findall(r"\{(\d+)\}", nebula))) == list(range(18)), f"Nebula fields in {locale}")
         check("1-2 / 3 / 4" in nebula and "0-2 / 3 / 4" not in locale_text,
               f"Twin Streams minimum stack in {locale}")
-        for entry in ["PrismCrit", "PrismSize", "CrimsonBottles", "CrimsonDelay", "AzureBottles", "AzureDelay",
+        for entry in ["ReduceEffects", "DisableEffects", "PrismCrit", "PrismSize", "CrimsonBottles", "CrimsonDelay", "AzureBottles", "AzureDelay",
                       "DragonPower", "ZenithMirage", "ZenithRune", "ZenithPact", "ZenithScroll"]:
             check(locale_text.count(entry + ": {") == 1, f"Missing or duplicate {entry} in {locale}")
         check(locale_text.count("ZenithDragon.DisplayName:") == 1, f"Dragon name in {locale}")

@@ -30,10 +30,11 @@ public sealed partial class CelestialArt
     public override void PostDrawTiles()
     {
         if (Main.dedServ || Main.gameMenu || !Empyrean.Available || bloodWell==null || Rig==null) return;
+        bool simple=VortexDisplay.CurrentDetail!=EffectDetail.Full;
         bool open=false;
         foreach (var p in Main.ActivePlayers) {
             var w=p.GetModPlayer<EmpyreanPlayer>().Well;
-            if (!w.Visible) continue;
+            if (!w.Visible || simple && w.Time<=0) continue;
             Vector2 at=w.Center-Main.screenPosition;
             bool OnScreen(Vector2 a, int r) => a.X>=-r && a.Y>=-r && a.X<=Main.screenWidth+r && a.Y<=Main.screenHeight+r;
             if (!(w.Time>0 && OnScreen(at,w.Radius+4)) &&
@@ -43,7 +44,8 @@ public sealed partial class CelestialArt
                     DepthStencilState.None,RasterizerState.CullNone,null,Main.GameViewMatrix.TransformationMatrix);
                 open=true;
             }
-            Rig.Horizon(w,Main.GlobalTimeWrappedHourly);
+            if (simple) Rig.WellBoundary(w.Radius);
+            else Rig.Horizon(w,Main.GlobalTimeWrappedHourly);
             Emit(at);
         }
         if (open) Main.spriteBatch.End();
@@ -167,6 +169,12 @@ public sealed partial class CelestialRig
                 (i%3==0?new Color(255,64,84):new Color(255,234,245))*fade);
         }
     }
+    internal void WellBoundary(int radius)
+    {
+        Parts.Clear();
+        Corona(Vector2.Zero,0,radius,0,.8f);
+    }
+
     public void Horizon(GravityWell w,float time)
     {
         Parts.Clear();

@@ -1,5 +1,5 @@
 // Build as a separate StarProbe mod with modReferences = ProjectZenith.
-// Copy this file as Checks.cs plus PressureProbe, GloveProbe and WingDepartureProbe as .cs files.
+// Copy this file as Checks.cs plus DetailProbe, PressureProbe, GloveProbe and WingDepartureProbe as .cs files.
 // Use a disposable -server -nosteam profile with default settings only.
 // PostAddRecipes substitutes synthetic participants for the duration of each test.
 using System;
@@ -1040,6 +1040,7 @@ public sealed partial class StarCheck : ModSystem
             TestNebula();TestClocks();TestRush();TestPhase();TestDodge();Catalogue();TestLens(p,z);TestChannel(p,z);ActualDrinks(p,z);TestStreamRays(p,z);TestDialAndOverlays(p);AutoSummon(p,z);Procession(p,z);Dragon(p,z);
             Pressure(p,z);
             Gloves();
+            TestDetails(p);
             Console.WriteLine("STAR PASS "+count);
         }catch(Exception e){Console.WriteLine("FAILED PZ "+e);}
         finally{Main.player[0]=old;}

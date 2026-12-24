@@ -32,9 +32,17 @@ public readonly record struct WingFlight(int Cells, int Age, Vector2 Origin, Vec
 
     public Vector2 Pass(int slot, float t)
     {
-        if (t >= 14f) return Focus + Axis(slot) * ((t - 14f) * 18f);
+        var start=Poise(slot);
+        return Sample(start,t>=14f ? (Focus-start).SafeNormalize(Vector2.UnitX) : default,t);
+    }
+
+    // A trail samples the same lane more than once. Resolve its launch
+    // point and direction once per blade, never across simulation ticks.
+    internal Vector2 Sample(Vector2 start,Vector2 axis,float t)
+    {
+        if (t >= 14f) return Focus + axis * ((t - 14f) * 18f);
         float u = Math.Max(0, t) / 14f;
-        return Vector2.Lerp(Poise(slot), Focus, u * u);
+        return Vector2.Lerp(start, Focus, u * u);
     }
 }
 

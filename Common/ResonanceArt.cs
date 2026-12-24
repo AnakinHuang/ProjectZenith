@@ -25,8 +25,14 @@ public sealed partial class CelestialRig
 
     private const float SealRadius=57f, SealWidth=1.32f;
 
-    private static Vector2 Vertex(Vector2 ring,int g,int i) =>
-        ring+V((i*MathHelper.Pi/3).ToRotationVector2()*SealRadius,1,g);
+    private static readonly Vector2[] sealPoints=SealPoints();
+    private static Vector2[] SealPoints()
+    {
+        var points=new Vector2[6];
+        for(int i=0;i<points.Length;i++) points[i]=(i*MathHelper.Pi/3).ToRotationVector2()*SealRadius;
+        return points;
+    }
+    private static Vector2 Vertex(Vector2 ring,int g,int i) => ring+V(sealPoints[i],1,g);
 
     private void Glint(Vector2 point,Color color,float size,float gain)
     {
@@ -51,7 +57,8 @@ public sealed partial class CelestialRig
         for(int j=0;j<8 && cursor>0;j++){
             Vector2 start=Node(j);
             float u=Math.Min(1,cursor/steps[j]);
-            end=Vector2.Lerp(start,Node(j+1),u);
+            var next=Node(j+1);
+            end=Vector2.Lerp(start,next,u);
             // A deep violet edge keeps the line readable against bright terrain.
             // Both strokes and the travelling glint end at the same pen tip.
             Stroke(start,end,new Color(64,32,102),power*.23f,2.42f);
@@ -60,7 +67,6 @@ public sealed partial class CelestialRig
                 float head=(time*.46f+.19f*j)%1;
                 float tail=Math.Max(0,head-.14f);
                 if (tail<u) {
-                    var next=Node(j+1);
                     Stroke(Vector2.Lerp(start,next,tail),Vector2.Lerp(start,next,Math.Min(head,u)),
                         new Color(255,240,255),.94f*power*beams,SealWidth);
                 }
@@ -155,10 +161,12 @@ public sealed partial class CelestialRig
                 return pos+V(new Vector2(j*8.5f*MathF.Sin(MathHelper.Pi*t),j*3*MathF.Sin(6.28f*t)),d,g);
             }
             var b=path(travel);
-            // Short curved ribbons, with a lighter leading filament.
+            // Adjacent filaments have a shared endpoint.
+            var previous=b;
             for(int k=0;k<3;k++){
                 var a=path(Math.Max(0,travel-.10f*(k+1)));
-                Stroke(a,path(Math.Max(0,travel-.10f*k)),color,power*(.94f-k*.18f),1.58f);
+                Stroke(a,previous,color,power*(.94f-k*.18f),1.58f);
+                previous=a;
             }
             if(j==0 || travel is >.08f and <.94f)
                 Glint(b,Color.Lerp(color,Color.White,.28f),j==0?4:2.1f,power);

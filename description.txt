@@ -11,7 +11,7 @@ Ask the Guide about crafting. Forge each piece directly or collect fragments alo
 The Goblin Tinkerer offers 14 new modifiers. Class armor modifiers are available from the start. Collect the Zenith sword, all three pieces of Zenith armor and Zenith Wings on one character to unlock Unbound rolls. Eligible attempts cost 5x for armor and 3x for weapons and accessories by default. Armor reforging works with Project Zenith alone. The host can toggle it and adjust prices, odds and stats in Zenith Reforging.
 
 Hover over gear and tap Shift to turn the page.
-Open Local Settings / Appearance to change your resting form or visor style, hide the Apparition or adjust its opacity. Combat forms take priority.
+Open Local Settings / Appearance to change your resting form or visor style, hide the Apparition or adjust its opacity. Try Reduce effects or Disable effects if frames drop. Both start off.
 Debug mode is off by default. Turn it on in Local Settings / General to use chat commands.
 
 The host can tune Vanilla, Calamity, Fargo's Souls and Custom separately. Use the same mod version on clients and server. No other mods required. English and Simplified Chinese.
@@ -29,7 +29,7 @@ The host can tune Vanilla, Calamity, Fargo's Souls and Custom separately. Use th
 哥布林工匠新增 14 种词缀。开局即可重铸职业盔甲词缀。同一角色集齐天顶剑、三件天顶盔甲和天顶之翼后，才能抽到全解放词缀。可抽到新词缀时，盔甲默认收取 5 倍价格，武器和饰品默认 3 倍。只安装天顶计划即可重铸盔甲。房主可在「天顶重铸」里开关这项功能，调整价格、几率和属性。
 
 悬停在装备上，轻按 Shift 翻页。
-在「本地设置 / 外观」中选择常驻形态和镜片样式、隐藏神影或调整不透明度。战斗形态优先。
+在「本地设置 / 外观」中选择常驻形态和镜片样式、隐藏神影或调整不透明度。跑图或战斗掉帧时，可选择「精简特效」或「关闭特效」。两项默认关闭。
 调试模式默认关闭。在「本地设置 / 常规设置」中开启后，才可使用聊天指令。
 
 房主可分别调整原版、灾厄、Fargo 魂灵和自定义四套装备预设。客户端和服务端请安装相同版本。无需其他模组，支持简体中文和英文。

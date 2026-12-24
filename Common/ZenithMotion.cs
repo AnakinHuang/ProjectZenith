@@ -294,8 +294,19 @@ public static class ZenithMotion
         float travel = Ease(m.Run * 1.18f);
         float air = Ease(m.Air);
         float feather = Ease(m.DescentTicks / 10f);
-        float rackSize = 1f - .18f * Compact(m, playerMount);
+        float rackSize = 1f - .18f * (playerMount * (1 - open));
         float fold = travel * (.73f + .27f * Math.Abs(face));
+        // Both banks share three pitches. The idle and ascent poses do
+        // not sample the descent wave at all.
+        Span<float> pitches=stackalloc float[3];
+        if (open>0) for(int rank=0;rank<3;rank++) {
+            float pitch=48f-rank*39f;
+            if (feather>0) {
+                float glide=40f-rank*33f+1.65f*MathF.Sin(time*2.8f-rank*.63f);
+                pitch=MathHelper.Lerp(pitch,glide,feather);
+            }
+            pitches[rank]=pitch;
+        }
         // Both banks fan around the horizontal, never around the top socket.
         // The wider radial formation remains exclusive to spell amplification.
         for (int i = 0; i < 6; i++) {
@@ -352,8 +363,7 @@ public static class ZenithMotion
             if (open > 0) {
                 // Feather the lower bank outward on descent. Preserve the
                 // horizontal opening and keep the top socket clear.
-                float glide = 40f - rank * 33f + 1.65f * MathF.Sin(time * 2.8f - rank * .63f);
-                float pitch = MathHelper.ToRadians(MathHelper.Lerp(48f - rank * 39f, glide, feather) + far * 2f);
+                float pitch = MathHelper.ToRadians(pitches[rank] + far * 2f);
                 float ray = (side == 1 ? 0 : MathHelper.Pi) + side *
                     MathHelper.Lerp(pitch, (1 - rank) * MathHelper.Pi / 3f, cast);
                 // When taking off from a sprint, the opposite bank crosses

@@ -74,7 +74,9 @@ namespace ProjectZenith.Buffs
     {
         public override void ModifyBuffText(ref string name, ref string description, ref int rarityIndex)
         {
-            if (Main.LocalPlayer.GetModPlayer<Common.ZenithPlayer>().Hidden)
+            if (Common.VortexDisplay.CurrentDetail!=Common.EffectDetail.Full)
+                description = Language.GetTextValue("Mods.ProjectZenith.EffectsHidden");
+            else if (Main.LocalPlayer.GetModPlayer<Common.ZenithPlayer>().Hidden)
                 description = Language.GetTextValue("Mods.ProjectZenith.ApparitionHidden");
         }
     }

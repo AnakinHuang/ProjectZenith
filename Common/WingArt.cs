@@ -27,7 +27,7 @@ public sealed partial class CelestialRig
 
     // Sword opacity and the optional lens cone are independent. Removing
     // the cone must not fade a departing or returning blade.
-    private void FlyingBlade(WingBlade blade, WingFlight flight, int t, int gravity, bool visibleRack, int shine, float conePower, float hue)
+    private void FlyingBlade(WingBlade blade, WingFlight flight, int t, int gravity, bool visibleRack, int shine, float conePower, float hue, bool plain=false)
     {
         int i = blade.Index;
         var grip = V(blade.Grip, 1, gravity);
@@ -38,22 +38,23 @@ public sealed partial class CelestialRig
         float away = launch * (1 - back);
         var rest = grip + axis * (20f * blade.Scale);
         if (conePower > 0 && away > 0) VacantSocket(blade,grip,axis,conePower * away,hue);
-        var course = flight.Axis(i);
+        var poise = flight.Poise(i);
+        var course = (flight.Focus-poise).SafeNormalize(Vector2.UnitX);
         var perp = new Vector2(-course.Y, course.X) * WingFlight.Bank(i);
         Vector2 at, heading;
         if (t <= 0) {
             // Draw from the real socket, lift into an aimed fan, then hold.
             // The six-tick pause has neither a damaging trace nor a trail.
             float lift = MathF.Sin(MathHelper.Pi * launch);
-            at = Vector2.Lerp(rest, Mount(flight.Poise(i),gravity), launch) - Vector2.UnitY * (gravity * 13f * lift);
+            at = Vector2.Lerp(rest, Mount(poise,gravity), launch) - Vector2.UnitY * (gravity * 13f * lift);
             float start = blade.Angle * gravity;
             float turn = MathHelper.WrapAngle(course.ToRotation() - start);
             heading = (start + turn * launch - .32f * gravity * MathF.Sign(course.X) * lift).ToRotationVector2();
         } else if (t <= 18) {
-            at = Mount(flight.Pass(i, t),gravity);
+            at = Mount(flight.Sample(poise,course,t),gravity);
             heading = course;
         } else {
-            var far = Mount(flight.Pass(i, 18),gravity);
+            var far = Mount(flight.Sample(poise,course,18),gravity);
             var bend = perp * (43f + 9f * (i % 3)) + course * 36f;
             at = Vector2.Lerp(far, rest, back) + bend * (4f * back * (1 - back));
             float turn = ZenithMotion.Ease((t - 18f) / 7f);
@@ -63,8 +64,12 @@ public sealed partial class CelestialRig
         float scale = MathHelper.Lerp(blade.Scale, 1.06f, away);
         Vector2 handle = at - heading * (20f * scale);
         float strength = visibleRack ? MathHelper.Lerp(blade.Light, 1, away) : away;
+        if (plain) {
+            DrawPinion(handle,scale,heading.ToRotation(),strength,shine);
+            return;
+        }
         if (t >= 4 && t <= 18) {
-            float streak = Math.Clamp(Vector2.Distance(flight.Pass(i, t - 2), flight.Pass(i, t)), 8, 43);
+            float streak = Math.Clamp(Vector2.Distance(flight.Sample(poise,course,t-2), flight.Sample(poise,course,t)), 8, 43);
             Thread(handle - heading * streak, handle, .72f * away, false);
         }
         DrawPinion(handle, scale, heading.ToRotation(), strength, t <= 18 ? shine : -1);

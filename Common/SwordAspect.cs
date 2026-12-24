@@ -169,7 +169,7 @@ public sealed class ZenithInlay : GlobalProjectile
     {
         if (Main.dedServ || (uint)projectile.owner >= Main.maxPlayers) return;
         Player owner = Main.player[projectile.owner];
-        if (!IsGoldBlade(projectile, owner)) return;
+        if (!IsGoldBlade(projectile, owner) || VortexDisplay.CurrentDetail!=EffectDetail.Full) return;
         int ticks = owner.GetModPlayer<ZenithPlayer>().GoldAge;
         float t = projectile.localAI[0];
         float wave = Utils.GetLerpValue(0, 20, t, true) * Utils.GetLerpValue(68, 60, t, true);

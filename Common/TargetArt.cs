@@ -72,6 +72,7 @@ public sealed class TargetArt : ModSystem
     }
     private static void Gleam(SpriteBatch batch,Vector2 point,float t,Color color,float alpha)
     {
+        if (VortexDisplay.CurrentDetail!=EffectDetail.Full) return;
         float k=Math.Max(0,MathF.Cos(t));
         float power=alpha*k*k*k;
         if (power<.04f) return;
@@ -88,7 +89,9 @@ public sealed class TargetArt : ModSystem
         int frame=p.Charged ? 1 : 0;
         // Keep the blades legible when a zoom mod scales the world down.
         float size=Math.Clamp(1f/Main.GameViewMatrix.Zoom.X,1f,1.6f);
-        float t=Main.GlobalTimeWrappedHourly;
+        bool animated=VortexDisplay.CurrentDetail==EffectDetail.Full;
+        float t=animated ? Main.GlobalTimeWrappedHourly : 0f;
+        if (!animated) p=p with {Light=1f,Focus=6};
         Color spark=p.Charged ? new Color(255,224,146) : new Color(255,163,185);
         if (sight!=null && ModContent.GetInstance<VortexDisplay>().HaloReticle) {
             // Same seven apertures as Orbit. Keep a square aspect on tall
@@ -138,7 +141,7 @@ public sealed class TargetArt : ModSystem
         float side=Main.LocalPlayer.gravDir;
         Vector2 pos=n.Center+SealOffset(n.width,n.height,side,badgeRadius);
         float light=Math.Min(1,PressureState.Remaining(n)/24f);
-        float phase=Main.GlobalTimeWrappedHourly*3.35f;
+        float phase=VortexDisplay.CurrentDetail==EffectDetail.Full ? Main.GlobalTimeWrappedHourly*3.35f : 0f;
         Glyph(batch,mark.Unbound ? 5 : 4,pos-screen,light*(.90f+.10f*MathF.Cos(phase)),
             side<0 ? SpriteEffects.FlipVertically : SpriteEffects.None,1.18f);
         Gleam(batch,pos-screen+new Vector2(0,-side*6),phase,

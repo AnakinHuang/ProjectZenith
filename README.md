@@ -9,7 +9,7 @@
 **你的旅途，由你掌控。**<br>
 *From a copper helm to a crown of stars.*
 
-![Source version](https://img.shields.io/badge/version-v1.1.1-83E5E5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v1.2.0-83E5E5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="icon_workshop.png"><img src="docs/assets/project_zenith/icon/workshop.gif" width="360" alt="Project Zenith / 天顶计划 - 六剑升空"></picture>
 
@@ -80,6 +80,10 @@ Hold the Last Prism on target and watch the Apparition draw a star. Keep fightin
 **tModLoader 1.4.4 Stable.** Existing characters and worlds work. Install the same version on the server and every client. The four base classes work with Project Zenith alone. Rogue combat requires Calamity.
 
 **适用于 tModLoader 1.4.4 稳定版。** 已有角色和世界可以继续使用。联机时，服务端与所有玩家安装相同版本。原版四职业无需其他模组，盗贼战斗能力需要灾厄。
+
+If frames drop, try **Local Settings / Appearance / Reduce effects**. Choose **Disable effects** to hide the six blades and halo as well.
+
+跑图或战斗掉帧时，可在 **本地设置 / 外观** 开启 **精简特效**。想连六剑和光环也一起隐藏，选择 **关闭特效**。
 
 <a id="art-in-motion"></a>
 

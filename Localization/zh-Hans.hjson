@@ -49,6 +49,24 @@ Mods: {
 						'''
 				}
 
+				ReduceEffects: {
+					Label: 精简特效
+					Tooltip:
+						'''
+						跑图或战斗掉帧时，可以先试这一档。保留六剑、光环、护盾宝石和星尘刻度。
+						[c/AAAAAA:收起神影，略去分身、拖尾、闪光和复杂转场。只影响本机画面，默认关闭。]
+						'''
+				}
+
+				DisableEffects: {
+					Label: 关闭特效
+					Tooltip:
+						'''
+						隐藏神影、六剑、光环和职业演出。保留盔甲、攻击本体、天顶星尘龙和目标提示。
+						[c/AAAAAA:只影响本机画面，默认关闭。两个开关都打开时，以此项为准。]
+						'''
+				}
+
 				DefaultForm: {
 					Label: 常驻盔甲形态
 					Tooltip:
@@ -2567,6 +2585,7 @@ Mods: {
 			'''
 		DodgeCooling: 天顶闪避冷却中，最早 [c/E3C989:{0} 秒]后恢复
 		DodgeCharging: 第四颗水晶还需 [c/83E5E5:{0} 秒]充满
+		EffectsHidden: 神影仍在守护你。要让它显形，请在本地设置 / 外观中关闭「精简特效」「关闭特效」和「隐藏神影」。
 		ApparitionHidden:
 			'''
 			神影已隐藏，仍为你格挡并唤出回响

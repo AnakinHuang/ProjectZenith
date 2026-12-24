@@ -609,6 +609,15 @@ public sealed partial class CelestialRig
     private static SpriteEffects BladeFace(int turn) =>
         turn < 0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
 
+    internal void EchoBlade(float step, int variant, int dir, bool awakened)
+    {
+        Parts.Clear();
+        var pass=ZenithMotion.VisibleCut(step,variant);
+        if (pass.Opacity<=0) return;
+        Add(awakened ? Unbound : Fractal,V(pass.Grip,dir,1),1f,V(pass.Axis,dir,1).ToRotation(),
+            pass.Opacity,BladeFace(dir*ZenithMotion.SweepTurn(variant)));
+    }
+
     public void Echo(float step, int variant, int dir, int tier, bool hidden, bool awakened = true, bool volley = false, bool unbound = false)
     {
         Parts.Clear();

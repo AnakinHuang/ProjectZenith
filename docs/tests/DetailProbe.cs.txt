@@ -1,0 +1,77 @@
+// Use alongside StarProbe.cs.txt in the isolated test mod.
+using System;
+using System.Reflection;
+using System.Linq;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.ModLoader;
+using ProjectZenith.Common;
+
+namespace StarProbe;
+public sealed partial class StarCheck
+{
+    private delegate void Reduced(CelestialRig rig, WingMotion m, int d, int g, float time, int charge,
+        bool full, bool wings, WingFlight flight, int lens, StarRite rite);
+
+    void TestDetails(Player p) {
+        var type=typeof(VortexDisplay);
+        var reduce=type.GetField("ReduceEffects");
+        var disable=type.GetField("DisableEffects");
+        var config=new VortexDisplay();
+        Check(reduce!=null && disable!=null,"local settings");
+        Check(config.Mode==Terraria.ModLoader.Config.ConfigScope.ClientSide && !(bool)reduce.GetValue(config) &&
+               !(bool)disable.GetValue(config),"both local flags default false");
+        foreach(int key in new[]{0,1,2,3,1,0}){
+            reduce.SetValue(config,(key&1)!=0);disable.SetValue(config,(key&2)!=0);
+            var field=type.GetProperty("Detail", BindingFlags.NonPublic|BindingFlags.Instance).GetValue(config).ToString();
+            Check(field==((key&2)!=0?"Off":key==1?"Reduced":"Full"),"priority "+key);
+        }
+        var live=ModContent.GetInstance<VortexDisplay>();
+        bool menu=Main.gameMenu;
+        var actor=new Player{active=true,dead=false,whoAmI=0};
+        var z=actor.GetModPlayer<ZenithPlayer>();
+        z.Full=true;
+        var m0=new WingMotion();
+        m0.Wave.Tick(3,false,true,true);
+        typeof(ZenithPlayer).GetField("Motion",BindingFlags.NonPublic|BindingFlags.Instance).SetValue(z,m0);
+        var layer=new ApparitionLayer();
+        var front=new ParryLayer();
+        var pass=new Terraria.DataStructures.PlayerDrawSet{drawPlayer=actor};
+        bool r0=(bool)reduce.GetValue(live),d0=(bool)disable.GetValue(live);
+        try {
+            Main.gameMenu=false;
+            foreach(int key in new[]{0,1,3,2,1,0}) {
+                reduce.SetValue(live,(key&1)!=0);
+                disable.SetValue(live,(key&2)!=0);
+                Check(layer.GetDefaultVisibility(pass)==(key<2),"world rack "+key);
+                Check(front.GetDefaultVisibility(pass)==(key==0),"foreground "+key);
+                pass.shadow=.5f;
+                Check(!layer.GetDefaultVisibility(pass) && !front.GetDefaultVisibility(pass),"shadow");
+                pass.shadow=0;
+            }
+        } finally {
+            reduce.SetValue(live,r0);disable.SetValue(live,d0);
+            Main.gameMenu=menu;
+        }
+        var rig=new CelestialRig{WorldView=true};
+        var run=typeof(CelestialRig).GetMethod("ReducedBack",BindingFlags.Instance|BindingFlags.NonPublic).CreateDelegate<Reduced>();
+        foreach(int dir in new[]{1,-1})foreach(int g in new[]{1,-1}){
+            WingMotion m=new();
+            for(int i=0;i<600;i++){
+                int t=i%120;
+                m.Update(dir,t>60?6:0,t>60?-4:0,t>60,t<40,20);
+                int k=i%5;
+                var f=new WingFlight(6,i%WingFlight.Duration,new(-60,-10),new(200,45));
+                run(rig,m,dir,g,i/60f,k,true,true,f,k,null);
+                Check(rig.Parts.Count(x=>x.Tile==CelestialRig.Zenith)==6,"lite rack");
+                Check(rig.Parts.Count(x=>x.Tile==27)==4,"ward");
+                Check(rig.Parts.Count<=12 && rig.Parts.All(v=>v.Growth==0 && v.SweepWeight==0 && float.IsFinite(v.At.LengthSquared())),"bounded lite");
+                run(rig,m,dir,g,i/60f,k,false,true,default,k,null);
+                Check(rig.Parts.Count==7,"wings only");
+                run(rig,m,dir,g,i/60f,k,true,false,default,k,null);
+                Check(!rig.Parts.Any(x=>x.Tile==CelestialRig.Zenith),"hidden wings");
+            }
+        }
+        Console.WriteLine("POSE settings PASS");
+    }
+}

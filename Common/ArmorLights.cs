@@ -75,6 +75,7 @@ public sealed partial class CelestialRig
     private void SpiritLights(int first, int side, int gravity, float time,
         ArmorLight light, float opacity)
     {
+        if (WorldView && Terraria.ModLoader.ModContent.GetInstance<VortexDisplay>()?.ArmorLightOpacity==0) return;
         bool vortex = light.Style == Plume.Vortex;
         float weight = light.Power * (vortex ? 1f : opacity);
         if (weight < 1f/255f) return;

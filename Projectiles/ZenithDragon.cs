@@ -279,36 +279,46 @@ public sealed class ZenithDragon : ModProjectile
             adjustment=player.RotatedRelativePoint(gate)-gate;
             if(Age>=0)adjustment*=1-ZenithMotion.Ease((Age-DragonProcession.Released)/8f);
         }
-        Vector2 Screen(int i)=>spine[i]-Main.screenPosition+adjustment*(Age<0?1-Visibility(Age,i):1);
-        var bloom=CelestialArt.StarBloom;
+        int age=Age;
+        bool full=VortexDisplay.CurrentDetail==EffectDetail.Full;
+        var bloom=full ? CelestialArt.StarBloom : null;
+        // Use the same projected joints for bloom, connectors and sprites.
+        // Never retain screen coordinates across cameras or simulation ticks.
+        Span<Vector2> screen=stackalloc Vector2[Tail+1];
+        Span<float> alpha=stackalloc float[Tail+1];
         for(int i=Tail;i>=0;i--){
-            float a=Visibility(Age,i);
-            if(a<=.001f)continue;
-            Main.EntitySpriteDraw(bloom,Screen(i),null,new Color(71,156,255)*(.23f*a),
+            float a=alpha[i]=Visibility(age,i);
+            screen[i]=spine[i]-Main.screenPosition+adjustment*(age<0?1-a:1);
+            if(!full || a<=.001f)continue;
+            Main.EntitySpriteDraw(bloom,screen[i],null,new Color(71,156,255)*(.23f*a),
                 0,new Vector2(32),20f/32,SpriteEffects.None);
         }
         for(int i=Tail;i>=1;i--){
-            var delta=Screen(i-1)-Screen(i);
-            float a=Visibility(Age,i)*Visibility(Age,i-1);
-            if(a<=0 || delta.LengthSquared()>29*29 || delta.LengthSquared()<.01f)continue;
+            float a=alpha[i]*alpha[i-1];
+            if(a<=0)continue;
+            var delta=screen[i-1]-screen[i];
+            float squared=delta.LengthSquared();
+            if(squared>29*29 || squared<.01f)continue;
+            var start=screen[i];
+            float angle=delta.ToRotation(), length=delta.Length();
             void Link(float height,Color color,float y=0) =>
-                Main.EntitySpriteDraw(TextureAssets.MagicPixel.Value,Screen(i)+Vector2.UnitY*(y*player.gravDir),
-                    new Rectangle(0,0,1,1),color*a,delta.ToRotation(),new Vector2(0,.5f),
-                    new Vector2(delta.Length(),height),SpriteEffects.None);
-            Link(11,new Color(8,15,40));
+                Main.EntitySpriteDraw(TextureAssets.MagicPixel.Value,start+Vector2.UnitY*(y*player.gravDir),
+                    new Rectangle(0,0,1,1),color*a,angle,new Vector2(0,.5f),
+                    new Vector2(length,height),SpriteEffects.None);
+            if(full)Link(11,new Color(8,15,40));
             Link(8,new Color(50,105,160));
-            Link(2,new Color(135,252,236),2);
+            if(full)Link(2,new Color(135,252,236),2);
         }
         for(int i=Tail;i>=0;i--){
-            float a=Visibility(Age,i);
+            float a=alpha[i];
             if(a<=.001f)continue;
-            var pos=Screen(i);
+            var pos=screen[i];
             int frame=((int)(Main.GameUpdateCount/7)+i)&3;
             int row=i==0?0:i==Tail?2:1;
             var rect=new Rectangle(frame*64,row*64,64,64);
             Main.EntitySpriteDraw(tex,pos,rect,Color.White*a,tangent[i].ToRotation(),new Vector2(32),
                 .65f+.35f*a,flip);
-            if(a>=1)continue;
+            if(!full || a>=1)continue;
             float glow=MathF.Sin(MathHelper.Pi*a);
             if(Age<0){
                 for(int j=0;j<12;j++){

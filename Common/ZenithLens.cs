@@ -82,7 +82,7 @@ public sealed class ZenithLens : GlobalProjectile
         if (factor > 1f) {
             savedScale = projectile.scale;
             projectile.scale *= factor;
-            CelestialArt.BoltGlow(projectile, lightColor);
+            if (VortexDisplay.CurrentDetail==EffectDetail.Full) CelestialArt.BoltGlow(projectile, lightColor);
         }
         return true;
     }
@@ -91,7 +91,7 @@ public sealed class ZenithLens : GlobalProjectile
     {
         // tML calls PostDraw even if another PreDraw cancels drawing.
         if (projectile.type == ProjectileID.LastPrismLaser) {
-            if (!Main.dedServ && projectile.ai[0] == 0f)
+            if (!Main.dedServ && projectile.ai[0] == 0f && VortexDisplay.CurrentDetail==EffectDetail.Full)
                 CelestialArt.LensPulse(projectile,Factor(projectile));
             return;
         }
@@ -99,6 +99,6 @@ public sealed class ZenithLens : GlobalProjectile
         float factor = projectile.scale / savedScale;
         projectile.scale = savedScale;
         savedScale = 0f;
-        CelestialArt.LensPulse(projectile,factor);
+        if (VortexDisplay.CurrentDetail==EffectDetail.Full) CelestialArt.LensPulse(projectile,factor);
     }
 }

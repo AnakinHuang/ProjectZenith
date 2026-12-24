@@ -40,7 +40,9 @@ If your wings will not hover, check that they are in flight mode. Shift + right-
 
 You can keep the Celestial Shell, Moon Shell or Neptune’s Shell equipped. Even with Gills active in a For the worthy world, you can hover in the air. The merfolk form keeps its swimming controls underwater.
 
-### Through the Halo (v1.1.1)
+### Through the Halo (v1.2.0)
+
+The two effects switches apply to all wearers on your screen. They leave the host profile, hit detection, flight and other players' choices alone. Armor opacity and the separate lock and pressure controls keep their saved values.
 
 We checked the Zenith Stardust Dragon with Project Zenith alone, with Calamity, and with Calamity and the five QoL mods together. The checks covered interrupted charge, turning, reversed gravity, Solar blocks and dashes, Vortex travel and the moment damage stops on recall.
 
@@ -96,7 +98,9 @@ The bilingual text update was checked separately in an isolated tModLoader profi
 
 天界壳、月亮贝壳和海神贝壳都可以继续戴。在启用 For the worthy 规则的世界里，即使有鱼鳃效果，空中也能御剑悬停。入水变成人鱼后照常游泳。
 
-### 游龙入阵 (v1.1.1)
+### 游龙入阵 (v1.2.0)
+
+两个特效开关对你画面里的所有穿戴者生效。房主预设、命中判定、飞行和其他玩家的选择都不受影响。甲光不透明度、锁敌与威压标记仍保留原有设置。
 
 分别在单独启用天顶计划、搭配灾厄、搭配灾厄和五款系列模组的环境中检查了天顶星尘龙。检查覆盖充能中断、转身、反重力、日耀格挡和冲撞、星璇穿隙，以及退场时停止造成伤害的时机。
 

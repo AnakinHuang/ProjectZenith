@@ -49,6 +49,24 @@ Mods: {
 						'''
 				}
 
+				ReduceEffects: {
+					Label: Reduce effects
+					Tooltip:
+						'''
+						Try this first if frames drop during travel or combat. Keep the six blades, halo, shield gems and Stardust dial.
+						[c/AAAAAA:Hide the Apparition, doubles, trails, flashes and elaborate transitions. Local only. Off by default.]
+						'''
+				}
+
+				DisableEffects: {
+					Label: Disable effects
+					Tooltip:
+						'''
+						Hide the Apparition, wing blades, halo and class effects. Keep armor, attacks, the Zenith Stardust Dragon and target indicators visible.
+						[c/AAAAAA:Local only. Off by default. Takes priority over Reduce effects.]
+						'''
+				}
+
 				DefaultForm: {
 					Label: Resting armor form
 					Tooltip:
@@ -2596,6 +2614,7 @@ Mods: {
 			'''
 		DodgeCooling: Dodge on cooldown for at least [c/E3C989:{0}s]
 		DodgeCharging: Fourth crystal ready in [c/83E5E5:{0}s]
+		EffectsHidden: The Apparition still guards you. To show it, turn off both effects switches and Hide the Apparition in Local Settings / Appearance.
 		ApparitionHidden:
 			'''
 			The hidden Apparition still guards you and calls forth echoes

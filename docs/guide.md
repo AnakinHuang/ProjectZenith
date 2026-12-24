@@ -121,6 +121,8 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 - **Hold Down** in midair to fall faster, even with no flight time left. Release Down to fall normally. Hold **Down + Jump** to hover on a blade. With the full set, hold **Up + Jump** to climb faster.
 - **Double-tap Down** to toggle Vortex phase. Use Up if you reversed the armor set controls. Successful crossings have a 4-second base cooldown. You can still dash while it recovers.
 - **Local Settings / Appearance** controls the resting form, visor style, visibility and glow. The default visor is D, a pointed cross with gold trim. Combat changes the visor color and keeps your chosen shape. The helmet icon cycles through all five designs independently. You can also bind **Toggle apparition** in Controls. Hiding it keeps its abilities and Solar doubles.
+- **Reduce effects** keeps the six blades, halo, shield gems and Stardust dial. The full Apparition, action doubles, afterimages and elaborate transitions are skipped.
+- **Disable effects** also hides the rack, halo and gems. Your armor, the dragon, attack sprites, the black hole boundary and the lock and pressure indicators remain readable. Both switches are under **Local Settings / Appearance**, start off and affect only your screen. Disable effects takes priority. Turn both off to restore the full show with your previous visibility settings.
 - **Local Settings / General** lets you show every tooltip page at once or turn off the welcome message.
 
 <a id="simplified-chinese"></a>
@@ -238,13 +240,15 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 - 空中按住 **下键** 快速坠落，松开恢复正常下落。飞行时间耗尽后也能用。按住 **下 + 跳跃** 御剑悬停，穿齐天顶套后还可按住 **上 + 跳跃** 加速爬升。
 - **双击下键** 切换星璇虚化。反转套装按键后改用上键。成功穿墙后默认冷却 4 秒，期间仍然可以普通冲刺。
 - **本地设置 / 外观** 可选择常驻形态和镜片样式、隐藏神影或调整甲光。镜片默认选用 D 款「尖角金纹」。战斗时镜片随盔甲变色，保留选中的形状。战盔图标会依次展示五款镜片。也可以在按键设置中绑定神影快捷键。隐藏后各项能力和日耀分身仍在。
+- 在 **本地设置 / 外观** 开启 **精简特效**，保留六剑、光环、护盾宝石和星尘进度，收起神影、分身、残影和复杂转场。
+- **关闭特效** 会进一步隐藏六剑、光环和宝石。盔甲、攻击本体、天顶星尘龙、黑洞范围、锁敌与威压提示仍可见。两项默认关闭，只影响自己的画面。同时开启时，**关闭特效** 优先。关闭两个开关后，原有的显示偏好继续生效。
 - **本地设置 / 常规设置** 可展开全部装备说明，或关闭欢迎语。
 
 ## Dormant relics / 沉睡的饰品
 
-You may spot Zenith Mirage, Zenith Rune, Zenith Pact and Zenith Scroll in an item browser. These four relics have lore but no abilities, recipes or drops in v1.1.1.
+You may spot Zenith Mirage, Zenith Rune, Zenith Pact and Zenith Scroll in an item browser. These four relics have lore but no abilities, recipes or drops in v1.2.0.
 
-在物品浏览器里，你或许已经见过天顶幻术、天顶符文、天顶契约和天顶卷轴。四件饰品的传说已经写下，力量还在沉睡。v1.1.1 中它们没有实际效果，也无法通过合成或掉落获得。
+在物品浏览器里，你或许已经见过天顶幻术、天顶符文、天顶契约和天顶卷轴。四件饰品的传说已经写下，力量还在沉睡。v1.2.0 中它们没有实际效果，也无法通过合成或掉落获得。
 
 ## Optional debugging / 可选调试
 

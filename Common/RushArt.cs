@@ -18,6 +18,42 @@ public sealed partial class CelestialRig
             Ray((start+end)*.5f,d,d.Length()+.7f,width,ink);
     }
 
+    // The curve's angles never move. Store both endpoints because float
+    // addition at the right edge is not always the next angle's bit pattern.
+    private readonly record struct ArcPoint(float Sin,float Cos,float Cut);
+    private static readonly ArcPoint[] sunArc=MakeArc();
+    private static ArcPoint[] MakeArc()
+    {
+        static ArcPoint At(float a) {
+            float s=MathF.Sin(a);
+            return new(s,MathF.Cos(a),22*MathF.Pow(MathF.Abs(s),3));
+        }
+        var arc=new ArcPoint[45];
+        for(int i=-11;i<11;i++) {
+            float a=i*.131f;
+            arc[2*(i+11)]=At(a);
+            arc[2*(i+11)+1]=At(a+.131f);
+        }
+        arc[44]=At(11*.131f);
+        return arc;
+    }
+
+    // Reuse the segment geometry across the concentric flame strokes.
+    private void FlameLayers(Vector2 start,Vector2 end,float w1,Color c1,float w2,Color c2,
+        float w3=0,Color c3=default)
+    {
+        var d=end-start;
+        if(d.LengthSquared()<=.02f || (c1.A|c2.A|c3.A)==0) return;
+        var mid=(start+end)*.5f;
+        float angle=d.ToRotation(),length=d.Length()+.7f;
+        void Layer(float width,Color tint) {
+            if(tint.A!=0) Parts.Add(new Piece(31,mid,new Vector2(length,width),angle,SpriteEffects.None,tint));
+        }
+        Layer(w1,c1);
+        Layer(w2,c2);
+        if(c3.A!=0) Layer(w3,c3);
+    }
+
     // A bow shock around the lead double and the shoulder of the
     // original apparition. Keep the center open so the armor stays legible.
     internal const float LeadingBottom=34;
@@ -36,14 +72,15 @@ public sealed partial class CelestialRig
         float middle=(low-high)*.5f;
         float radius=(low+high)*.5f;
         float nose=LeadingNose(age);
-        Vector2 Arc(float a,float shift) => V(new Vector2(
-            (nose+shift)*MathF.Cos(a)-22*MathF.Pow(MathF.Abs(MathF.Sin(a)),3),middle+radius*MathF.Sin(a)),d,gravity);
+        Vector2 Arc(int index,float shift) {
+            var k=sunArc[index];
+            return V(new Vector2((nose+shift)*k.Cos-k.Cut,middle+radius*k.Sin),d,gravity);
+        }
         for(int i=-11;i<11;i++){
-            float a=i*.131f,b=a+.131f;
-            float f=power*(1-MathF.Abs(a+.066f)*.57f);
-            var u=Arc(a,0);var v=Arc(b,0);
-            ThreadOfFire(u,v,10*f+1,new Color(255,63,5,79)*(.42f*f));
-            ThreadOfFire(u,v,2.1f+1.4f*f,new Color(255,138,17,198)*f);
+            int a=2*(i+11),b=a+1;
+            float f=power*(1-MathF.Abs(i*.131f+.066f)*.57f);
+            FlameLayers(Arc(a,0),Arc(b,0),10*f+1,new Color(255,63,5,79)*(.42f*f),
+                2.1f+1.4f*f,new Color(255,138,17,198)*f);
             ThreadOfFire(Arc(a,1),Arc(b,1),1.4f,new Color(255,247,181,255)*f);
             if(i%4!=0)ThreadOfFire(Arc(a,5.5f),Arc(b,5.5f),1.15f,new Color(255,165,45,174)*(.77f*f));
         }
@@ -52,7 +89,7 @@ public sealed partial class CelestialRig
         // both the core and the penumbra, even when the wearer is invisible.
         for(int strand=-2;strand<=2;strand++){
             bool rim=Math.Abs(strand)==2;
-            Vector2 root=rim?Arc(Math.Sign(strand)*11*.131f,0):
+            Vector2 root=rim?Arc(strand<0 ? 0 : 44,0):
                 V(strand switch {-1=>new Vector2(7,middle-8),0=>new Vector2(19,-2),_=>new Vector2(12,17)},d,gravity);
             float length=(strand==0?105:rim?87:76)*extension+6+root.X*d;
             Vector2 last=root;
@@ -67,9 +104,9 @@ public sealed partial class CelestialRig
                 float fall=1-f, width=lead*(1-f*f);
                 float t=power*(rim?.24f+.76f*lead:lead)*(1-.70f*f);
                 var tone=Color.Lerp(new(255,234,134,240),new(255,62,7,211),f);
-                ThreadOfFire(last,at,.8f+width*(3+12*fall),new Color(244,56,6,116)*(.69f*t));
-                ThreadOfFire(last,at,.65f+width*(1+5*fall),tone*t);
-                if(f<.65f)ThreadOfFire(last,at,.75f+.6f*width,new Color(255,253,207,239)*(.8f*t*ZenithMotion.Ease((.65f-f)/.22f)));
+                FlameLayers(last,at,.8f+width*(3+12*fall),new Color(244,56,6,116)*(.69f*t),
+                    .65f+width*(1+5*fall),tone*t,.75f+.6f*width,
+                    f<.65f ? new Color(255,253,207,239)*(.8f*t*ZenithMotion.Ease((.65f-f)/.22f)) : default);
                 last=at;
             }
         }
@@ -111,8 +148,8 @@ public sealed partial class CelestialRig
         for(int j=0;j<9;j++){
             float t0=age-j*.94f, fade=1-j/10f;
             var start=Edge(t0,55);var end=Edge(t0-.94f,55);
-            ThreadOfFire(start,end,1+7*fade,new Color(254,82,9,128)*(.68f*light*fade));
-            ThreadOfFire(start,end,1+1.6f*fade,new Color(255,219,93,240)*(light*fade));
+            FlameLayers(start,end,1+7*fade,new Color(254,82,9,128)*(.68f*light*fade),
+                1+1.6f*fade,new Color(255,219,93,240)*(light*fade));
             ThreadOfFire(Edge(t0,49),Edge(t0-.94f,49),1.1f,new Color(255,152,50,180)*(light*fade));
         }
         float lean=.16f+.18f*ZenithMotion.Ease((age-1)/5f);

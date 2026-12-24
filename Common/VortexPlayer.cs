@@ -12,6 +12,8 @@ using ProjectZenith.Projectiles;
 
 namespace ProjectZenith.Common;
 
+internal enum EffectDetail { Full, Reduced, Off }
+
 [BackgroundColor(27, 52, 70, 216)]
 public sealed class VortexDisplay : ModConfig
 {
@@ -30,6 +32,19 @@ public sealed class VortexDisplay : ModConfig
     public bool DebugMode;
 
     [Header("Appearance")]
+    [DefaultValue(false), BackgroundColor(38, 78, 82, 224)]
+    public bool ReduceEffects;
+
+    [DefaultValue(false), BackgroundColor(38, 78, 82, 224)]
+    public bool DisableEffects;
+
+    // Read the local viewer's live settings. No character data or packets.
+    // Do not uncheck ReduceEffects when temporarily switching everything off.
+    internal EffectDetail Detail => DisableEffects ? EffectDetail.Off :
+        ReduceEffects ? EffectDetail.Reduced : EffectDetail.Full;
+    internal static EffectDetail CurrentDetail =>
+        ModContent.GetInstance<VortexDisplay>()?.Detail ?? EffectDetail.Full;
+
     [DefaultValue(ArmorForm.Zenith), BackgroundColor(43, 80, 94, 224)]
     public ArmorForm DefaultForm=ArmorForm.Zenith;
 
