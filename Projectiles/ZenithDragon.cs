@@ -270,6 +270,8 @@ public sealed class ZenithDragon : ModProjectile
     public override bool PreDraw(ref Color lightColor)
     {
         if(!ready || Age>=0 && Age<=Birth || (uint)Projectile.owner>=Main.maxPlayers)return false;
+        float ink=OpacityLink.Shot(Projectile);
+        if(ink<=0)return false;
         Texture2D tex=TextureAssets.Projectile[Type].Value;
         var player=Main.player[Projectile.owner];
         var flip=side*player.gravDir<0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
@@ -299,7 +301,7 @@ public sealed class ZenithDragon : ModProjectile
             float angle=delta.ToRotation(), length=delta.Length();
             void Link(float height,Color color,float y=0) =>
                 Main.EntitySpriteDraw(TextureAssets.MagicPixel.Value,start+Vector2.UnitY*(y*player.gravDir),
-                    new Rectangle(0,0,1,1),color*a,angle,new Vector2(0,.5f),
+                    new Rectangle(0,0,1,1),color*(a*ink),angle,new Vector2(0,.5f),
                     new Vector2(length,height),SpriteEffects.None);
             if(full)Link(11,new Color(8,15,40));
             Link(8,new Color(50,105,160));
@@ -312,19 +314,19 @@ public sealed class ZenithDragon : ModProjectile
             int frame=((int)(Main.GameUpdateCount/7)+i)&3;
             int row=i==0?0:i==Tail?2:1;
             var rect=new Rectangle(frame*64,row*64,64,64);
-            Main.EntitySpriteDraw(tex,pos,rect,Color.White*a,tangent[i].ToRotation(),new Vector2(32),
+            Main.EntitySpriteDraw(tex,pos,rect,Color.White*(a*ink),tangent[i].ToRotation(),new Vector2(32),
                 .65f+.35f*a,flip);
             if(!full || a>=1)continue;
             float glow=MathF.Sin(MathHelper.Pi*a);
             if(Age<0){
                 for(int j=0;j<12;j++){
                     var at=pos+((i+j)*3.34f-Age/30f).ToRotationVector2()*(17*glow);
-                    Spark(at,(j%2==0?new Color(255,214,139):new Color(121,244,255))*glow,1.5f);
+                    Spark(at,(j%2==0?new Color(255,214,139):new Color(121,244,255))*(glow*ink),1.5f);
                 }
             }
             else if(Age<=DragonProcession.Released && DragonProcession.Sample(Age,i).AtMouth)
             {
-                Spark(pos,Color.White*glow,4);
+                Spark(pos,Color.White*(glow*ink),4);
             }
         }
         return false;

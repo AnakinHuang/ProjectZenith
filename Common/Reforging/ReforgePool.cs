@@ -192,6 +192,6 @@ public sealed class ReforgePool : GlobalItem
     public override void UpdateEquip(Item item, Player player)
     {
         if (item.prefix >= PrefixID.Count && PrefixLoader.GetPrefix(item.prefix) is ArmorPrefix prefix && Armor(item))
-            player.GetModPlayer<ReforgePlayer>().Wear(new ArmorPrefix.Stats(item, prefix));
+            player.GetModPlayer<ReforgePlayer>().Wear(new ArmorPrefix.Stats(item, prefix), prefix is UnboundArmor);
     }
 }

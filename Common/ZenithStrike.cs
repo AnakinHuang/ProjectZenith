@@ -13,19 +13,14 @@ public sealed class ZenithStrike : GlobalItem
 {
     public static EchoSource Classify(Item item)
     {
-        if (item == null || item.IsAir || item.damage <= 0 || item.pick > 0 || item.axe > 0 ||
-            item.hammer > 0 || item.createTile >= 0 || item.createWall >= 0 || item.ammo > 0)
-            return EchoSource.None;
+        if (!CombatAffinity.Attack(item)) return EchoSource.None;
+        var form = CombatAffinity.Weapon(item);
         if (item.type == ItemID.Zenith) return EchoSource.Zenith;
-        // Calamity has two distinct true-melee classes. Give both the same
-        // pair of cuts even on builds with different effect inheritance.
-        if (item.DamageType.Mod?.Name=="CalamityMod" &&
-            item.DamageType.Name is "TrueMeleeDamageClass" or "TrueMeleeNoSpeedDamageClass") return EchoSource.Blade;
-        if (item.CountsAsClass(DamageClass.Summon)) return EchoSource.Summon;
-        if (item.CountsAsClass(DamageClass.Melee)) return EchoSource.Blade;
-        if (item.CountsAsClass(DamageClass.Ranged)) return EchoSource.Ranged;
-        if (item.CountsAsClass(DamageClass.Magic)) return EchoSource.Magic;
-        return EchoSource.Other;
+        return form switch {
+            Affinity.Solar => EchoSource.Blade, Affinity.Vortex => EchoSource.Ranged,
+            Affinity.Nebula => EchoSource.Magic, Affinity.Stardust => EchoSource.Summon,
+            _ => EchoSource.Other
+        };
     }
 
     // One event per animation. No Shoot or on-hit duplication from multishot.
@@ -34,14 +29,18 @@ public sealed class ZenithStrike : GlobalItem
         var state = player.GetModPlayer<ZenithPlayer>();
         if (!Main.dedServ && Eligible(player) && player.HeldItem.type==item.type)
             state.Motion.Stardust.Request(player,item);
-        if (Eligible(player) && NebulaCharge.IsSpell(item)) {
+        if (Eligible(player) && player.HeldItem.type==item.type && NebulaCharge.IsSpell(item)) {
             state.Nebula.Begin();
             if (!Main.dedServ) state.Motion.BeginCast();
         }
         if (state.Wings) state.Volley.Weapon(player, item);
         if (Eligible(player) && Empyrean.Launched(item) && player.HeldItem.type==item.type)
             player.GetModPlayer<EmpyreanPlayer>().Start(item);
-        else Attack(player, item, false);
+        else {
+            if (Eligible(player) && player.HeldItem.type==item.type && Empyrean.Compatible(item))
+                player.GetModPlayer<EmpyreanPlayer>().PresentThrow();
+            Attack(player, item, false);
+        }
     }
 
     private static bool Eligible(Player owner) => owner.active && !owner.dead && !owner.CCed &&
@@ -61,7 +60,7 @@ public sealed class ZenithStrike : GlobalItem
             item.channel || held && (!seal || owner.itemAnimation<=0)) return;
         if (!p.Ward.Begin(kind,Main.GameUpdateCount,item.type,seal:seal,speed:owner.GetWeaponAttackSpeed(item))) return;
         Vector2 aim = Main.netMode == NetmodeID.SinglePlayer ? Main.MouseWorld : p.AimPoint;
-        Spawn(owner,aim,kind,owner.GetWeaponDamage(item),rogue:Empyrean.Launched(item),single:seal);
+        Spawn(owner,aim,kind,owner.GetWeaponDamage(item),rogue:Empyrean.Weapon(item),single:seal);
     }
 
     internal static void ChannelHit(Player owner, NPC target)
@@ -76,7 +75,7 @@ public sealed class ZenithStrike : GlobalItem
         if (kind is EchoSource.Zenith or EchoSource.None ||
             !state.Ward.Begin(kind,Main.GameUpdateCount,item.type,true,seal,owner.GetWeaponAttackSpeed(item))) return;
         Spawn(owner,target.Center,kind,owner.GetWeaponDamage(item),
-            target.DistanceSQ(owner.Center) <= Range*Range ? target.whoAmI : -1,single:seal,channelHit:true);
+            target.DistanceSQ(owner.Center) <= Range*Range ? target.whoAmI : -1,rogue:Empyrean.Weapon(item),single:seal,channelHit:true);
     }
 
     internal static bool Companion(Projectile proj) =>
@@ -113,7 +112,7 @@ public sealed class ZenithStrike : GlobalItem
         if (Main.netMode == NetmodeID.Server) state.RelayMark(victim);
         if (state.Ward.Companion(Main.GameUpdateCount))
             Spawn(owner, npc.Center, EchoSource.Summon, source.damage,
-                npc.DistanceSQ(owner.Center) <= Range * Range ? victim : -1);
+                npc.DistanceSQ(owner.Center) <= Range * Range ? victim : -1,nativeType:source.DamageType);
     }
 
     public const float Range = 1040f, DetectionRange = Range * 1.35f;
@@ -130,7 +129,7 @@ public sealed class ZenithStrike : GlobalItem
         if ((seal || !charged) && (channel || !state.Ward.Begin(EchoSource.Other,Main.GameUpdateCount,
             weapon,seal:seal,speed:p.GetWeaponAttackSpeed(p.HeldItem)))) return;
         if (!Empyrean.Valid(p,target,Empyrean.LockRange(charged))) target=-1;
-        Spawn(p,aim,EchoSource.Other,damage,target,charged,true,seal);
+        Spawn(p,aim,EchoSource.Other,damage,target,charged,true,seal,nativeType:Empyrean.Rogue);
     }
     // Yield before a full pool has to evict an existing projectile.
     internal static bool RoomForShot()
@@ -141,7 +140,7 @@ public sealed class ZenithStrike : GlobalItem
     }
 
     private static void Spawn(Player owner, Vector2 point, EchoSource kind, int damage, int target = -1,
-        bool charged=false,bool rogue=false,bool single=false,bool channelHit=false)
+        bool charged=false,bool rogue=false,bool single=false,bool channelHit=false,DamageClass nativeType=null)
     {
         var p = owner.GetModPlayer<ZenithPlayer>();
         Vector2 reach = point - owner.Center;
@@ -207,8 +206,7 @@ public sealed class ZenithStrike : GlobalItem
         void Release(int dir, int pattern, EchoSource source) {
             if (!RoomForShot()) return;
             // Keep the actual class for optional damage types such as Rogue.
-            int code = rogue ? (int)EchoSource.Other + Empyrean.Rogue.Type :
-                (int)source + (source == EchoSource.Other ? owner.HeldItem.DamageType.Type : 0);
+            int code = CombatAffinity.Encode(source,nativeType ?? owner.HeldItem.DamageType);
             if (charged) dir*=source==EchoSource.Return?3:2;
             int pose = code * 60 + pattern * 4 + Math.Clamp(p.VisibleLayers, 0, 3);
             int index = Projectile.NewProjectile(owner.GetSource_Misc("ProjectZenith.FractalEcho"),

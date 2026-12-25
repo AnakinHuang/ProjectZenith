@@ -15,8 +15,8 @@ public sealed class ZenithLens : GlobalProjectile
     internal static bool MagicHit(Player owner, Projectile p) =>
         owner.active && !owner.dead && p.owner == owner.whoAmI && p.active &&
         p.friendly && !p.hostile && !p.npcProj && !p.trap && p.damage > 0 &&
-        p.ModProjectile is not FractalEcho && p.CountsAsClass(DamageClass.Magic) &&
-        !p.CountsAsClass(DamageClass.Summon) && !ZenithStrike.Companion(p);
+        p.ModProjectile is not FractalEcho && CombatAffinity.Shot(p) == Affinity.Nebula &&
+        !ZenithStrike.Companion(p);
 
     public override bool InstancePerEntity => true;
     private float savedScale;

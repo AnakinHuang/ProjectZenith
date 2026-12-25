@@ -59,13 +59,15 @@ public sealed class Empyrean : ModSystem
         if (ui!=null && p.TryGetModPlayer(template,out ModPlayer role) && ui.GetValue(role) is float alpha && alpha<1)
             ui.SetValue(role,Math.Min(1,alpha+.09f));
     }
-    public static bool Ready(Player p) => Available && cal.Call("CanStealthStrike",p) is true;
+    public static bool Ready(Player p) => Native(p.HeldItem) && cal.Call("CanStealthStrike",p) is true;
     public static float Charge(Player p) => Available && cal.Call("GetMaxStealth",p) is float max && max>0 &&
         cal.Call("GetCurrentStealth",p) is float now ? MathHelper.Clamp(now/max,0,1) : 0;
     internal static bool Strike(Projectile p) => Available && cal.Call("GetStealthProjectile",p) is true;
-    public static bool Weapon(Item item) => Available && item is {damage:>0, ammo:0} && !item.IsAir &&
-        item.CountsAsClass(Rogue) && ZenithStrike.Classify(item)!=EchoSource.None;
-    internal static bool Launched(Item item) => Weapon(item) && item.ModItem!=null && item.shoot>0;
+    public static bool Weapon(Item item) => CombatAffinity.Weapon(item) == Affinity.Empyrean;
+    internal static bool Native(Item item) => Available && Weapon(item) && item.CountsAsClass(Rogue) &&
+        item.DamageType != DamageClass.Throwing;
+    internal static bool Compatible(Item item) => Weapon(item) && !Native(item);
+    internal static bool Launched(Item item) => Native(item) && item.ModItem!=null && item.shoot>0;
 
     public static float Near => Tuning.Gear.RogueRange;
     public static float Far => Tuning.Gear.StealthRange;

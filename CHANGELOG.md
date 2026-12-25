@@ -1,5 +1,29 @@
 # 📋 Changelog
 
+## 1.3.0 - A Clearer Sky
+
+- In Local Settings / Appearance, enable Follow OTC opacity to tune the Apparition, sword wings, summons and shots separately with OTC 5.1. The link starts off.
+- Equipment rarity appears under item names, including gear from Terraria and other mods. Toggle Show equipment rarity in Local Settings / Appearance.
+- The dragon now stays visible when Follow OTC opacity is off. The halo tracks its charge with twelve fine strokes.
+- Fixed a crash when opening the Mods list or hovering over an entry after returning to the main menu.
+- Stacking Unbound prefixes no longer cuts melee swings like Earth short at extreme speed. Mana discounts stop at zero.
+- Hidden effects skip drawing. Target markers, Zenith Pressure and the black hole boundary remain readable. Flight, hits and charge timers stay active.
+- In Classic worlds, one extra Hoverboard and 8 Luminite Bars can replace the Celestial Starboard when forging Zenith Wings. Both crafting paths and Shimmer support either payment.
+- Solar Dash and Vortex Rift take over horizontal dashes. A sash can supply speed, a shield can add bash damage, and a scarf can shorten recovery. The suit draws one trail.
+- Thorium throwers use Empyrean. Healers and bards use Nebula. Other weapons can follow class inheritance, their projectile or their attack style while keeping their own damage type.
+
+### 🇨🇳 中文更新日志
+
+- 在本地设置 / 外观中开启「跟随 OTC 透明度」，可用 OTC 5.1 分别调节神影、剑翼、召唤物和弹幕。联动默认关闭。
+- 原版和模组装备的名称下方会显示当前稀有度。可在本地设置 / 外观中关闭「显示装备稀有度」。
+- 关闭「跟随 OTC 透明度」后，天顶星尘龙不再随召唤物一起隐藏。光环恢复十二道细刻度，逐段点亮。
+- 修复返回主菜单后，打开模组列表或将鼠标悬停在条目上时可能导致游戏崩溃的问题。
+- 修复全解放词缀叠加过高时，无限大地等近战武器挥空的问题。魔力消耗最低减至零。
+- 隐藏的特效会跳过绘制。锁敌、天顶威压和黑洞范围仍可辨认，飞行、命中与充能照常生效。
+- 经典模式世界锻造天顶之翼时，可用额外一块悬浮板和 8 块夜明锭替代天界星盘。直接合成和分段锻造均可使用，微光按实际用料返还。
+- 日耀冲撞和星璇穿隙接管横向冲刺。腰带提速、盾牌增伤、围巾缩短冷却，身后只留天顶套的轨迹。
+- 瑟银投手归入皇天，牧师和吟游诗人归入星云。其他武器可根据职业继承、弹幕和攻击方式匹配形态，保留原伤害类型。
+
 ## 1.2.1 - Starlight in the Scales
 
 - Removed the pale discs behind the Zenith Stardust Dragon and its summoning halo. The dragon's eye, twelve markers and sparks along the scales remain visible.

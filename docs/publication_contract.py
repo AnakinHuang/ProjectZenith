@@ -113,6 +113,13 @@ def publication(version):
     check(re.findall(r"(?m)^\[h1\](.*?)\[/h1\]$", workshop) == [
         "Project Zenith", "🇨🇳 天顶计划"], "Workshop titles")
     bbcode(workshop)
+    hub = f"[url={REPOSITORY}]GitHub - Guides & Feedback / 指南与反馈[/url]"
+    check(workshop.count(hub) == 1 and "Project Links / 项目链接" not in workshop and
+          all(re.search(r"\]\(" + re.escape(rel) + r"(?:#[\w-]+)?\)", md)
+              for rel in ("docs/artwork.md", "docs/compatibility.md",
+              "docs/showcase.md", "docs/guide.md", "docs/actions.md")) and REPOSITORY + "/issues" in md,
+          "Workshop project link leads to guides, gameplay, gallery and feedback")
+
     forms = ["Solar", "Vortex", "Nebula", "Stardust", "Empyrean"]
     names = ["日耀", "星璇", "星云", "星尘", "皇天"]
     showcase = read("docs/showcase.md")
@@ -186,7 +193,7 @@ def publication(version):
         check(sorted(map(int, re.findall(r"\{(\d+)\}", nebula))) == list(range(18)), f"Nebula fields in {locale}")
         check("1-2 / 3 / 4" in nebula and "0-2 / 3 / 4" not in locale_text,
               f"Twin Streams minimum stack in {locale}")
-        for entry in ["ReduceEffects", "DisableEffects", "PrismCrit", "PrismSize", "CrimsonBottles", "CrimsonDelay", "AzureBottles", "AzureDelay",
+        for entry in ["ReduceEffects", "DisableEffects", "FollowOTC", "FollowEVS", "PrismCrit", "PrismSize", "CrimsonBottles", "CrimsonDelay", "AzureBottles", "AzureDelay",
                       "DragonPower", "ZenithMirage", "ZenithRune", "ZenithPact", "ZenithScroll"]:
             check(locale_text.count(entry + ": {") == 1, f"Missing or duplicate {entry} in {locale}")
         check(locale_text.count("ZenithDragon.DisplayName:") == 1, f"Dragon name in {locale}")
@@ -254,7 +261,7 @@ def artwork(version):
     check(len(actions) == 8, "Expected eight action replays")
     ids = [item["id"] for item in actions]
     check(ids == [
-        "01_ward", "02_zenith", "03_flight", "04_solar",
+        "01_thorium", "02_zenith", "03_flight", "04_solar",
         "05_vortex", "06_nebula", "07_stardust", "08_empyrean"
     ], "Action sequence")
     shots = read("README.md").partition('<a id="screenshots"></a>')[2]

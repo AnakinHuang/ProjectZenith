@@ -38,6 +38,7 @@ public sealed class Forge : ModSystem
     internal static bool Extended { get; private set; }
     internal static ModItem Elemental { get; private set; }
     internal static DamageClass TrueMelee { get; private set; }
+    internal const int ClassicBars = 8;
     private int forge;
     private readonly HashSet<string> groups = new();
     private static Part One(int type,int stack=1) => new(null,[type],stack);
@@ -161,10 +162,21 @@ public sealed class Forge : ModSystem
     {
         var path=Paths[ModContent.ItemType<T>()];
         var parts=path.Materials(Extended);
-        void Add<R>(IEnumerable<int> keys,int tile,bool staged=false) where R:ModItem {
+        void Add<R>(IEnumerable<int> keys,int tile,bool staged=false,bool classic=false) where R:ModItem {
             var r=Recipe.Create(ModContent.ItemType<R>());
             if(staged) r.AddIngredient<A>().AddIngredient<B>();
-            foreach(int j in keys)parts[j].Add(r);
+            foreach(int j in keys) {
+                var part=parts[j];
+                // Journey Pinion already paid for the first board. Direct
+                // recipes need one combined stack for Terraria's item counter.
+                if(classic && part.Types[0]==Hoverboard) r.AddIngredient(Hoverboard,2);
+                else if(classic && part.Types[0]==LongRainbowTrailWings) {
+                    if(staged) r.AddIngredient(Hoverboard);
+                    r.AddIngredient(LunarBar,ClassicBars);
+                }else part.Add(r);
+            }
+            if(classic) r.AddCondition(new Condition(Mod.GetLocalization("ClassicWorld"),
+                static () => Main.GameMode==GameModeID.Normal));
             if(typeof(R)==typeof(T) && path.HaloSource!=0)r.AddIngredient(path.HaloSource);
             r.AddTile(tile);
             r.Register();
@@ -173,6 +185,10 @@ public sealed class Forge : ModSystem
         Add<A>(path.Opening,TileID.Anvils);
         Add<B>(path.Arrival,TileID.MythrilAnvil);
         Add<T>(path.Closing(Extended),forge,true);
+        if(typeof(T)==typeof(ZenithWings)) {
+            Add<T>(path.Opening.Concat(path.Arrival).Concat(path.Closing(Extended)),forge,classic:true);
+            Add<T>(path.Closing(Extended),forge,staged:true,classic:true);
+        }
     }
     public override void Unload(){ Paths.Clear(); groups.Clear(); Extended=false; Elemental=null; TrueMelee=null; }
 }

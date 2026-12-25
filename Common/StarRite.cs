@@ -71,11 +71,7 @@ public sealed class StarRite : ModPlayer
     internal const int CeremonyEnd=LowerStaff+LowerTicks;
     internal float StaffOpacity => 1-ZenithMotion.Ease((Age-LowerStaff)/(float)LowerTicks);
     internal float Pose => Age<0 ? Transfer : ZenithMotion.Ease((Age-4)/40f)*StaffOpacity;
-    internal float Dial => Age>=0 ? 1-ZenithMotion.Ease((Age-10.2f)/42f) : Math.Min(1,Charge/15f);
-    // Match StarLoom's packed frames on both charge and decay. Drawing this
-    // does not advance the clock or schedule an extra collection.
-    internal int DialFrame => Age>=0 ? 72+Math.Clamp(Age-10,0,42) :
-        Charge/30*6+Math.Max(0,Charge%30-24);
+    internal float Dial => Age>=0 ? 1-ZenithMotion.Ease(Age/36f) : Math.Min(1,Charge/15f);
     internal Vector2 Dock => Spirit==null ? returnDock : DragonProcession.Dock(Spirit.GateSide,Age);
     internal float Transfer {
         get {

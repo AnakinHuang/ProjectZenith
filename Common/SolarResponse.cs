@@ -51,9 +51,7 @@ public struct SolarResponse
         if (p.whoAmI!=Main.myPlayer || !p.active || !z.Full || p.dead || z.Sun.Delay>0 ||
             !CombatContact.Valid(victim) || !Melee(p)) return;
         if (shot!=null && (!WeaponOrigin.Matches(p.HeldItem,shot) ||
-            !(shot.CountsAsClass(DamageClass.Melee) || shot.type==ProjectileID.FinalFractal ||
-              shot.DamageType.Mod?.Name=="CalamityMod" &&
-              shot.DamageType.Name is "TrueMeleeDamageClass" or "TrueMeleeNoSpeedDamageClass"))) return;
+            CombatAffinity.Shot(shot)!=Affinity.Solar && shot.type!=ProjectileID.FinalFractal)) return;
         if (z.Sun.Start(z.SolarBusy) && Main.netMode==NetmodeID.MultiplayerClient)
             Send(p.whoAmI);
     }

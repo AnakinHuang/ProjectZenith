@@ -24,6 +24,8 @@ The armor and wings never consume your sword. The Sigil does. In vanilla, combin
 
 You can also bring every ingredient to the final station together. The Guide shows all alternatives. With Calamity recipes, armor also uses the matching Empyrean piece and endgame bars. The preset and recipe switch are independent. Reload after changing the recipe switch.
 
+**Classic worlds** have a second option for Zenith Wings. Replace the Celestial Starboard with **one extra Hoverboard and 8 Luminite Bars**. Bring two Hoverboards for a direct craft. With fragments, one is already in Journey's End. Expert, Master and Journey worlds keep the original recipe. Calamity materials and the final station still follow the host's recipe setting.
+
 Shimmer returns the materials recorded when you crafted the gear, including the alternatives you chose. A staged item breaks down to its ingredients. Reforges are lost. If a required mod is missing, restore it before dismantling. Legacy items may lack a complete material record.
 
 ### At the Goblin Tinkerer
@@ -87,6 +89,12 @@ Hold a summon weapon or whip and keep landing hits. Your minions and sentries co
 
 ### Solar and Vortex dashes
 
+Double-tap left or right, or use Calamity's dash key. With a full set and no mount, one input launches one suit dash. Active accessories count even if their appearance is hidden. EVS functional vanity slots work too. An ordinary vanity slot or an item in your bag adds nothing.
+
+- The strongest speed tier and the strongest bash are selected independently. Statis' Void Sash gives up to 25% more speed and distance. Asgardian Aegis contributes 1,000 base bash damage and God Slayer Inferno. A successful shield hit can extend remaining immunity.
+- Evasion Scarf or Deep Diver reduces the starting cooldown by 25% once. The scarf dodge shares Calamity's cooldown. Ambergris adds a fading burst and an extra recovery step every third tick. The armor finishes the current movement before starting another dash. Wall crossing keeps its own cooldown and 20-tile limit.
+- The pauldron grants knockback protection and 10 percentage points of damage reduction during movement. Diamond of the Deep and Sea Spirit Amulet fire their own charged projectiles. Shield blasts and dash riders use suit hits instead of extra trails. Separate active abilities keep their keybinds.
+
 Solar contact follows the front arc. The Vortex blade deals 25% of that impact once per enemy per dash. The rear amplifier and lingering glow do no damage.
 
 After a successful crossing, the blade and six wings briefly fade to 10% of their usual opacity. With default settings, they return to normal at least 0.13 seconds after the dash. A fourth-charge dodge also leaves a faint tint for 0.1 seconds after its protection ends. Neither visual effect extends immunity, damage or cooldowns.
@@ -105,7 +113,13 @@ With a summon weapon in hand, a lone Zenith Dragon keeps your armor lit. It uses
 
 Your hand stays free. Try **Durendal** to add a different tag. Hitting with the same whip refreshes that tag. It does not give you a second copy of it.
 
-[Watch both dragons and the three whips](actions.md#clip-07)
+[Watch the Zenith Stardust Dragon emerge and return](actions.md#clip-07)
+
+### Other classes
+
+Thorium throwers use Empyrean lock-on, echoes and normal gravity wells. The original projectile keeps its flight path. Stealth strikes require a real Calamity rogue weapon. Healer attacks and bard instruments use Nebula while retaining their own damage and resources. Healing alone cannot create an attack.
+
+Other mods keep their damage types. Project Zenith checks explicit class mappings, inherited effects, damage inheritance, then class names and weapon traits. A summon, ammunition or mana cost can resolve an ambiguous weapon. A weapon with no useful signal keeps the general echo.
 
 ### [Empyrean](actions.md#clip-08) and rogue lock-on
 
@@ -123,6 +137,7 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 - **Local Settings / Appearance** controls the resting form, visor style, visibility and glow. The default visor is D, a pointed cross with gold trim. Combat changes the visor color and keeps your chosen shape. The helmet icon cycles through all five designs independently. You can also bind **Toggle apparition** in Controls. Hiding it keeps its abilities and Solar doubles.
 - **Reduce effects** keeps the six blades, halo, shield gems and Stardust dial. The full Apparition, action doubles, afterimages and elaborate transitions are skipped.
 - **Disable effects** also hides the rack, halo and gems. Your armor, the dragon, attack sprites, the black hole boundary and the lock and pressure indicators remain readable. Both switches are under **Local Settings / Appearance**, start off and affect only your screen. Disable effects takes priority. Turn both off to restore the full show with your previous visibility settings.
+- **Follow OTC opacity** is optional and off by default. With OTC 5.1, try armor set effects at 50% and wings at 100%. A 75% Apparition will draw at 37.5% before lighting and animation. Minions control the dragon and its guardian's whips. Custom and excluded projectile lists still apply. EVS only supplies your own Vortex phase opacity. The PZ switches never turn hidden effects back on.
 - **Local Settings / General** lets you show every tooltip page at once or turn off the welcome message.
 
 <a id="simplified-chinese"></a>
@@ -142,6 +157,8 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 | 成品 | 远古操纵机，开启灾厄配方后使用嘉登熔炉 | 同一部位的起点和终点碎片，加上最终材料。每件盔甲都需要对应部位的禁忌盔甲和四柱套部件。 |
 
 也可以攒齐所有材料，在最终制作站一次合成。替代材料可询问向导。开启灾厄配方后，盔甲还会用到相应部位的皇天套及毕业锭。配方开关与数值预设独立，切换配方后需要重载。
+
+**经典模式世界** 可以用 **额外一块悬浮板和 8 块夜明锭** 替代天顶之翼配方里的天界星盘。直接合成一共要两块悬浮板，分段锻造时旅途终点已经用掉一块，最终只需再带一块。专家、大师、旅途世界沿用原配方。灾厄材料与锻造台仍由房主的配方设置决定。
 
 投入微光会按制作记录返还实际使用的材料，包括自己选的替代部件。分段制作的装备会直接拆回原料。重铸词缀不会保留。缺少材料所属模组时，恢复该模组后再分解。早期版本的装备可能缺少完整记录。
 
@@ -206,6 +223,12 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 
 ### 日耀冲撞与星璇穿隙
 
+双击左右方向键，或使用灾厄冲刺键。穿齐套装且未骑乘时，每次只发动一次天顶套冲刺。隐藏外观不影响加成。EVS 已功能化的时装栏也有效，普通时装栏和背包不计入。
+
+- 速度档位和盾击分别取最高值。虚空腰带最多提高 25% 速度与距离，阿斯加德之庇护提供 1000 点基础盾击伤害和弑神怒焰。命中时若盾牌提供的无敌时间更长，则保留较长的时间。
+- 闪避围巾和深潜者可使初始冷却缩短 25%，两者同时装备只计算一次。围巾闪避沿用灾厄冷却。龙涎香提供逐渐衰减的起步加速，每 3 帧额外恢复 1 帧。当前动作结束后才能再次冲刺，穿墙仍有独立冷却和 20 格上限。
+- 肩甲在冲刺期间提供抗击退和 10 个百分点的减伤。深海之钻和海灵护符会发射已蓄好的弹幕。盾牌爆炸和冲刺附伤由天顶套结算，省去重复拖尾。独立主动技能仍使用各自的按键。
+
 日耀冲撞按前方火弧判定。星璇剑刃造成日耀冲撞 25% 的伤害，每次冲刺对同一敌人仅命中一次。后方增幅器和残光没有伤害。
 
 成功穿墙时，剑身和六翼短暂降至原不透明度的 10%。默认设置下，冲刺结束后的恢复过程至少持续 0.13 秒。第四层闪避时，身影先淡出再显现，余光持续到闪避保护结束后 0.1 秒。这两种演出都不会延长无敌时间、伤害判定或冷却。
@@ -224,7 +247,13 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 
 试试手持 **迪朗达尔**，给目标再加一种标记。重复使用同一把鞭子只会刷新对应标记，无法多叠一份。
 
-[看看双龙与神影的三鞭如何配合](actions.md#clip-07)
+[看天顶星尘龙出阵与回阵](actions.md#clip-07)
+
+### 其他职业
+
+瑟银投手使用皇天锁敌、回响与普通黑洞，原弹幕保留自己的飞行轨迹。灾厄盗贼武器才能触发潜伏攻击。牧师攻击和吟游诗人的乐器走星云形态，保留各自的伤害类型和资源。单纯治疗不会额外发动攻击。
+
+其他模组优先按明确适配、职业效果继承和伤害继承匹配形态，再结合职业内部名称和武器特征判断。召唤物、弹药需求和法力消耗都可辅助识别。仍无法判断的武器保留通用回响。
 
 ### [皇天](actions.md#clip-08)锁敌
 
@@ -242,13 +271,14 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 - **本地设置 / 外观** 可选择常驻形态和镜片样式、隐藏神影或调整甲光。镜片默认选用 D 款「尖角金纹」。战斗时镜片随盔甲变色，保留选中的形状。战盔图标会依次展示五款镜片。也可以在按键设置中绑定神影快捷键。隐藏后各项能力和日耀分身仍在。
 - 在 **本地设置 / 外观** 开启 **精简特效**，保留六剑、光环、护盾宝石和星尘进度，收起神影、分身、残影和复杂转场。
 - **关闭特效** 会进一步隐藏六剑、光环和宝石。盔甲、攻击本体、天顶星尘龙、黑洞范围、锁敌与威压提示仍可见。两项默认关闭，只影响自己的画面。同时开启时，**关闭特效** 优先。关闭两个开关后，原有的显示偏好继续生效。
+- **跟随 OTC 透明度** 默认关闭。装好 OTC 5.1 后，试试套装特效 50%、翅膀 100%。神影原本设为 75% 时，叠加光照和动作前为 37.5%，六剑仍保持原亮度。召唤物控制天顶龙和神影挥出的鞭子。弹幕自定义列表与排除名单仍然有效。EVS 只提供本地角色的星璇虚化透明度。联动不会重新开启 PZ 已隐藏的特效。
 - **本地设置 / 常规设置** 可展开全部装备说明，或关闭欢迎语。
 
 ## Dormant relics / 沉睡的饰品
 
-You may spot Zenith Mirage, Zenith Rune, Zenith Pact and Zenith Scroll in an item browser. These four relics have lore but no abilities, recipes or drops in v1.2.1.
+You may spot Zenith Mirage, Zenith Rune, Zenith Pact and Zenith Scroll in an item browser. These four relics have lore but no abilities, recipes or drops in v1.3.0.
 
-在物品浏览器里，你或许已经见过天顶幻术、天顶符文、天顶契约和天顶卷轴。四件饰品的传说已经写下，力量还在沉睡。v1.2.1 中它们没有实际效果，也无法通过合成或掉落获得。
+在物品浏览器里，你或许已经见过天顶幻术、天顶符文、天顶契约和天顶卷轴。四件饰品的传说已经写下，力量还在沉睡。v1.3.0 中它们没有实际效果，也无法通过合成或掉落获得。
 
 ## Optional debugging / 可选调试
 

@@ -4,7 +4,7 @@
 
 [Series guide / 系列指南](../collection.md) / [Combat and flight / 战斗与飞行实录](../actions.md)
 
-## 📸 v1.2 / Through the Halo / 游龙入阵
+## 📸 v1.3.0 / A Clearer Sky / 天光澄明
 
 [▶ v1.1.0 trailer / 星辰共鸣预告片 (34s)](https://youtu.be/lCGtEt_K3hY)
 
@@ -12,21 +12,21 @@ Choose a title to watch the move at normal and half speed. Open an image for the
 
 点击标题可观看原速与慢放，点击截图可查看完整画面。
 
-| [01 Shields and dodge / 充能与闪避](../actions.md#clip-01) | [02 Zenith volley / 天顶六剑](../actions.md#clip-02) |
+| [01 Thorium / 三种职业](../actions.md#clip-01) | [02 Zenith / 三档特效](../actions.md#clip-02) |
 | :---: | :---: |
-| <a href="../assets/project_zenith/actions/01_ward.webp"><img src="../assets/project_zenith/gameplay/01_ward_still.webp" width="420" alt="01 Shields and dodge / 充能与闪避"></a> | <a href="../assets/project_zenith/actions/02_zenith.webp"><img src="../assets/project_zenith/gameplay/02_zenith_still.webp" width="420" alt="02 Zenith volley / 天顶六剑"></a> |
+| <a href="../assets/project_zenith/actions/01_thorium.webp"><img src="../assets/project_zenith/gameplay/01_thorium_still.webp" width="420" alt="01 Thorium / 三种职业"></a> | <a href="../assets/project_zenith/actions/02_zenith.webp"><img src="../assets/project_zenith/gameplay/02_zenith_still.webp" width="420" alt="02 Zenith / 三档特效"></a> |
 
-| [03 Flight and hover / 飞行与悬停](../actions.md#clip-03) | [04 Solar / 日耀格挡与冲撞](../actions.md#clip-04) |
+| [03 Flight / 剑翼与神影](../actions.md#clip-03) | [04 Solar / 格挡与冲撞](../actions.md#clip-04) |
 | :---: | :---: |
-| <a href="../assets/project_zenith/actions/03_flight.webp"><img src="../assets/project_zenith/gameplay/03_flight_still.webp" width="420" alt="03 Flight and hover / 飞行与悬停"></a> | <a href="../assets/project_zenith/actions/04_solar.webp"><img src="../assets/project_zenith/gameplay/04_solar_still.webp" width="420" alt="04 Solar / 日耀格挡与冲撞"></a> |
+| <a href="../assets/project_zenith/actions/03_flight.webp"><img src="../assets/project_zenith/gameplay/03_flight_still.webp" width="420" alt="03 Flight / 剑翼与神影"></a> | <a href="../assets/project_zenith/actions/04_solar.webp"><img src="../assets/project_zenith/gameplay/04_solar_still.webp" width="420" alt="04 Solar / 格挡与冲撞"></a> |
 
-| [05 Vortex / 星璇虚化与穿梭](../actions.md#clip-05) | [06 Nebula / 星云四层与终极棱镜](../actions.md#clip-06) |
+| [05 Vortex / 穿隙](../actions.md#clip-05) | [06 Nebula / 四层共振](../actions.md#clip-06) |
 | :---: | :---: |
-| <a href="../assets/project_zenith/actions/05_vortex.webp"><img src="../assets/project_zenith/gameplay/05_vortex_still.webp" width="420" alt="05 Vortex / 星璇虚化与穿梭"></a> | <a href="../assets/project_zenith/actions/06_nebula.webp"><img src="../assets/project_zenith/gameplay/06_nebula_still.webp" width="420" alt="06 Nebula / 星云四层与终极棱镜"></a> |
+| <a href="../assets/project_zenith/actions/05_vortex.webp"><img src="../assets/project_zenith/gameplay/05_vortex_still.webp" width="420" alt="05 Vortex / 穿隙"></a> | <a href="../assets/project_zenith/actions/06_nebula.webp"><img src="../assets/project_zenith/gameplay/06_nebula_still.webp" width="420" alt="06 Nebula / 四层共振"></a> |
 
-| [07 Stardust / 双龙与三鞭](../actions.md#clip-07) | [08 Empyrean / 皇天锁敌与黑洞](../actions.md#clip-08) |
+| [07 Stardust / 天顶星尘龙](../actions.md#clip-07) | [08 Empyrean / 黑洞](../actions.md#clip-08) |
 | :---: | :---: |
-| <a href="../assets/project_zenith/actions/07_stardust.webp"><img src="../assets/project_zenith/gameplay/07_stardust_still.webp" width="420" alt="07 Stardust / 双龙与三鞭"></a> | <a href="../assets/project_zenith/actions/08_empyrean.webp"><img src="../assets/project_zenith/gameplay/08_empyrean_still.webp" width="420" alt="08 Empyrean / 皇天锁敌与黑洞"></a> |
+| <a href="../assets/project_zenith/actions/07_stardust.webp"><img src="../assets/project_zenith/gameplay/07_stardust_still.webp" width="420" alt="07 Stardust / 天顶星尘龙"></a> | <a href="../assets/project_zenith/actions/08_empyrean.webp"><img src="../assets/project_zenith/gameplay/08_empyrean_still.webp" width="420" alt="08 Empyrean / 黑洞"></a> |
 
 ## Campaign paintings / 宣传原画
 

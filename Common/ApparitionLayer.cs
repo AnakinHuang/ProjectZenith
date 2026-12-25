@@ -32,7 +32,7 @@ public sealed partial class CelestialArt : ModSystem
     internal static CelestialRig Rig;
     private static Asset<Texture2D> atlas, fractal, awake, pinion, halo, charge, sigils, armorLights, solarSeal;
     private static Asset<Texture2D> gold, folded, helmet, plate, greaves, ready, compactReady;
-    private static Asset<Texture2D> sky, flightArmor, solarStride, riftEcho, astralStaff, stellarDial;
+    private static Asset<Texture2D> sky, flightArmor, solarStride, riftEcho, astralStaff;
     internal static void Flight(List<DrawData> entries, AerialPose pose, bool idle) =>
         FlightArmor.Apply(entries, pose, idle, helmet.Value, plate.Value, greaves.Value, flightArmor.Value);
     internal static Texture2D Gilding => gold.Value;
@@ -53,7 +53,6 @@ public sealed partial class CelestialArt : ModSystem
         sunHalfArmor=ModContent.Request<Texture2D>("ProjectZenith/Art/SolarHalfArmor");
         sunArmor=ModContent.Request<Texture2D>("ProjectZenith/Art/SolarArmor");
         astralStaff=ModContent.Request<Texture2D>("ProjectZenith/Art/AstralStaff");
-        stellarDial=ModContent.Request<Texture2D>("ProjectZenith/Art/StardustDial");
         riftEcho=ModContent.Request<Texture2D>("ProjectZenith/Art/RiftEcho");
         solarStride=ModContent.Request<Texture2D>("ProjectZenith/Art/SolarPose");
         spectrum = ModContent.Request<Texture2D>("ProjectZenith/Art/NebulaSpirit");
@@ -85,7 +84,7 @@ public sealed partial class CelestialArt : ModSystem
         Rig = null;
         bloodBody=bloodSuit=bloodWing=bloodSight=bloodMist=bloodWell=bloodCorona=null;
         stellarBody=stellarSuit=stellarWing=stellarSeal=null;
-        verdant=veil=optic=sunSpirit=sunArmor=sunHalfSpirit=sunHalfArmor=solarStride=riftEcho=astralStaff=stellarDial=null;
+        verdant=veil=optic=sunSpirit=sunArmor=sunHalfSpirit=sunHalfArmor=solarStride=riftEcho=astralStaff=null;
         spectrum = regalia = seal = null;
         sky = flightArmor = null;
         ready = compactReady = helmet = plate = greaves = gold = folded = atlas = fractal = awake = pinion = halo = charge = sigils = armorLights = solarSeal = null;
@@ -156,13 +155,13 @@ public sealed partial class CelestialArt : ModSystem
     // independently of the inventory and of Final Fractal projectiles.
     // Reuse their exact pose, color, shader and draw order. Never append
     // a duplicate weapon or disturb the held projectile insertion index.
-    internal static void GildHeld(List<DrawData> cache, int ticks)
+    internal static void GildHeld(List<DrawData> cache, int ticks, Player player)
     {
         if (ticks <= 0 || zenithEdge == null || heldAtlas == null) return;
-        GildEntries(cache, ticks, zenithEdge.Value, heldAtlas.Value);
+        GildEntries(cache, ticks, zenithEdge.Value, heldAtlas.Value, player);
     }
 
-    public static void GildEntries(List<DrawData> cache, int ticks, Texture2D blade, Texture2D gilded)
+    public static void GildEntries(List<DrawData> cache, int ticks, Texture2D blade, Texture2D gilded, Player player=null)
     {
         if (ticks <= 0 || cache == null || blade == null || gilded == null) return;
         Rectangle frame = SwordAspect.Frame(ticks);
@@ -176,6 +175,7 @@ public sealed partial class CelestialArt : ModSystem
             entry.texture = gilded;
             entry.sourceRect = crop;
             cache[i] = entry;
+            if(player!=null)OpacityLink.Replaced(player,cache,i,null);
         }
     }
 
@@ -256,14 +256,17 @@ public sealed partial class CelestialArt : ModSystem
         }
     }
 
-    internal static void Emit(Vector2 offset, List<DrawData> player = null, float previewScale = 1f, float compact = 0f)
+    internal static void Emit(Vector2 offset, List<DrawData> player = null, float previewScale = 1f, float compact = 0f,
+        float opacity = 1f, float wingOpacity = 1f)
     {
         // Resolve the local viewer's setting only for passes with actual
         // armor lights. Keep the rig, timers, and all other materials intact.
         int lightPercent = -1;
         float blend = ZenithMotion.Ease((compact - .15f) / .70f);
         foreach (Piece part in Rig.Parts) {
-            var tint = part.Tint;
+            float weight = part.Wing ? wingOpacity : opacity;
+            if(weight<=0)continue;
+            var tint = weight==1 ? part.Tint : part.Tint*weight;
             if (tint.A == 0) continue;
             var scale = part.Scale * previewScale;
             float rotation = part.Angle;
@@ -272,19 +275,19 @@ public sealed partial class CelestialArt : ModSystem
             Rectangle? area = null;
             int i = part.Tile;
             if(i==CelestialRig.MirrorWeapon) {
-                DrawGun(part,offset,player,previewScale);
+                DrawGun(part with { Tint=tint },offset,player,previewScale);
                 continue;
             }
             if (i == CelestialRig.Zenith) {
                 // Both hand-detailed sprites use the approved grip / tip
                 // transform. Only the texture density changes during transfer.
                 origin = AlignBlade(i, ref scale, ref rotation);
-                float lower = 1f - blend * (part.Tint.A / 255f);
+                float lower = 1f - blend * (tint.A / 255f);
                 if (blend < 1f)
                     WingDraw((part.Shine < 0 ? pinion : ready).Value, part, offset, player, previewScale, origin, scale, rotation,
-                        Math.Clamp((1f - blend) / lower, 0, 1));
+                        weight*Math.Clamp((1f - blend) / lower, 0, 1));
                 if (blend > 0f)
-                    WingDraw((part.Shine < 0 ? folded : compactReady).Value, part, offset, player, previewScale, origin, scale, rotation, blend);
+                    WingDraw((part.Shine < 0 ? folded : compactReady).Value, part, offset, player, previewScale, origin, scale, rotation, blend*weight);
                 continue;
             }
             if(i==CelestialRig.SolarSeal) {
@@ -347,11 +350,6 @@ public sealed partial class CelestialArt : ModSystem
                 sprite=gilded?heldAtlas.Value:zenithEdge.Value;
                 area=new Rectangle(gilded?(12+(part.Shine&15))*56:0,0,56,56);
                 origin=new Vector2(28);
-            }
-            else if(i==CelestialRig.StarDial){
-                sprite=stellarDial.Value;
-                area=new Rectangle(part.Shine%12*66+1,part.Shine/12*66+1,64,64);
-                origin=new Vector2(32);
             }
             else if(i==CelestialRig.StardustSeal){
                 sprite=stellarSeal.Value;
@@ -420,16 +418,16 @@ public sealed partial class CelestialArt : ModSystem
             var draw = new DrawData(sprite, (offset + part.At * previewScale).Floor(), area, tint,
                 rotation, origin, scale, part.Flip, 0);
             Register(ref draw,i);
-            Submit(player,draw,part,previewScale);
+            Submit(player,draw,part,previewScale,weight:weight);
             if (i == 27 && part.Shine >= 0) {
                 // Preserve the same jewel and class coloring as the other
                 // three sockets. Just the outer mount and the cut change.
                 int row=part.Palette<0 ? CelestialRig.BloodBank+9-part.Palette : part.Palette;
                 var setting = new DrawData(sigils.Value, draw.position,
-                    new Rectangle(part.Shine * 18, row*20, 18, 20), Color.White * (part.Shine == 0 ? .80f : 1f),
+                    new Rectangle(part.Shine * 18, row*20, 18, 20), Color.White * (weight*(part.Shine == 0 ? .80f : 1f)),
                     rotation, new Vector2(9, 10), scale, part.Flip, 0);
                 Register(ref setting,i,true);
-                Submit(player,setting,part,previewScale,true);
+                Submit(player,setting,part,previewScale,true,weight);
             }
         }
     }
@@ -440,21 +438,28 @@ public sealed class ApparitionLayer : PlayerDrawLayer
     public override Position GetDefaultPosition() => PlayerDrawLayers.BeforeFirstVanillaLayer;
     internal static bool AllowPose(PlayerDrawSet d) => !Main.gameMenu && !d.drawPlayer.dead &&
         d.drawPlayer.active && !d.drawPlayer.invis && d.shadow == 0f;
-    private bool HasWings(Player p) => p.wings == EquipLoader.GetEquipSlot(Mod, nameof(ZenithWings), EquipType.Wings);
+    private static bool HasWings(Player p) => p.wings>0 && p.wings==ZenithWings.RegisteredSlot;
     public override bool GetDefaultVisibility(PlayerDrawSet d)
     {
         if (d.headOnlyRender || d.shadow != 0f || d.drawPlayer == null) return false;
         // UICharacter calls PlayerFrame but does not process functional gear
         // or activate the player. Respect its resolved vanity/hidden wing slot.
         if (VortexDisplay.CurrentDetail==EffectDetail.Off) return false;
-        if (Main.gameMenu) return HasWings(d.drawPlayer);
+        if (Main.gameMenu) return HasWings(d.drawPlayer) && OpacityLink.Back.Wings>0;
+        if (!AllowPose(d)) return false;
         var state = d.drawPlayer.GetModPlayer<ZenithPlayer>();
-        return AllowPose(d) && (state.Full || HasWings(d.drawPlayer) || state.Volley.Flight.Active);
+        bool rack=HasWings(d.drawPlayer);
+        if (!state.Full && !rack && !state.Volley.Flight.Active) return false;
+        var opacity=OpacityLink.Back;
+        return opacity.Effects>0 && (state.Full || rack) ||
+            opacity.Wings>0 && (rack || state.Volley.Flight.Active || state.Motion.Aerial.RideTicks!=0);
     }
 
     protected override void Draw(ref PlayerDrawSet drawInfo)
     {
         var player = drawInfo.drawPlayer;
+        var opacity=OpacityLink.Back;
+        if (opacity.Effects<=0 && opacity.Wings<=0) return;
         Vector2 anchor = drawInfo.Position + player.Size * .5f - Main.screenPosition;
         if (Main.gameMenu) {
             var pose = new WingMotion();
@@ -465,7 +470,8 @@ public sealed class ApparitionLayer : PlayerDrawLayer
                 CelestialArt.Rig.Back(pose, player.direction, 1, Main.GlobalTimeWrappedHourly, 0, false, true, 0, false);
             // UICharacter already scales the entire player. Use the same
             // folded atlas, anchor and relative size as /pz hide in-world.
-            CelestialArt.Emit(anchor, drawInfo.DrawDataCache, compact: ZenithMotion.Compact(pose, 1f));
+            CelestialArt.Emit(anchor, drawInfo.DrawDataCache, compact: ZenithMotion.Compact(pose, 1f),
+                opacity:opacity.Effects,wingOpacity:opacity.Wings);
             return;
         }
         var state = player.GetModPlayer<ZenithPlayer>();
@@ -476,10 +482,10 @@ public sealed class ApparitionLayer : PlayerDrawLayer
             flight = flight with { Origin = flight.Origin - player.Center, Focus = flight.Focus - player.Center };
         if (settings.Detail==EffectDetail.Reduced) {
             int g=(int)player.gravDir;
-            CelestialArt.Rig.ReducedBack(state.Motion,player.direction,g,Main.GlobalTimeWrappedHourly,
+            CelestialArt.Rig.ReducedVisible(state.Motion,player.direction,g,Main.GlobalTimeWrappedHourly,
                 state.VisibleLayers,state.Full,HasWings(player),flight,state.LensStage,
-                state.Full ? player.GetModPlayer<StarRite>() : null);
-            CelestialArt.EmitPlayer(anchor,drawInfo.DrawDataCache,g,ZenithMotion.Compact(state.Motion,1f)>.5f ? 1f : 0f);
+                state.Full ? player.GetModPlayer<StarRite>() : null,opacity.Effects>0,opacity.Wings>0);
+            CelestialArt.EmitPlayer(anchor,drawInfo.DrawDataCache,g,ZenithMotion.Compact(state.Motion,1f)>.5f ? 1f : 0f,opacity.Effects,opacity.Wings);
             vortex.ArmorBegin=drawInfo.DrawDataCache.Count;
             return;
         }
@@ -489,21 +495,21 @@ public sealed class ApparitionLayer : PlayerDrawLayer
         var dash=player.GetModPlayer<ZenithRush>();
         var rush=dash.DrawPose;
         var ink=state.Full && !player.mount.Active && state.Blink<=0 && state.Flash<=0?view.Phase*rush.Silhouette:0;
-        dash.Prints.Paint(drawInfo.DrawDataCache,Main.GameUpdateCount,anchor,player.Center,ink);
+        if(opacity.Effects>0)dash.Prints.Paint(drawInfo.DrawDataCache,Main.GameUpdateCount,anchor,player.Center,ink);
         bool sight=view.Phase>0 && (settings?.SightLine ?? true) && vortex.Optic.Opacity>0;
         Vector2? sightPoint = state.Focus.Point - player.Center;
         if (sight && !view.Visible && player.whoAmI==Main.myPlayer)
             sightPoint = Main.MouseWorld - player.Center;
         CelestialArt.Rig.Back(state.Motion, player.direction, (int)player.gravDir, Main.GlobalTimeWrappedHourly,
             state.VisibleLayers, state.Full, HasWings(player), state.Carrier, state.Glow > 0, state.BladeCharge,
-            Main.LocalPlayer.GetModPlayer<ZenithPlayer>().OffsetLens, flight, state.Whips.View(player), state.Flash > 0, state.VortexFacing,
+            Main.LocalPlayer.GetModPlayer<ZenithPlayer>().OffsetLens, flight, opacity.Effects>0 ? state.Whips.DrawView(player) : default, state.Flash > 0, state.VortexFacing,
             Main.LocalPlayer.GetModPlayer<ZenithPlayer>().BodyOpacity * .01f,
             view,(settings?.SpiritVisibility ?? 50)*.01f,sight,sightPoint is Vector2 gaze ? Regalia.Local(gaze,(int)player.gravDir) : null,vortex.Optic.Opacity,rush,player.GetModPlayer<EmpyreanPlayer>().View,
             Main.LocalPlayer.GetModPlayer<ZenithPlayer>().RearPoint,state.WardGrowth,state.SolarFrame,settings?.DefaultForm ?? ArmorForm.Zenith,
-            player,Regalia.Local(ParryLayer.CastingHand(player),(int)player.gravDir));
+            player,Regalia.Local(ParryLayer.CastingHand(player),(int)player.gravDir),opacity.Effects>0,opacity.Wings>0);
         vortex.Sight=CelestialArt.Rig.Visor;
         CelestialArt.EmitPlayer(anchor, drawInfo.DrawDataCache, (int)player.gravDir,
-            ZenithMotion.Compact(state.Motion, 1f - ZenithMotion.Ease(state.Carrier))*(1-rush.Fusion));
+            ZenithMotion.Compact(state.Motion, 1f - ZenithMotion.Ease(state.Carrier))*(1-rush.Fusion),opacity.Effects,opacity.Wings);
         vortex.ArmorBegin=drawInfo.DrawDataCache.Count;
     }
 }
@@ -515,7 +521,7 @@ public sealed class ParryLayer : PlayerDrawLayer
     {
         if (d.headOnlyRender || !ApparitionLayer.AllowPose(d) || VortexDisplay.CurrentDetail!=EffectDetail.Full) return false;
         var state = d.drawPlayer.GetModPlayer<ZenithPlayer>();
-        return state.Full && (state.SolarFrame > 0 || state.Motion.FlowTick > 0 ||
+        return state.Full && OpacityLink.Foreground>0 && (state.SolarFrame > 0 || state.Motion.FlowTick > 0 ||
             state.Motion.Stardust.Power > 0 || state.Motion.Wave.Level == 3 ||
             d.drawPlayer.GetModPlayer<VortexPlayer>().Blend>0 || d.drawPlayer.GetModPlayer<ZenithRush>().Pose.Visible ||
             d.drawPlayer.GetModPlayer<EmpyreanPlayer>().View.Wear>0);
@@ -535,7 +541,8 @@ public sealed class ParryLayer : PlayerDrawLayer
     {
         var player = drawInfo.drawPlayer;
         var state = player.GetModPlayer<ZenithPlayer>();
-        if (!state.Full || state.Blink > 0) return;
+        float opacity=OpacityLink.Foreground;
+        if (!state.Full || state.Blink > 0 || opacity<=0) return;
         var viewer = Main.LocalPlayer.GetModPlayer<ZenithPlayer>();
         var phase=player.GetModPlayer<VortexPlayer>();
         phase.ArmorEnd=drawInfo.DrawDataCache.Count;
@@ -543,7 +550,7 @@ public sealed class ParryLayer : PlayerDrawLayer
         // is independent of both opacity sliders.
         if (phase.Sight.Visible) {
             CelestialArt.Rig.SightOverlay(phase.Sight);
-            CelestialArt.EmitPlayer(drawInfo.Position + player.Size * .5f - Main.screenPosition, drawInfo.DrawDataCache,(int)player.gravDir);
+            CelestialArt.EmitPlayer(drawInfo.Position + player.Size * .5f - Main.screenPosition, drawInfo.DrawDataCache,(int)player.gravDir,opacity:opacity);
         }
         var surge=player.GetModPlayer<ZenithRush>().Pose;
         // The plume starts above real armor. Do not recolor or duplicate
@@ -553,7 +560,7 @@ public sealed class ParryLayer : PlayerDrawLayer
         if (smoke>0) {
             CelestialArt.Rig.WearerMist(player.direction,(int)player.gravDir,Main.GlobalTimeWrappedHourly,
                 smoke,phase.Blend,state.Motion.Aerial.HeadLift);
-            CelestialArt.EmitPlayer(drawInfo.Position+player.Size*.5f-Main.screenPosition,drawInfo.DrawDataCache,(int)player.gravDir);
+            CelestialArt.EmitPlayer(drawInfo.Position+player.Size*.5f-Main.screenPosition,drawInfo.DrawDataCache,(int)player.gravDir,opacity:opacity);
         }
         // Only the idle carrier follows /pz hide. Both Solar doubles are
         // foreground actions with their own lifetime and blade animation.
@@ -561,13 +568,13 @@ public sealed class ParryLayer : PlayerDrawLayer
         if(surge.Blaze>0 && vanguard>0) {
             CelestialArt.Rig.SunGuard(surge,(int)player.gravDir,state.VisibleLayers,
                 Main.GlobalTimeWrappedHourly,state.BladeCharge,vanguard);
-            CelestialArt.EmitPlayer(drawInfo.Position + player.Size * .5f - Main.screenPosition,drawInfo.DrawDataCache,(int)player.gravDir);
+            CelestialArt.EmitPlayer(drawInfo.Position + player.Size * .5f - Main.screenPosition,drawInfo.DrawDataCache,(int)player.gravDir,opacity:opacity);
         }
         if (state.Motion.FlowTick > 0 && surge.Silhouette>0) {
-            CelestialArt.LightArmor(drawInfo.DrawDataCache, state.Motion.FlowTick, state.Carrier, state.Motion.Wave.Armor/9f, surge.Silhouette);
+            CelestialArt.LightArmor(drawInfo.DrawDataCache, state.Motion.FlowTick, state.Carrier, state.Motion.Wave.Armor/9f, surge.Silhouette*opacity);
             CelestialArt.Rig.Focus(state.Motion, player.direction, (int)player.gravDir, Main.GlobalTimeWrappedHourly,
                 state.Carrier, viewer.OffsetLens, Regalia.Local(CastingHand(player),(int)player.gravDir), state.Focus.Side, phase.Blend, surge.Silhouette);
-            CelestialArt.EmitPlayer(drawInfo.Position + player.Size * .5f - Main.screenPosition, drawInfo.DrawDataCache,(int)player.gravDir);
+            CelestialArt.EmitPlayer(drawInfo.Position + player.Size * .5f - Main.screenPosition, drawInfo.DrawDataCache,(int)player.gravDir,opacity:opacity);
         }
         var settings=ModContent.GetInstance<VortexDisplay>();
         var form=settings.DefaultForm;
@@ -576,11 +583,11 @@ public sealed class ParryLayer : PlayerDrawLayer
             CelestialArt.Rig.WearerLights(state.Motion,player.direction,(int)player.gravDir,
                 Main.GlobalTimeWrappedHourly,state.SolarHeat,surge,rogue.Wear,phase.Blend,
                 phase.View.Flash,phase.Blend>0 ? ModContent.GetInstance<VortexDisplay>()?.PlayerInk(player) ?? .5f : 1f,form);
-            CelestialArt.EmitPlayer(drawInfo.Position+player.Size*.5f-Main.screenPosition,drawInfo.DrawDataCache,(int)player.gravDir);
+            CelestialArt.EmitPlayer(drawInfo.Position+player.Size*.5f-Main.screenPosition,drawInfo.DrawDataCache,(int)player.gravDir,opacity:opacity);
         }
         if (state.Flash <= 0) return;
         CelestialArt.Rig.Block(state.Flash, state.BlockSide, (int)player.gravDir, state.VisibleLayers + 1,
             Main.GlobalTimeWrappedHourly, state.BlockAwake, state.ParryCharge);
-        CelestialArt.EmitPlayer(drawInfo.Position + player.Size * .5f - Main.screenPosition, drawInfo.DrawDataCache,(int)player.gravDir);
+        CelestialArt.EmitPlayer(drawInfo.Position + player.Size * .5f - Main.screenPosition, drawInfo.DrawDataCache,(int)player.gravDir,opacity:opacity);
     }
 }

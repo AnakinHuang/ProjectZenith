@@ -115,7 +115,7 @@ public sealed class EmpyreanPlayer : ModPlayer
     {
         int owner=r.ReadByte(); bool enabled=r.ReadBoolean(); int id=r.ReadInt16();
         bool server=Main.netMode==NetmodeID.Server;
-        if (!Empyrean.Available || owner>=Main.maxPlayers || id < -1 || id>=Main.maxNPCs ||
+        if (owner>=Main.maxPlayers || id < -1 || id>=Main.maxNPCs ||
             (server ? sender!=owner : Main.netMode!=NetmodeID.MultiplayerClient || sender<Main.maxPlayers ||
                 owner==Main.myPlayer)) return;
         var player=Main.player[owner];
@@ -146,6 +146,25 @@ public sealed class EmpyreanPlayer : ModPlayer
     private ThrowGroup Make(Item item,ushort id) => new() {
         Sequence=id,Weapon=item.type,Power=Player.GetWeaponDamage(item),Channel=item.channel,Aim=Cursor
     };
+    // A non-Calamity throw keeps its own AI and resource system. No
+    // stealth receipt or projectile steering is attached to the weapon.
+    internal void PresentThrow()
+    {
+        hold=23;
+        Group=null;
+        path=Cursor-Player.Center;
+    }
+
+    internal void ThrowHit(NPC target)
+    {
+        if (Main.netMode==NetmodeID.MultiplayerClient || target.type==NPCID.TargetDummy ||
+            target.townNPC || target.friendly || Well.Time>0 || Well.Lock>0 ||
+            target.DistanceSQ(Player.Center)>MathF.Pow(Empyrean.HitRange(false),2)) return;
+        Item weapon=Player.HeldItem;
+        if (!State.Full || !Player.active || Player.dead || !Empyrean.Compatible(weapon)) return;
+        if (Well.OpenFrom(target.Center,Player.GetWeaponDamage(weapon),false,weapon.DamageType)) SendWell();
+    }
+
     internal void Start(Item item)
     {
         if (!Local) return;
@@ -237,14 +256,13 @@ public sealed class EmpyreanPlayer : ModPlayer
     }
     internal static void Receive(BinaryReader r,int sender,bool visual)
     {
-        if (!Empyrean.Available) return;
         if (visual) {
             if (Main.netMode!=NetmodeID.MultiplayerClient || sender<Main.maxPlayers) return;
             int player=r.ReadByte();
             if (player<Main.maxPlayers) Main.player[player].GetModPlayer<EmpyreanPlayer>().Well.Read(r);
             return;
         }
-        if (Main.netMode!=NetmodeID.Server || (uint)sender>=Main.maxPlayers) return;
+        if (!Empyrean.Available || Main.netMode!=NetmodeID.Server || (uint)sender>=Main.maxPlayers) return;
         Player owner=Main.player[sender];
         int id=r.ReadInt32(); ushort seq=r.ReadUInt16(); int victim=r.ReadInt16(); bool charged=r.ReadBoolean();
         if (!owner.active || owner.dead || (uint)victim>=Main.maxNPCs) return;
@@ -300,7 +318,7 @@ public sealed class EmpyreanPlayer : ModPlayer
     }
     public override void PostUpdate()
     {
-        if (!Empyrean.Available || Player.dead) return;
+        if (Player.dead) return;
         bool worn=State.Full && Player.active;
         Well.Tick(Player,worn);
         if (wardDelay>0) wardDelay=System.Math.Max(0,wardDelay-1-(worn?Player.GetModPlayer<ZenithPlayer>().BonusTick:0));
@@ -309,9 +327,10 @@ public sealed class EmpyreanPlayer : ModPlayer
         if (!held) hoveredRoot=-1;
         if (pinned>=0 && (!held || Selected(true)<0 && Selected(false)<0)) { pin=null; pinned=-1; }
         if (Main.dedServ) return;
-        if (held && Player.whoAmI==Main.myPlayer) Empyrean.KeepMeter(Player);
+        bool native=held && Empyrean.Native(Player.HeldItem);
+        if (native && Player.whoAmI==Main.myPlayer) Empyrean.KeepMeter(Player);
         bool ready=held && Empyrean.Ready(Player);
-        bool enhanced=ready || hold>0 && Group?.Charged==true;
+        bool enhanced=ready || native && hold>0 && Group?.Charged==true;
         float range=Empyrean.LockRange(enhanced);
         if (held && Guidance && (--scan<=0 || sight>=0 && !Empyrean.Valid(Player,sight,range))) {
             if (pinned>=0 && !Reachable(pinned,enhanced)) {
@@ -335,7 +354,7 @@ public sealed class EmpyreanPlayer : ModPlayer
         wear=Math.Clamp(wear+(held?1:-1)/18f,0,1);
         point=Math.Clamp(point+(hold>0?1/9f:-1/14f),0,1);
         focus=Math.Clamp(focus+(lockOn?1/8f:-1/12f),0,1);
-        View=new RogueView(MirrorLedger.Ease(wear),held?Empyrean.Charge(Player):0,ready,
+        View=new RogueView(MirrorLedger.Ease(wear),native?Empyrean.Charge(Player):0,ready,
             MirrorLedger.Ease(point),MirrorLedger.Ease(focus),path,Well);
     }
 }

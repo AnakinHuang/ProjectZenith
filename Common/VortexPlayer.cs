@@ -2,7 +2,6 @@ using System;
 using System.IO;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Reflection;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -38,6 +37,9 @@ public sealed class VortexDisplay : ModConfig
     [DefaultValue(false), BackgroundColor(38, 78, 82, 224)]
     public bool DisableEffects;
 
+    [DefaultValue(false), BackgroundColor(38, 78, 82, 224)]
+    public bool FollowOTC;
+
     // Read the local viewer's live settings. No character data or packets.
     // Do not uncheck ReduceEffects when temporarily switching everything off.
     internal EffectDetail Detail => DisableEffects ? EffectDetail.Off :
@@ -65,6 +67,9 @@ public sealed class VortexDisplay : ModConfig
 
     [DefaultValue(true), BackgroundColor(43, 80, 94, 224)]
     public bool PressureInRow = true;
+
+    [DefaultValue(true), BackgroundColor(43, 80, 94, 224)]
+    public bool ShowEquipmentRarity = true;
 
     [DefaultValue(true), BackgroundColor(43, 80, 94, 224)]
     public bool RarityShimmer = true;
@@ -108,14 +113,8 @@ public sealed class VortexDisplay : ModConfig
     internal float PlayerInk(Player player)
     {
         int value = PlayerVisibility;
-        if (FollowEVS && player.whoAmI == Main.myPlayer &&
-            ModLoader.TryGetMod("EquipmentVanitySwitch",out var evs) && evs.GetConfig("EVSClientConfig") is { } cfg) {
-            // The EVS preference can be a public field or a property depending on version.
-            var t = cfg.GetType();
-            var read = t.GetField("InvisiblePlayerOpacity")?.GetValue(cfg) ??
-                t.GetProperty("InvisiblePlayerOpacity",BindingFlags.Public|BindingFlags.Instance)?.GetValue(cfg);
-            if (read is int n) value = n;
-        }
+        if (FollowEVS && player.whoAmI == Main.myPlayer)
+            value=OpacityLink.Phase(value);
         return Math.Clamp(value,0,200)*.01f;
     }
 }

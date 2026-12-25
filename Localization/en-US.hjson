@@ -53,8 +53,10 @@ Mods: {
 					Label: Reduce effects
 					Tooltip:
 						'''
-						Try this first if frames drop during travel or combat. Keep the six blades, halo, shield gems and Stardust dial.
-						[c/AAAAAA:Hide the Apparition, doubles, trails, flashes and elaborate transitions. Local only. Off by default.]
+						Try this first if frames drop during travel or combat.
+						Keep the six blades, halo, shield gems and Stardust dial.
+						[c/AAAAAA:Hide the Apparition, doubles, trails, flashes and complex transitions.]
+						[c/AAAAAA:Local only. Off by default.]
 						'''
 				}
 
@@ -62,8 +64,22 @@ Mods: {
 					Label: Disable effects
 					Tooltip:
 						'''
-						Hide the Apparition, wing blades, halo and class effects. Keep armor, attacks, the Zenith Stardust Dragon and target indicators visible.
+						Hide the Apparition, wing blades, halo and class effects.
+						Keep armor, attacks, the Zenith Stardust Dragon and target indicators visible.
 						[c/AAAAAA:Local only. Off by default. Takes priority over Reduce effects.]
+						'''
+				}
+
+				FollowOTC: {
+					Label: Follow OTC opacity
+					Tooltip:
+						'''
+						Off by default. Requires OTC 5.1 or later.
+						Apparition and halo follow armor set effects. Sword flight follows wings.
+						The dragon and Apparition whips follow minions.
+						Echoes and mirror shots follow projectiles.
+						At 0%, drawing is skipped for the affected group.
+						Targeting, Pressure and the black hole boundary stay visible.
 						'''
 				}
 
@@ -97,22 +113,44 @@ Mods: {
 
 				ShowRogueLock: {
 					Label: Show Empyrean target
-					Tooltip: Gold accents signal a ready stealth strike. Hiding the marker keeps guidance enabled. Bind the toggle in Controls.
+					Tooltip:
+						'''
+						Mark the current Rogue target. Gold signals a ready stealth strike.
+						Hiding the marker keeps guidance enabled. Bind the toggle in Controls.
+						'''
 				}
 
 				HaloReticle: {
 					Label: Use the Empyrean halo reticle
-					Tooltip: The default halo reticle focuses inward. Gold marks light up at all four tips when a stealth strike is ready. Turn this off for corner blades.
+					Tooltip:
+						'''
+						The default halo reticle focuses inward.
+						The four tips turn gold when a stealth strike is ready.
+						Turn this off for corner blades.
+						'''
 				}
 
 				ShowPressure: {
 					Label: Show Zenith Pressure seals
-					Tooltip: Show a seal near the lower right of the enemy or in Calamity's debuff row. Hover over a separate seal or hold Shift over the enemy for details.
+					Tooltip:
+						'''
+						Show a seal near the enemy's lower right or in Calamity's debuff row.
+						Hover over a separate seal or hold Shift over the enemy for details.
+						'''
 				}
 
 				PressureInRow: {
 					Label: Prefer Calamity's debuff row
-					Tooltip: Let Calamity arrange Pressure with the other debuffs when it draws a row. Disable to always use the separate seal.
+					Tooltip:
+						'''
+						Let Calamity arrange Pressure with other debuffs when it draws a row.
+						Turn this off to always use the separate seal.
+						'''
+				}
+
+				ShowEquipmentRarity: {
+					Label: Show equipment rarity
+					Tooltip: On by default. Shows the current rarity under the name of weapons, armor, accessories and tools from Terraria and other mods. Turning this off hides the line and keeps names and prefixes intact.
 				}
 
 				RarityShimmer: {
@@ -397,6 +435,7 @@ Mods: {
 						'''
 						Range 0% to 50%, default [c/E3C989:5%], step 1%.
 						Speeds up attacks with melee weapons.
+						Unbound armor and accessories share diminishing returns above +60% melee speed, up to +100%.
 						'''
 				}
 
@@ -496,6 +535,7 @@ Mods: {
 						'''
 						Range 0% to 30%, default [c/E3C989:5%], step 1%.
 						Reduces the mana spent on spells.
+						Unbound prefixes can make spells free, but never turn a cost into a mana gain.
 						'''
 				}
 
@@ -622,6 +662,7 @@ Mods: {
 						'''
 						Range 0% to 30%, default [c/E3C989:4%], step 1%.
 						Matches Violent by default. Each accessory adds its bonus at every stage.
+						Unbound armor and accessories share diminishing returns above +60% melee speed, up to +100%.
 						'''
 				}
 
@@ -630,7 +671,8 @@ Mods: {
 					Tooltip:
 						'''
 						Range 0% to 30%, default [c/E3C989:4%], step 1%.
-						Matches Lucky by default. Bonuses stack across accessories. Set to 0% to disable only this bonus.
+						Matches Lucky by default. Bonuses stack across accessories.
+						Set to 0% to disable only this bonus.
 						'''
 				}
 
@@ -676,6 +718,7 @@ Mods: {
 						'''
 						Range 0% to 30%, default [c/E3C989:2%], step 1%.
 						Reduces mana costs when Calamity is enabled.
+						Unbound prefixes can make spells free, but never turn a cost into a mana gain.
 						'''
 				}
 
@@ -705,6 +748,7 @@ Mods: {
 						Range 0% to 50%, default [c/E3C989:12%], step 1%.
 						Only the bonus above the original modifier scales with world progress.
 						A lower value takes effect in full at every stage.
+						At 5× melee speed, Unbound bonuses ease off to preserve hit windows.
 						'''
 				}
 
@@ -1564,7 +1608,11 @@ Mods: {
 
 				PrismSize: {
 					Label: Fourth-stack size bonus (%)
-					Tooltip: 0-200%, default 100%. Magic projectiles and Last Prism beams keep at least the third-stack bonus.
+					Tooltip:
+						'''
+						0-200%, default 100%.
+						Magic projectiles and Last Prism beams keep at least the third-stack bonus.
+						'''
 				}
 
 				PrismCrit: {
@@ -1574,7 +1622,12 @@ Mods: {
 
 				CrimsonBottles: {
 					Label: Life to mana bottles
-					Tooltip: 1-10, default 1. Hold a magic weapon at 1-2 / 3 / 4 Nebula stacks to restore mana equal to 75% / 100% / 125% of the healing potion.
+					Tooltip:
+						'''
+						1-10, default 1. Hold a magic weapon.
+						At 1-2 / 3 / 4 Nebula stacks, a healing potion restores extra mana
+						equal to 75% / 100% / 125% of its healing value.
+						'''
 				}
 
 				CrimsonDelay: {
@@ -1584,7 +1637,12 @@ Mods: {
 
 				AzureBottles: {
 					Label: Mana to life bottles
-					Tooltip: 1-10, default 1. Hold a magic weapon at 1-2 / 3 / 4 Nebula stacks to restore life equal to 25% / 40% / 50% of the mana potion.
+					Tooltip:
+						'''
+						1-10, default 1. Hold a magic weapon.
+						At 1-2 / 3 / 4 Nebula stacks, a mana potion restores extra life
+						equal to 25% / 40% / 50% of its mana value.
+						'''
 				}
 
 				AzureDelay: {
@@ -1706,7 +1764,11 @@ Mods: {
 
 				DragonPower: {
 					Label: Zenith Stardust Dragon base damage
-					Tooltip: 1-3000. Vanilla 110 / Calamity 220 / Fargo's Souls 275. Uses summon damage and costs no minion slots.
+					Tooltip:
+						'''
+						1-3000. Vanilla 110 / Calamity 220 / Fargo's Souls 275.
+						Uses summon damage and costs no minion slots.
+						'''
 				}
 
 				MixedPower: {
@@ -2075,6 +2137,33 @@ Mods: {
 		}
 
 		Reforging: {
+			Ranks: {
+				BurnishedAuric: Burnished Auric
+				CalamityRed: Calamity Red
+				CosmicPurple: Cosmic Purple
+				DarkOrange: Dark Orange
+				ExoticRainbow: Exotic Rainbow
+				HotPink: Hot Pink
+				PureGreen: Pure Green
+				Turquoise: Turquoise
+				Gray: Gray
+				White: White
+				Blue: Blue
+				Green: Green
+				Orange: Orange
+				LightRed: Light Red
+				Pink: Pink
+				LightPurple: Light Purple
+				Lime: Lime
+				Yellow: Yellow
+				Cyan: Cyan
+				Red: Red
+				Purple: Purple
+				Expert: Expert
+				Master: Master
+				Quest: Quest
+			}
+
 			Tier: "[c/ADBCCD:Rarity]  {0}"
 			Zenith: Zenith
 			Ascendant: Unbound · Zenith
@@ -2270,10 +2359,18 @@ Mods: {
 				Echoes inflict [c/83E5E5:Zenith Pressure] for 4s, dealing {2} damage per second{3}
 				Enemy damage falls by 5%. Defense loss builds toward 12
 				'''
+			Thorium: Thorium · Classes
+			ThoriumInfo:
+				'''
+				Throwers use Empyrean lock-on, echoes and normal gravity wells
+				Healer attacks and bard instruments use Nebula
+				Original damage types and resources apply. Healing alone never attacks
+				'''
 			SolarInfo:
 				'''
 				Double-tap left or right to [c/FFAD63:Solar Dash]
 				Deals [c/E3C989:{0}] base damage. Immunity {1}s, dash cooldown {2}s
+				Speed and bash bonuses each use their highest tier. Only the suit leaves a trail
 				Melee and true melee swings trigger a cross slash. Base delay {3}s
 				Channeled weapons must hit. Base delay {4}s
 				Zenith releases a golden echo every [c/E3C989:{5}s] while swinging
@@ -2387,6 +2484,7 @@ Mods: {
 			}
 		}
 
+		ClassicWorld: In a Classic world
 		Groups: {
 			EvilHead: Shadow or Crimson headpiece
 			EvilChest: Shadow or Crimson chest armor
@@ -2580,8 +2678,8 @@ Mods: {
 		OffsetLens: Magic amplifier offset behind you. Use /pz lens to center it
 
 		Keybinds: {
-			ToggleRogueLock.DisplayName: Empyrean · Toggle rogue lock-on
-			NextRogueTarget.DisplayName: Empyrean · Cycle rogue targets
+			ToggleRogueLock.DisplayName: Empyrean · Toggle throw lock-on
+			NextRogueTarget.DisplayName: Empyrean · Cycle throw targets
 			ToggleApparition.DisplayName: Toggle apparition
 		}
 
@@ -2614,6 +2712,7 @@ Mods: {
 			'''
 		DodgeCooling: Dodge on cooldown for at least [c/E3C989:{0}s]
 		DodgeCharging: Fourth crystal ready in [c/83E5E5:{0}s]
+		EffectsOTC: The Apparition still guards you. Raise the effective armor set opacity in OTC or turn off Follow OTC opacity in Local Settings / Appearance.
 		EffectsHidden: The Apparition still guards you. To show it, turn off both effects switches and Hide the Apparition in Local Settings / Appearance.
 		ApparitionHidden:
 			'''

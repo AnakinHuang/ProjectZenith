@@ -82,7 +82,17 @@ public sealed partial class StarCheck : ModSystem
         for (int i=1;i<=720;i++) Check(star.Step(true,true,false)==(i==720),"peace timeout");
         Console.WriteLine("STAR cooldown banking and 3 collection flights OK");
     }
+    // Keep the expected curves independent of the implementation.
+    // Fargo takes priority in a fresh profile with both mods loaded.
+    static float[] DefaultSizes(bool fargo) => fargo
+        ? new[]{1.44f,1.5033333f,1.5666667f,1.63f,2f}
+        : new[]{1.35f,1.40f,1.45f,1.50f,2f};
+
     void TestLens(Player player, ZenithPlayer z){
+        bool fargo=ModLoader.HasMod("FargowiltasSouls");
+        var sizes=DefaultSizes(fargo);
+        var water=fargo?new[]{24,24,26,26,32}:new[]{22,22,24,24,32};
+        var crystal=fargo?new[]{13,13,15,15,19}:new[]{13,13,13,13,19};
         var old=Main.netMode;int me=Main.myPlayer;
         int held=player.heldProj;
         var remote=typeof(ZenithPlayer).GetField("RemoteStage",BindingFlags.NonPublic|BindingFlags.Instance);
@@ -140,7 +150,6 @@ public sealed partial class StarCheck : ModSystem
                 p.velocity=Vector2.UnitX;
                 p.localAI[1]=300f;
                 z.Nebula=default;
-                var sizes=new[]{1.35f,1.40f,1.45f,1.50f,2f};
                 for(int tick=0;tick<=540;tick++){
                     if(tick>0)z.Nebula.Step(true,true);
                     if(tick!=0 && tick!=90 && tick!=180 && tick!=270 && tick!=539 && tick!=540)continue;
@@ -166,8 +175,8 @@ public sealed partial class StarCheck : ModSystem
                         Check(Contact(120,12) && !Contact(120,25) && !Contact(340,0),"beam boundaries");
                         Check(Contact(120,19)==(stage==4),"beam fringe tick "+tick);
                     }else{
-                        if(type==ProjectileID.WaterBolt)Check(box.Width==new[]{22,22,24,24,32}[stage],"water bolt "+box.Width);
-                        if(type==ProjectileID.CrystalStorm)Check(box.Width==new[]{13,13,13,13,19}[stage],"crystal "+box.Width);
+                        if(type==ProjectileID.WaterBolt)Check(box.Width==water[stage],"water bolt "+box.Width);
+                        if(type==ProjectileID.CrystalStorm)Check(box.Width==crystal[stage],"crystal "+box.Width);
                         if(excluded)Check(p.Hitbox==box,"hidden hitbox");
                         Check(p.Hitbox.Center==box.Center,"centered");
                     }
@@ -198,6 +207,7 @@ public sealed partial class StarCheck : ModSystem
     // Use both outer rays and real AI scales to distinguish the prism's own
     // three-second focus from the mod's nine-second resonance.
     void TestChannel(Player owner, ZenithPlayer z){
+        var sizes=DefaultSizes(ModLoader.HasMod("FargowiltasSouls"));
         var prev=Main.projectile[301];
         int held=owner.heldProj;
         Vector2 pos=owner.position;
@@ -218,7 +228,8 @@ public sealed partial class StarCheck : ModSystem
                     ray.VanillaAI();
                     var s=new Vector2(ray.scale);
                     PrismWidth.Apply(ref s,ray);
-                    float expected=i switch {90=>21.56f,180=>44.66f,540=>61.6f,_=>46.2f};
+                    int stage=i switch {90=>1,180=>2,540=>4,_=>3};
+                    float expected=22f*(i==90?.7f:1.4f)*sizes[stage];
                     Check(Math.Abs(22*s.X-expected)<.001f && ray.Opacity>0,"prism native "+i);
                     Check(s.Y==ray.scale && ray.localAI[1]>0,"native length");
                     if(i>=270){

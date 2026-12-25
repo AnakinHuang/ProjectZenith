@@ -89,6 +89,8 @@ internal static class GearText
             Seconds(g.DodgeAdvance),Seconds(g.WardAdvance),g.Pulse,g.StealthPulse,g.Collapse,g.StealthCollapse,
             g.WellSeconds,GravityWell.Limit,Seconds(GravityWell.NormalLife),Seconds(GravityWell.StealthLife),Seconds(GravityWell.SweepInterval),
             LockDistance(g.RogueRange),LockDistance(g.StealthRange),Seconds(EmpyreanPlayer.WardInterval)),new(255,131,152)));
+        if (ModLoader.HasMod("ThoriumMod"))
+            tabs.Add(new(Text("Pages.Thorium"),Text("Pages.ThoriumInfo"),new(222,176,252)));
         armor=tabs.ToArray();
         wings=[
             new(Text("Pages.Travel"),Text("Pages.TravelInfo",g.WingSpeed,g.WingAcceleration),Ice),

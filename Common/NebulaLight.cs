@@ -71,7 +71,9 @@ public sealed partial class CelestialArt
         if (Main.dedServ || Main.gameMenu || seal == null || p.Opacity <= 0 ||
             p.width > 56 || p.height > 56 || lighting.A == 0) return;
         var wave = Main.player[p.owner].GetModPlayer<ZenithPlayer>().Motion.Wave;
-        float strength = (.075f + .055f * wave.Hand) * p.Opacity * (lighting.A/255f);
+        float opacity=OpacityLink.Glow(p);
+        if(opacity<=0)return;
+        float strength = (.075f + .055f * wave.Hand) * p.Opacity * (lighting.A/255f) * opacity;
         var shade = NebulaLight.Dye(new Color(83,221,255,54),new Color(218,107,255,54),wave.Hand);
         float span = Math.Clamp(Math.Max(p.width,p.height)*p.scale + 10, 14f, 56f);
         Main.EntitySpriteDraw(seal.Value,p.Center-Main.screenPosition+Vector2.UnitY*p.gfxOffY,
@@ -86,11 +88,13 @@ public sealed partial class CelestialArt
         var wave = Main.player[p.owner].GetModPlayer<ZenithPlayer>().Motion.Wave;
         float power = wave.Gleam * p.Opacity;
         if (power <= 0) return;
+        float opacity=OpacityLink.Glow(p);
+        if(opacity<=0)return;
         bool prism = p.type == ProjectileID.LastPrismLaser;
         Vector2 center = p.Center - Main.screenPosition + Vector2.UnitY*p.gfxOffY;
         float spread = wave.Spread;
         Color tip = wave.Closure > 0 ? new Color(255,222,140,210) : new Color(138,234,255,200);
-        Color tint = Color.Lerp(new Color(211,130,255,178),tip,spread) * (.98f*power);
+        Color tint = Color.Lerp(new Color(211,130,255,178),tip,spread) * (.98f*power*opacity);
         void Mark(Vector2 at,float angle,float length,float width) =>
             Main.EntitySpriteDraw(TextureAssets.MagicPixel.Value, at, new Rectangle(0,0,1,1),
                 tint, angle, new Vector2(.5f), new Vector2(length,width), SpriteEffects.None, 0);

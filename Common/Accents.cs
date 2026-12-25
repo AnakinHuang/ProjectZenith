@@ -90,7 +90,7 @@ public sealed partial class CelestialArt
 {
     // Reveal a higher tier in place with complementary integer crops. No
     // doubled armor silhouettes, lost opacity, or rotated/flipped seams.
-    private static void Submit(List<DrawData> cache,DrawData draw,Piece part,float preview,bool socket=false)
+    private static void Submit(List<DrawData> cache,DrawData draw,Piece part,float preview,bool socket=false,float weight=1)
     {
         if(cache==null) { Main.EntitySpriteDraw(draw); return; }
         if(part.Growth<=0 || !draw.sourceRect.HasValue) {
@@ -119,7 +119,7 @@ public sealed partial class CelestialArt
             else cache.Add(slice);
         }
 
-        var fill=tile==27 ? Color.Lerp(draw.color,Color.White,.63f+.28f*part.Growth) : draw.color;
+        var fill=tile==27 ? Color.Lerp(draw.color,Color.White*weight,.63f+.28f*part.Growth) : draw.color;
         Slice(src,0,cut,draw.color);
         Slice(next,cut,height-cut,fill);
         // A faint rising edge, with a dark cap until actual readiness.

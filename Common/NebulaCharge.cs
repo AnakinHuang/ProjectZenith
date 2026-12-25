@@ -37,9 +37,7 @@ public struct NebulaCharge
     private bool pulse;
     internal void Begin() => pulse = true;
 
-    public static bool IsSpell(Item i) => i != null && !i.IsAir && i.damage > 0 &&
-        i.CountsAsClass(DamageClass.Magic) && !i.CountsAsClass(DamageClass.Summon) &&
-        i.pick == 0 && i.axe == 0 && i.hammer == 0 && i.createTile < 0 && i.createWall < 0 && i.ammo == 0;
+    public static bool IsSpell(Item i) => CombatAffinity.Weapon(i) == Affinity.Nebula;
 
     internal static bool UsingSpell(Player p) =>
         !p.noItems && !p.CCed && (p.itemAnimation > 0 || p.HeldItem.channel && p.channel && p.controlUseItem)

@@ -1,0 +1,511 @@
+// Disposable -nosteam test ONLY. Copy into a private PZ build as QAProbe.cs.
+// Optionally build OTC with side=Both in this profile to exercise client logic.
+// No files, accounts, network sessions, saves or graphics device required.
+using System;
+using System.IO;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using Microsoft.Xna.Framework;
+using ReLogic.Content;
+using System.Runtime.CompilerServices;
+using Microsoft.Xna.Framework.Graphics;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.ID;
+using Terraria.ModLoader;
+using Terraria.ModLoader.Config;
+using Terraria.ModLoader.IO;
+using ProjectZenith.Common;
+using ProjectZenith.Items;
+using ProjectZenith.Projectiles;
+
+namespace ProjectZenith;
+
+public sealed class JointProbe : ModSystem
+{
+    int count;
+    void Test(bool ok,string label) {
+        if(!ok)throw new Exception(label);
+        count++;
+    }
+    void Near(float value,float target,string label) =>
+        Test(Math.Abs(value-target)<.0001f,label+" "+value+" vs "+target);
+    static Recipe[] Recipes<T>() where T:ModItem => Main.recipe.Take(Recipe.numRecipes)
+        .Where(r=>r.Mod?.Name=="ProjectZenith" && r.HasResult<T>()).ToArray();
+    static ForgedPiece Craft(Recipe r,List<Item> paid) {
+        var gear=(ForgedPiece)new Item(r.createItem.type).ModItem;
+        gear.OnCreated(new RecipeItemCreationContext(r,paid,gear.Item));
+        return gear;
+    }
+    static string Bill(IEnumerable<Item> items) => string.Join(",",items.GroupBy(i=>i.type).OrderBy(x=>x.Key)
+        .Select(x=>x.Key+"x"+x.Sum(i=>i.stack)));
+    void Receipts() {
+        var wings=Recipes<ZenithWings>();
+        Test(wings.Length==4,"wing routes "+wings.Length);
+        Test(!wings[0].HasIngredient(ItemID.LunarBar),"legacy route first");
+        Test(Recipes<ZenithPlate>().Length==2 && Recipes<ZenithGreaves>().Length==2 &&
+            Recipes<ZenithHelm>().Length==2 && Recipes<ZenithSigil>().Length==1,"unrelated recipes");
+        Test(Forge.Extended==(ModLoader.HasMod("CalamityMod") && ModContent.GetInstance<ZenithBalance>().CalamityForge),"forge");
+        Test(Forge.Paths[ModContent.ItemType<ZenithWings>()].Plain[14].Types.Single()==ItemID.LongRainbowTrailWings,"persisted wing slot");
+        var start=Recipes<OriginPinion>().Single();
+        var end=Recipes<JourneyPinion>().Single();
+        List<Item> Payment(Recipe source,bool alternate) => source.requiredItem.Select(x=>
+            alternate && x.type==ItemID.AngelWings ? new Item(ItemID.DemonWings) :
+            alternate && x.type==ItemID.CreativeWings ? new Item(ItemID.BundleofBalloons) : x.Clone()).ToList();
+        var bills=new Dictionary<(bool,bool),string>();
+        foreach(var recipe in wings) {
+            bool classic=recipe.HasIngredient(ItemID.LunarBar);
+            bool staged=recipe.HasIngredient<OriginPinion>();
+            Test(staged==recipe.HasIngredient<JourneyPinion>(),"paired fragments");
+            Test(recipe.HasIngredient(ItemID.LongRainbowTrailWings)!=classic,"no combined payment");
+            Test(recipe.requiredItem.Where(x=>x.type==ItemID.Hoverboard).Sum(x=>x.stack)==(classic?1:0)+(staged?0:1),"board count");
+            Test(recipe.requiredItem.Where(x=>x.type==ItemID.LunarBar).Sum(x=>x.stack)==(classic?8:0),"bars");
+            Test(recipe.requiredItem.Count(x=>x.type==ItemID.Hoverboard)<=1,"single stack");
+            Test(recipe.requiredTile.SequenceEqual(wings[0].requiredTile),"same forge");
+            if(classic) {
+                var condition=recipe.Conditions.Single(x=>x.Description.Key.EndsWith(".ClassicWorld"));
+                Test(!condition.Description.Value.Contains("Mods.ProjectZenith"),"localized condition");
+                foreach(int mode in new[]{0,1,2,3,0}) {
+                    Main.GameMode=mode;
+                    Test(condition.IsMet()==(mode==0),"gate "+mode);
+                }
+            }
+            foreach(bool alt in new[]{false,true}) {
+                var pay=Payment(recipe,alt);
+                var expected=pay.Where(x=>x.ModItem is not Component).ToList();
+                if(staged) foreach(var source in new[]{start,end}) {
+                    var paid=Payment(source,alt);
+                    var piece=Craft(source,paid);
+                    Test(Bill(piece.Recover())==Bill(paid),"fragment receipt");
+                    pay[pay.FindIndex(x=>x.type==piece.Type)]=piece.Item;
+                    expected.AddRange(paid);
+                }
+                var item=Craft(recipe,pay);
+                var bill=Bill(expected);
+                string got=Bill(item.Recover());
+                Test(got==bill,"receipt "+classic+"/"+staged+" "+got+" != "+bill);
+                if(bills.TryGetValue((classic,alt),out var other))Test(bill==other,"same cost direct and staged");
+                bills[(classic,alt)]=bill;
+                TagCompound data=new();
+                item.SaveData(data);
+                var copy=(ForgedPiece)new Item(item.Type).ModItem;
+                copy.LoadData(data);
+                Test(Bill(copy.Recover())==bill,"save receipt");
+                using var wire=new MemoryStream();
+                item.NetSend(new BinaryWriter(wire));
+                Test(wire.Length==9,"unchanged receipt size");
+                wire.Position=0;
+                var client=(ForgedPiece)new Item(item.Type).ModItem;
+                client.NetReceive(new BinaryReader(wire));
+                Main.GameMode=2;
+                Test(((ZenithWings)client).FlightEnabled && Bill(client.Recover())==bill,"net receipt after world swap");
+                Main.GameMode=0;
+            }
+        }
+        var legacy=(ForgedPiece)new Item(ModContent.ItemType<ZenithWings>()).ModItem;
+        legacy.LoadData(new TagCompound { ["Forge09"]=unchecked((long)((1UL<<63)|(1UL<<60))) });
+        Test(legacy.Recover().Any(x=>x.type==ItemID.LongRainbowTrailWings) &&
+            !legacy.Recover().Any(x=>x.type==ItemID.LunarBar),"1.2 receipt");
+        Console.WriteLine("[JOINT] forge="+Forge.Extended+" 4 wing recipes, receipts "+count);
+    }
+    void Poses() {
+        var rig=new CelestialRig{WorldView=true};
+        var m=new WingMotion();
+        int pieces=0;
+        foreach(int gravity in new[]{1,-1})
+        foreach(int dir in new[]{1,-1})
+        for(int t=0;t<90;t++) {
+            m.Update(dir,1,-1,true,t<62,20);
+            var flight=new WingFlight(6,t,Vector2.Zero,new Vector2(250,35));
+            void Draw(bool fx,bool wings) => rig.Back(m,dir,gravity,t/60f,4,true,true,1,true,
+                flight:flight,showEffects:fx,showWings:wings);
+            Draw(true,true);
+            var active=rig.Parts.ToArray();
+            pieces+=active.Length;
+            Test(active.Count(x=>x.Tile==CelestialRig.Zenith&&x.Wing)==6,"six pinions");
+            Draw(false,true);
+            Test(rig.Parts.SequenceEqual(active.Where(x=>x.Wing)),"wing pose changed "+t);
+            Draw(true,false);
+            Test(!rig.Parts.Any(x=>x.Wing || x.Tile==CelestialRig.Zenith),"hidden pinions");
+            Draw(false,false);
+            Test(rig.Parts.Count==0,"empty full pass");
+            rig.ReducedVisible(m,dir,gravity,t/60f,4,true,true,flight,3,null,false,true);
+            Test(rig.Parts.Count==6 && rig.Parts.All(x=>x.Wing),"reduced wings");
+            rig.ReducedVisible(m,dir,gravity,t/60f,4,true,true,flight,3,null,true,false);
+            Test(!rig.Parts.Any(x=>x.Wing) && rig.Parts.Count(x=>x.Tile==27)==4,"reduced gems");
+        }
+        Console.WriteLine("[JOINT] 360 poses, parts "+pieces+" -> 0");
+    }
+    // Exercise both orders of ModPlayer.TransformDrawData. Substitute plain
+    // texture identities so no graphics context is needed even in CI.
+    void Equipment(Mod otc,Player p) {
+        var state=p.ModPlayers[otc.Find<ModPlayer>("EquipmentAppearancePlayer").Index];
+        var config=otc.GetConfig("OpacityConfig");
+        void Set(string name,int n)=>config.GetType().GetProperty(name).SetValue(config,n);
+        Set("HeadAppearance",20);Set("BodyAppearance",40);Set("LegAppearance",60);
+        Set("WeaponAppearance",80);config.OnChanged();
+        var fields=new List<(FieldInfo field,object value)>();
+        Texture2D Put(string name,int w=1152,int h=2176) {
+            var tex=(Texture2D)RuntimeHelpers.GetUninitializedObject(typeof(Texture2D));
+            GC.SuppressFinalize(tex);
+            const BindingFlags flags=BindingFlags.Instance|BindingFlags.NonPublic;
+            typeof(Texture2D).GetField("<Width>k__BackingField",flags).SetValue(tex,w);
+            typeof(Texture2D).GetField("<Height>k__BackingField",flags).SetValue(tex,h);
+            var asset=Activator.CreateInstance(typeof(Asset<Texture2D>),flags,null,new object[]{name},null);
+            asset.GetType().GetMethod("SubmitLoadedContent",flags).Invoke(asset,new object[]{tex,null});
+            var field=typeof(CelestialArt).GetField(name,BindingFlags.Static|BindingFlags.NonPublic);
+            fields.Add((field,field.GetValue(null)));
+            field.SetValue(null,asset);
+            return tex;
+        }
+        var data=new List<DrawData>();
+        var info=new PlayerDrawSet{drawPlayer=p,DrawDataCache=data,heldItem=new Item(ItemID.Zenith)};
+        var h=Put("helmet");var b=Put("plate");var l=Put("greaves");var atlas=Put("panoply");
+        var blade=Put("zenithEdge",56,56);var gold=Put("heldAtlas",1568,56);
+        var climb=Put("flightArmor");var stride=Put("solarStride");
+        var old=CelestialArt.Rig;
+        var cfg=ModContent.GetInstance<VortexDisplay>();
+        var visor=cfg.HelmetVisor;
+        cfg.HelmetVisor=VisorStyle.Classic;
+        p.head=ModContent.GetInstance<ZenithHelm>().Item.headSlot;
+        p.body=ModContent.GetInstance<ZenithPlate>().Item.bodySlot;
+        p.legs=ModContent.GetInstance<ZenithGreaves>().Item.legSlot;
+        try {
+            static DrawData Sprite(Texture2D t,int w=40,int x=0)=> new DrawData{
+                texture=t,color=Color.White,sourceRect=new Rectangle(x,0,w,56),scale=Vector2.One};
+            foreach(var pass in new[]{0,1,2}) {
+                data.Clear();
+                state.ModifyDrawInfo(ref info);
+                data.Add(Sprite(h));data.Add(Sprite(b));data.Add(Sprite(l));data.Add(Sprite(blade,56));
+                data.Add(Sprite(climb));data.Add(Sprite(climb,40,40));
+                data.Add(Sprite(stride,64));data.Add(Sprite(stride,64,64));
+                data.Add(Sprite(atlas,42));
+                if(pass==1){
+                    for(int i=0;i<4;i++) OpacityLink.Replaced(p,data,i,i==0?EquipType.Head:i==1?EquipType.Body:i==2?EquipType.Legs:null);
+                    state.TransformDrawData(ref info);
+                }
+                CelestialArt.Dress(ref info);
+                CelestialArt.GildHeld(data,19,p);
+                if(pass==0) state.TransformDrawData(ref info);
+                Test(data[0].texture==atlas && data[3].texture==gold,"test atlas applied");
+                int[] a=pass==2 ? new[]{255,255,255,255} : new[]{51,102,153,204};
+                for(int i=0;i<4;i++)Test(Math.Abs(data[i].color.A-a[i])<=1,"atlas pass "+pass+" slot "+i+" got "+data[i].color.A);
+                if(pass==0)for(int i=4;i<8;i++)Test(Math.Abs(data[i].color.A-a[i%2==0?2:1])<=1,"flight or dash");
+                Test(data[8].color==Color.White,"same texture untagged");
+            }
+            // Native 0% pass first, then a fitted replacement. Only the
+            // explicitly tagged slot can disappear from the render batch.
+            data.Clear();state.ModifyDrawInfo(ref info);
+            var blank=Sprite(h);blank.color=Color.Transparent;
+            data.Add(blank);data.Add(blank);data.Add(Sprite(b));
+            const BindingFlags hooks=BindingFlags.Instance|BindingFlags.NonPublic;
+            state.GetType().GetMethod("MarkHidden",hooks).Invoke(state,new object[]{data,0,blank});
+            CelestialArt.Dress(ref info);
+            info.projectileDrawPosition=2;
+            var call=new object[]{info,false};
+            Test((bool)state.GetType().GetMethod("BeginFilteredDraw",hooks).Invoke(state,call),"replaced zero atlas skipped");
+            var filtered=(PlayerDrawSet)call[0];
+            Test(filtered.DrawDataCache.Count==2 && filtered.DrawDataCache[0].color==Color.Transparent &&
+                filtered.DrawDataCache[1].color==Color.White && filtered.projectileDrawPosition==1 &&
+                data.Count==3,"only explicit mark removed during render");
+            state.GetType().GetMethod("EndFilteredDraw",hooks).Invoke(state,null);
+            var e=(IList)config.GetType().GetProperty("ExcludedEquipment").GetValue(config);
+            e.Add(new ItemDefinition(ModContent.ItemType<ZenithHelm>()));
+            config.OnChanged();
+            data.Clear();state.ModifyDrawInfo(ref info);
+            data.Add(Sprite(h));data.Add(Sprite(b));
+            CelestialArt.Dress(ref info);
+            state.TransformDrawData(ref info);
+            Test(data[0].color.A==255&&data[1].color.A==102,"helmet excluded / torso adjusted");
+            e.Clear();config.OnChanged();
+            Put("atlas",896,448);Put("pinion",56,56);Put("sigils",128,128);
+            var rig=CelestialArt.Rig=new CelestialRig();
+            data.Clear();
+            rig.Parts.Add(new Piece(0,default,Vector2.One,0,default,Color.White*.75f));
+            rig.Parts.Add(new Piece(CelestialRig.Zenith,default,Vector2.One,0,default,Color.White,Wing:true));
+            rig.Parts.Add(new Piece(27,default,Vector2.One,0,default,Color.White,1,Growth:.5f));
+            CelestialArt.Emit(default,data,opacity:.5f,wingOpacity:.3f);
+            Test(data.Count>4 && Math.Abs(data[0].color.A-95)<=1 && Math.Abs(data[1].color.A-76)<=1,"final sprite multipliers");
+            Test(data.Skip(2).All(x=>x.color.A<=128),"charging sockets respect opacity");
+            data.Clear();
+            CelestialArt.Emit(default,data,opacity:0,wingOpacity:0);
+            Test(data.Count==0,"zero list");
+        }finally{
+            cfg.HelmetVisor=visor;
+            CelestialArt.Rig=old;
+            foreach(var item in fields)item.field.SetValue(null,item.value);
+        }
+    }
+    void DialRegression() {
+        var rig=new CelestialRig();
+        var clock=new StarRite();
+        var draw=typeof(CelestialRig).GetMethod("DrawStarDial",BindingFlags.Instance|BindingFlags.NonPublic);
+        foreach(int g in new[] {1,-1}) {
+            clock.Clock=default;
+            for(int tick=0;tick<=360;tick++) {
+                if(tick>0){clock.Clock.Hit();clock.Clock.Step(true,false);}
+                rig.Parts.Clear();
+                draw.Invoke(rig,new object[]{clock,Vector2.Zero,g,1f});
+                var marks=rig.Parts.Where(x=>x.Tile==31 && x.Scale==new Vector2(6f,1.55f)).ToList();
+                Test(marks.Count==(tick==0?0:12) && rig.Parts.Count==marks.Count+3*(tick/30),"RC3 mark count "+tick);
+                for(int i=0;i<marks.Count;i++) {
+                    var unit=(MathHelper.PiOver2+i*MathHelper.Pi/6).ToRotationVector2();
+                    unit.Y*=g;
+                    float q=Math.Clamp((tick-i*30)/30f,0f,1f);
+                    var ink=Color.Lerp(new Color(83,100,152),new Color(129,240,255),q)*Math.Min(1,tick/15f);
+                    Test(marks[i].At==unit*23 && marks[i].Angle==new Vector2(-unit.Y,unit.X).ToRotation()
+                        && marks[i].Tint==ink,"RC3 dial "+i+" tick "+tick);
+                }
+            }
+        }
+        Console.WriteLine("[JOINT] RC3 dial 722 frames, 12 marks, both gravities");
+    }
+    void GearLabels(VortexDisplay config) {
+        var grades=ModContent.GetInstance<ZenithGrades>();
+        Test(config.ShowEquipmentRarity,"equipment rarity default");
+        List<TooltipLine> Lines(Item item,bool duplicate=false) {
+            var name=(TooltipLine)Activator.CreateInstance(typeof(TooltipLine),
+                BindingFlags.Instance|BindingFlags.NonPublic,null,new object[]{"ItemName","Sample"},null);
+            var rows=new List<TooltipLine> {name,new TooltipLine(Mod,"Damage","unchanged")};
+            if(duplicate)rows.Add(new TooltipLine(Mod,"Rarity","already supplied"));
+            grades.ModifyTooltips(item,rows);
+            return rows;
+        }
+        var blade=new Item(ItemID.CopperBroadsword);
+        foreach(int id in new[]{ItemID.CopperBroadsword,ItemID.CopperPickaxe,ItemID.IronHelmet,ItemID.IronChainmail,
+            ItemID.IronGreaves,ItemID.HermesBoots,ItemID.GrapplingHook,ItemID.WoodFishingPole}) {
+            var gear=new Item(id);
+            var rows=Lines(gear);
+            Test(rows.Count==3 && rows[1].Name=="ZenithTier" && rows[2].Text=="unchanged"
+                && !rows[1].Text.Contains("Mods.ProjectZenith"),"gear tooltip "+id);
+        }
+        foreach(int id in new[]{ItemID.DirtBlock,ItemID.WoodenArrow,ItemID.IronBar,ItemID.GoldCoin})
+            Test(Lines(new Item(id)).Count==2,"non equipment "+id);
+        foreach(int tier in Enumerable.Range(-1,13).Concat(new[]{(int)ItemRarityID.Expert,ItemRarityID.Master,ItemRarityID.Quest})) {
+            blade.rare=tier;
+            var rows=Lines(blade);
+            Test(rows.Count==3 && rows[0].Text=="Sample" && rows[1].OverrideColor.HasValue &&
+                !rows[1].Text.Contains("Mods.ProjectZenith"),"vanilla rarity "+tier);
+        }
+        if(ModLoader.TryGetMod("CalamityMod",out var calamity)) {
+            int tiers=0;
+            foreach(var rarity in calamity.GetContent<ModRarity>()) {
+                blade.rare=rarity.Type;
+                var row=Lines(blade)[1];
+                Test(row.Name=="ZenithTier" && !row.Text.Contains("Mods.") && row.OverrideColor.HasValue,
+                    "mod rarity "+rarity.Name);
+                tiers++;
+            }
+            Test(tiers>=8,"Calamity rarity count");
+            Console.WriteLine("[JOINT] Calamity rarity labels "+tiers);
+        }
+        Test(Lines(blade,true).Count==3,"duplicate rarity");
+        config.ShowEquipmentRarity=false;
+        Test(Lines(blade).Count==2,"hide rarity");
+        blade.rare=ZenithGrades.Ascendant;
+        var hidden=Lines(blade);
+        Test(hidden.Count==2 && hidden[0].OverrideColor.HasValue,"preserve title");
+        config.ShowEquipmentRarity=true;
+        Test(Lines(blade)[1].Name=="ZenithTier","PZ rank");
+        Console.WriteLine("[JOINT] equipment rarity, title, duplicate, toggle, non-equipment");
+    }
+    void Link(Mod otc) {
+        var settings=ModContent.GetInstance<VortexDisplay>();
+        var link=ModContent.GetInstance<OpacityLink>();
+        Test(!settings.FollowOTC&&!settings.FollowEVS && !settings.DisableEffects && !settings.ReduceEffects,"defaults");
+        link.PostSetupContent();
+        Test(!OpacityLink.Enabled,"off");
+        settings.FollowOTC=true;
+        Test(!OpacityLink.Enabled,"server is inert");
+        if(otc==null) {
+            Main.dedServ=false;
+            link.PostSetupContent();
+            Test(!OpacityLink.Enabled && OpacityLink.Back==(1f,1f),"standalone");
+            return;
+        }
+        Main.myPlayer=0;
+        Main.netMode=0;
+        Main.player[0]=new Player{active=true,whoAmI=0};
+        Main.player[1]=new Player{active=true,whoAmI=1};
+        Main.gameMenu=Main.dedServ=false;
+        Main.GameViewMatrix=new Terraria.Graphics.SpriteViewMatrix(null);
+        Main.GameViewMatrix.SetViewportOverride(new Viewport(0,0,800,600));
+        var drawing=otc.Find<ModSystem>("ZeroOpacityDrawing");
+        drawing.PostSetupContent();
+        link.PostSetupContent();
+        Test(OpacityLink.Enabled,"bridge loaded");
+        DialRegression();
+        GearLabels(settings);
+        if(ModLoader.TryGetMod("EquipmentVanitySwitch",out var evs) &&
+            evs.GetConfig("EVSClientConfig") is { } evsConfig){
+            settings.FollowEVS=true;
+            var field=evsConfig.GetType().GetProperty("InvisiblePlayerOpacity");
+            int prior=(int)field.GetValue(evsConfig);
+            field.SetValue(evsConfig,37);
+            Near(settings.PlayerInk(Main.player[0]),.37f,"EVS local");
+            Near(settings.PlayerInk(Main.player[1]),.5f,"EVS ignored on remote");
+            settings.FollowOTC=false;
+            field.SetValue(evsConfig,71);
+            Near(settings.PlayerInk(Main.player[0]),.71f,"EVS works independently");
+            field.SetValue(evsConfig,prior);
+            settings.FollowEVS=false;
+            settings.FollowOTC=true;
+            Console.WriteLine("[JOINT] EVS viewer isolation checked");
+        }
+        var config=otc.GetConfig("OpacityConfig");
+        void Set(string key,object value)=>config.GetType().GetProperty(key).SetValue(config,value);
+        IList List(string key)=>(IList)config.GetType().GetProperty(key).GetValue(config);
+        Set("Enabled",true);
+        Set("SyncGlobalOpacity",false);
+        Set("ScaleGlobalOpacity",true);
+        Set("GlobalOpacityScale",50);
+        Set("ArmorSetEffects",100);
+        Set("WingAppearance",60);
+        Set("Minions",40);
+        Set("OwnProjectiles",70);
+        Set("OtherProjectiles",30);
+        config.OnChanged();
+        Near(OpacityLink.Effects*.75f,.375f,"single opacity");
+        Near(OpacityLink.Back.Wings,.30f,"wing slot");
+        Near(OpacityLink.Foreground,.5f,"front");
+        var p=Main.player[0];
+        var z=p.GetModPlayer<ZenithPlayer>();
+        z.Full=true;
+        p.wings=ModContent.GetInstance<ZenithWings>().Item.wingSlot;
+        var set=new PlayerDrawSet{drawPlayer=p};
+        var layer=new ApparitionLayer();
+        Test(layer.GetDefaultVisibility(set),"linked visible");
+        settings.DisableEffects=true;
+        Test(!layer.GetDefaultVisibility(set),"off wins");
+        settings.DisableEffects=false;
+        settings.ReduceEffects=true;
+        Test(layer.GetDefaultVisibility(set),"reduced");
+        settings.ReduceEffects=false;
+        Projectile Spawn(int type,int owner=0) {
+            var q=new Projectile();
+            q.SetDefaults(type);
+            q.active=true;q.owner=owner;q.damage=45;q.whoAmI=92;
+            return q;
+        }
+        var dragon=Spawn(ModContent.ProjectileType<ZenithDragon>());
+        var echo=Spawn(ModContent.ProjectileType<FractalEcho>());
+        var bolt=Spawn(ModContent.ProjectileType<MirrorBolt>(),1);
+        Near(OpacityLink.Shot(echo),.35f,"echo");
+        Near(OpacityLink.Shot(bolt),.15f,"remote mirror");
+        Near(OpacityLink.Shot(dragon),.2f,"dragon");
+        Set("Minions",0);config.OnChanged();
+        settings.FollowOTC=false;
+        Near(OpacityLink.Shot(dragon),1f,"unlinked dragon");
+        var skip=drawing.GetType().GetMethod("SkipDraw",BindingFlags.Static|BindingFlags.NonPublic);
+        Test(!(bool)skip.Invoke(null,new object[]{dragon}),"OTC cannot swallow unlinked dragon");
+        settings.FollowOTC=true;
+        Near(OpacityLink.Shot(dragon),0f,"linked dragon");
+        Test(dragon.active && dragon.damage==45,"dragon gameplay");
+        Set("Minions",40);config.OnChanged();
+        Near(OpacityLink.Shot(dragon),.2f,"live dragon restore");
+        Console.WriteLine("[JOINT] dragon opacity off/zero/restored 100/0/20");
+        foreach(int id in new[]{ProjectileID.MaceWhip,ProjectileID.RainbowWhip,ProjectileID.ScytheWhip}) {
+            var q=Spawn(id);
+            float normal=OpacityLink.Shot(q);
+            Test(normal!=.2f,"manual not issued");
+            q.ai[1]=20;q.ai[2]=120;
+            q.GetGlobalProjectile<StarWhip>().OnSpawn(q,new EntitySource_ItemUse(p,new Item(StarCycle.ItemForShot(id)),StarCycle.Source));
+            Test(NativeLash.Own(q),"issued");
+            Near(OpacityLink.Shot(q),.2f,"issued whip");
+            Test(!NativeLash.Own(Spawn(id)),"manual whip");
+            Near(OpacityLink.Shot(Spawn(id)),normal,"manual unchanged");
+            settings.FollowOTC=false;
+            Near(OpacityLink.Shot(q),1f,"unlinked");
+            settings.FollowOTC=true;
+        }
+        Test(OpacityLink.Shot(Spawn(ProjectileID.DeathLaser))==1,"hostile");
+        Set("GlobalOpacityScale",0);config.OnChanged();
+        Test(!layer.GetDefaultVisibility(set),"all hidden");
+        Test(OpacityLink.Shot(dragon)==0 && OpacityLink.Shot(echo)==0 && OpacityLink.Shot(bolt)==0,"shots zero");
+        var light=Color.White;
+        Test(!echo.ModProjectile.PreDraw(ref light) && !bolt.ModProjectile.PreDraw(ref light),"before textures");
+        Test(echo.active && echo.damage==45 && bolt.active && bolt.damage==45,"combat remains");
+        List("CustomProjectileTypes").Add(new ProjectileDefinition(echo.type));
+        Set("ScaleGlobalOpacity",false);Set("CustomProjectiles",43);config.OnChanged();
+        Near(OpacityLink.Shot(echo),.43f,"custom before automatic");
+        List("ExcludedTypes").Add(new ProjectileDefinition(echo.type));config.OnChanged();
+        Near(OpacityLink.Shot(echo),1,"exclude before custom");
+        List("ExcludedTypes").Clear();List("CustomProjectileTypes").Clear();
+        Set("ScaleGlobalOpacity",true);config.OnChanged();
+        List("ExcludedEquipment").Add(new ItemDefinition(ModContent.ItemType<ZenithWings>()));
+        List("ExcludedTypes").Add(new ProjectileDefinition(dragon.type));
+        config.OnChanged();
+        Near(OpacityLink.Back.Wings,1f,"wing exception");
+        Near(OpacityLink.Shot(dragon),1f,"minion exception");
+        Test(layer.GetDefaultVisibility(set),"wing exception layer");
+        List("ExcludedEquipment").Clear();List("ExcludedTypes").Clear();
+        Set("ScaleGlobalOpacity",false);
+        Set("WingAppearance",0);Set("ArmorSetEffects",50);
+        config.OnChanged();
+        Near(OpacityLink.Back.Wings,0f,"wing zero");
+        Near(OpacityLink.Foreground,.5f,"separate fx");
+        Equipment(otc,p);
+        var layers=List("PlayerLayerRules");
+        var rule=Activator.CreateInstance(layers.GetType().GetGenericArguments()[0]);
+        rule.GetType().GetProperty("Layer").SetValue(rule,"ProjectZenith/ApparitionLayer");
+        layers.Add(rule);config.OnChanged();
+        Test(OpacityLink.Back==(1f,1f),"manual layer override");
+        layers.Clear();config.OnChanged();
+        Test(OpacityLink.Back.Wings==0,"live policy");
+        Set("Enabled",false);config.OnChanged();
+        Test(OpacityLink.Back==(1f,1f) && OpacityLink.Shot(echo)==1,"OTC off");
+        Set("Enabled",true);config.OnChanged();
+        for(int i=0;i<100;i++){_=OpacityLink.Back;_=OpacityLink.Shot(echo);}
+        long bytes=GC.GetAllocatedBytesForCurrentThread();
+        for(int i=0;i<10000;i++){_=OpacityLink.Back;_=OpacityLink.Shot(echo);}
+        Console.WriteLine("[JOINT] 10000 lookups allocated "+(GC.GetAllocatedBytesForCurrentThread()-bytes));
+        link.Unload();
+        Test(!OpacityLink.Enabled && OpacityLink.Shot(echo)==1,"release delegates");
+        drawing.Unload();
+        settings.FollowOTC=false;
+    }
+    void Inventory() {
+        var collect=typeof(Recipe).GetMethod("CollectItemsToCraftWithFrom",BindingFlags.Static|BindingFlags.NonPublic)
+            .CreateDelegate<Action<Player>>();
+        var player=Main.player[0]=new Player{whoAmI=0,active=true};
+        Main.myPlayer=0;
+        foreach(var r in Recipes<ZenithWings>()) {
+            foreach(var slot in player.inventory)slot.TurnToAir();
+            for(int i=0;i<r.requiredItem.Count;i++){
+                var item=r.requiredItem[i];
+                player.inventory[i]=item.Clone();
+                if(item.type==ItemID.Hoverboard && item.stack==2) {
+                    player.inventory[i].stack=1;
+                    player.inventory[40]=new Item(ItemID.Hoverboard);
+                }
+            }
+            collect(player);
+            Test(Recipe.CollectedEnoughItemsToCraftRecipeNew(r),"native count");
+            if(!r.HasIngredient(ItemID.LunarBar))continue;
+            var board=player.inventory.First(i=>i.type==ItemID.Hoverboard);
+            board.TurnToAir();collect(player);
+            Test(!Recipe.CollectedEnoughItemsToCraftRecipeNew(r),"one board missing");
+            board.SetDefaults(ItemID.Hoverboard);
+            player.inventory.First(i=>i.type==ItemID.LunarBar).stack--;
+            collect(player);
+            Test(!Recipe.CollectedEnoughItemsToCraftRecipeNew(r),"one bar missing");
+        }
+    }
+    public override void PostSetupRecipes() {
+        if(!Main.dedServ)return;
+        var save=(Main.netMode,Main.myPlayer,Main.gameMenu,Main.dedServ,Main.player[0],Main.player[1],Main.GameMode,Main.GameViewMatrix);
+        try {
+            Receipts();
+            Inventory();
+            Poses();
+            ModLoader.TryGetMod("ProjectileEffectOpacity",out var mod);
+            Link(mod);
+            Console.WriteLine("[JOINT] DONE "+count);
+        }catch(Exception ex){Console.WriteLine("[JOINT] FAIL after "+count+" "+ex);}
+        finally{
+            (Main.netMode,Main.myPlayer,Main.gameMenu,Main.dedServ,Main.player[0],Main.player[1],Main.GameMode,Main.GameViewMatrix)=save;
+        }
+    }
+}

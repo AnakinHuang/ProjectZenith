@@ -426,7 +426,7 @@ public sealed partial class StarCheck
                 var spawn=typeof(ZenithStrike).GetMethod("Spawn",BindingFlags.Static|BindingFlags.NonPublic);
                 void Manual(Vector2 where,int expected){
                     var existing=Main.projectile.Where(x=>x!=null && x.active).Select(x=>x.whoAmI).ToHashSet();
-                    spawn.Invoke(null,new object[]{p,where,EchoSource.Other,64,a,false,true,false,false});
+                    spawn.Invoke(null,new object[]{p,where,EchoSource.Other,64,a,false,true,false,false,Empyrean.Rogue});
                     var shot=Main.projectile.Single(x=>x!=null && x.active && x.ModProjectile is FractalEcho && !existing.Contains(x.whoAmI));
                     Check(shot.ai[0]==expected+1,"free echo only at cursor "+expected);
                     shot.timeLeft=ZenithMotion.EchoSteps-25;

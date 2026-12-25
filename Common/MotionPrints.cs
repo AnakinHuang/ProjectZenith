@@ -58,7 +58,7 @@ public sealed class MotionPrints
         }
         first=draws.Count;
     }
-    public void Record(List<DrawData> draws,ulong tick,Vector2 at,Vector2 world,int armorBegin,int armorEnd,bool showSpirit)
+    public void Record(List<DrawData> draws,ulong tick,Vector2 at,Vector2 world,int armorBegin,int armorEnd,bool showSpirit,float effects=1)
     {
         if(!float.IsFinite(world.LengthSquared())){Clear();return;}
         history??=new Stamp[Memory];
@@ -74,7 +74,11 @@ public sealed class MotionPrints
             if(d.color.A<4 || d.texture==null || d.texture.IsDisposed)continue;
             if(i<armorBegin) {
                 if(!showSpirit||!CelestialArt.SpiritSilhouette(d))continue;
-            }else if(!CelestialArt.ArmorSilhouette(d))continue;
+            }else {
+                if(!CelestialArt.ArmorSilhouette(d))continue;
+                // Spirit entries already received the effect multiplier.
+                if(effects!=1)d.color*=effects;
+            }
             d.position-=at;
             sample.Pieces.Add(d);
         }
@@ -103,10 +107,12 @@ public sealed partial class CelestialArt
         var cache=info.DrawDataCache;
         var p=info.drawPlayer;
         var pose=rush.Pose;
+        float effects=OpacityLink.Back.Effects;
+        if(effects<=0){rush.Prints.Clear();return;}
         if(pose.Silhouette<1) {
             // Fade actual wearer layers only. Attached swords, charging
             // gems and in-flight wing blades each keep a separate alpha.
-            float fade=pose.Silhouette;
+            float fade=MathHelper.Lerp(1f,pose.Silhouette,Math.Min(1,effects));
             int start=info.shadow==0?phase.ArmorBegin:0;
             int end=info.shadow==0?Math.Min(phase.ArmorEnd,cache.Count):cache.Count;
             for(int i=start;i<end;i++) {
@@ -118,6 +124,6 @@ public sealed partial class CelestialArt
         if(info.shadow!=0 || phase.Blend<=0)return;
         if(pose.Fusion>.01f||state.Blink>0||p.mount.Active||state.Flash>0){rush.Prints.Clear();return;}
         rush.Prints.Record(cache,Main.GameUpdateCount,info.Position+p.Size*.5f-Main.screenPosition,
-            p.Center,phase.ArmorBegin,phase.ArmorEnd,state.Carrier>.8f);
+            p.Center,phase.ArmorBegin,phase.ArmorEnd,state.Carrier>.8f,effects);
     }
 }

@@ -123,7 +123,8 @@ public sealed class ReforgedWeapon : GlobalItem
         if (w.Strike != 0 && Empyrean.Ready(player)) damage *= 1f + w.Strike / 100f;
     }
 
-    public override float UseSpeedMultiplier(Item item, Player player) => 1f / (1f - Read(item).Speed / 100f);
+    internal static float SpeedFactor(Item item) => 1f / (1f - Read(item).Speed / 100f);
+    public override float UseSpeedMultiplier(Item item, Player player) => SpeedFactor(item);
     public override void ModifyWeaponCrit(Item item, Player player, ref float crit) => crit += Read(item).Crit;
     public override void ModifyWeaponKnockback(Item item, Player player, ref StatModifier knockback) =>
         knockback *= 1f + Read(item).Knockback / 100f;

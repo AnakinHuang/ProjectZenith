@@ -21,6 +21,7 @@ public sealed class GravityWell
     // Both damage curves start from this snapshot, so +50% for the pull
     // never compounds with the separate x2 collapse.
     int power, sweepIn;
+    internal DamageClass Origin { get; private set; }
     // Damage stays tied to field age. Only the first full-stack sweep
     // starts the separate cooldown. Renewals and upgrades preserve both.
     public const int Limit=10, Interval=60, SweepInterval=90, CollapseFrames=24;
@@ -59,7 +60,8 @@ public sealed class GravityWell
         Charged = false;
         Lock = 0;
     }
-    public bool Open(Vector2 center,int amount,bool stealth)
+    public bool Open(Vector2 center,int amount,bool stealth) => OpenFrom(center,amount,stealth,null);
+    internal bool OpenFrom(Vector2 center,int amount,bool stealth,DamageClass origin)
     {
         if (amount<1 || !float.IsFinite(center.LengthSquared())) return false;
         bool upgrade=Time>0 && !Charged && stealth;
@@ -70,6 +72,7 @@ public sealed class GravityWell
         Center=center;
         Time=upgrade ? Math.Min(MaxLife-Age,Math.Max(Time,Lifetime-Age)) : Lifetime;
         power=amount;
+        Origin=origin ?? Empyrean.Rogue ?? DamageClass.Throwing;
         return true;
     }
     public bool Grow(NPC n)
@@ -177,7 +180,7 @@ public sealed class GravityWell
             struck[life]=1;
             // Direct hit with zero knockback, no spawned projectile, no
             // item-use event and no secondary strike or wing charge.
-            owner.ApplyDamageToNPC(n,damage,0,n.Center.X<Center.X?-1:1,false,Empyrean.Rogue);
+            owner.ApplyDamageToNPC(n,damage,0,n.Center.X<Center.X?-1:1,false,Origin);
         }
     }
     internal void Write(BinaryWriter w)
@@ -214,7 +217,7 @@ public sealed class GravityFeed : GlobalNPC
 {
     public override void OnKill(NPC n)
     {
-        if (!Empyrean.Available || Main.netMode==NetmodeID.MultiplayerClient ||
+        if (Main.netMode==NetmodeID.MultiplayerClient ||
             (uint)n.lastInteraction>=Main.maxPlayers) return;
         Player p=Main.player[n.lastInteraction];
         if (!p.active || p.dead || !p.GetModPlayer<ZenithPlayer>().Full) return;

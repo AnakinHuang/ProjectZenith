@@ -55,7 +55,7 @@ public sealed partial class CelestialArt
         return palette==0 || palette>=VortexStart;
     }
 
-    internal static void DressHelmet(List<DrawData> entries)
+    internal static void DressHelmet(List<DrawData> entries,Terraria.Player player=null)
     {
         var style=SelectedVisor;
         if (style==VisorStyle.Classic || visorStyles?.IsLoaded!=true || helmet?.IsLoaded!=true) return;
@@ -68,6 +68,7 @@ public sealed partial class CelestialArt
             if (!TryVisor(ref d,ref crop,style,true)) return;
             Regalia.Fit(ref d,crop);
             entries[i]=d;
+            if(player!=null)OpacityLink.Replaced(player,entries,i,Terraria.ModLoader.EquipType.Head);
         }
     }
 }

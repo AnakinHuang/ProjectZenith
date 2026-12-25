@@ -156,14 +156,15 @@ public sealed class UnboundAccessory : ZenithPrefix
     {
         var s = Settings;
         player.GetDamage(DamageClass.Generic) += s.CharmDamage / 100f;
-        player.GetAttackSpeed(DamageClass.Melee) += s.CharmMeleeSpeed / 100f;
+        var wearer = player.GetModPlayer<ReforgePlayer>();
+        wearer.AddUnboundSpeed(s.CharmMeleeSpeed);
         player.GetCritChance(DamageClass.Generic) += s.CharmCrit;
         player.statManaMax2 += s.CharmMana;
         player.statDefense += s.CharmArmor;
         player.GetArmorPenetration(DamageClass.Generic) += Pierce;
         if (!Empyrean.Available) return;
         player.GetDamage(DamageClass.Magic) += s.CharmMagic / 100f;
-        player.manaCost -= s.CharmCost / 100f;
+        wearer.ReduceUnboundCost(s.CharmCost);
         Empyrean.ReforgeStealth(player, 0, s.CharmRecovery);
     }
 

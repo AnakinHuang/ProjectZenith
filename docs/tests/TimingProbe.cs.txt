@@ -1,0 +1,176 @@
+using System;
+using System.Linq;
+using System.Reflection;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+using Microsoft.Xna.Framework;
+using ProjectZenith.Common;
+namespace PzTimingCheck;
+public sealed class Timing:ModSystem
+{
+    static int assertions;
+    static void Check(bool ok,string text){
+        assertions++;
+        if(!ok)throw new InvalidOperationException(text);
+    }
+    const int id=194;
+    const BindingFlags Fields=BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public;
+    static void Log(string msg)=>Console.WriteLine("[TIMING] "+msg);
+    static int ReadInt(ModProjectile proj,string name)=>(int)proj.GetType().GetField(name,Fields).GetValue(proj);
+    public override void PostSetupRecipes()
+    {
+        if(!Main.dedServ)return;
+        assertions=0;
+        var prior=Main.player[id]; bool menu=Main.gameMenu;
+        try{
+            var p=Main.player[id]=new Player {whoAmI=id, active=true, direction=1, position=new Vector2(2100,1200)};
+            using var scope=new Main.CurrentPlayerOverride(p);
+            Main.gameMenu=false;
+            p.ResetEffects();
+            if (ModContent.TryFind<ModItem>("CalamityMod/Earth",out var model)){
+                var x=p.inventory[0]=new Item(model.Type);
+                p.selectedItem=0;
+                Log($"Earth shot={ProjectileLoader.GetProjectile(x.shoot)?.FullName} use {x.useTime}/{x.useAnimation} {x.DamageType.Name} bonus={ItemID.Sets.BonusAttackSpeedMultiplier[x.type]}");
+                foreach(int n in new[]{2,4,5,6,8,14}){
+                    p.GetAttackSpeed(DamageClass.Melee)=42f/(n+.25f);
+                    p.ApplyItemAnimation(x);
+                    Log($"requested={n} speed={p.GetWeaponAttackSpeed(x):F2} anim={p.itemAnimationMax} "+Swing(p,x,p.itemAnimationMax,160));
+                }
+            }
+            Matrix(p);
+            Log($"PASS {assertions}");
+        }catch(Exception ex){Log("FAIL "+ex);}
+        finally { Main.gameMenu=menu; Main.player[id]=prior; }
+    }
+
+    void Matrix(Player p) {
+        var config = ModContent.GetInstance<ReforgeSettings>();
+        var snap=typeof(ReforgeSettings).GetFields(Fields).Where(x=>x.IsPublic&&!x.IsInitOnly&&x.FieldType==typeof(int)).ToDictionary(x=>x,x=>x.GetValue(config));
+        var endgame=NPC.downedMoonlord; var hard=Main.hardMode;
+        try{
+            NPC.downedMoonlord=Main.hardMode=true;
+            var piece=new Item(ItemID.IronHelmet){prefix=ModContent.PrefixType<UnboundArmor>()};
+            var charm=new Item(ItemID.ObsidianSkull){prefix=ModContent.PrefixType<UnboundAccessory>()};
+            var cal=ModContent.TryFind<ModItem>("CalamityMod/Earth",out var model);
+            var x=p.inventory[0]=new Item(cal?model.Type:ItemID.CopperBroadsword);
+            p.selectedItem=0;
+            var wand=new Item(ItemID.WaterBolt);
+            var whip=new Item(ItemID.RainbowWhip);
+            Log($"matrix {x.Name} legendary={x.CanApplyPrefix(ModContent.PrefixType<UnboundLegendary>())} whip={whip.Name} cfg={config.CharmMeleeSpeed}/{config.MeleeSpeed}");
+            foreach (var set in new[]{(0,0),(3,7),(6,14),(18,20),(42,45),(99,99)}){
+                foreach(var custom in new[]{0,1,2}){
+                    foreach(var t in snap)t.Key.SetValue(config,t.Value);
+                    if(custom>0)config.Moon=100;
+                    if(custom==1){
+                        config.MeleeSpeed=5;config.CharmMeleeSpeed=4;config.LegendarySpeed=12;
+                        config.Union=120;config.WhipSpeed=5;config.ManaCost=5;config.CharmCost=2;
+                    }
+                    if(custom==2){
+                        config.MeleeSpeed=50;config.CharmMeleeSpeed=30;config.LegendarySpeed=50;
+                        config.Union=200;config.WhipSpeed=60;config.ManaCost=30;config.CharmCost=30;
+                    }
+                    p.ResetEffects();
+                    p.manaCost=.8f;
+                    var z=p.GetModPlayer<ZenithPlayer>();z.Sigil=z.Full=true;
+                    p.GetAttackSpeed(DamageClass.Melee)=1.85f;
+                    x.prefix=ModContent.PrefixType<UnboundLegendary>();
+                    for(int i=0;i<set.Item1;i++)ItemLoader.UpdateEquip(piece,p);
+                    for(int i=0;i<set.Item2;i++)p.GrantPrefixBenefits(charm);
+                    p.GetModPlayer<ReforgePlayer>().PostUpdateEquips();
+                    p.statMana=100;
+                    int mana=p.GetManaCost(wand);bool paid=p.CheckMana(20,true,true);
+                    p.inventory[0]=whip;p.ApplyItemAnimation(whip);int w=p.itemAnimationMax;
+                    var whipProj=new Projectile();whipProj.SetDefaults(whip.shoot);whipProj.owner=id;whipProj.velocity=Vector2.UnitX*whip.shootSpeed;
+                    float reach=0;
+                    for(int tick=1; tick<w*whipProj.MaxUpdates; tick++){
+                        whipProj.ai[0]=tick;
+                        var pts=new System.Collections.Generic.List<Vector2>();
+                        Projectile.FillWhipControlPoints(whipProj,pts);
+                        reach=Math.Max(reach,Vector2.Distance(pts.First(),pts.Last()));
+                    }
+                    p.inventory[0]=x;p.ApplyItemAnimation(x);int n=p.itemAnimationMax;
+                    float m=p.GetTotalAttackSpeed(DamageClass.Melee);
+                    string result=cal?Swing(p,x,n,100,true):"";
+                    Check(m>=1.849f&&m<=2.851f,"Unbound speed outside allowed interval");
+                    Check(p.manaCost>=0 && p.statMana<=100 && paid,"CheckMana refunded mana");
+                    Check(w>0 && float.IsFinite(reach) && reach>0,"Lost whip reach");
+                    if(custom==1 && set==(3,7))Check(Math.Abs(m-2.31f)<.001f,"Default melee speed changed");
+                    if(custom==2 && set==(3,7)){
+                        Check(p.manaCost==0 && p.statMana==100,"Overcapped mana still charged");
+                        Check(Math.Abs(m-2.81735f)<.001f,"Wrong curve at +510%");
+                    }
+                    Log($"matrix cfg={custom} {set} m={m:F3} anim={n} whip={w}/{reach:F1} mana={p.manaCost:F2}/{mana}/{p.statMana} DR={p.endurance:F3} dmg={p.GetWeaponDamage(x)} {result}");
+                }
+            }
+
+            config.MeleeSpeed=50;config.CharmMeleeSpeed=30;config.Union=200;
+            var solar=new Item(ItemID.IronHelmet){prefix=ModContent.PrefixType<SolarPrefix>()};
+            void Reset(){
+                p.ResetEffects();
+                p.GetAttackSpeed(DamageClass.Melee)=1f;
+                p.manaCost=1f;
+            }
+            float Melee()=>p.GetTotalAttackSpeed(DamageClass.Melee);
+            Reset();
+            for(int i=1;i<=4;i++){
+                p.GrantPrefixBenefits(charm);
+                float expected=new[]{1f,1.30f,1.60f,1.7714286f,1.84f}[i];
+                Check(Math.Abs(Melee()-expected)<.0001f,"Soft cap threshold");
+            }
+            Reset(); ItemLoader.UpdateEquip(piece,p);
+            Check(Math.Abs(Melee()-1.8f)<.0001f,"100 points must give 80");
+            p.GrantPrefixBenefits(charm);float forward=Melee();
+            Reset(); p.GrantPrefixBenefits(charm);ItemLoader.UpdateEquip(piece,p);
+            Check(Math.Abs(Melee()-forward)<.0001f,"Equip order");
+            Reset(); ItemLoader.UpdateEquip(solar,p);ItemLoader.UpdateEquip(solar,p);
+            Check(Math.Abs(Melee()-2f)<.0001f,"Class-only prefix affected");
+            Reset();
+            Check(p.GetModPlayer<ReforgePlayer>().UseSpeedMultiplier(x)==1f,"Unequip leaked into next tick");
+            if(cal){
+                p.GetAttackSpeed(DamageClass.Melee)=6f;
+                x.prefix=0;p.ApplyItemAnimation(x);
+                int old=p.itemAnimationMax;
+                ItemLoader.UpdateEquip(piece,p);x.prefix=ModContent.PrefixType<UnboundLegendary>();p.ApplyItemAnimation(x);
+                Check(p.itemAnimationMax==old,"External speed clamped or accelerated");
+                Log($"outside rate=6 old={old} new={p.itemAnimationMax}");
+            }
+            Reset(); p.manaCost=.8f; ItemLoader.UpdateEquip(piece,p);p.manaCost-=.4f;
+            p.GetModPlayer<ReforgePlayer>().PostUpdateEquips();
+            Check(Math.Abs(p.manaCost)<.0001f,"Late mana discount");
+            Reset(); p.manaCost=-.2f;ItemLoader.UpdateEquip(piece,p);
+            p.GetModPlayer<ReforgePlayer>().PostUpdateMiscEffects();
+            Check(Math.Abs(p.manaCost+.2f)<.0001f,"Changed another mod's negative cost");
+        }
+        finally{
+            NPC.downedMoonlord=endgame; Main.hardMode=hard;
+            foreach(var t in snap)t.Key.SetValue(config,t.Value);
+        }
+    }
+
+    static string Swing(Player p,Item x,int ticks,int frames,bool verify=false){
+        var q=new Projectile(); q.SetDefaults(x.shoot);q.active=true;q.owner=id;q.whoAmI=600;q.Center=p.Center;q.velocity=Vector2.UnitX;
+        var h=q.ModProjectile;
+        p.itemAnimationMax=ticks;
+        p.channel=p.controlUseItem=true;
+        p.itemAnimation=p.itemTime=p.itemTimeMax=ticks;
+        h.OnSpawn(p.GetSource_ItemUse(x));
+        int live=0,windows=0,active=0;
+        bool prior=false;
+        int first=-1;
+        for(int f=0;f<frames&&q.active;f++){
+            p.itemTime=p.itemAnimation=ticks-f%ticks;
+            h.AI();
+            bool hit=h.CanDamage()!=false;
+            if(hit){active++;if(first==-1)first=f;if(!prior)windows++;}
+            prior=hit;
+            live++;
+            if(--q.timeLeft<=0)break;
+        }
+        if(verify){
+            Check(ticks>=8,"Earth animation below 8 ticks: "+ticks);
+            Check(live==frames && windows>=2 && active>=2,"No sustained Earth hit windows");
+        }
+        return $"age={live} swings={ReadInt(h,"swingCount")} windows={windows} hitTicks={active} first={first} life={q.timeLeft} rotation={q.rotation}";
+    }
+}

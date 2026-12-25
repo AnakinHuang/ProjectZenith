@@ -76,6 +76,8 @@ namespace ProjectZenith.Buffs
         {
             if (Common.VortexDisplay.CurrentDetail!=Common.EffectDetail.Full)
                 description = Language.GetTextValue("Mods.ProjectZenith.EffectsHidden");
+            else if (Common.OpacityLink.Back.Effects<=0)
+                description = Language.GetTextValue("Mods.ProjectZenith.EffectsOTC");
             else if (Main.LocalPlayer.GetModPlayer<Common.ZenithPlayer>().Hidden)
                 description = Language.GetTextValue("Mods.ProjectZenith.ApparitionHidden");
         }

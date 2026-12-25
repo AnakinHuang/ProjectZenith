@@ -9,7 +9,12 @@ public sealed partial class CelestialRig
     // Build only the HUD and six swords. No body, growth masks, cone rays,
     // trails or lighting passes are constructed and discarded afterwards.
     internal void ReducedBack(WingMotion motion, int dir, int gravity, float time,
-        int charge, bool full, bool wings, WingFlight flight, int lens, StarRite rite)
+        int charge, bool full, bool wings, WingFlight flight, int lens, StarRite rite) =>
+        ReducedVisible(motion,dir,gravity,time,charge,full,wings,flight,lens,rite,true,true);
+
+    internal void ReducedVisible(WingMotion motion, int dir, int gravity, float time,
+        int charge, bool full, bool wings, WingFlight flight, int lens, StarRite rite,
+        bool showEffects,bool showWings)
     {
         Parts.Clear();
         Visor=default;
@@ -17,7 +22,7 @@ public sealed partial class CelestialRig
         var flip=gravity<0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
         var ring=new Vector2(0,-22-27*ZenithMotion.Ease(dial)) + ZenithMotion.HaloOffset(motion,0);
         if (transfer>0) ring=Vector2.Lerp(ring,rite.Dock,transfer);
-        if (wings || flight.Active) {
+        if (showWings && (wings || flight.Active)) {
             // Keep the physical attack trajectory. The resting rack mounts on
             // the player without changing the carrier used for collision.
             motion.Departure=0;
@@ -33,6 +38,7 @@ public sealed partial class CelestialRig
                     DrawPinion(V(blade.Grip,1,gravity),blade.Scale,blade.Angle*gravity,blade.Light,shine);
             }
         }
+        if(!showEffects)return;
         var center=V(ring,1,gravity);
         if (full || wings) {
             bool open=transfer>0 || dial>0 || lens>=3;
@@ -42,7 +48,7 @@ public sealed partial class CelestialRig
         }
         if (!full) return;
         if (dial>0)
-            Parts.Add(new Piece(StarDial,center,Vector2.One,0,flip,Color.White*dial,rite.DialFrame));
+            DrawStarDial(rite,center,gravity,1f);
         else if (lens>=3)
             Add(Hexagram,center,.86f,0,lens==4 ? 1f : .58f,flip);
         for (int i=0;i<4;i++) {

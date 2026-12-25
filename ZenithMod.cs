@@ -13,10 +13,8 @@ public sealed class ZenithMod : Mod
     public override void Load()
     {
         if (Main.dedServ) return;
-        if (ModLoader.HasMod("CalamityMod")) {
-            RogueToggle=KeybindLoader.RegisterKeybind(this,"ToggleRogueLock","OemComma");
-            RogueNext=KeybindLoader.RegisterKeybind(this,"NextRogueTarget","OemPeriod");
-        }
+        RogueToggle=KeybindLoader.RegisterKeybind(this,"ToggleRogueLock","OemComma");
+        RogueNext=KeybindLoader.RegisterKeybind(this,"NextRogueTarget","OemPeriod");
         ToggleKey = KeybindLoader.RegisterKeybind(this, "ToggleApparition", "None");
     }
     public override void Unload() => ToggleKey = RogueToggle = RogueNext = null;

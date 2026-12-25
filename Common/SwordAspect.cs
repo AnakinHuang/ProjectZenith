@@ -26,11 +26,21 @@ public sealed class SwordAspect : GlobalItem
     public override void Load() => On_Item.AffixName += HeldName;
     public override void Unload() => On_Item.AffixName -= HeldName;
 
+    // Temporary tooltip items can have a type but no per-entity globals.
+    // TryGetGlobalItem indexes the current slot even on short or stale arrays.
+    internal static SwordAspect ForItem(Item item)
+    {
+        if (item == null || item.type <= 0) return null;
+        ReadOnlySpan<GlobalItem> globals = item.EntityGlobals;
+        int slot = ModContent.GetInstance<SwordAspect>()?.PerEntityIndex ?? -1;
+        return (uint)slot < (uint)globals.Length ? globals[slot] as SwordAspect : null;
+    }
+
     // Equip builds a full localized name once. Only that exact display may
     // bypass the native affix pass. Clones and unequipped items stay native.
     private static string HeldName(On_Item.orig_AffixName orig, Item item)
     {
-        if (item.TryGetGlobalItem<SwordAspect>(out var aspect) && aspect.active is { } display &&
+        if (!Main.gameMenu && ForItem(item)?.active is { } display &&
             item.prefix == display.Prefix && item.Name == display.Title)
             return display.Title;
         return orig(item);
@@ -99,8 +109,7 @@ public sealed class SwordAspect : GlobalItem
         Item held = owner.HeldItem;
         if (ReferenceEquals(held, item)) return true;
         return ReferenceEquals(item, Main.HoverItem) && held.type == item.type &&
-            item.TryGetGlobalItem<SwordAspect>(out var clone) && clone.preview != null &&
-            held.TryGetGlobalItem<SwordAspect>(out var live) && ReferenceEquals(clone.preview, live.active);
+            ForItem(item)?.preview is { } token && ReferenceEquals(token, ForItem(held)?.active);
     }
 
     public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
@@ -112,8 +121,7 @@ public sealed class SwordAspect : GlobalItem
     {
         if (!owner.GetModPlayer<ZenithPlayer>().Released(item)) return;
         var held = owner.HeldItem;
-        if(!held.TryGetGlobalItem<SwordAspect>(out var aspect)) return;
-        Display display=aspect.active;
+        Display display = ForItem(held)?.active;
         if (display == null) return;
         int index = tooltips.FindIndex(line => line.Mod == "Terraria" && line.Name == "ItemName");
         if (index >= 0) {
@@ -174,8 +182,10 @@ public sealed class ZenithInlay : GlobalProjectile
         float t = projectile.localAI[0];
         float wave = Utils.GetLerpValue(0, 20, t, true) * Utils.GetLerpValue(68, 60, t, true);
         if (ticks <= 0 || wave <= 0 || projectile.Opacity <= 0) return;
+        float opacity=OpacityLink.Shot(projectile);
+        if(opacity<=0)return;
         Main.EntitySpriteDraw(CelestialArt.Gilding, projectile.Center + Vector2.UnitY * projectile.gfxOffY - Main.screenPosition,
-            SwordAspect.Frame(ticks), Color.White * (wave * projectile.Opacity),
+            SwordAspect.Frame(ticks), Color.White * (wave * projectile.Opacity * opacity),
             projectile.rotation - MathHelper.PiOver4 * projectile.spriteDirection,
             new Vector2(28), projectile.scale * 1.25f,
             projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);

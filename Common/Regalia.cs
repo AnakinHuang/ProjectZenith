@@ -116,9 +116,10 @@ public sealed partial class CelestialArt
 {
     private static Asset<Texture2D> panoply;
 
-    internal static void EmitPlayer(Vector2 center,List<DrawData> cache,int gravity,float compact=0)
+    internal static void EmitPlayer(Vector2 center,List<DrawData> cache,int gravity,float compact=0,
+        float opacity=1,float wingOpacity=1)
     {
-        Emit(center+Regalia.Lift(gravity),cache,Regalia.Size,compact);
+        Emit(center+Regalia.Lift(gravity),cache,Regalia.Size,compact,opacity,wingOpacity);
     }
 
     // Called after native pose and color substitution, before saving
@@ -150,6 +151,7 @@ public sealed partial class CelestialArt
             bool arm=sleeve && (rear ? p.compositeBackArm.enabled && r.X%360==320 : working);
             var crop=Regalia.ArmorCell(r,row,stride);
             bool isHelmet=plain ? d.texture==head && r.X==0 : !climb && !stride && r.X>=720;
+            bool isLeg=d.texture==feet || (stride||climb) && r.X==0;
             if(plain){
                 crop.X+=d.texture==head?414:d.texture==feet?460:0;
                 if(d.texture==feet)crop=Regalia.Footing(p,r,crop);
@@ -177,6 +179,8 @@ public sealed partial class CelestialArt
             }
             d.position=new Vector2(MathF.Round(d.position.X),MathF.Round(d.position.Y));
             cache[i]=d;
+            OpacityLink.Replaced(p,cache,i,isHelmet ? Terraria.ModLoader.EquipType.Head :
+                isLeg ? Terraria.ModLoader.EquipType.Legs : Terraria.ModLoader.EquipType.Body);
         }
     }
 

@@ -220,8 +220,8 @@ public sealed class ZenithPlayer : ModPlayer
 
     internal void ClearRelease()
     {
-        if (boundBlade != null && !boundBlade.IsAir &&
-            boundBlade.TryGetGlobalItem<SwordAspect>(out var aspect)) aspect.Restore(boundBlade);
+        if (boundBlade != null && !boundBlade.IsAir)
+            SwordAspect.ForItem(boundBlade)?.Restore(boundBlade);
         boundBlade = null;
         GoldAge = 0;
     }
@@ -230,7 +230,7 @@ public sealed class ZenithPlayer : ModPlayer
     {
         Item selected = Player.HeldItem;
         if (!ReferenceEquals(boundBlade, selected) || !Full || !Player.active || Player.dead) ClearRelease();
-        if (!Released(selected) || !selected.TryGetGlobalItem<SwordAspect>(out var aspect)) { ClearRelease(); return; }
+        if (!Released(selected) || SwordAspect.ForItem(selected) is not { } aspect) { ClearRelease(); return; }
         boundBlade = selected;
         aspect.Equip(selected);
         GoldAge = selected.type!=ItemID.Zenith?0:GoldAge >= 76 ? 13 : GoldAge + 1;
@@ -325,7 +325,8 @@ public sealed class ZenithPlayer : ModPlayer
             bool manifested = Full && !viewer.Hidden;
             Carrier = alive ? MathHelper.Clamp(Carrier + (manifested ? .1f : -.1f), 0f, 1f) : 0f;
             if (!Full || !alive) Motion.CancelCast();
-            bool cast = alive && Full && NebulaCharge.UsingSpell(Player);
+            bool cast = alive && Full && (NebulaCharge.UsingSpell(Player) ||
+                Player.itemAnimation>0 && !Player.CCed && !Player.noItems && CombatAffinity.HealingCast(Player.HeldItem));
             if (alive && (Full || Wings || Player.wings > 0))
                 Motion.Update(Player.direction, Player.velocity.X, Player.velocity.Y * Player.gravDir,
                     Player.velocity.Y != 0 || Player.wingTime > 0 && Player.controlJump, cast, Player.width,
@@ -333,7 +334,7 @@ public sealed class ZenithPlayer : ModPlayer
             else Motion = default;
 
             bool shown = manifested && alive && !Player.invis && Flash == 0 && Blink == 0 &&
-                VortexDisplay.CurrentDetail==EffectDetail.Full;
+                VortexDisplay.CurrentDetail==EffectDetail.Full && OpacityLink.Back.Effects>0;
             bool attacking = shown && !Player.CCed && !Player.noItems &&
                 (Player.itemAnimation > 0 || Player.channel && Player.controlUseItem) &&
                 ZenithStrike.Classify(Player.HeldItem) != EchoSource.None;
@@ -382,7 +383,7 @@ public sealed class ZenithPlayer : ModPlayer
             // A vanity helmet or a portrait has no full-suit color pass.
             if (!Main.dedServ && ReferenceEquals(drawInfo.drawPlayer,Player) &&
                 Player.head>0 && Player.head==ModContent.GetInstance<Items.ZenithHelm>().Item.headSlot)
-                CelestialArt.DressHelmet(drawInfo.DrawDataCache);
+                CelestialArt.DressHelmet(drawInfo.DrawDataCache,Player);
             return;
         }
         if (Player.invis || !Player.active || Player.dead) return;
@@ -428,14 +429,14 @@ public sealed class ZenithPlayer : ModPlayer
         }
         if (!Main.dedServ && drawInfo.shadow == 0f && ReferenceEquals(drawInfo.drawPlayer, Player) &&
             Player.HeldItem.type == ItemID.Zenith && ReferenceEquals(boundBlade, Player.HeldItem) && Released(Player.HeldItem))
-            CelestialArt.GildHeld(drawInfo.DrawDataCache, GoldAge);
-        if (!dodgeFade.Active) return;
+            CelestialArt.GildHeld(drawInfo.DrawDataCache, GoldAge,Player);
+        if (!dodgeFade.Active || OpacityLink.Effects<=0) return;
         // Run after the player layers have finished. Only the small focus
         // flash is added after the fade. Shadow passes do not clone it.
         CelestialArt.DodgePhase(drawInfo.DrawDataCache, dodgeFade, Player.direction, drawInfo.shadow != 0f);
         if (dodgeFade.FocusLeft==0 || Main.dedServ || drawInfo.shadow != 0f || CelestialArt.Rig == null) return;
         CelestialArt.Rig.Blink(dodgeFade.FocusLeft, (int)Player.gravDir);
-        CelestialArt.EmitPlayer(drawInfo.Position + Player.Size * .5f - Main.screenPosition, drawInfo.DrawDataCache,(int)Player.gravDir);
+        CelestialArt.EmitPlayer(drawInfo.Position + Player.Size * .5f - Main.screenPosition, drawInfo.DrawDataCache,(int)Player.gravDir,opacity:OpacityLink.Effects);
     }
 
     public override void ModifyDrawInfo(ref Terraria.DataStructures.PlayerDrawSet drawInfo)
@@ -535,14 +536,12 @@ public sealed class ZenithPlayer : ModPlayer
         if(Sigil && Player.meleeScaleGlove && item.CountsAsClass(DamageClass.Melee))
             scale *= 1f+Tuning.Gear.GauntletBonus/1100f;
         if (Released(item)) scale *= WeaponFactor(item);
-        if (Full && item.damage > 0 && item.CountsAsClass(DamageClass.Melee) &&
-            !item.CountsAsClass(DamageClass.Summon) && item.pick == 0 && item.axe == 0 && item.hammer == 0 &&
-            item.createTile < 0 && item.createWall < 0)
+        if (Full && CombatAffinity.Weapon(item) == Affinity.Solar)
             scale *= 1f + Tuning.Gear.MeleeSize/100f;
     }
     public override void ModifyManaCost(Item item, ref float reduce, ref float mult)
     {
-        if (Full && item.CountsAsClass(DamageClass.Magic)) mult *= (100-Tuning.Gear.ManaSave)/100f;
+        if (Full && item.mana > 0 && NebulaCharge.IsSpell(item)) mult *= (100-Tuning.Gear.ManaSave)/100f;
     }
     public override void PostUpdateRunSpeeds()
     {
@@ -575,8 +574,9 @@ public sealed class ZenithPlayer : ModPlayer
     public override bool ConsumableDodge(Player.HurtInfo info)
     {
         if (!Full || Player.dead || !Player.active || info.PvP || info.Cancelled || !info.Dodgeable ||
-            info.Damage <= 0 || !OwnsWard || !Ward.Dodge())
-            return false;
+            info.Damage <= 0 || !OwnsWard) return false;
+        if (Player.GetModPlayer<ZenithRush>().ScarfDodge()) return true;
+        if (!Ward.Dodge()) return false;
         // Use the Hallowed duration without taking a vanilla Holy Protection
         // buff or shortening immunity already held in any boss channel.
         int ticks = DodgeFade.Protection(Player.longInvince);
@@ -644,7 +644,7 @@ public sealed class ZenithPlayer : ModPlayer
         SetHidden(!Hidden,true);
         if (!Main.dedServ && Player.whoAmI==Main.myPlayer)
             ModContent.GetInstance<VortexDisplay>().HideApparition=Hidden;
-        string key=VortexDisplay.CurrentDetail!=EffectDetail.Full ? "EffectsHidden" : Hidden ? "Hide" : "Show";
+        string key=VortexDisplay.CurrentDetail!=EffectDetail.Full ? "EffectsHidden" : OpacityLink.Back.Effects<=0 ? "EffectsOTC" : Hidden ? "Hide" : "Show";
         Main.NewText(Terraria.Localization.Language.GetTextValue("Mods.ProjectZenith."+key), new Color(135, 244, 231));
     }
     public override void ProcessTriggers(TriggersSet triggersSet)

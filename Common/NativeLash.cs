@@ -17,6 +17,8 @@ public sealed class NativeLash : ModSystem
 {
     public const float Opacity=.90f;
     private static Action<Main,Projectile> draw;
+    [ThreadStatic] private static Projectile drawing;
+    [ThreadStatic] private static float drawOpacity;
     internal static bool Own(Projectile p) => StarCycle.ItemForShot(p.type)!=0 &&
         p.TryGetGlobalProjectile<StarWhip>(out var state) && state.Issued;
     public override void Load(){
@@ -37,11 +39,21 @@ public sealed class NativeLash : ModSystem
         IL_Main.DrawWhip_WhipMace-=DimMetal;
         IL_Main.DrawWhip_RainbowWhip-=DimRainbow;
         draw=null;
+        drawing=null;
+        drawOpacity=0;
     }
     internal static void Draw(Projectile p){
         var owner=Main.player[p.owner];
-        if(!owner.dead&&owner.active&&!owner.invis&&!Main.gameMenu&&owner.GetModPlayer<ZenithPlayer>().Blink==0)
-            draw(Main.instance,p);
+        if(owner.dead || !owner.active || owner.invis || Main.gameMenu || owner.GetModPlayer<ZenithPlayer>().Blink!=0)return;
+        float alpha=OpacityLink.Shot(p);
+        if(alpha<=0)return;
+        // One resolution per draw, including all native tip and line segments.
+        var previous=drawing;
+        float prior=drawOpacity;
+        drawing=p;
+        drawOpacity=Opacity*alpha;
+        try { draw(Main.instance,p); }
+        finally { drawing=previous; drawOpacity=prior; }
     }
     private static void Clock(On_Projectile.orig_GetWhipSettings orig,Projectile p,out float duration,out int segments,out float range){
         orig(p,out duration,out segments,out range);
@@ -66,7 +78,8 @@ public sealed class NativeLash : ModSystem
     }
     // Multiplying the final color preserves vanilla lighting, the rainbow
     // tip's additive highlights, and resource-pack substitutions.
-    public static Color Shade(Color tint, Projectile p)=>Own(p)?tint*Opacity:tint;
+    public static Color Shade(Color tint, Projectile p)=>
+        ReferenceEquals(p,drawing) && p!=null ? tint*drawOpacity : Own(p)?tint*Opacity:tint;
     private static void Dim(ILContext il,bool line,bool rainbow){
         var c=new ILCursor(il);
         while(c.TryGotoNext(MoveType.After,i=>rainbow ?

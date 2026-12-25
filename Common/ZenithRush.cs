@@ -62,10 +62,15 @@ public readonly record struct RushPose(RushKind Kind,int Side,int Tick,int End,b
     // Fixed durations, including the push-off and the braking steps. A
     // single multiplier affects both peak speed and integrated distance.
     public int WallTiles => RiftPath.Allowance(Bonus);
-    public float Factor => 1f+Bonus*.01f;
-    public float SpeedAt(int t) => t<0||t>=End ? 0 : Factor*(Kind==RushKind.Rift ? t switch {
+    public bool Amber { get; init; }
+    public int Shells { get; init; }
+    public float Factor => (1f+Bonus*.01f)*(Shells==0?1f:Shells==1?.9f:.81f);
+    // Apply the opening impulse to the bonus only. The original dash
+    // envelope remains the floor, and the tile scanner retains its bound.
+    private float Impulse(int t) => Amber ? 1f+MathF.Pow(.9f,t) : 1f;
+    public float SpeedAt(int t) => t<0||t>=End ? 0 : Math.Min(48f,Impulse(t)*Factor*(Kind==RushKind.Rift ? t switch {
         0=>4,1=>7,2=>11,3=>16,4=>21,5=>26,17=>28,18=>24,19=>18,20=>12,21=>7,_=>30
-    } : t switch {0=>6,1=>10,2=>14,3=>18,4=>21,5=>23,19=>22,20=>19,21=>16,22=>12,23=>7,_=>24});
+    } : t switch {0=>6,1=>10,2=>14,3=>18,4=>21,5=>23,19=>22,20=>19,21=>16,22=>12,23=>7,_=>24}));
     public float Speed=>SpeedAt(Tick);
 }
 
@@ -95,10 +100,14 @@ public sealed class ZenithRush : ModPlayer
     public RushPose Pose {get;private set;}
     public int Wait {get;private set;}
     public int WallWait {get;private set;}
-    private int accessory;
-    public int GearBonus => Math.Max(accessory,Player.dashType>0?8:0);
-    public override void ResetEffects()=>accessory=0;
-    internal void Offer(int amount)=>accessory=Math.Max(accessory,amount);
+    internal RushLoadout Gear;
+    private RushLoadout activeGear;
+    private int fargoWait,amberDamage,fargoDamage,selectedDash;
+    private bool impacted;
+    public int GearBonus => Pose.Moving ? Pose.Bonus : Math.Max(Gear.Velocity,Player.dashType>0?8:0);
+    public override void ResetEffects()=>Gear=default;
+    internal bool ReplacesDash => Owner && Equipped && Free && Player.dashDelay>=0 && !Main.gameMenu && !Player.noItems;
+    private const int Reservation=6;
     public int WallSeconds => (Player.GetModPlayer<ZenithPlayer>().RealTicks(WallWait)+59)/60;
     private byte serial;
     private int intent;
@@ -126,7 +135,8 @@ public sealed class ZenithRush : ModPlayer
     private void Reset()
     {
         Unreserve();
-        Wait=WallWait=intent=0;
+        Wait=WallWait=intent=fargoWait=amberDamage=fargoDamage=selectedDash=0;
+        activeGear=Gear=default; impacted=false;
         Pose=default;serial=0;
         stepped=brake=false;
         struck.Clear();
@@ -140,7 +150,7 @@ public sealed class ZenithRush : ModPlayer
         if(!reserved)return;
         reserved=false;
         // A longer delay or an in-flight dash belongs to someone else.
-        if(Player.dashDelay is 1 or 2)Player.dashDelay=0;
+        if(Player.dashDelay is >0 and <=Reservation)Player.dashDelay=0;
     }
     private void Protect(int time) {
         if(time<=0)return;
@@ -155,9 +165,27 @@ public sealed class ZenithRush : ModPlayer
         var state=Player.GetModPlayer<ZenithPlayer>();
         float heat=rift ? 0 : Math.Max(Pose.Flame,state.Sun.Heat);
         state.Sun.Interrupt();
-        Pose=new(rift?RushKind.Rift:RushKind.Solar,side,0,rift?RushPose.RiftTime:RushPose.SolarTime,rift&&gold,Bonus:GearBonus,StartHeat:heat);
+        int fargo=RushIntegration.Fargo(Player);
+        activeGear=Gear.Resolve(fargo);
+        int bonus=Math.Max(activeGear.Velocity,Player.dashType>0?8:0);
+        Pose=new(rift?RushKind.Rift:RushKind.Solar,side,0,rift?RushPose.RiftTime:RushPose.SolarTime,rift&&gold,Bonus:bonus,StartHeat:heat) {
+            Amber=activeGear.Amber, Shells=RushIntegration.ShellCount(Player,activeGear)
+        };
+        impacted=false;
+        if (Owner) {
+            amberDamage=activeGear.Amber?RushIntegration.BestDamage(Player,350):0;
+            RushIntegration.Discharge(Player,activeGear);
+            selectedDash=fargo;
+            fargoDamage=0;
+            if (fargoWait==0) {
+                var rider=RushIntegration.FargoBonus(Player,fargo);
+                Protect(rider.frames);
+                fargoDamage=rider.damage;
+                fargoWait=rider.delay;
+            }
+        }
         startPoint=exitPoint=Player.position;
-        Wait=Recovery;
+        Wait=activeGear.Recovery(Recovery);
         struck.Clear();
         Prints.Clear();
     }
@@ -173,7 +201,9 @@ public sealed class ZenithRush : ModPlayer
         stepped=brake=false;
         Pose=Pose.Next();
         int step=1+(Equipped?Player.GetModPlayer<ZenithPlayer>().BonusTick:0);
-        Wait=Math.Max(0,Wait-step);
+        if (fargoWait>0) fargoWait--;
+        int extra=Wait>0 && Equipped ? RushIntegration.ExtraRecovery(Player,Gear.Amber) : 0;
+        Wait=Math.Max(0,Wait-step-extra);
         WallWait=Math.Max(0,WallWait-step);
         int side=intent;
         intent=0;
@@ -182,11 +212,14 @@ public sealed class ZenithRush : ModPlayer
             Prints.Clear();
             return;
         }
-        if(!Owner)return;
+        if(!Owner) { ApplyDefense(); return; }
         var vortex=Player.GetModPlayer<VortexPlayer>();
         if(!Free||Player.dashDelay<0) {Finish();return;}
         if(Pose.Moving && (Pose.Kind==RushKind.Rift)!=vortex.Active)Finish();
-        if(side!=0 && Wait==0 && Player.dashDelay==0 && !Main.gameMenu && !Player.noItems) {
+        if(side==0 && !Main.gameMenu && !Main.blockInput && !Main.drawingPlayerChat && !Main.editSign &&
+            !Main.editChest && RushIntegration.Hotkey)
+            side=Player.controlLeft==Player.controlRight?Player.direction:Player.controlRight?1:-1;
+        if(side!=0 && !Pose.Moving && Wait==0 && Player.dashDelay==0 && !Main.gameMenu && !Player.noItems) {
             Begin(side,vortex.Active,Player.HeldItem.type==ItemID.Zenith);
             Player.timeSinceLastDashStarted=0;
             Player.GetModPlayer<ZenithPlayer>().obstacleJump.Reset();
@@ -194,18 +227,30 @@ public sealed class ZenithRush : ModPlayer
             serial++;
             Notify(0);
         }
-        // Do not prime a separate accessory's tap timer on the first
-        // edge. Calamity freezes that timer while dashDelay is positive,
-        // so otherwise even a single later press could launch a second dash.
-        bool tap=Player.controlLeft!=Player.controlRight &&
-            (Player.controlRight?Player.releaseRight:Player.releaseLeft);
-        if((Wait>0 || tap&&!Player.noItems) && Player.dashDelay==0) {
-            // Both vanilla and Calamity inspect this field before horizontal
-            // movement. Reserve the shared tap only until that pass finishes.
+        ApplyDefense();
+        if (Pose.Moving && Pose.Tick<20 && selectedDash==6) RushIntegration.CrystalJump(Player);
+        // Reserve the input pass even for a single first tap or an alternate
+        // dash key. Allow for vanilla, Jungle and Ambergris decrementing it.
+        if((!Player.noItems || Pose.Moving) && !Main.gameMenu && Player.dashDelay==0) {
             Player.dashTime=0;
-            Player.dashDelay=2;
+            Player.dashDelay=Reservation;
             reserved=true;
         }
+    }
+
+    private void ApplyDefense()
+    {
+        if (!Pose.Moving || !activeGear.Pauldron || !Gear.Pauldron) return;
+        Player.endurance+=.10f;
+        Player.noKnockback=true;
+    }
+    internal bool ScarfDodge()
+    {
+        if (!Owner || !Equipped || !Free || !Pose.Moving || !Gear.Scarf || !activeGear.Scarf) return false;
+        int frames=RushIntegration.Dodge(Player,activeGear.Evasion && Gear.Evasion);
+        if (frames<=0) return false;
+        Protect(frames);
+        return true;
     }
 
     public override void PreUpdateMovement()
@@ -305,9 +350,40 @@ public sealed class ZenithRush : ModPlayer
                 !Player.CanNPCBeHitByPlayerOrPlayerProjectile(npc,null) || !(blade && Pose.Gate==Pose.Tick) && !Player.CanHit(npc))continue;
             if(!struck.Add(npc.realLife>=0?npc.realLife:npc.whoAmI))continue;
             var melee=DamageClass.Melee;
-            int damage=ImpactAmount((int)Player.GetTotalDamage(melee).ApplyTo(ImpactDamage),blade);
-            float kb=Player.GetTotalKnockback(melee).ApplyTo(blade ? 3 : 12);
+            // One direct hit per health pool. The strongest shield supplies
+            // the bash; independent riders use Calamity's best-class stat.
+            int damage=(int)Player.GetTotalDamage(melee).ApplyTo(ImpactDamage+activeGear.Bash);
+            int pauldron=activeGear.Pauldron?RushIntegration.BestDamage(Player,250):0;
+            damage=ImpactAmount(damage+amberDamage+pauldron+fargoDamage,blade);
+            if (selectedDash==1) fargoDamage=0;
+            if (amberDamage>17) amberDamage=(int)(amberDamage*.67f);
+            float kb=Player.GetTotalKnockback(melee).ApplyTo(Math.Max(blade?3:12,activeGear.Knockback));
+            var center=npc.Center;
             Player.ApplyDamageToNPC(npc,damage,kb,Pose.Side,Main.rand.Next(100)<Player.GetTotalCritChance(melee),melee);
+            if (npc.active) RushIntegration.Debuffs(npc,activeGear);
+            if (impacted) continue;
+            impacted=true;
+            if (activeGear.Ruler) Wait=Math.Min(Wait,15);
+            Protect(activeGear.ContactFrames);
+            int blast=activeGear.Bash switch { 1000=>300,500=>100,_=>0 };
+            int splash=RushIntegration.BestDamage(Player,blast)+pauldron/5;
+            if (splash>0) Burst(center,ImpactAmount(splash,blade),blast==300?20:blast==100?15:0);
+        }
+    }
+
+    // Resolve the secondary explosion once without spawning another dash,
+    // a shader or an accessory projectile. Keep this hit list independent.
+    private readonly HashSet<int> nearby=new();
+    private void Burst(Vector2 center,int damage,int knockback)
+    {
+        nearby.Clear();
+        foreach (var npc in Main.ActiveNPCs) {
+            if (!npc.CanBeChasedBy(Player) || npc.friendly || npc.townNPC || npc.CountsAsACritter ||
+                Vector2.DistanceSquared(npc.Hitbox.ClosestPointInRect(center),center)>70*70 ||
+                !Player.CanNPCBeHitByPlayerOrPlayerProjectile(npc,null) ||
+                !Collision.CanHitLine(center,1,1,npc.position,npc.width,npc.height) ||
+                !nearby.Add(npc.realLife>=0?npc.realLife:npc.whoAmI)) continue;
+            Player.ApplyDamageToNPC(npc,damage,knockback,npc.Center.X>=center.X?1:-1,false,DamageClass.Generic);
         }
     }
 

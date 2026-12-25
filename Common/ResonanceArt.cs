@@ -8,7 +8,7 @@ namespace ProjectZenith.Common;
 
 public sealed partial class CelestialRig
 {
-    internal const int AstralStaff = 1024, StarDial = 1026;
+    internal const int AstralStaff = 1024;
     private static readonly Color Pearl=new(255,232,177), Aether=new(129,240,255);
     // Two triangles joined at their lower crossing. Each of the eighteen
     // equal subsegments is traversed exactly once, in either direction.
@@ -243,6 +243,21 @@ public sealed partial class CelestialRig
         Glint(ring,Color.White,3+flash*5,eye);
     }
 
+    // RC2/RC3 marks use pixel strokes, so the fractional charge changes
+    // colour continuously without resampling a packed, glowing texture.
+    private void DrawStarDial(StarRite rite,Vector2 ring,int g,float visible)
+    {
+        int age=rite.Age,charge=rite.Charge;
+        float dial=visible*(age>=0?1-ZenithMotion.Ease(age/36f):Math.Min(1,charge/15f));
+        if(dial>0)for(int i=0;i<12;i++){
+            var a=V((MathHelper.PiOver2+i*MathHelper.Pi/6).ToRotationVector2(),1,g);
+            var mark=ring+a*23;
+            float q=age>=0 ? 1 : Math.Clamp((charge-30*i)/30f,0,1);
+            Ray(mark,new Vector2(-a.Y,a.X),6,1.55f,Color.Lerp(new Color(83,100,152),Aether,q)*dial);
+            if(q==1)Glint(mark,Pearl,1.55f,dial*.85f);
+        }
+    }
+
     private void StarCeremony(StarRite rite,Vector2 ring,Vector2 body,int d,int g,float carrier,float guardHeat)
     {
         int age=rite.Age,charge=rite.Charge;
@@ -250,13 +265,7 @@ public sealed partial class CelestialRig
         float visible=Math.Max(carrier,Math.Max(rite.Transfer,rite.Dial));
         if(visible<=.001f)return;
         float during=ZenithMotion.Ease((age-31)/30f)*(1-ZenithMotion.Ease((age-161)/35f));
-        if(rite.Dial>0) {
-            // The exit alpha and bloom are baked together. One snapped
-            // origin keeps all twelve marks registered as the carrier moves.
-            var flip=g<0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
-            Parts.Add(new Piece(StarDial,ring,Vector2.One,0,flip,
-                Color.White*(age<0 ? rite.Dial : 1f),rite.DialFrame));
-        }
+        DrawStarDial(rite,ring,g,visible);
         GatherStars(rite,ring,g,visible);
         if(age<0){
             if(rite.Spirit!=null){

@@ -43,10 +43,9 @@ public sealed class WeaponOrigin : GlobalProjectile
         if (shot.TryGetGlobalProjectile<WeaponOrigin>(out var origin) && origin.Weapon != 0)
             return origin.Weapon == item.type;
         // Some mods use a custom entity source for their held controllers.
-        return shot.type == item.shoot || shot.DamageType == item.DamageType ||
-            shot.CountsAsClass(DamageClass.Melee) && ZenithStrike.Classify(item)==EchoSource.Blade ||
-            shot.CountsAsClass(DamageClass.Magic) && NebulaCharge.IsSpell(item) ||
-            shot.CountsAsClass(DamageClass.Ranged) && item.CountsAsClass(DamageClass.Ranged);
+        if (shot.type == item.shoot || shot.DamageType == item.DamageType) return true;
+        var form = CombatAffinity.Shot(shot);
+        return form != Affinity.Unknown && form == CombatAffinity.Weapon(item);
     }
 }
 
@@ -136,7 +135,7 @@ internal sealed class CombatContact
         bool magic = match && NebulaCharge.IsSpell(item) && (shot == null || ZenithLens.MagicHit(owner,shot));
         if (Main.netMode == NetmodeID.MultiplayerClient) {
             if (state.Full && magic) state.Nebula.ConfirmHit();
-            bool current = state.Full && match && (item.channel || magic || StarCycle.Specialist(item));
+            bool current = state.Full && match && (item.channel || magic || Empyrean.Compatible(item) || StarCycle.Specialist(item));
             if (!(state.Wings || current) || !AllowReport(Main.GameUpdateCount, current)) return;
             ZenithMod.ReportWeapon(target.whoAmI, match ? item.type : 0, shot?.type ?? 0);
             return;
@@ -149,6 +148,8 @@ internal sealed class CombatContact
         if (state.Wings) state.Volley.Hit(state.Player, target);
         if (!heldSource || !state.Full) return;
         if (magic) state.Nebula.ConfirmHit();
+        if (Empyrean.Compatible(state.Player.HeldItem))
+            state.Player.GetModPlayer<EmpyreanPlayer>().ThrowHit(target);
         if (StarCycle.Specialist(state.Player.HeldItem)) state.Player.GetModPlayer<StarRite>().Hit(target);
         ZenithStrike.ChannelHit(state.Player, target);
     }
@@ -194,8 +195,11 @@ internal sealed class CombatContact
     {
         Item item = state.Player.HeldItem;
         bool same = weapon > 0 && weapon == item.type && ZenithStrike.Classify(item) != EchoSource.None;
+        // A receipt proves a hit, not the family of an unrelated projectile.
+        if (same && Empyrean.Compatible(item) && shotType!=0 && shotType!=item.shoot &&
+            CombatAffinity.Shot(ContentSamples.ProjectilesByType[shotType])!=Affinity.Empyrean) same=false;
         bool magic = same && NebulaCharge.IsSpell(item) && (shotType==0 ||
-            ContentSamples.ProjectilesByType[shotType].CountsAsClass(DamageClass.Magic));
+            CombatAffinity.Shot(ContentSamples.ProjectilesByType[shotType])==Affinity.Nebula || shotType==item.shoot);
         Apply(state,target,same,magic);
     }
 

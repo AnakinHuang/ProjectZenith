@@ -174,19 +174,103 @@ public sealed class ZenithGrades : GlobalItem
         return item.rare;
     }
 
+    private static bool IsGear(Item item) =>
+        item.accessory || item.headSlot >= 0 || item.bodySlot >= 0 || item.legSlot >= 0 ||
+        item.mountType >= 0 || item.pick > 0 || item.axe > 0 || item.hammer > 0 || item.fishingPole > 0 ||
+        (item.damage > 0 && item.ammo == 0) ||
+        (item.shoot > ProjectileID.None && ContentSamples.ProjectilesByType.TryGetValue(item.shoot, out var shot) &&
+         shot.aiStyle == ProjAIStyleID.Hook) ||
+        (item.buffType > 0 && item.buffType < Main.vanityPet.Length &&
+         (Main.vanityPet[item.buffType] || Main.lightPet[item.buffType]));
+
+    private const string Ranks = "Mods.ProjectZenith.Reforging.Ranks.";
+    private static readonly string[] vanillaRanks = {
+        "White", "Blue", "Green", "Orange", "LightRed", "Pink",
+        "LightPurple", "Lime", "Yellow", "Cyan", "Red", "Purple"
+    };
+
+    // Rarity is the current item.rare, after prefixes and mod adjustments.
+    // Never instantiate another item or change a prefix to measure it here.
+    private static bool TryRank(int tier, out string name, out Color color)
+    {
+        name = null;
+        color = Color.White;
+        string key = tier switch {
+            ItemRarityID.Gray => "Gray",
+            ItemRarityID.Expert => "Expert",
+            ItemRarityID.Master => "Master",
+            ItemRarityID.Quest => "Quest",
+            _ => (uint)tier < vanillaRanks.Length ? vanillaRanks[tier] : null
+        };
+        if (key != null)
+        {
+            name = Language.GetTextValue(Ranks + key);
+            color = tier switch {
+                ItemRarityID.White => Color.White,
+                ItemRarityID.Expert => Main.DiscoColor,
+                ItemRarityID.Master => new Color(255, 135, 30),
+                ItemRarityID.Quest => new Color(255, 175, 75),
+                _ => Terraria.GameContent.UI.ItemRarity.GetColor(tier)
+            };
+            return true;
+        }
+        if (RarityLoader.GetRarity(tier) is not { } rarity) return false;
+
+        // ModRarity has no mandatory display name. Prefer the owner's
+        // translation, then use its readable class name, never a load index.
+        string path = $"Mods.{rarity.Mod.Name}.Rarities.{rarity.Name}";
+        name = Language.Exists(path + ".DisplayName") ? Language.GetTextValue(path + ".DisplayName")
+             : Language.Exists(path) ? Language.GetTextValue(path)
+             : rarity.Mod.Name == "CalamityMod" && Language.Exists(Ranks + rarity.Name)
+                 ? Language.GetTextValue(Ranks + rarity.Name) : ReadableRank(rarity.Name);
+        try { color = rarity.RarityColor; }
+        catch (Exception) { color = Color.White; } // A foreign palette may require an active world.
+        return !string.IsNullOrWhiteSpace(name);
+    }
+
+    private static string ReadableRank(string raw)
+    {
+        string id = raw.EndsWith("Rarity", StringComparison.Ordinal) && raw.Length > 6 ? raw[..^6] : raw;
+        var label = new StringBuilder(id.Length + 4);
+        for (int i = 0; i < id.Length; i++)
+        {
+            if (i > 0 && char.IsUpper(id[i]) &&
+                (char.IsLower(id[i - 1]) || char.IsDigit(id[i - 1]) ||
+                 (i + 1 < id.Length && char.IsUpper(id[i - 1]) && char.IsLower(id[i + 1]))))
+                label.Append(' ');
+            label.Append(id[i] == '_' ? ' ' : id[i]);
+        }
+        return label.ToString();
+    }
+
     public override void ModifyTooltips(Item item, List<TooltipLine> lines)
     {
+        if (item == null || item.IsAir) return;
         int tier = Visible(item);
-        if (!IsZenith(tier)) return;
+        bool special = IsZenith(tier);
+        bool show = GetInstance<VortexDisplay>()?.ShowEquipmentRarity == true;
+        if (!special && (!show || !IsGear(item))) return;
         int index = lines.FindIndex(l => l.Mod == "Terraria" && l.Name == "ItemName");
         if (index < 0) return;
+
         bool bright = tier == Ascendant;
-        string text = Language.GetTextValue("Mods.ProjectZenith.Reforging." + (bright ? "Ascendant" : "Zenith"));
-        lines[index].Text = Title(lines[index].Text, tier);
-        lines[index].OverrideColor = Ink(bright);
-        string label = Language.GetTextValue("Mods.ProjectZenith.Reforging.Tier", rank.Paint(text, bright, Frame));
-        lines.Insert(index + 1, new TooltipLine(Mod, "ZenithTier", label) {
-            OverrideColor = Ink(bright)
-        });
+        if (special)
+        {
+            lines[index].Text = Title(lines[index].Text, tier);
+            lines[index].OverrideColor = Ink(bright);
+        }
+        if (!show || lines.Exists(l => l.Name is "ZenithTier" or "Rarity" or "ItemRarity" or "RarityLine" or "RarityTooltip"))
+            return;
+        string text;
+        Color color;
+        if (special)
+        {
+            string title = Language.GetTextValue("Mods.ProjectZenith.Reforging." + (bright ? "Ascendant" : "Zenith"));
+            text = rank.Paint(title, bright, Frame);
+            color = Ink(bright);
+        }
+        else if (!TryRank(tier, out text, out color)) return;
+        string label = Language.GetTextValue("Mods.ProjectZenith.Reforging.Tier", text);
+        lines.Insert(index + 1, new TooltipLine(Mod, "ZenithTier", label) { OverrideColor = color });
     }
 }

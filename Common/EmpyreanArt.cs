@@ -16,7 +16,6 @@ public sealed partial class CelestialArt
     {
         Asset<Texture2D> Get(string name) => ModContent.Request<Texture2D>("ProjectZenith/Art/Empyrean"+name);
         bloodBody=Get("Spirit"); bloodSuit=Get("Armor"); bloodWing=Get("Wings");
-        if (!ModLoader.HasMod("CalamityMod")) return;
         bloodSight=Get("Sight"); bloodWell=Get("Well"); bloodMist=Get("Mist"); bloodCorona=Get("Corona");
     }
     internal static void RogueWear(List<DrawData> cache,float weight)
@@ -29,8 +28,9 @@ public sealed partial class CelestialArt
     // hides the spirit, changes gravity, mounts or leaves the viewport.
     public override void PostDrawTiles()
     {
-        if (Main.dedServ || Main.gameMenu || !Empyrean.Available || bloodWell==null || Rig==null) return;
-        bool simple=VortexDisplay.CurrentDetail!=EffectDetail.Full;
+        if (Main.dedServ || Main.gameMenu || bloodWell==null || Rig==null) return;
+        float opacity=OpacityLink.Effects;
+        bool simple=VortexDisplay.CurrentDetail!=EffectDetail.Full || opacity<=0;
         bool open=false;
         foreach (var p in Main.ActivePlayers) {
             var w=p.GetModPlayer<EmpyreanPlayer>().Well;
@@ -46,7 +46,11 @@ public sealed partial class CelestialArt
             }
             if (simple) Rig.WellBoundary(w.Radius);
             else Rig.Horizon(w,Main.GlobalTimeWrappedHourly);
-            Emit(at);
+            Emit(at,opacity:simple ? 1 : opacity);
+            if(!simple && w.Time>0 && opacity<.65f) {
+                Rig.WellBoundary(w.Radius);
+                Emit(at,opacity:1-opacity);
+            }
         }
         if (open) Main.spriteBatch.End();
     }

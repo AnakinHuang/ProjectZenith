@@ -335,7 +335,7 @@ public sealed class MirrorBolt : ModProjectile
         Projectile.extraUpdates=extra;
     }
 
-    private bool OriginalFrame()
+    private bool OriginalFrame(float opacity)
     {
         if(blast||template<=0||template>=TextureAssets.Projectile.Length||
             !ContentSamples.ProjectilesByType.TryGetValue(template,out var sample)||sample.hide||
@@ -351,27 +351,29 @@ public sealed class MirrorBolt : ModProjectile
         int frame=age/Math.Max(1,Projectile.MaxUpdates)/4%frames;
         var source=new Rectangle(0,h*frame,w,h);
         float tilt=Projectile.rotation+(w>h?0:MathHelper.PiOver2);
-        Main.EntitySpriteDraw(new DrawData(sprite,Projectile.Center-Main.screenPosition,source,Color.White*.94f,
+        Main.EntitySpriteDraw(new DrawData(sprite,Projectile.Center-Main.screenPosition,source,Color.White*(.94f*opacity),
             tilt,new Vector2(w,h)*.5f,displayScale,SpriteEffects.None,0));
         return true;
     }
 
     public override bool PreDraw(ref Color lightColor)
     {
-        if(!OriginalFrame())EmitStrokes(Main.EntitySpriteDraw);
+        float opacity=OpacityLink.Shot(Projectile);
+        if(opacity>0 && !OriginalFrame(opacity))PaintStrokes(Main.EntitySpriteDraw,opacity);
         return false;
     }
 
     // The game, the isolated draw checks and the preview consume the same
     // DrawData. The static method group in PreDraw is cached by the compiler.
-    public void EmitStrokes(Action<DrawData> draw)
+    public void EmitStrokes(Action<DrawData> draw) => PaintStrokes(draw,1f);
+    private void PaintStrokes(Action<DrawData> draw,float opacity)
     {
         var strip=TextureAssets.MagicPixel.Value;
         void Stroke(Vector2 at,float angle,float length,float width,Color shade)
         {
             // The vanilla strip is 1 x 1000. Crop exactly one white texel
             // before scaling, even if a resource pack supplies a taller strip.
-            draw(new DrawData(strip,at,new Rectangle(0,0,1,1),shade,angle,
+            draw(new DrawData(strip,at,new Rectangle(0,0,1,1),shade*opacity,angle,
                 new Vector2(.5f,.5f),new Vector2(length,width),SpriteEffects.None,0));
         }
         Vector2 at=Projectile.Center-Main.screenPosition;

@@ -103,6 +103,16 @@ Under **Zenith Reforging / Unbound accessory**, adjust **Violent · Melee speed*
 
 在 **天顶重铸 / 全解放·饰** 中，可分别调整 **暴力 · 近战攻速** 和 **幸运 · 通用暴击率**，范围均为 0% 至 30%。默认佩戴两件可提高 8% 近战攻速，暴击率增加 8 个百分点，各阶段相同。武器倍率会在此基础上生效。若已满暴，可将幸运设为 0%，其他加成不受影响。
 
+### Swing speed and mana / 挥速与魔耗
+
+Unbound armor and accessories share one melee speed bonus. The first 60 percentage points count in full. At +100% on your gear, you get +80% in combat. Further gains approach +100%. Individual tooltips show each item's contribution before stacking.
+
+全解放盔甲和饰品共用一条近战攻速曲线。前 60% 全额生效，面板上各件合计 +100% 时实际获得 +80%，再往上逐渐接近 +100%。单件提示显示叠加前的数值。
+
+When a melee swing would exceed 5× speed, only the extra speed from Unbound gear and weapon prefixes is trimmed. Earth keeps eight ticks at 5×. Other mods can still change the final timing. Whip speed is separate. Unbound discounts can make spells free without restoring mana on cast.
+
+近战挥舞超过 5 倍速时，只收回全解放装备和武器词缀多给的加速。以无限大地为例，5 倍速仍留有 8 帧挥舞时间。其他模组仍能改变最终时长，鞭子攻速独立计算。全解放词缀可以把魔耗降至零，施法不会因此倒加魔力。
+
 ## Rarity / 稀有度
 
 Equip all three armor pieces and hold the Zenith. Its name keeps the actual modifier. An Unbound modifier adds **One with the Blade** to the name. Switch weapons or remove a piece to restore the usual name and rarity. Neither the wings nor the Sigil are required.

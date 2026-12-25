@@ -1,0 +1,111 @@
+// Copy into a separate PZMenuProbe mod with modReferences = ProjectZenith.
+// Run on an isolated tML server. No player or world is required.
+using System;
+using System.Reflection;
+using ProjectZenith.Common;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace PZMenuProbe;
+
+public sealed class MenuNameProbe : ModSystem
+{
+    private const BindingFlags Flags = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+    private int checks;
+    private string stage;
+
+    private void Check(bool ok)
+    {
+        checks++;
+        if (!ok) throw new Exception("Unexpected name, state or rarity at check " + checks);
+    }
+
+    private void ExpectNative(Item item, string name)
+    {
+        Check(item.HoverName == name);
+        Check(item.AffixName() == name);
+    }
+
+    private void CheckTooltip(Item item)
+    {
+        // Start at the same line builder as the reported menu crash.
+        var builder = typeof(Main).GetMethod("MouseText_DrawItemTooltip_GetLinesInfo",
+            BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+        var lines = new string[64];
+        var names = new string[64];
+        builder.Invoke(null, BindingFlags.DoNotWrapExceptions, null,
+            new object[] {item, -1, -1, 1f, 1, lines, new bool[64], new bool[64], names, -1}, null);
+        Check(names[0] == "ItemName" && lines[0] == item.Name);
+    }
+
+    public override void PostAddRecipes()
+    {
+        if (!Main.dedServ) return;
+        bool menu = Main.gameMenu;
+        try {
+            var field = typeof(Item).GetField("_globals", Flags);
+            var valid = new Item(ItemID.Zenith);
+            var array = (GlobalItem[])field.GetValue(valid);
+            int slot = Array.FindIndex(array, x => x is SwordAspect);
+            Check(slot >= 0);
+            foreach (bool inMenu in new[] {true, false, true}) {
+                Main.gameMenu = inMenu;
+                string where = inMenu ? "menu " : "world ";
+                stage = where + "uninitialized item";
+                var transient = new Item { type = ItemID.CopperShortsword, stack = 1 };
+                CheckTooltip(transient);
+                ExpectNative(transient, transient.Name);
+                stage = where + "air";
+                var air = new Item();
+                ExpectNative(air, air.Name);
+                stage = where + "native prefix";
+                valid.prefix = PrefixID.Legendary;
+                string expected = valid.AffixName();
+                Check(expected != valid.Name);
+                ExpectNative(valid, expected);
+                foreach (string kind in new[] {"null", "empty", "short", "missing", "wrong"}) {
+                    stage = where + kind;
+                    var tip = new Item(ItemID.Zenith);
+                    tip.prefix = PrefixID.Legendary;
+                    GlobalItem[] scratch = kind switch {
+                        "null" => null,
+                        "empty" => Array.Empty<GlobalItem>(),
+                        "short" => new GlobalItem[slot],
+                        _ => new GlobalItem[slot + 1]
+                    };
+                    if (kind == "wrong") scratch[slot] = ModContent.GetInstance<ZenithStrike>();
+                    field.SetValue(tip, scratch);
+                    ExpectNative(tip, expected);
+                }
+            }
+            Main.gameMenu = false;
+            foreach (int prefix in new int[] {0, PrefixID.Legendary, ModContent.PrefixType<UnboundLegendary>()}) {
+                stage = "active " + prefix;
+                var live = new Item(ItemID.Zenith);
+                live.prefix = prefix;
+                live.SetNameOverride("QA Blade");
+                string original = live.AffixName();
+                int rarity = live.rare;
+                var aspect = live.GetGlobalItem<SwordAspect>();
+                typeof(SwordAspect).GetMethod("Equip", Flags).Invoke(aspect, new object[] {live});
+                Check(live.Name != "QA Blade" && live.Name != original);
+                ExpectNative(live, live.Name);
+                stage = "clone " + prefix;
+                var clone = live.Clone();
+                ExpectNative(clone, original);
+                Check(clone.rare == rarity);
+                ExpectNative(live, live.Name);
+                stage = "restore " + prefix;
+                typeof(SwordAspect).GetMethod("Restore", Flags).Invoke(aspect, new object[] {live});
+                Check(live.rare == rarity && live.Name == "QA Blade");
+                ExpectNative(live, original);
+            }
+            Console.WriteLine($"[NAME] PASS {checks} slot={slot}");
+        }
+        catch (Exception error) {
+            Console.WriteLine("[NAME] FAIL stage=" + stage + " " + error);
+        }
+        finally { Main.gameMenu = menu; }
+    }
+}

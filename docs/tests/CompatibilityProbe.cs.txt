@@ -1,0 +1,229 @@
+// Disposable -nosteam profile only. Copy into a private PZ test build.
+// Checks loaded content, including actual Calamity and Thorium items.
+using System;
+using System.Linq;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+using ProjectZenith.Common;
+using ProjectZenith.Projectiles;
+
+namespace ProjectZenith;
+
+public sealed class CompatibilityProbe : ModSystem
+{
+    private int checks;
+    private void Check(bool ok,string what) {
+        if (!ok) throw new Exception(what);
+        checks++;
+    }
+
+    public override void PostAddRecipes()
+    {
+        if (!Main.dedServ) return;
+        var save=(Main.netMode,Main.myPlayer,Main.gameMenu,Main.dedServ,Main.player[0],Main.player[1],Main.projectile[508]);
+        try {
+            var player=new Player { active=true, whoAmI=0, direction=1, grapCount=0 };
+            player.grappling[0]=-1;
+            Main.player[0]=player;
+            Main.player[1]=new Player { active=true, whoAmI=1 };
+            player.GetModPlayer<ZenithPlayer>().Full=true;
+            Main.myPlayer=0;
+            Main.netMode=NetmodeID.SinglePlayer;
+            Main.gameMenu=false;
+            Classes(player);
+            Rush(player);
+            Console.WriteLine("[COMPAT] DONE "+checks);
+        }
+        catch (Exception e) { Console.WriteLine("[COMPAT] FAIL after "+checks+" "+e); }
+        finally {
+            (Main.netMode,Main.myPlayer,Main.gameMenu,Main.dedServ,Main.player[0],Main.player[1],Main.projectile[508])=save;
+        }
+    }
+
+    private void Classes(Player player)
+    {
+        Check(CombatAffinity.Weapon(new Item(ItemID.Zenith))==Affinity.Solar,"Zenith");
+        Check(CombatAffinity.Of(DamageClass.Throwing)==Affinity.Empyrean,"throw");
+        Check(CombatAffinity.Weapon(new Item(ItemID.LastPrism))==Affinity.Nebula,"magic");
+        Check(CombatAffinity.Weapon(new Item(ItemID.EmpressBlade))==Affinity.Stardust,"summon");
+        Check(CombatAffinity.Weapon(new Item(ItemID.SDMG))==Affinity.Vortex,"ranged");
+        Check(CombatAffinity.Weapon(new Item(ItemID.CopperPickaxe))==Affinity.Unknown,"tool");
+        Check(CombatAffinity.Weapon(new Item(ItemID.WoodenArrow))==Affinity.Unknown,"ammo");
+        var test=new Item(ItemID.CopperShortsword);
+        test.DamageType=DamageClass.Generic;
+        test.shoot=0;
+        test.useStyle=ItemUseStyleID.Swing;
+        test.noMelee=false;
+        Check(CombatAffinity.Weapon(test)==Affinity.Solar,"generic swing");
+        test.mana=12;
+        Check(CombatAffinity.Weapon(test)==Affinity.Nebula,"generic resource");
+        test.useAmmo=AmmoID.Bullet;
+        Check(CombatAffinity.Weapon(test)==Affinity.Vortex,"ammo before mana");
+        test.sentry=true;
+        Check(CombatAffinity.Weapon(test)==Affinity.Stardust,"sentry before ammo");
+        test.damage=0;
+        Check(CombatAffinity.Weapon(test)==Affinity.Unknown,"non damaging");
+        foreach (var type in ModContent.GetContent<DamageClass>()) {
+            for (int i=0;i<=6;i++) {
+                int code=CombatAffinity.Encode((EchoSource)i,type);
+                int packed=(int)(float)(code*60+59);
+                Check(packed/60%8==i && CombatAffinity.Decode(packed/60)==type,type.FullName+" echo "+i);
+            }
+        }
+        Check(CombatAffinity.Decode(16777215/60)==DamageClass.Generic,"invalid class");
+        if (Empyrean.Available) Check(CombatAffinity.Of(Empyrean.Rogue)==Affinity.Empyrean,"Calamity rogue");
+        if (!ModLoader.TryGetMod("ThoriumMod",out var th)) return;
+        foreach (var (name,material) in new[] { ("CelestialCrown","CelestialFragment"),
+            ("WhiteDwarfMask","WhiteDwarfFragment"), ("ShootingStarHat","ShootingStarFragment") }) {
+            int head=th.Find<ModItem>(name).Type;
+            int part=th.Find<ModItem>(material).Type;
+            Check(Main.recipe.Take(Recipe.numRecipes).Any(r=>r.HasResult(head) && r.HasIngredient(ItemID.LunarBar) &&
+                r.HasIngredient(part) && r.requiredTile.Contains(TileID.LunarCraftingStation)),name+" lunar recipe");
+        }
+        Console.WriteLine("[COMPAT] Thorium lunar recipes verified");
+        int priest=0,bard=0,thrown=0,passive=0;
+        foreach (var item in ContentSamples.ItemsByType.Values) {
+            if (item.ModItem?.Mod!=th) continue;
+            if (!CombatAffinity.Attack(item)) {
+                Check(ZenithStrike.Classify(item)==EchoSource.None,"nonweapon "+item.ModItem.Name);
+                passive++;
+                continue;
+            }
+            var original=item.DamageType;
+            switch (original.FullName) {
+                case "ThoriumMod/HealerDamage":
+                case "ThoriumMod/HealerToolDamageHybrid":
+                    Check(NebulaCharge.IsSpell(item) && ZenithStrike.Classify(item)==EchoSource.Magic,"healer "+item.ModItem.Name);
+                    priest++; break;
+                case "ThoriumMod/BardDamage":
+                    Check(NebulaCharge.IsSpell(item),"bard "+item.ModItem.Name);
+                    bard++; break;
+                case "Terraria/ThrowingDamageClass":
+                    Check(Empyrean.Compatible(item) && !Empyrean.Launched(item),"thrower "+item.ModItem.Name);
+                    thrown++; break;
+            }
+            Check(item.DamageType==original,"class mutated");
+        }
+        Check(priest>0 && bard>0 && thrown>0,"Thorium catalog");
+        Check(NebulaCharge.IsSpell(new Item(th.Find<ModItem>("Pill").Type)),"direct-use Pill");
+        Check(!CombatAffinity.Attack(new Item(th.Find<ModItem>("Baseball").Type)),"ammo-only Baseball");
+        var weapon=new Item(th.Find<ModItem>("GoblinWarSpear").Type);
+        player.inventory[0]=weapon;
+        var e=player.GetModPlayer<EmpyreanPlayer>();
+        var npc=new NPC { active=true, type=NPCID.BlueSlime, position=player.position };
+        e.ThrowHit(npc);
+        Check(e.Well.Time>0 && !e.Well.Charged && e.Well.Origin==DamageClass.Throwing,"native throw well");
+        Console.WriteLine($"[COMPAT] Thorium healer={priest} bard={bard} throwing={thrown} non-attacks={passive}");
+    }
+
+    private void Rush(Player player)
+    {
+        var dash=player.GetModPlayer<ZenithRush>();
+        if (ModLoader.HasMod("FargowiltasSouls")) {
+            Check(RushIntegration.FargoReady,"Fargo bindings");
+            Check(RushIntegration.FargoBonus(player,2)==default,"supersonic movement only");
+            var monk=RushIntegration.FargoBonus(player,4);
+            Check(monk==default,"unequipped monk cannot grant bonuses");
+        }
+        var native=ModContent.GetInstance<RushAccessory>();
+        var gear=new RushLoadout();
+        foreach(string id in new[]{"StatisVoidSash","AsgardianAegis","DeepDiver","EvasionScarf","EvasionScarf","AsgardsValor",
+            "LeviathanAmbergris","ShieldoftheHighRuler","DiamondOfTheDeep","SlagsplitterPauldron"}) gear.Equip(id);
+        Check(gear.Speed==25 && gear.Bash==1000 && gear.Knockback==15 && gear.ContactFrames==16,"independent winners");
+        Check(gear.Recovery(36)==27 && gear.Recovery(33)==24 && gear.Amber && gear.Pauldron,"dedup");
+        var engine=new RushLoadout();
+        engine.Equip("V8000Engine");
+        Check(engine.Resolve(0).Bash==900 && engine.Recovery(36)==126,"engine cost");
+        engine.Equip("ElysianAegis");
+        Check(engine.Resolve(0).Bash==500 && engine.Recovery(36)==36,"secondary engine");
+        foreach (RushKind kind in new[]{RushKind.Solar,RushKind.Rift}) {
+            int end=kind==RushKind.Solar?24:22;
+            var bare=new RushPose(kind,1,0,end,false);
+            var loaded=bare with { Bonus=25, Amber=true };
+            float total=0,normal=0;
+            for (int t=0;t<end;t++) {
+                normal+=bare.SpeedAt(t);
+                total+=loaded.SpeedAt(t);
+                Check(loaded.SpeedAt(t)>=bare.SpeedAt(t) && loaded.SpeedAt(t)<=48,"movement bound");
+            }
+            Check(total>normal*1.25f && loaded.WallTiles==20 && bare.WallTiles==16,"travel");
+            Console.WriteLine($"[COMPAT] {kind} px {normal} -> {total:F2}");
+        }
+        native.UpdateAccessory(new Item(ItemID.MasterNinjaGear),player,true);
+        Check(dash.GearBonus==12,"hidden accessory functional");
+        dash.ResetEffects();
+        Check(dash.GearBonus==0,"no passive slot leakage");
+        var vortex=player.GetModPlayer<VortexPlayer>();
+        if (ModLoader.TryGetMod("CalamityMod",out var cal)) {
+            Check(RushIntegration.ScarfReady && RushIntegration.OrbitsReady && RushIntegration.DebuffsReady,"Cal bindings");
+            foreach (string id in new[]{"AsgardianAegis","StatisVoidSash","EvasionScarf","ShieldoftheHighRuler",
+                "LeviathanAmbergris","DiamondOfTheDeep","SlagsplitterPauldron"}) {
+                var item=new Item(cal.Find<ModItem>(id).Type);
+                native.UpdateAccessory(item,player,true);
+                native.UpdateAccessory(item,player,false);
+            }
+            Check(dash.Gear.Amber && dash.Gear.Diamond && dash.Gear.Pauldron && dash.Gear.Ruler &&
+                dash.Gear.Evasion && dash.Gear.Bash==1000 && dash.GearBonus==25,"actual Calamity items");
+            var role=player.GetModPlayer(cal.Find<ModPlayer>("CalamityPlayer"));
+            var field=role.GetType().GetField("dOfTheDeepTimer",System.Reflection.BindingFlags.Instance|
+                System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic);
+            field.SetValue(role,15);
+            var orb=new Projectile { owner=1, active=true, type=cal.Find<ModProjectile>("DiamondOfTheDeepProjectile").Type };
+            Main.projectile[508]=orb;
+            RushIntegration.Discharge(player,dash.Gear);
+            Check(orb.ai[2]==0 && (int)field.GetValue(role)==15,"foreign orbit");
+            orb.owner=0;
+            RushIntegration.Discharge(player,dash.Gear);
+            Check(orb.ai[2]==5 && (int)field.GetValue(role)==-75,"own orbit");
+            field.SetValue(role,15);
+            RushIntegration.Discharge(player,dash.Gear);
+            Check((int)field.GetValue(role)==15,"no duplicate discharge");
+            var victim=new NPC();
+            victim.SetDefaults(NPCID.BlueSlime);
+            victim.active=true;
+            RushIntegration.Debuffs(victim,dash.Gear);
+            foreach (string id in new[]{"GodSlayerInferno","ArmorCrunch","RiptideDebuff"})
+                Check(victim.HasBuff(cal.Find<ModBuff>(id).Type),id+" applied");
+            Check(!victim.HasBuff(cal.Find<ModBuff>("HolyFlames").Type),"single shield rider");
+            player.miscCounter=2;
+            Check(RushIntegration.ExtraRecovery(player,true)==1,"ambergris cadence");
+        }
+        int count=Main.projectile.Count(v=>v.active);
+        player.immuneTime=44;
+        player.immune=true;
+        float defense=player.endurance;
+        Check(dash.ReplacesDash,"owner");
+        dash.Request(-1);
+        dash.PostUpdateMiscEffects();
+        Check(dash.Pose.Kind==RushKind.Solar && dash.Pose.Side==-1 && dash.Wait==dash.Gear.Recovery(ZenithRush.Recovery),"solar");
+        Check(player.immuneTime>=44 && player.dashDelay>0,"max immunity and reservation");
+        if (dash.Gear.Pauldron) Check(player.endurance>=defense+.099f && player.noKnockback,"pauldron");
+        if (dash.Gear.Scarf) {
+            player.immune=false; player.immuneTime=0;
+            Check(dash.ScarfDodge() && player.immuneTime>=80 && !dash.ScarfDodge(),"one native scarf cooldown");
+        }
+        dash.Request(1);
+        dash.PostUpdateMiscEffects();
+        Check(dash.Pose.Tick==1 && dash.Pose.Side==-1,"no second dash");
+        Check(Main.projectile.Count(v=>v.active)==count,"no accessory dash projectiles");
+        dash.UpdateDead();
+        Check(player.dashDelay==0 && !dash.Pose.Moving,"release reservation");
+        vortex.Advance(true,true);
+        dash.Request(1);
+        dash.PostUpdateMiscEffects();
+        Check(dash.Pose.Kind==RushKind.Rift && dash.Pose.Side==1 && dash.WallWait==0,"rift");
+        player.GetModPlayer<ZenithPlayer>().Full=false;
+        dash.PostUpdateMiscEffects();
+        Check(player.dashDelay==0 && !dash.ReplacesDash && !dash.Pose.Moving,"remove armor");
+        player.GetModPlayer<ZenithPlayer>().Full=true;
+        player.dashDelay=-1;
+        dash.Request(1);
+        dash.PostUpdateMiscEffects();
+        Check(player.dashDelay==-1 && !dash.Pose.Moving,"external dash in flight");
+        player.dashDelay=0;
+        player.frozen=true;
+        Check(!dash.ReplacesDash,"disabled");
+    }
+}

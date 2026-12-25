@@ -19,17 +19,19 @@ Put on the [b]Zenith Helm, Plate and Greaves[/b]. Behind you, a figure made of s
 [/list]
 
 [h2]🎮 Getting Started[/h2]
-Show the Guide a copper helmet. Craft directly or in stages. Hover over gear and tap [b]Shift[/b] to turn the page.
+Show the Guide a copper helmet. Craft in stages or in one go. In Classic worlds, the wings can use an extra Hoverboard and 8 Luminite Bars in place of the Celestial Starboard. Tap [b]Shift[/b] for more.
 [list]
 [*][b]Ride a blade.[/b] With Zenith Wings, hold Down to dive or Down + Jump to hover. Attack at full charge to release all six swords.
 [*][b]Cross the wall.[/b] Double-tap Down to phase (Up if reversed). Double-tap left or right to dash. Crossing a wall starts a 4-second cooldown by default.
+[*][b]Stack dash accessories.[/b] Solar and Vortex keep supported speed, damage and cooldown bonuses with a single trail.
 [*][b]Keep a second Zenith.[/b] The armor unlocks the sword. Add the Zenith Sigil to unlock other eligible weapons. Crafting the Sigil consumes one Zenith.
 [*][b]Visit the Goblin.[/b] Roll 14 new modifiers. Collect Zenith, its armor set and wings to unlock Unbound rolls. Eligible rolls cost 5x for armor and 3x for weapons and accessories. Hosts can toggle armor reforging and set prices in Zenith Reforging.
-[*][b]Local Settings / Appearance.[/b] Pick from six forms and five visors. If frames drop, try Reduce effects or Disable effects. Both start off.
+[*][b]Local Settings / Appearance.[/b] Six forms, five visors. Reduce effects, Disable effects and Follow OTC opacity all start off.
+[*][b]Playing Thorium?[/b] Throwers call on Empyrean. Healers and Bards call on Nebula. Your weapon keeps its damage class.
 [/list]
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Standalone. Match client and server versions. Tune Vanilla, Calamity, Fargo's Souls and Custom separately. Reload after changing Calamity recipes. Debug commands start off. SBM 5.0.2 groups the five armor icons. EVS 5.0.2 shows the greaves toggle in its armor pocket.
+Standalone. Match client and server versions. Tune Vanilla, Calamity, Fargo's Souls and Custom separately. Reload after changing Calamity recipes. Debug commands start off. SBM 5.1.0 groups the five armor icons. EVS 5.1.0 shows the greaves toggle in its armor pocket.
 
 [hr][/hr]
 [h1]🇨🇳 天顶计划[/h1]
@@ -51,24 +53,22 @@ Standalone. Match client and server versions. Tune Vanilla, Calamity, Fargo's So
 [/list]
 
 [h2]🎮 使用方式[/h2]
-带一顶铜头盔去问向导。可以沿途锻造碎片，也可以一次合成。鼠标移到装备上，轻按 [b]Shift[/b] 翻页。
+带一顶铜头盔去问向导。从早期盔甲一路往上合，也可以备齐材料直接锻造。经典世界想做天顶之翼？多一块悬浮板和 8 块夜明锭，就能替代天界星盘。轻按 [b]Shift[/b] 翻页。
 [list]
 [*][b]六剑为翼。[/b]装备天顶之翼，空中按住下键快速坠落，下键加跳跃键御剑悬停。蓄满后再出手，六剑齐发。
 [*][b]星璇穿隙。[/b]双击下键切换虚化，反转套装按键时改用上键。双击左或右方向键冲刺，成功穿墙后默认冷却 4 秒。
+[*][b]冲刺饰品可以一起戴。[/b]日耀冲撞和星璇穿梭会继承已适配饰品的提速、撞击伤害和冷却缩减。冲出去时，身后只留天顶套的轨迹。
 [*][b]留好第二把剑。[/b]穿齐三件套即可让天顶剑全解放。再佩戴剑印，其他适用武器也能全解放。锻造剑印会消耗一把天顶剑。
 [*][b]哥布林重铸。[/b]新增 14 种词缀。集齐天顶剑、三件天顶盔甲和天顶之翼，解锁全解放词缀。能抽到新词缀时，盔甲默认 5 倍价，武器和饰品 3 倍。房主可在「天顶重铸」里调价、开关盔甲重铸。
-[*][b]本地设置的「外观」。[/b]自由搭配六种形态和五款镜片。掉帧时可选「精简特效」或「关闭特效」，两项默认关闭。
+[*][b]本地设置的「外观」。[/b]六种形态，五款镜片。「精简特效」「关闭特效」和「跟随 OTC 透明度」默认关闭。
+[*][b]装了瑟银？[/b]投手唤起皇天，牧师和吟游诗人唤起星云，武器保留原本的伤害类型。
 [/list]
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-无需前置。联机版本须一致。房主可分别调整原版、灾厄、Fargo 魂灵和自定义预设。改动灾厄配方需重载。调试指令默认关闭。SBM 5.0.2 可归组五个盔甲状态，EVS 5.0.2 的盔甲袋可显示护胫开关。
+无需前置。联机版本须一致。房主可分别调整原版、灾厄、Fargo 魂灵和自定义预设。改动灾厄配方需重载。调试指令默认关闭。SBM 5.1.0 可归组五个盔甲状态，EVS 5.1.0 的盔甲袋可显示护胫开关。
 
 [hr][/hr]
-[h2]💬 Project Links / 项目链接[/h2]
-💻 [url=https://github.com/AnakinHuang/ProjectZenith]GitHub / 源码[/url] / [url=https://github.com/AnakinHuang/ProjectZenith/issues]Feedback / 反馈[/url] / [url=https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/showcase.md]Gallery / 宣传画廊[/url]
-📖 [url=https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/guide.md]Guide / 指南[/url]
-🎬 [url=https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/actions.md]Gameplay / 八段实录[/url]
-🧩 [url=https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/compatibility.md]Compatibility / 兼容[/url] / 🎨 [url=https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/artwork.md]Artwork / 美术[/url]
+💬 [url=https://github.com/AnakinHuang/ProjectZenith]GitHub - Guides & Feedback / 指南与反馈[/url]
 
 [h2]🧩 Anakin's QoL Collection / 同系列模组[/h2]
 🔗 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975]Collection / 创意工坊合集[/url]

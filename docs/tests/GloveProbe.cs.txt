@@ -18,7 +18,15 @@ public sealed partial class StarCheck
         int slot=Main.maxNPCs-15,mode=Main.netMode,me=Main.myPlayer,start=count;
         var owner=Main.player[0];var prev=Main.npc[slot];
         object config=null;FieldInfo toggle=null;bool prior=false;
+        // The dedicated test host simulates a local player. Souls checks this
+        // client-only achievement even for ordinary accessories.
+        Type achievement=Main.dedServ && ModLoader.TryGetMod("FargowiltasSouls",out var souls)
+            ? souls.Code.GetType("FargowiltasSouls.Content.Achievements.Gameplay.FarceAchievement") : null;
+        var slotInfo=achievement==null ? null : typeof(ModContent).Assembly
+            .GetType("Terraria.ModLoader.ContentInstance`1").MakeGenericType(achievement).GetProperty("Instance",shared);
+        var saved=slotInfo?.GetValue(null);
         try{
+            if(slotInfo!=null && saved==null)slotInfo.SetValue(null,Activator.CreateInstance(achievement));
             Main.netMode=NetmodeID.SinglePlayer;Main.myPlayer=0;
             int h=BuffID.OnFire3,fire=ItemID.FireGauntlet,stone=ItemID.MagmaStone,mech=ItemID.MechanicalGlove;
             int seal=ModContent.ItemType<ZenithSigil>();
@@ -184,7 +192,14 @@ public sealed partial class StarCheck
                 var p=Player1();var n=Enemy(slot);p.inventory[0]=new Item(ItemID.TerraBlade);
                 var items=ids.Select(x=>new Item(x)).ToArray();
                 for(int i=0;i<items.Length;i++){
-                    if(i>0)Check(!(bool)allowed.Invoke(null,new object[]{p,p.armor,items[i],3+i}),"native slot "+items[i].Name);
+                    if(i>0){
+                        // AccCheck_ForPlayer scans both native and mod accessory banks.
+                        var slots=p.GetModPlayer<Terraria.ModLoader.Default.ModAccessorySlotPlayer>();
+                        var additional=(Item[])slots.GetType().GetField("exAccessorySlot",BindingFlags.Instance|
+                            BindingFlags.Public|BindingFlags.NonPublic).GetValue(slots);
+                        var all=p.armor.Concat(additional).ToArray();
+                        Check(!(bool)allowed.Invoke(null,new object[]{p,all,items[i],3+i}),"native slot "+items[i].Name);
+                    }
                     p.armor[3+i]=items[i];
                     p.ApplyEquipFunctional(items[i],false);
                 }
@@ -236,6 +251,7 @@ public sealed partial class StarCheck
             }
             Console.WriteLine("STAR GLOVES PASS "+(count-start));
         }finally{
+            slotInfo?.SetValue(null,saved);
             toggle?.SetValue(config,prior);
             Main.player[0]=owner;Main.npc[slot]=prev;Main.netMode=mode;Main.myPlayer=me;
         }

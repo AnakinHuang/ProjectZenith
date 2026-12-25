@@ -9,7 +9,7 @@
 **你的旅途，由你掌控。**<br>
 *From a copper helm to a crown of stars.*
 
-![Source version](https://img.shields.io/badge/version-v1.2.1-83E5E5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v1.3.0-83E5E5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="icon_workshop.png"><img src="docs/assets/project_zenith/icon/workshop.gif" width="360" alt="Project Zenith / 天顶计划 - 六剑升空"></picture>
 
@@ -51,23 +51,23 @@ Hold the Last Prism on target and watch the Apparition draw a star. Keep fightin
 
 ## 📸 Screenshots / 游戏截图
 
-[v1.2 gameplay / 八段原速与慢放](docs/actions.md) &nbsp; | &nbsp; [Full-size stills / 高清静帧](docs/screenshots/README.md) &nbsp; | &nbsp; [Concept gallery / 宣传画廊](docs/showcase.md#paths)
+[v1.3 gameplay / 八段原速与慢放](docs/actions.md) &nbsp; | &nbsp; [Full-size stills / 高清静帧](docs/screenshots/README.md) &nbsp; | &nbsp; [Concept gallery / 宣传画廊](docs/showcase.md#paths)
 
-| [01 Shields and dodge / 充能与闪避](docs/actions.md#clip-01) | [02 Zenith volley / 天顶六剑](docs/actions.md#clip-02) |
+| [01 Thorium / 三种职业](docs/actions.md#clip-01) | [02 Zenith / 三档特效](docs/actions.md#clip-02) |
 | :---: | :---: |
-| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/01_ward_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/01_ward.webp"><img src="docs/assets/project_zenith/gameplay/01_ward.gif" width="420" alt="01 Shields and dodge / 充能与闪避"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/02_zenith_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/02_zenith.webp"><img src="docs/assets/project_zenith/gameplay/02_zenith.gif" width="420" alt="02 Zenith volley / 天顶六剑"></picture> |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/01_thorium_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/01_thorium.webp"><img src="docs/assets/project_zenith/gameplay/01_thorium.gif" width="420" alt="01 Thorium / 三种职业"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/02_zenith_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/02_zenith.webp"><img src="docs/assets/project_zenith/gameplay/02_zenith.gif" width="420" alt="02 Zenith / 三档特效"></picture> |
 
-| [03 Flight and hover / 飞行与悬停](docs/actions.md#clip-03) | [04 Solar / 日耀格挡与冲撞](docs/actions.md#clip-04) |
+| [03 Flight / 剑翼与神影](docs/actions.md#clip-03) | [04 Solar / 格挡与冲撞](docs/actions.md#clip-04) |
 | :---: | :---: |
-| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/03_flight_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/03_flight.webp"><img src="docs/assets/project_zenith/gameplay/03_flight.gif" width="420" alt="03 Flight and hover / 飞行与悬停"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/04_solar_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/04_solar.webp"><img src="docs/assets/project_zenith/gameplay/04_solar.gif" width="420" alt="04 Solar / 日耀格挡与冲撞"></picture> |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/03_flight_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/03_flight.webp"><img src="docs/assets/project_zenith/gameplay/03_flight.gif" width="420" alt="03 Flight / 剑翼与神影"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/04_solar_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/04_solar.webp"><img src="docs/assets/project_zenith/gameplay/04_solar.gif" width="420" alt="04 Solar / 格挡与冲撞"></picture> |
 
-| [05 Vortex / 星璇虚化与穿梭](docs/actions.md#clip-05) | [06 Nebula / 星云四层与终极棱镜](docs/actions.md#clip-06) |
+| [05 Vortex / 穿隙](docs/actions.md#clip-05) | [06 Nebula / 四层共振](docs/actions.md#clip-06) |
 | :---: | :---: |
-| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/05_vortex_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/05_vortex.webp"><img src="docs/assets/project_zenith/gameplay/05_vortex.gif" width="420" alt="05 Vortex / 星璇虚化与穿梭"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/06_nebula_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/06_nebula.webp"><img src="docs/assets/project_zenith/gameplay/06_nebula.gif" width="420" alt="06 Nebula / 星云四层与终极棱镜"></picture> |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/05_vortex_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/05_vortex.webp"><img src="docs/assets/project_zenith/gameplay/05_vortex.gif" width="420" alt="05 Vortex / 穿隙"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/06_nebula_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/06_nebula.webp"><img src="docs/assets/project_zenith/gameplay/06_nebula.gif" width="420" alt="06 Nebula / 四层共振"></picture> |
 
-| [07 Stardust / 双龙与三鞭](docs/actions.md#clip-07) | [08 Empyrean / 皇天锁敌与黑洞](docs/actions.md#clip-08) |
+| [07 Stardust / 天顶星尘龙](docs/actions.md#clip-07) | [08 Empyrean / 黑洞](docs/actions.md#clip-08) |
 | :---: | :---: |
-| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/07_stardust_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/07_stardust.webp"><img src="docs/assets/project_zenith/gameplay/07_stardust.gif" width="420" alt="07 Stardust / 双龙与三鞭"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/08_empyrean_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/08_empyrean.webp"><img src="docs/assets/project_zenith/gameplay/08_empyrean.gif" width="420" alt="08 Empyrean / 皇天锁敌与黑洞"></picture> |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/07_stardust_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/07_stardust.webp"><img src="docs/assets/project_zenith/gameplay/07_stardust.gif" width="420" alt="07 Stardust / 天顶星尘龙"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/08_empyrean_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/08_empyrean.webp"><img src="docs/assets/project_zenith/gameplay/08_empyrean.gif" width="420" alt="08 Empyrean / 黑洞"></picture> |
 
 <a id="installation"></a>
 
@@ -81,9 +81,13 @@ Hold the Last Prism on target and watch the Apparition draw a star. Keep fightin
 
 **适用于 tModLoader 1.4.4 稳定版。** 已有角色和世界可以继续使用。联机时，服务端与所有玩家安装相同版本。原版四职业无需其他模组，盗贼战斗能力需要灾厄。
 
-If frames drop, try **Local Settings / Appearance / Reduce effects**. Choose **Disable effects** to hide the six blades and halo as well.
+**Show equipment rarity** under **Local Settings / Appearance** adds the current rarity below the name of vanilla and modded gear. Turning it off leaves the name and its colors intact.
 
-跑图或战斗掉帧时，可在 **本地设置 / 外观** 开启 **精简特效**。想连六剑和光环也一起隐藏，选择 **关闭特效**。
+If frames drop, try **Local Settings / Appearance / Reduce effects**. Choose **Disable effects** to hide the six blades and halo as well. With OTC 5.1, **Follow OTC opacity** lets you fade the Apparition while keeping the blades bright.
+
+在 **本地设置 / 外观** 中可切换 **显示装备稀有度**。原版和模组装备的名称下方会显示当前稀有度，关闭后保留原有名称和颜色。
+
+跑图或战斗掉帧时，可在 **本地设置 / 外观** 开启 **精简特效**。想连六剑和光环也一起隐藏，选择 **关闭特效**。装有 OTC 5.1 时，开启 **跟随 OTC 透明度**，还能单独调淡神影，保留六剑的亮度。
 
 <a id="art-in-motion"></a>
 

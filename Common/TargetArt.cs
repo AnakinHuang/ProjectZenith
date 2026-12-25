@@ -38,8 +38,7 @@ public sealed class TargetArt : ModSystem
     public override void Load()
     {
         if (Main.dedServ) return;
-        if (ModLoader.HasMod("CalamityMod"))
-            sight=ModContent.Request<Texture2D>("ProjectZenith/Art/EmpyreanSight");
+        sight=ModContent.Request<Texture2D>("ProjectZenith/Art/EmpyreanSight");
         sheet=ModContent.Request<Texture2D>("ProjectZenith/Art/ZenithMarks");
     }
     public override void PostSetupContent()

@@ -23,6 +23,9 @@ public abstract class ForgedPiece : ModItem
     // Bit 2 belongs to the fixed first slot. Wings use it for a legacy
     // Demon Wings choice. Armor instead records the new Forbidden payment.
     const ulong PaidHalo=4;
+    // Wings slot 14 has always been the fixed Starboard. Encode the
+    // alternate payment there, leaving existing saves and packets intact.
+    const ulong ClassicBoard=1UL<<(3*14);
     internal bool OldFragment => this is Component && (receipt&JourneyLayout)==0;
     internal bool ArchivedFragment => OldFragment && receipt!=0;
     private ulong receipt;
@@ -34,6 +37,9 @@ public abstract class ForgedPiece : ModItem
         if(context is not RecipeItemCreationContext c || !Forge.Paths.TryGetValue(Type,out var path))return;
         var parts=path.Materials(Forge.Extended);
         receipt=Forged | JourneyLayout | (path.Final && Forge.Extended?Cal:0UL);
+        if(this is ZenithWings && c.Recipe.HasIngredient(ItemID.LunarBar) &&
+            c.Recipe.HasIngredient(ItemID.Hoverboard) && !c.Recipe.HasIngredient(ItemID.LongRainbowTrailWings))
+            receipt|=ClassicBoard;
         foreach(var item in c.ConsumedItems) {
             if(path.HaloSource!=0 && item.type==path.HaloSource) {
                 receipt|=PaidHalo;
@@ -83,6 +89,12 @@ public abstract class ForgedPiece : ModItem
             // Never mint an expansion material from old gear or the test kit.
             var slot=pieces[i];
             if(legacy && path.Final && i>=8 && i<path.Plain.Length-4)continue;
+            if(this is ZenithWings && slot.Types[0]==ItemID.LongRainbowTrailWings &&
+                (receipt&(Forged|ClassicBoard))==(Forged|ClassicBoard)) {
+                yield return new Item(ItemID.Hoverboard);
+                yield return new Item(ItemID.LunarBar,Forge.ClassicBars);
+                continue;
+            }
             int choice=archivedPinion && i==1 ? ((receipt&ExtraDemon)!=0?1:0) : (int)(receipt>>(3*i)&7);
             int id=slot.Types[choice<slot.Types.Length?choice:0];
             if(i==1 && (legacy || (receipt&LegacyPlate)!=0))id=id switch {

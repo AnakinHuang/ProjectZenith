@@ -1,6 +1,6 @@
 {
-  "version": "1.2.1",
-  "mediaFromVersion": "1.2.1",
+  "version": "1.3.0",
+  "mediaFromVersion": "1.3.0",
   "trailer": {
     "version": "1.1.0",
     "url": "https://youtu.be/lCGtEt_K3hY",
@@ -11,7 +11,7 @@
     "fps": 60
   },
   "selected": [
-    "../assets/project_zenith/gameplay/01_ward.gif",
+    "../assets/project_zenith/gameplay/01_thorium.gif",
     "../assets/project_zenith/gameplay/02_zenith.gif",
     "../assets/project_zenith/gameplay/03_flight.gif",
     "../assets/project_zenith/gameplay/04_solar.gif",
@@ -21,7 +21,7 @@
     "../assets/project_zenith/gameplay/08_empyrean.gif"
   ],
   "order": [
-    "../assets/project_zenith/actions/01_ward.webp",
+    "../assets/project_zenith/actions/01_thorium.webp",
     "../assets/project_zenith/actions/02_zenith.webp",
     "../assets/project_zenith/actions/03_flight.webp",
     "../assets/project_zenith/actions/04_solar.webp",
@@ -32,60 +32,60 @@
   ],
   "captures": [
     {
-      "path": "../assets/project_zenith/actions/01_ward.webp",
+      "path": "../assets/project_zenith/actions/01_thorium.webp",
       "kind": "gameplay",
       "width": 1024,
       "height": 448,
-      "sha256": "811ad1c08d267c2d15741a62843914da14c567daac835d337939ef05b3c9bef9"
+      "sha256": "d81663a67e46e2ec40ac8eb40825290a712a01f218a5c179d8b7321696ee6646"
     },
     {
       "path": "../assets/project_zenith/actions/02_zenith.webp",
       "kind": "gameplay",
       "width": 1024,
       "height": 448,
-      "sha256": "edd7c307e11286c60ab360ef2e0553aeb271f5aef69c6c3dcd1486068725affe"
+      "sha256": "e28d7ecfdd881ec3d767eb532ea89716d52c9f2b79befcfb4971bab6d09c0eff"
     },
     {
       "path": "../assets/project_zenith/actions/03_flight.webp",
       "kind": "gameplay",
       "width": 1024,
       "height": 448,
-      "sha256": "0a0e593ecf8c047ea3ddc4d2671960fbc2326da03b67bea1560030a391320498"
+      "sha256": "654810f485863727e73b3d588739a13e5d12b024ae07f753ad8b54898d4c7153"
     },
     {
       "path": "../assets/project_zenith/actions/04_solar.webp",
       "kind": "gameplay",
       "width": 1024,
       "height": 448,
-      "sha256": "b440973fb4e38635c8382d2ea35b0fe38ef93da66cb09b430e7032a171973a9c"
+      "sha256": "31792dffafcbe4cb784ff5214c4a522b41012fa925ba88a5a0e53e4546a5eb6c"
     },
     {
       "path": "../assets/project_zenith/actions/05_vortex.webp",
       "kind": "gameplay",
       "width": 1024,
       "height": 448,
-      "sha256": "20bdea35eeeecb74b36458a757eaea06d7653a71da1a0c71579840417718af27"
+      "sha256": "d668fc5fe69e53f586173db01045e4c3cfc6a6228cd3ae53f69286e63d406226"
     },
     {
       "path": "../assets/project_zenith/actions/06_nebula.webp",
       "kind": "gameplay",
       "width": 1024,
       "height": 448,
-      "sha256": "363f0d778adf52eb5ba8d0afb8615ba33daa88332210f033ab540b82e707fbbd"
+      "sha256": "d297cdc5295d976bef5007aea0c76a229dab6e4960d302250917833c35828523"
     },
     {
       "path": "../assets/project_zenith/actions/07_stardust.webp",
       "kind": "gameplay",
       "width": 1024,
       "height": 448,
-      "sha256": "4f88dd516c82609acaf758c301e86c192c75056017af2b9995c8d98dce3bf388"
+      "sha256": "6e0f1f4e3ce2ab39541bbfd9080c1271bbf930563f310213e63f88ee29a1d137"
     },
     {
       "path": "../assets/project_zenith/actions/08_empyrean.webp",
       "kind": "gameplay",
       "width": 1024,
       "height": 448,
-      "sha256": "12e92a30c0432a6564b4e016af9cd54059d633ff136a1315d9161cb35f35e2bc"
+      "sha256": "883c936c5e9476073563dab63ff9f5af2c73b03d41f1253a015d8cdcf32f7449"
     }
   ],
   "plates": [
@@ -185,24 +185,24 @@
   ],
   "actions": [
     {
-      "id": "01_ward",
+      "id": "01_thorium",
       "kind": "gameplay",
-      "motion": "../assets/project_zenith/actions/01_ward.gif",
-      "playback": "../assets/project_zenith/actions/01_ward_play.webp",
-      "still": "../assets/project_zenith/actions/01_ward.webp",
-      "bytes": 949247,
-      "frames": 114,
-      "width": 464,
-      "height": 203,
-      "normal_ms": 7450,
-      "slow_ms": 14900,
-      "playback_bytes": 2368868,
+      "motion": "../assets/project_zenith/actions/01_thorium.gif",
+      "playback": "../assets/project_zenith/actions/01_thorium_play.webp",
+      "still": "../assets/project_zenith/actions/01_thorium.webp",
+      "bytes": 913512,
+      "frames": 84,
+      "width": 336,
+      "height": 147,
+      "normal_ms": 4250,
+      "slow_ms": 8500,
+      "playback_bytes": 3796346,
       "preview": {
-        "motion": "../assets/project_zenith/gameplay/01_ward.gif",
-        "playback": "../assets/project_zenith/gameplay/01_ward.webp",
-        "still": "../assets/project_zenith/gameplay/01_ward_still.webp"
+        "motion": "../assets/project_zenith/gameplay/01_thorium.gif",
+        "playback": "../assets/project_zenith/gameplay/01_thorium.webp",
+        "still": "../assets/project_zenith/gameplay/01_thorium_still.webp"
       },
-      "recordedIn": "1.2.0"
+      "recordedIn": "1.3.0"
     },
     {
       "id": "02_zenith",
@@ -210,19 +210,19 @@
       "motion": "../assets/project_zenith/actions/02_zenith.gif",
       "playback": "../assets/project_zenith/actions/02_zenith_play.webp",
       "still": "../assets/project_zenith/actions/02_zenith.webp",
-      "bytes": 904770,
-      "frames": 82,
-      "width": 320,
-      "height": 140,
-      "normal_ms": 5300,
-      "slow_ms": 10600,
-      "playback_bytes": 4822364,
+      "bytes": 936329,
+      "frames": 64,
+      "width": 336,
+      "height": 147,
+      "normal_ms": 3600,
+      "slow_ms": 7200,
+      "playback_bytes": 3655718,
       "preview": {
         "motion": "../assets/project_zenith/gameplay/02_zenith.gif",
         "playback": "../assets/project_zenith/gameplay/02_zenith.webp",
         "still": "../assets/project_zenith/gameplay/02_zenith_still.webp"
       },
-      "recordedIn": "1.2.0"
+      "recordedIn": "1.3.0"
     },
     {
       "id": "03_flight",
@@ -230,19 +230,19 @@
       "motion": "../assets/project_zenith/actions/03_flight.gif",
       "playback": "../assets/project_zenith/actions/03_flight_play.webp",
       "still": "../assets/project_zenith/actions/03_flight.webp",
-      "bytes": 925032,
-      "frames": 134,
-      "width": 464,
-      "height": 203,
-      "normal_ms": 7800,
-      "slow_ms": 15600,
-      "playback_bytes": 2254720,
+      "bytes": 752697,
+      "frames": 90,
+      "width": 288,
+      "height": 126,
+      "normal_ms": 6430,
+      "slow_ms": 12860,
+      "playback_bytes": 3952610,
       "preview": {
         "motion": "../assets/project_zenith/gameplay/03_flight.gif",
         "playback": "../assets/project_zenith/gameplay/03_flight.webp",
         "still": "../assets/project_zenith/gameplay/03_flight_still.webp"
       },
-      "recordedIn": "1.2.0"
+      "recordedIn": "1.3.0"
     },
     {
       "id": "04_solar",
@@ -250,19 +250,19 @@
       "motion": "../assets/project_zenith/actions/04_solar.gif",
       "playback": "../assets/project_zenith/actions/04_solar_play.webp",
       "still": "../assets/project_zenith/actions/04_solar.webp",
-      "bytes": 939788,
-      "frames": 104,
-      "width": 480,
-      "height": 210,
-      "normal_ms": 5300,
-      "slow_ms": 10600,
-      "playback_bytes": 1930448,
+      "bytes": 903721,
+      "frames": 68,
+      "width": 432,
+      "height": 189,
+      "normal_ms": 3370,
+      "slow_ms": 6740,
+      "playback_bytes": 1869846,
       "preview": {
         "motion": "../assets/project_zenith/gameplay/04_solar.gif",
         "playback": "../assets/project_zenith/gameplay/04_solar.webp",
         "still": "../assets/project_zenith/gameplay/04_solar_still.webp"
       },
-      "recordedIn": "1.2.0"
+      "recordedIn": "1.3.0"
     },
     {
       "id": "05_vortex",
@@ -270,19 +270,19 @@
       "motion": "../assets/project_zenith/actions/05_vortex.gif",
       "playback": "../assets/project_zenith/actions/05_vortex_play.webp",
       "still": "../assets/project_zenith/actions/05_vortex.webp",
-      "bytes": 905401,
-      "frames": 110,
-      "width": 480,
-      "height": 210,
-      "normal_ms": 6150,
-      "slow_ms": 12300,
-      "playback_bytes": 2165720,
+      "bytes": 877552,
+      "frames": 62,
+      "width": 448,
+      "height": 196,
+      "normal_ms": 3080,
+      "slow_ms": 6160,
+      "playback_bytes": 1784328,
       "preview": {
         "motion": "../assets/project_zenith/gameplay/05_vortex.gif",
         "playback": "../assets/project_zenith/gameplay/05_vortex.webp",
         "still": "../assets/project_zenith/gameplay/05_vortex_still.webp"
       },
-      "recordedIn": "1.2.0"
+      "recordedIn": "1.3.0"
     },
     {
       "id": "06_nebula",
@@ -290,19 +290,19 @@
       "motion": "../assets/project_zenith/actions/06_nebula.gif",
       "playback": "../assets/project_zenith/actions/06_nebula_play.webp",
       "still": "../assets/project_zenith/actions/06_nebula.webp",
-      "bytes": 966058,
-      "frames": 150,
-      "width": 384,
-      "height": 168,
-      "normal_ms": 10800,
-      "slow_ms": 21600,
-      "playback_bytes": 4483068,
+      "bytes": 994463,
+      "frames": 80,
+      "width": 336,
+      "height": 147,
+      "normal_ms": 3970,
+      "slow_ms": 7940,
+      "playback_bytes": 2765066,
       "preview": {
         "motion": "../assets/project_zenith/gameplay/06_nebula.gif",
         "playback": "../assets/project_zenith/gameplay/06_nebula.webp",
         "still": "../assets/project_zenith/gameplay/06_nebula_still.webp"
       },
-      "recordedIn": "1.2.0"
+      "recordedIn": "1.3.0"
     },
     {
       "id": "07_stardust",
@@ -310,19 +310,19 @@
       "motion": "../assets/project_zenith/actions/07_stardust.gif",
       "playback": "../assets/project_zenith/actions/07_stardust_play.webp",
       "still": "../assets/project_zenith/actions/07_stardust.webp",
-      "bytes": 915650,
-      "frames": 154,
-      "width": 304,
-      "height": 133,
-      "normal_ms": 10800,
-      "slow_ms": 21600,
-      "playback_bytes": 6735334,
+      "bytes": 918171,
+      "frames": 114,
+      "width": 336,
+      "height": 147,
+      "normal_ms": 6350,
+      "slow_ms": 12700,
+      "playback_bytes": 4240546,
       "preview": {
         "motion": "../assets/project_zenith/gameplay/07_stardust.gif",
         "playback": "../assets/project_zenith/gameplay/07_stardust.webp",
         "still": "../assets/project_zenith/gameplay/07_stardust_still.webp"
       },
-      "recordedIn": "1.2.1"
+      "recordedIn": "1.3.0"
     },
     {
       "id": "08_empyrean",
@@ -330,19 +330,19 @@
       "motion": "../assets/project_zenith/actions/08_empyrean.gif",
       "playback": "../assets/project_zenith/actions/08_empyrean_play.webp",
       "still": "../assets/project_zenith/actions/08_empyrean.webp",
-      "bytes": 986517,
-      "frames": 134,
-      "width": 400,
-      "height": 175,
-      "normal_ms": 7850,
-      "slow_ms": 15700,
-      "playback_bytes": 3976462,
+      "bytes": 972981,
+      "frames": 78,
+      "width": 336,
+      "height": 147,
+      "normal_ms": 4380,
+      "slow_ms": 8760,
+      "playback_bytes": 5211108,
       "preview": {
         "motion": "../assets/project_zenith/gameplay/08_empyrean.gif",
         "playback": "../assets/project_zenith/gameplay/08_empyrean.webp",
         "still": "../assets/project_zenith/gameplay/08_empyrean_still.webp"
       },
-      "recordedIn": "1.2.0"
+      "recordedIn": "1.3.0"
     }
   ]
 }

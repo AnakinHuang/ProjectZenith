@@ -9,7 +9,7 @@ public sealed partial class CelestialRig
 {
     private void DrawPinion(Vector2 grip, float size, float angle, float opacity, int shine) =>
         Parts.Add(new Piece(Zenith, grip, new Vector2(size), angle, SpriteEffects.None,
-            Color.White * Math.Clamp(opacity, 0, 1), shine));
+            Color.White * Math.Clamp(opacity, 0, 1), shine, Wing:true));
 
     // The unequipped amplifier uses the very same light cones as the
     // sockets left behind by the six airborne blades.
@@ -68,6 +68,7 @@ public sealed partial class CelestialRig
             DrawPinion(handle,scale,heading.ToRotation(),strength,shine);
             return;
         }
+        int from=Parts.Count;
         if (t >= 4 && t <= 18) {
             float streak = Math.Clamp(Vector2.Distance(flight.Sample(poise,course,t-2), flight.Sample(poise,course,t)), 8, 43);
             Thread(handle - heading * streak, handle, .72f * away, false);
@@ -82,5 +83,6 @@ public sealed partial class CelestialRig
             Ray(at, heading, 24f * away, 1.7f, amber);
             Add(30, at + heading * 9f, .65f * away, 0f, away);
         }
+        MarkWing(from);
     }
 }

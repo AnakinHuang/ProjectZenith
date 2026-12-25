@@ -152,6 +152,7 @@ public sealed class ZenithGreaves : ZenithGear
 public sealed class ZenithWings : ForgedPiece
 {
     private static int wingId = -1;
+    internal static int RegisteredSlot => wingId;
     private static WingStats Solo => new(Tuning.Gear.SoloTime, 11.5f, 2.9f, true, 11.5f, 2.9f);
     public override void Load() => On_Player.GetWingStats += StatsFor;
     public override void Unload() {

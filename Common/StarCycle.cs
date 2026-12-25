@@ -29,13 +29,16 @@ public sealed class StarCycle
         var q = Main.projectile[slot];
         return q.active && q.owner == owner.whoAmI && q.identity == identity && q.type == view.Type ? view : default;
     }
+    internal StarSwing DrawView(Player owner) {
+        var swing=View(owner);
+        return swing.Active && OpacityLink.Shot(Main.projectile[slot])<=0 ? default : swing;
+    }
     internal void Present(Projectile q, StarSwing pose) {
         slot = q.whoAmI;
         identity = q.identity;
         view = pose;
     }
-    public static bool Specialist(Item w) => w != null && !w.IsAir && w.damage > 0 &&
-        (w.CountsAsClass(DamageClass.Summon) || w.CountsAsClass(DamageClass.SummonMeleeSpeed));
+    public static bool Specialist(Item w) => CombatAffinity.Weapon(w) == Affinity.Stardust;
     public static int ItemFor(int index) => index switch {
         0 => ItemID.ScytheWhip, 1 => ItemID.RainbowWhip, _ => ItemID.MaceWhip
     };

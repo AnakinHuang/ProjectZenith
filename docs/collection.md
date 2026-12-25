@@ -38,8 +38,11 @@ Forge armor from the sets you wore along the way. Block a hit with your guardian
 
 ## Playing together / 搭配使用
 
-- **LMC** lets you edit supported numeric settings. Server permissions still apply. Changing the Calamity recipe option requires a reload.<br>用 LMC 可调整支持的数值，服务端权限照常生效。切换灾厄配方后需要重载。
-- **EVS 5.0.2** shows the Zenith Greaves toggle in the Super Armor Pocket. You can also enable EVS opacity for Vortex phase in Project Zenith's local settings.<br>EVS 5.0.2 的超级盔甲袋会显示天顶护胫的开关状态。星璇虚化也可沿用 EVS 的隐身透明度，在天顶计划本地设置中开启即可。
-- **SBM 5.0.2** groups the five Zenith indicators with armor. Use `/sbmhud trusted 8` to check the HUD whitelist.<br>SBM 5.0.2 将五个天顶状态图标归入盔甲组。输入 `/sbmhud trusted 8` 可查看 HUD 白名单。
+- **LMC 5.1.0** finds Project Zenith under PZ and shows which MSL preset you are editing. Server permissions still apply. Changing Calamity recipes requires a reload.<br>用 LMC 搜索 PZ 可找到天顶计划。编辑 MSL 时，标题会标出当前编辑的预设。服务端权限照常生效，切换灾厄配方后需要重载。
+- **MSL 5.1.0** uses casting speed for Thorium Healer and Bard attacks. Thorium Thrower and Calamity Rogue use throwing speed.<br>瑟银牧师和吟游诗人的攻击跟随魔法攻速，投手和灾厄盗贼跟随投掷攻速。
+- **OTC 5.1.0** works with Project Zenith 1.3.0. Enable Follow OTC opacity under Local Settings, then adjust armor effects and wings separately.<br>在天顶计划 1.3.0 的本地设置中开启「跟随 OTC 透明度」，即可分开调节套装特效和剑翼。
+
+- **EVS 5.1.0** shows what counts in vanity slots, including prefixes and set bonuses. Check the Zenith Greaves toggle inside the Super Armor Pocket. Vortex phase can also use EVS opacity.<br>悬停查看时装栏计入的词缀、单件效果与套装奖励。超级盔甲袋里能看到天顶护胫的开关状态，星璇虚化也可沿用 EVS 的隐身透明度。
+- **SBM 5.1.0** groups the five Zenith indicators with armor. Use `/sbmhud trusted 10` to check the HUD whitelist.<br>SBM 5.1.0 将五个天顶状态图标归入盔甲组。输入 `/sbmhud trusted 10` 可查看 HUD 白名单。
 
 [Tool compatibility / 工具兼容](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/compatibility.md) / [Project Zenith compatibility / 天顶计划兼容](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/compatibility.md) / [Artwork / 美术设计](artwork.md)
