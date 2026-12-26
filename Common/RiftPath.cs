@@ -19,14 +19,18 @@ public readonly record struct RiftPath(float Travel, bool Blocked, int Columns, 
     private static bool Solid(Tile tile) => tile.HasUnactuatedTile &&
         Main.tileSolid[tile.TileType] && !Main.tileSolidTop[tile.TileType];
 
+    // Player boxes exclude their right/bottom edge. Subtracting .001f
+    // rounds back to the edge deep underground and far from world spawn.
+    private static int Before(float edge) => (int)MathF.Ceiling(edge/16f)-1;
+
     // Sloped cells may be used as footing, but a partial gap is never a
     // valid exit. Platforms and actuated tiles do not obstruct a dash.
     public static bool Clear(Vector2 at, int width, int height, bool landing)
     {
         if(!float.IsFinite(at.X) || !float.IsFinite(at.Y) || width<=0 || height<=0 ||
             width>128 || height>256 || at.X<0 || at.Y<0) return false;
-        int left=(int)(at.X/16),right=(int)MathF.Floor((at.X+width-.001f)/16);
-        int top=(int)(at.Y/16),bottom=(int)MathF.Floor((at.Y+height-.001f)/16);
+        int left=(int)(at.X/16),right=Before(at.X+width);
+        int top=(int)(at.Y/16),bottom=Before(at.Y+height);
         if(!WorldGen.InWorld(left,top,44) || !WorldGen.InWorld(right,bottom,44))return false;
         for(int x=left;x<=right;x++)
         for(int y=top;y<=bottom;y++){
@@ -43,7 +47,8 @@ public readonly record struct RiftPath(float Travel, bool Blocked, int Columns, 
     private static bool UnsafeFooting(Vector2 pos,Player p,int gravity)
     {
         int row=(int)MathF.Floor((pos.Y+(gravity>0?p.height+.25f:-.25f))/16);
-        for(int x=(int)(pos.X/16);x<=(int)((pos.X+p.width-.001f)/16);x++){
+        int right=Before(pos.X+p.width);
+        for(int x=(int)(pos.X/16);x<=right;x++){
             var tile=Main.tile[x,row];
             if(tile.LiquidAmount>0&&tile.LiquidType is LiquidID.Lava or LiquidID.Shimmer)return true;
             if(tile.HasUnactuatedTile&&(TileID.Sets.TouchDamageImmediate[tile.TileType]>0||
@@ -66,7 +71,7 @@ public readonly record struct RiftPath(float Travel, bool Blocked, int Columns, 
             // A step starts at the edge by the wall, not in the middle
             // of the character. Never raise through a floating obstruction.
             if(lift>0){
-                var support=Main.tile[(int)((pos.X+(side>0?0:p.width-.01f))/16),
+                var support=Main.tile[side>0?(int)(pos.X/16):Before(pos.X+p.width),
                     (int)((feet-(lift-.25f)*g)/16)];
                 if(!Solid(support)||support.IsHalfBlock||support.Slope!=0)return false;
                 if(TileID.Sets.TouchDamageImmediate[support.TileType]>0||
@@ -111,8 +116,8 @@ public readonly record struct RiftPath(float Travel, bool Blocked, int Columns, 
             ObstacleJump.Inside(p,pos))return free;
         limit=Math.Clamp(limit,1,Maximum);
         float edge=pos.X+(side>0?p.width:0);
-        int first=(int)MathF.Floor((edge+(side>0?.001f:-.001f))/16);
-        int top=(int)(pos.Y/16),bottom=(int)MathF.Floor((pos.Y+p.height-.001f)/16);
+        int first=side>0?(int)(edge/16):Before(edge);
+        int top=(int)(pos.Y/16),bottom=Before(pos.Y+p.height);
         for(int x=first;;x+=side) {
             float distance=(x*16+(side<0?16:0)-edge)*side;
             if(distance>stride+.001f)return free;

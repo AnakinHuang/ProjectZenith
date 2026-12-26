@@ -150,7 +150,7 @@ Mods: {
 
 				ShowEquipmentRarity: {
 					Label: Show equipment rarity
-					Tooltip: On by default. Shows the current rarity under the name of weapons, armor, accessories and tools from Terraria and other mods. Turning this off hides the line and keeps names and prefixes intact.
+					Tooltip: On by default. Shows the current rarity under the name of weapons, armor, accessories and tools from Terraria and other mods. Turning this off hides the line and keeps names and prefixes intact. Standard colors show ranks from Gray (-1) to Purple (11), plus Calamity Turquoise (12) and Pure Green (13). Special rarities keep their names.
 				}
 
 				RarityShimmer: {
@@ -228,6 +228,7 @@ Mods: {
 
 				Headers: {
 					Goblin: "[i:398] Reforge rules"
+					SwingTiming: "[i:4956] Melee timing"
 					Growth: "[i:4956] Awakening stages"
 					Solar: "[i:2763] Solar · Melee and protection"
 					Vortex: "[i:2757] Vortex · Ranged and mobility"
@@ -335,6 +336,21 @@ Mods: {
 						Weapons gain one tier over Legendary and accessories one over Menacing.
 						Above purple or on a custom tier, use Zenith. Takes effect when the prefix is applied again.
 						'''
+				}
+
+				ProtectMeleeTiming: {
+					Label: Protect melee swing timing
+					Tooltip: "Applies to all players with or without Zenith gear. Sets minimum swing and use times after all speed bonuses. Turning this off leaves the separate Unbound speed limit in place."
+				}
+
+				HoldoutTicks: {
+					Label: Held swing minimum (ticks)
+					Tooltip: "For melee swings driven by a held projectile, such as Earth. Defaults to 9 ticks. Shorter swings may miss the meteor hit window. 60 ticks per second."
+				}
+
+				SwingTicks: {
+					Label: Direct swing minimum (ticks)
+					Tooltip: "For single-use swings that hit with the blade, such as Gael's Greatsword. Defaults to 3 ticks. Shorter swings may skip combo checks. Excludes tools, whips and burst attacks."
 				}
 
 				Early: {
@@ -2138,6 +2154,7 @@ Mods: {
 
 		Reforging: {
 			Ranks: {
+				Numbered: "Rank {0} · {1}"
 				BurnishedAuric: Burnished Auric
 				CalamityRed: Calamity Red
 				CosmicPurple: Cosmic Purple
@@ -2707,7 +2724,7 @@ Mods: {
 		RiftWaiting: "[c/E3C989:{0}s] until you can cross another wall. You can still dash"
 		RushInfo:
 			'''
-			Dash speed and distance +{0}% · Dash cooldown {1}s
+			Dash speed and distance {0}% · Dash cooldown {1}s
 			Rift cooldown {2}s · Maximum wall thickness {3} tiles
 			'''
 		DodgeCooling: Dodge on cooldown for at least [c/E3C989:{0}s]

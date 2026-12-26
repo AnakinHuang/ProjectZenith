@@ -61,10 +61,17 @@ public readonly record struct RushPose(RushKind Kind,int Side,int Tick,int End,b
     public RushPose Next() => Visible || Tick<VeilEnd ? this with { Tick=Tick+1, Transit=Math.Max(0,Transit-1) } : default;
     // Fixed durations, including the push-off and the braking steps. A
     // single multiplier affects both peak speed and integrated distance.
-    public int WallTiles => RiftPath.Allowance(Bonus);
+    public int WallTiles => RiftPath.Allowance(ScaledBonus(Bonus,Scales));
     public bool Amber { get; init; }
     public int Shells { get; init; }
-    public float Factor => (1f+Bonus*.01f)*(Shells==0?1f:Shells==1?.9f:.81f);
+    internal ScaleEffect Scales { get; init; }
+    // The scales modify the winning dash, independently of its speed tier.
+    private static float Multiplier(ScaleEffect effect) => effect switch {
+        ScaleEffect.Boost=>1.25f, ScaleEffect.Tired=>.5f, _=>1f
+    };
+    internal static int ScaledBonus(int bonus,ScaleEffect effect) =>
+        (int)MathF.Round((100+bonus)*Multiplier(effect))-100;
+    public float Factor => (1f+Bonus*.01f)*Multiplier(Scales)*(Shells==0?1f:Shells==1?.9f:.81f);
     // Apply the opening impulse to the bonus only. The original dash
     // envelope remains the floor, and the tile scanner retains its bound.
     private float Impulse(int t) => Amber ? 1f+MathF.Pow(.9f,t) : 1f;
@@ -104,7 +111,8 @@ public sealed class ZenithRush : ModPlayer
     private RushLoadout activeGear;
     private int fargoWait,amberDamage,fargoDamage,selectedDash;
     private bool impacted;
-    public int GearBonus => Pose.Moving ? Pose.Bonus : Math.Max(Gear.Velocity,Player.dashType>0?8:0);
+    public int GearBonus => Pose.Moving ? RushPose.ScaledBonus(Pose.Bonus,Pose.Scales) :
+        RushPose.ScaledBonus(Math.Max(Gear.Velocity,Player.dashType>0?8:0),RushIntegration.Scales(Player,spend:false));
     public override void ResetEffects()=>Gear=default;
     internal bool ReplacesDash => Owner && Equipped && Free && Player.dashDelay>=0 && !Main.gameMenu && !Player.noItems;
     private const int Reservation=6;
@@ -160,7 +168,7 @@ public sealed class ZenithRush : ModPlayer
         for(int i=0;i<Player.hurtCooldowns.Length;i++)
             Player.hurtCooldowns[i]=Math.Max(Player.hurtCooldowns[i],time);
     }
-    private void Begin(int side,bool rift,bool gold)
+    private void Begin(int side,bool rift,bool gold,ScaleEffect visual=ScaleEffect.None)
     {
         var state=Player.GetModPlayer<ZenithPlayer>();
         float heat=rift ? 0 : Math.Max(Pose.Flame,state.Sun.Heat);
@@ -169,7 +177,8 @@ public sealed class ZenithRush : ModPlayer
         activeGear=Gear.Resolve(fargo);
         int bonus=Math.Max(activeGear.Velocity,Player.dashType>0?8:0);
         Pose=new(rift?RushKind.Rift:RushKind.Solar,side,0,rift?RushPose.RiftTime:RushPose.SolarTime,rift&&gold,Bonus:bonus,StartHeat:heat) {
-            Amber=activeGear.Amber, Shells=RushIntegration.ShellCount(Player,activeGear)
+            Amber=activeGear.Amber, Shells=RushIntegration.ShellCount(Player,activeGear),
+            Scales=Owner ? RushIntegration.Scales(Player,spend:true) : visual
         };
         impacted=false;
         if (Owner) {
@@ -398,7 +407,8 @@ public sealed class ZenithRush : ModPlayer
         // statuses. Its lifetime never starts, ends or extends WallWait.
     }
 
-    // Span is encoded in pairs of pixels so a boosted jump fits one byte.
+    // The last byte carries the trail variant at launch, the span in
+    // pairs of pixels at a crossing, or zero at the end.
     // 10 transmits a visual cue, never coordinates, velocity, invulnerability,
     // damage or world edits. PlayerControls remains the movement authority.
     private void Notify(byte action,int except=-1)
@@ -407,29 +417,36 @@ public sealed class ZenithRush : ModPlayer
         var m=Mod.GetPacket();
         m.Write((byte)10);m.Write((byte)Player.whoAmI);m.Write(serial);m.Write(action);
         m.Write((sbyte)Pose.Side);m.Write((byte)(Pose.Kind==RushKind.Solar?0:Pose.Gilded?2:1));
-        m.Write((byte)(action==1?Math.Clamp((int)MathF.Round(Pose.Span*.5f),1,255):0));
+        byte detail=action switch {
+            0=>(byte)Pose.Scales,
+            1=>(byte)Math.Clamp((int)MathF.Round(Pose.Span*.5f),1,255),
+            _=>0
+        };
+        m.Write(detail);
         m.Send(-1,except);
     }
     internal static void Receive(BinaryReader reader,int sender)
     {
         int owner=reader.ReadByte();byte id=reader.ReadByte(),action=reader.ReadByte();
-        int side=reader.ReadSByte(),mode=reader.ReadByte(),span=reader.ReadByte();
+        int side=reader.ReadSByte(),mode=reader.ReadByte(),detail=reader.ReadByte();
         bool host=Main.netMode==NetmodeID.Server;
         if(Main.netMode==NetmodeID.SinglePlayer || owner>=Main.maxPlayers || owner==Main.myPlayer ||
             (host?sender!=owner:sender<Main.maxPlayers) || side is not (1 or -1)||mode>2||action>2||
-            (action==1 ? span<8||span>248||mode==0 : span!=0))return;
+            (action==0 && detail>(int)ScaleEffect.Tired) ||
+            (action==1 && (detail<8||detail>248||mode==0)) ||
+            (action==2 && detail!=0))return;
         var actor=Main.player[owner].GetModPlayer<ZenithRush>();
         if(!actor.Equipped)return;
         if(action==0) {
             if(actor.Wait>8 || host && (Main.player[owner].GetModPlayer<VortexPlayer>().Active!=(mode>0)))return;
-            actor.Begin(side,mode>0,mode==2);
+            actor.Begin(side,mode>0,mode==2,(ScaleEffect)detail);
             actor.serial=id;
         } else {
             if(id!=actor.serial||!actor.Pose.Moving||actor.Pose.Side!=side||
                 mode!=(actor.Pose.Kind==RushKind.Solar?0:actor.Pose.Gilded?2:1))return;
             if(action==1){
                 if(actor.Pose.Kind!=RushKind.Rift||actor.WallWait>0)return;
-                actor.Pose=actor.Pose.Cross(span*2f,0,RiftFrames);
+                actor.Pose=actor.Pose.Cross(detail*2f,0,RiftFrames);
                 actor.WallWait=RiftDelay;
                 actor.Prints.Clear();
             }else actor.Finish();

@@ -1,9 +1,13 @@
-v1.3.1 - At Your Feet
+v1.3.2 - Sure Footing
 
-- Redrew First Fractal underfoot while hovering. Its split blade, guard and tip now match the sword held by the Apparition more closely.
-- Refined the hovering Zenith at its in-game size using the held sword as a guide. Both changes are visual only. Flight and combat are unchanged.
+- Solar and Vortex dashes now work on solid ground deep in large worlds, including the Underworld. The suit could mistake the floor for a wall.
+- With Old Duke's Scales equipped, both dashes gain speed and use Calamity's stamina tracker. Each boosted dash costs 20%, even if you cross a wall. Exhaustion halves dash speed until stamina is full.
+- Earth and similar held blades keep at least 9 ticks per swing. Direct swings such as Gael's Greatsword keep 3. A server switch and two sliders in Zenith Reforging control the minimums after speed bonuses.
+- Equipment tooltips now pair standard rarity colors with ranks from Gray (-1) through Purple (11), plus Calamity Turquoise (12) and Pure Green (13). Special rarities keep their names.
 
-v1.3.1 - 足下双剑
+v1.3.2 - 脚踏实地
 
-- 重绘悬浮时脚下的第一分形。剑身镂空、护手和剑尖的比例更接近原版与神影手中的第一分形。
-- 以手持版天顶剑为蓝本，按悬浮时的实际尺寸细化护手宝石和剑刃纹路。本次只调整外观，飞行和战斗机制保持不变。
+- 修复大型世界深处将脚下地板误判为墙壁的问题。站在地狱的实心物块上也能正常使用日耀冲撞和星璇穿梭。
+- 日耀冲撞和星璇穿梭现在能获得灾厄硫海遗爵之鳞的加速，并联动耐力追踪器。每次加速冲刺消耗 20% 耐力，穿墙不额外消耗。疲惫时冲刺速度减半，直至耐力回满。
+- 为无限大地等持有型挥击保留至少 9 帧，盖尔大剑等普通挥击保留至少 3 帧，避免攻速过高跳过命中或连击判定。可在天顶重铸的服务端设置里关闭保护或分别调整帧数。
+- 装备稀有度在普通颜色前显示等级。灰色至紫色对应 -1 至 11 级，灾厄的绿松石色和纯绿色对应 12、13 级。特殊稀有度保留专名。

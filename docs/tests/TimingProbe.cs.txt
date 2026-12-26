@@ -38,10 +38,86 @@ public sealed class Timing:ModSystem
                     Log($"requested={n} speed={p.GetWeaponAttackSpeed(x):F2} anim={p.itemAnimationMax} "+Swing(p,x,p.itemAnimationMax,160));
                 }
             }
+            CheckTimingAndRanks(p);
             Matrix(p);
             Log($"PASS {assertions}");
         }catch(Exception ex){Log("FAIL "+ex);}
         finally { Main.gameMenu=menu; Main.player[id]=prior; }
+    }
+
+    void CheckTimingAndRanks(Player player)
+    {
+        var config = ModContent.GetInstance<ReforgeSettings>();
+        bool on = config.ProtectMeleeTiming;
+        int held = config.HoldoutTicks, direct = config.SwingTicks;
+        try
+        {
+            Check(on && held == 9 && direct == 3, "default server settings");
+            player.ResetEffects();
+            player.GetAttackSpeed(DamageClass.Melee) = 50;
+            void Duration(Item item, int expected)
+            {
+                player.inventory[0] = item;
+                player.ApplyItemAnimation(item);
+                Check(player.itemAnimationMax == expected, item.Name + " animation " + player.itemAnimationMax);
+                int raw = CombinedHooks.TotalUseTime(item.useTime, player, item);
+                player.ApplyItemTime(item, 1f, false);
+                Log($"timing {item.Name} min={MeleeTiming.Minimum(item)} raw={raw} applied={player.itemTimeMax} anim={player.itemAnimationMax}");
+                Check(player.itemTimeMax == expected, item.Name + " use time " + player.itemTimeMax);
+            }
+            var sword = new Item(ItemID.CopperBroadsword);
+            Log($"sword={sword.useTime}/{sword.useAnimation} style={sword.useStyle} dmg={sword.damage} noMelee={sword.noMelee} noGraphic={sword.noUseGraphic} animOnly={sword.attackSpeedOnlyAffectsWeaponAnimation} min={MeleeTiming.Minimum(sword)}");
+            Duration(sword, 3);
+            foreach (int type in new[] {ItemID.CopperPickaxe, ItemID.RainbowWhip, ItemID.WaterBolt, ItemID.Minishark, ItemID.Zenith})
+                Check(MeleeTiming.Minimum(new Item(type)) == 0, "excluded weapon " + type);
+            var burst = sword.Clone(); burst.useTime = 2;
+            Check(MeleeTiming.Minimum(burst) == 0, "burst exclusion");
+            var items = ContentSamples.ItemsByType.Values.Where(i => MeleeTiming.IsHeldSwing(i.shoot)).ToList();
+            int matched = 0;
+            foreach (var item in items)
+            {
+                int ticks = MeleeTiming.Minimum(item);
+                if (ticks == 9) matched++;
+                else Log("excluded held weapon " + item.ModItem?.Name + " " + item.useAnimation + "/" + item.useTime);
+            }
+            Log($"held weapons {matched}/{items.Count}");
+            Check(matched==items.Count,"incomplete held coverage");
+            if (ModContent.TryFind<ModItem>("CalamityMod/Earth",out var model))
+            {
+                var earth = new Item(model.Type);
+                var gael = new Item(ModContent.Find<ModItem>("CalamityMod/GaelsGreatsword").Type);
+                Duration(earth, 9); Duration(gael, 3);
+                config.HoldoutTicks = 14; config.SwingTicks = 6;
+                Duration(earth, 14); Duration(gael, 6);
+                config.ProtectMeleeTiming = false;
+                Duration(earth, 1); Duration(gael, 1);
+            }
+            config.ProtectMeleeTiming = true;
+            config.HoldoutTicks = 55; config.SwingTicks = -10; config.OnChanged();
+            Check(config.HoldoutTicks == 30 && config.SwingTicks == 1, "config bounds");
+
+            var rank = typeof(ZenithGrades).GetMethod("TryRank",BindingFlags.Static|BindingFlags.NonPublic);
+            void Rank(int id,int? level)
+            {
+                object[] args = { id, null, null };
+                bool success = (bool)rank.Invoke(null,args);
+                string label = args[1] as string;
+                Check(success && !string.IsNullOrWhiteSpace(label) && !label.StartsWith("Mods.") &&
+                    (level.HasValue ? label.Contains(level.Value.ToString()+" ") : !label.Any(char.IsDigit)),
+                    "rank " + id + " " + label);
+            }
+            for(int i=-1;i<=11;i++)Rank(i,i);
+            foreach(int i in new[]{ItemRarityID.Expert,ItemRarityID.Master,ItemRarityID.Quest})Rank(i,null);
+            if (ModLoader.TryGetMod("CalamityMod", out var cal))
+                foreach(var tier in cal.GetContent<ModRarity>())
+                    Rank(tier.Type, tier.Name == "Turquoise" ? 12 : tier.Name == "PureGreen" ? 13 : null);
+        }
+        finally
+        {
+            config.ProtectMeleeTiming = on;
+            config.HoldoutTicks = held; config.SwingTicks = direct;
+            player.ResetEffects();
+        }
     }
 
     void Matrix(Player p) {
@@ -161,6 +237,7 @@ public sealed class Timing:ModSystem
         for(int f=0;f<frames&&q.active;f++){
             p.itemTime=p.itemAnimation=ticks-f%ticks;
             h.AI();
+            ModContent.GetInstance<HeldSwingLifetime>().PostAI(q);
             bool hit=h.CanDamage()!=false;
             if(hit){active++;if(first==-1)first=f;if(!prior)windows++;}
             prior=hit;
@@ -168,7 +245,7 @@ public sealed class Timing:ModSystem
             if(--q.timeLeft<=0)break;
         }
         if(verify){
-            Check(ticks>=8,"Earth animation below 8 ticks: "+ticks);
+            Check(ticks>=9,"Earth animation below 9 ticks: "+ticks);
             Check(live==frames && windows>=2 && active>=2,"No sustained Earth hit windows");
         }
         return $"age={live} swings={ReadInt(h,"swingCount")} windows={windows} hitTicks={active} first={first} life={q.timeLeft} rotation={q.rotation}";

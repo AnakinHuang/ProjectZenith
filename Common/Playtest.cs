@@ -49,8 +49,9 @@ public sealed class Playtest : ModCommand
                 caller.Reply(Language.GetTextValue(phase.Active ? "Mods.ProjectZenith.PhaseOn" : "Mods.ProjectZenith.PhaseOff",phase.Active?g.PhaseMirror:g.Mirror,g.PhasePower,g.PhaseCrit,g.PhaseVelocity),
                     new Color(99,237,192));
                 var dash=player.GetModPlayer<ZenithRush>();
-                caller.Reply(Language.GetTextValue("Mods.ProjectZenith.RushInfo",dash.GearBonus,
-                    GearText.Seconds(p.RealTicks(dash.Wait)),dash.WallSeconds,RiftPath.Allowance(dash.GearBonus)),new Color(228,235,159));
+                int boost=dash.GearBonus;
+                caller.Reply(Language.GetTextValue("Mods.ProjectZenith.RushInfo",boost.ToString("+0;-0;0"),
+                    GearText.Seconds(p.RealTicks(dash.Wait)),dash.WallSeconds,RiftPath.Allowance(boost)),new Color(228,235,159));
                 var (life, mana) = p.Nebula.Recovery(player, p.Full);
                 caller.Reply(Language.GetTextValue("Mods.ProjectZenith.NebulaStatus",
                     p.Nebula.Stage, (int)MathF.Round(p.Nebula.Damage*100), (int)MathF.Round(p.Nebula.Size*100),

@@ -1,0 +1,255 @@
+// Disposable -nosteam server, before world selection. Copy into the test
+// build only. Exercises the actual dash hooks against the loaded tile map.
+using System;
+using System.Collections;
+using System.IO;
+using Microsoft.Xna.Framework;
+using ProjectZenith.Common;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace ProjectZenith;
+
+public sealed class DashProbe : ModSystem
+{
+    private const string DashKey="CalamityMod/DashDoubleTapOverride";
+    private int checks;
+    private void Check(bool pass,string name) {
+        if (!pass) throw new Exception(name);
+        checks++;
+    }
+    private static Player Actor(int id) {
+        var p=new Player { active=true,whoAmI=id,direction=1,grapCount=0 };
+        Main.player[id]=p;
+        p.grappling[0]=-1;
+        p.GetModPlayer<ZenithPlayer>().Full=true;
+        return p;
+    }
+    public override void PostAddRecipes()
+    {
+        if (!Main.dedServ) return;
+        var saved=(Main.netMode,Main.myPlayer,Main.gameMenu,Main.player[0],Main.player[1],Main.maxTilesX,Main.maxTilesY);
+        // Dedicated servers don't populate client keybinds.
+        var keys=Terraria.GameInput.PlayerInput.Triggers.JustPressed.KeyStatus;
+        bool existed=keys.TryGetValue(DashKey,out bool original);
+        keys[DashKey]=false;
+        try {
+            Check(Main.tile.Width>8400 && Main.tile.Height>2400,"large tilemap unavailable");
+            Main.maxTilesX=8400;
+            Main.maxTilesY=2400;
+            Main.myPlayer=0;
+            Main.netMode=NetmodeID.SinglePlayer;
+            Main.gameMenu=false;
+            Paths(Actor(0));
+            if (ModLoader.TryGetMod("CalamityMod",out var cal)) Meter(Actor(0),cal);
+            Observer(Actor(1));
+            Console.WriteLine($"[DASH] PASS {checks}");
+        }
+        catch (Exception e) { Console.WriteLine($"[DASH] FAIL after {checks} {e}"); }
+        finally {
+            if (existed) keys[DashKey]=original; else keys.Remove(DashKey);
+            (Main.netMode,Main.myPlayer,Main.gameMenu,Main.player[0],Main.player[1],Main.maxTilesX,Main.maxTilesY)=saved;
+        }
+    }
+
+    private static void Block(int x,int y,int type=TileID.Ash) {
+        var tile=Main.tile[x,y];
+        tile.ClearEverything();
+        tile.TileType=(ushort)type;
+        tile.HasTile=true;
+    }
+    private static void Clean(int x,int y) {
+        for (int i=x-48;i<=x+48;i++)
+        for (int j=y-6;j<=y+2;j++) Main.tile[i,j].ClearEverything();
+    }
+    private static void Launch(Player p,int side,bool rift) {
+        var phase=p.GetModPlayer<VortexPlayer>();
+        phase.Advance(true,rift!=phase.Active);
+        p.controlLeft=side<0;
+        p.controlRight=side>0;
+        p.KeyDoubleTap(side>0?2:3);
+        Step(p);
+        p.controlLeft=p.controlRight=false;
+    }
+    private static void Step(Player p) {
+        var dash=p.GetModPlayer<ZenithRush>();
+        dash.PostUpdateMiscEffects();
+        dash.PreUpdateMovement();
+        p.position+=p.velocity;
+        dash.PostUpdate();
+    }
+    private void Paths(Player p) {
+        var dash=p.GetModPlayer<ZenithRush>();
+        foreach (int x in new[]{500,2049,5000,8250})
+        foreach (int y in new[]{700,2047,2048,2049,2250})
+        foreach (int side in new[]{-1,1}) {
+            for (int i=x-48;i<=x+48;i++) Block(i,y);
+            try {
+                var pos=new Vector2(x*16-(side>0?p.width:0),y*16-p.height);
+                string at=$"{x},{y} dir {side}";
+                Check(RiftPath.Clear(pos,p.width,p.height,true),"floor "+at);
+                Check(!RiftPath.Clear(pos+Vector2.UnitY,p.width,p.height,false),"embedded "+at);
+                foreach (bool rift in new[]{false,true}) {
+                    dash.UpdateDead();
+                    p.position=pos;
+                    p.velocity=Vector2.Zero;
+                    Launch(p,side,rift);
+                    Check(dash.Pose.Moving && (p.position.X-pos.X)*side==(rift?4:6),"launch "+at);
+                    int duration=rift?RushPose.RiftTime:RushPose.SolarTime;
+                    for(int i=1;i<duration;i++) Step(p);
+                    float travel=(p.position.X-pos.X)*side;
+                    Check(travel==(rift?504:480) && dash.WallWait==0,"travel "+at);
+                }
+                p.position=pos-Vector2.UnitY*4;
+                Check(!RiftPath.Scan(p,side,48,true).Blocked,"air "+at);
+                p.position=pos;
+                int wall=side>0?x:x-1;
+                for(int j=1;j<=4;j++)Block(wall,y-j);
+                var solar=RiftPath.Scan(p,side,6,false);
+                var riftPath=RiftPath.Scan(p,side,4,true);
+                Check(solar.Blocked && solar.Travel==0 && !solar.Crosses,"solid wall "+at);
+                Check(riftPath.Columns==1 && riftPath.Exit.Y==pos.Y,"wall exit "+at);
+                var liquid=Main.tile[wall+side,y-1];
+                foreach (int kind in new[]{LiquidID.Lava,LiquidID.Shimmer}) {
+                    liquid.LiquidType=kind;
+                    liquid.LiquidAmount=255;
+                    Check(!RiftPath.Scan(p,side,4,true).Crosses,"unsafe landing "+at);
+                }
+                liquid.ClearEverything();
+                for(int k=1;k<=20;k++)
+                    for(int j=1;j<=4;j++) Block(wall+k*side,y-j);
+                Check(!RiftPath.Scan(p,side,4,true,20).Crosses,"over budget "+at);
+                Clean(x,y);
+                for(int i=x-3;i<=x+3;i++) {
+                    Block(i,y);
+                    var tile=Main.tile[i,y];
+                    tile.IsHalfBlock=true;
+                }
+                p.position.Y+=8;
+                Check(!RiftPath.Scan(p,side,16,true).Blocked,"half block "+at);
+                for(int i=x-3;i<=x+3;i++)Block(i,y,TileID.Platforms);
+                Check(!RiftPath.Scan(p,side,16,false).Blocked,"platform "+at);
+                for(int i=x-3;i<=x+3;i++)Block(i,y);
+                p.gravDir=-1;
+                p.position.Y=(y+1)*16;
+                Check(!RiftPath.Scan(p,side,16,true).Blocked,"inverted "+at);
+                p.gravDir=1;
+            }
+            finally { Clean(x,y); }
+        }
+        Console.WriteLine("[DASH] paths both directions, depths 700..2250, columns 500..8250");
+    }
+    private static object Field(object obj,string key) => obj.GetType().GetField(key).GetValue(obj);
+    private void Meter(Player p,Mod cal) {
+        var mp=p.GetModPlayer(cal.Find<ModPlayer>("OldDukeScalesPlayer"));
+        var scales=new Item(cal.Find<ModItem>("OldDukeScales").Type);
+        var role=p.GetModPlayer(cal.Find<ModPlayer>("CalamityPlayer"));
+        var dash=p.GetModPlayer<ZenithRush>();
+        int Fatigue() => (int)Field(mp,"Fatigue");
+        int Timer() => (int)Field(mp,"RecoverTimer");
+        bool Tired() => (bool)Field(mp,"IsTired");
+        void Equip() {
+            scales.ModItem.UpdateAccessory(p,true);
+            ModContent.GetInstance<RushAccessory>().UpdateAccessory(scales,p,true);
+        }
+        p.position=new Vector2(80000,36000-p.height);
+        mp.PostUpdateMiscEffects();
+        Launch(p,1,false);
+        Check(Fatigue()==0 && dash.Pose.Speed==6,"not equipped");
+        dash.UpdateDead();
+        Equip();
+        Equip();
+        mp.PostUpdateMiscEffects();
+        Check(dash.GearBonus==25 && Fatigue()==0,"preview is free");
+        p.frozen=true;
+        Launch(p,1,false);
+        p.frozen=false;
+        Check(Fatigue()==0 && !dash.Pose.Moving,"rejected input");
+        for(int i=1;i<=5;i++) {
+            bool rift=i%2==0;
+            int side=rift?-1:1;
+            for(int t=0;t<180 && dash.Wait>1;t++) { mp.PostUpdateMiscEffects(); Step(p); }
+            mp.PostUpdateMiscEffects();
+            if (i==1) {
+                var keys=Terraria.GameInput.PlayerInput.Triggers.JustPressed.KeyStatus;
+                keys[DashKey]=true;
+                Step(p);
+                keys[DashKey]=false;
+            }
+            else Launch(p,side,rift);
+            Check(Fatigue()==240*i && Timer()==90 && dash.Pose.Speed==(rift?5f:7.5f),"cost and speed "+i);
+            mp.PostUpdateMiscEffects();
+            var bar=((IDictionary)Field(role,"cooldowns"))["OldDukeScalesFatigue"];
+            Check(bar!=null && (int)Field(bar,"duration")==1200 && (int)Field(bar,"timeLeft")==240*i,"native meter "+i);
+            dash.Request(-side);
+            Step(p);
+            Check(Timer()==89 && Fatigue()==240*i && dash.Pose.Tick==1 && dash.Pose.Side==side,"once per launch "+i);
+            Check(Tired()==(i==5) && dash.Pose.Factor==1.25f,"last paid dash "+i);
+        }
+        mp.ResetEffects();
+        dash.UpdateDead();
+        Check(dash.GearBonus==-50,"exhaustion survives unequip");
+        Launch(p,-1,false);
+        Check(dash.Pose.Speed==3 && Fatigue()==1200 && Timer()==89,"tired no extra debit");
+        Equip();
+        for(int i=0;i<88;i++)mp.PostUpdateMiscEffects();
+        Check(Timer()==1 && Fatigue()==1200,"delay");
+        p.controlRight=true;
+        mp.PostUpdateMiscEffects();
+        Check(Fatigue()==1197,"moving recovery");
+        p.controlRight=false;
+        mp.PostUpdateMiscEffects();
+        Check(Fatigue()==1192 && Tired(),"idle recovery");
+        for(int i=0;i<250;i++)mp.PostUpdateMiscEffects();
+        Check(!Tired() && Fatigue()<=0,"fully recovered");
+        dash.UpdateDead();
+        p.dashDelay=-1;
+        mp.PostUpdateMiscEffects();
+        Launch(p,1,false);
+        Check(!dash.Pose.Moving && Fatigue()>230 && Fatigue()<=240,"native dash not charged twice");
+        p.dashDelay=0;
+        mp.UpdateDead();
+        mp.PostUpdateMiscEffects();
+        dash.UpdateDead();
+        dash.Gear.Equip("StatisVoidSash");
+        p.position=new Vector2(80000-p.width,36000-p.height);
+        for(int i=1;i<=4;i++) Block(5000,2250-i);
+        try {
+            Launch(p,1,true);
+            Check(dash.Pose.Factor==1.5625f && dash.Pose.WallTiles==20,"multiplicative tier and wall cap");
+            for(int t=1;t<14;t++) { mp.PostUpdateMiscEffects(); Step(p); }
+            Check(dash.WallWait>0 && dash.Pose.Gate>=0 && Fatigue()==240 && Timer()==77,"one debit through gate");
+            var amber=dash.Pose with { Amber=true };
+            for(int i=0;i<amber.End;i++) Check(amber.SpeedAt(i)<=48,"speed cap");
+        }
+        finally { Clean(5000,2250); }
+        Console.WriteLine("[DASH] native stamina, recovery, exhaustion, stacking, crossing");
+    }
+    private void Observer(Player p) {
+        var dash=p.GetModPlayer<ZenithRush>();
+        Main.netMode=NetmodeID.MultiplayerClient;
+        void Packet(int action,int payload) {
+            using var input=new BinaryReader(new MemoryStream(new byte[]{1,9,(byte)action,1,1,(byte)payload}));
+            ZenithRush.Receive(input,Main.maxPlayers);
+        }
+        ModPlayer effect=null;
+        if(ModLoader.TryGetMod("CalamityMod",out var cal)) {
+            effect=p.GetModPlayer(cal.Find<ModPlayer>("OldDukeScalesPlayer"));
+            new Item(cal.Find<ModItem>("OldDukeScales").Type).ModItem.UpdateAccessory(p,true);
+        }
+        Packet(0,3);
+        Check(!dash.Pose.Moving,"reject invalid launch");
+        Packet(0,1);
+        Check(dash.Pose.Speed==5,"observer trail");
+        Packet(1,17);
+        Check(dash.Pose.Span==34,"observer span");
+        Packet(2,1);
+        Check(dash.Pose.Moving,"reject invalid end");
+        Packet(2,0);
+        Check(!dash.Pose.Moving && (effect==null || (int)Field(effect,"Fatigue")==0),"no remote debit");
+        dash.UpdateDead();
+        Packet(0,2);
+        Check(dash.Pose.Speed==2 && (effect==null || (int)Field(effect,"Fatigue")==0),"observer tired");
+    }
+}

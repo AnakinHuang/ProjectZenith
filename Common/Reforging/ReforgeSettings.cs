@@ -64,6 +64,18 @@ public sealed class ReforgeSettings : ModConfig
     [DefaultValue(RarityPolicy.Zenith), BackgroundColor(87, 72, 62, 224)]
     public RarityPolicy RarityBoost = RarityPolicy.Zenith;
 
+    [Header("SwingTiming")]
+    [DefaultValue(true), BackgroundColor(91, 60, 55, 224)]
+    public bool ProtectMeleeTiming = true;
+
+    [DefaultValue(9), Range(1, 30), Increment(1), SliderColor(243, 156, 88)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(91, 60, 55, 224)]
+    public int HoldoutTicks = 9;
+
+    [DefaultValue(3), Range(1, 30), Increment(1), SliderColor(243, 156, 88)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(91, 60, 55, 224)]
+    public int SwingTicks = 3;
+
     [Header("Growth")]
     [DefaultValue(33), Range(0, 100), Increment(1), SliderColor(131, 229, 229)]
     [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(43, 80, 94, 224)]

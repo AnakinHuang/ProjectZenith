@@ -8,6 +8,8 @@ using Terraria.ModLoader;
 
 namespace ProjectZenith.Common;
 
+internal enum ScaleEffect : byte { None, Boost, Tired }
+
 // Optional data access only. Keep the other mods' effects, timers and input
 // settings intact. No dependency instance is retained across a mod reload.
 public sealed class RushIntegration : ModSystem
@@ -15,6 +17,9 @@ public sealed class RushIntegration : ModSystem
     private static Mod cal;
     private static ModPlayer role,soul;
     private static FieldInfo diamond,spirit,shell,turtle,reaver;
+    private static ModPlayer scales;
+    private static FieldInfo scalesOn,tired,fatigue,recoverTimer;
+    private static int fatigueCost,maxFatigue,recoverTime;
     private static PropertyInfo fargoDash;
     private static Func<Player,StatModifier> best;
     private static Func<Player,string,bool> cooling;
@@ -59,9 +64,48 @@ public sealed class RushIntegration : ModSystem
             diamond=Field("dOfTheDeepTimer",typeof(int)); spirit=Field("sSpiritAmuletTimer",typeof(int));
             shell=Field("giantShellPostHit",typeof(int)); turtle=Field("tortShellPostHit",typeof(int));
             reaver=Field("reaverSpeed",typeof(bool));
+            BindScales();
             Mod.Logger.Info($"Rush Calamity {cal.Version}: key={key!=null}, damage={best!=null}, scarf={ScarfReady}, "+
-                $"orbits={OrbitsReady}, debuffs={DebuffsReady}");
+                $"orbits={OrbitsReady}, debuffs={DebuffsReady}, scales={scales!=null}");
         }
+    }
+
+    private static void BindScales()
+    {
+        if (!cal.TryFind<ModPlayer>("OldDukeScalesPlayer",out var effect) ||
+            !cal.TryFind<ModItem>("OldDukeScales",out var item)) return;
+        var type=effect.GetType();
+        FieldInfo Instance(string name,Type expected) {
+            var f=type.GetField(name,BindingFlags.Instance|BindingFlags.Public);
+            return f?.FieldType==expected && !f.IsInitOnly ? f : null;
+        }
+        int Setting(string name) => item.GetType().GetField(name,Static)?.GetValue(null) is int n ? n : 0;
+        scalesOn=Instance("OldDukeScalesOn",typeof(bool));
+        tired=Instance("IsTired",typeof(bool));
+        fatigue=Instance("Fatigue",typeof(int));
+        recoverTimer=Instance("RecoverTimer",typeof(int));
+        fatigueCost=Setting("DashFatigueIncrease");
+        maxFatigue=Setting("MaxFatigue");
+        recoverTime=Setting("RecoverTime");
+        if (scalesOn!=null && tired!=null && fatigue!=null && recoverTimer!=null &&
+            fatigueCost>0 && maxFatigue>=fatigueCost && recoverTime>0) scales=effect;
+    }
+
+    // Calamity normally charges the first frame of dashDelay == -1. Our
+    // movement never sets that flag. Debit its real meter once at takeoff,
+    // leaving the bar, exhaustion transition, sound and recovery to Calamity.
+    internal static ScaleEffect Scales(Player p,bool spend)
+    {
+        if (scales==null || !p.TryGetModPlayer(scales,out ModPlayer mp)) return ScaleEffect.None;
+        // The native penalty survives removing the accessory.
+        if (tired.GetValue(mp) is true) return ScaleEffect.Tired;
+        if (scalesOn.GetValue(mp) is not true) return ScaleEffect.None;
+        if (spend) {
+            int value=(int)fatigue.GetValue(mp);
+            fatigue.SetValue(mp,Math.Clamp(value,0,maxFatigue-fatigueCost)+fatigueCost);
+            recoverTimer.SetValue(mp,recoverTime);
+        }
+        return ScaleEffect.Boost;
     }
 
     private void BindFargo()
@@ -95,6 +139,8 @@ public sealed class RushIntegration : ModSystem
     {
         manager?.Dispose(); manager=null;
         cal=null; role=soul=null; diamond=spirit=shell=turtle=reaver=null;
+        scales=null; scalesOn=tired=fatigue=recoverTimer=null;
+        fatigueCost=maxFatigue=recoverTime=0;
         fargoDash=null; best=null; cooling=null; cooldown=null; key=null; jungle=null; dodge=null;
         monk=shinobi=spooky=crystal=null; monkDamage=null; shadowTimer=null; firstStrike=0;
         deepType=spiritType=veilType=flame=inferno=riptide=crunch=0;

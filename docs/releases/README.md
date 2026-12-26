@@ -4,7 +4,8 @@
 
 | Version / 版本 | Title / 主题 | Notes / 说明 |
 | --- | --- | --- |
-| v1.3.1 | At Your Feet / 足下双剑 | [Release notes / 发行说明](../../RELEASE_NOTES.md) / [Workshop change notes / 工坊更新日志](../../changelog.txt) / [Verification / 校验](v1.3.1.json) |
+| v1.3.2 | Sure Footing / 脚踏实地 | [Release notes / 发行说明](../../RELEASE_NOTES.md) / [Workshop change notes / 工坊更新日志](../../changelog.txt) / [Verification / 校验](v1.3.2.json) |
+| v1.3.1 | At Your Feet / 足下双剑 | [Release notes / 发行说明](v1.3.1.md) / [Workshop change notes / 工坊更新日志](v1.3.1.txt) / [Verification / 校验](v1.3.1.json) |
 | v1.3.0 | A Clearer Sky / 天光澄明 | [Release notes / 发行说明](v1.3.0.md) / [Workshop change notes / 工坊更新日志](v1.3.0.txt) / [Trailer / 预告片](https://youtu.be/GDPiBxhyZ3U) / [Verification / 校验](v1.3.0.json) |
 | v1.2.1 | Starlight in the Scales / 星落鳞间 | [Release notes / 发行说明](v1.2.1.md) / [Workshop change notes / 工坊更新日志](v1.2.1.txt) / [Trailer / 预告片](https://youtu.be/TV95Ch1i0lQ) / [Verification / 校验](v1.2.1.json) |
 | v1.2.0 | Through the Halo / 游龙入阵 | [Release notes / 发行说明](v1.2.0.md) / [Workshop change notes / 工坊更新日志](v1.2.0.txt) / [Verification / 校验](v1.2.0.json) |

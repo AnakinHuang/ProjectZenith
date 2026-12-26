@@ -24,6 +24,12 @@ Run `python docs/check_release.py` from the repository root. To verify a downloa
 
 在仓库根目录运行 `python docs/check_release.py`。核对下载的安装包时，追加 `--tmod` 和 `ProjectZenith.tmod` 的路径。仅在原始构建电脑上使用 `--check-publish-source`。
 
+## Dash regression checks / 冲刺回归检查
+
+Use a disposable copy of the ProjectZenith source. Copy [DashProbe.cs.txt](tests/DashProbe.cs.txt) and [CompatibilityProbe.cs.txt](tests/CompatibilityProbe.cs.txt) into its root as .cs files. Build in an isolated profile and start a fresh dedicated server with `-nosteam` and no world selected. Run once with only PZ and once with Calamity 2.2.4 and its music mod. Look for `[DASH] PASS` and `[COMPAT] DONE` before world selection. These tests simulate movement and inspect cooldown data. Check the visible meter separately in a client. Keep both probes out of release builds.
+
+在临时源码副本的根目录放入上述两份探针，扩展名改为 .cs。用隔离配置构建，以 `-nosteam` 启动专用服务端，不指定世界。分别测试 PZ 单模和 PZ 搭配灾厄 2.2.4 及其音乐包。进入世界选择页前应出现 `[DASH] PASS` 和 `[COMPAT] DONE`。探针模拟冲刺并读取冷却数据，耐力条的画面需在客户端另行确认。正式构建请使用不含探针的源码。
+
 ## Visual regression checks / 画面回归检查
 
 Copy the five files alongside [StarProbe.cs.txt](tests/StarProbe.cs.txt), including that file to a disposable mod that references ProjectZenith. Change each extension from .cs.txt to .cs. Run in an isolated server profile with default settings. The probes check both switches, both directions of gravity, wing charge, combat and the dragon sequence. Keep this test mod out of your normal Mods folder.

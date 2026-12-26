@@ -124,7 +124,7 @@ public sealed class ReforgePlayer : ModPlayer
         float weapon = ReforgedWeapon.SpeedFactor(item);
         if (grantedSpeed <= 0 && weapon <= 1f) return 1f;
 
-        // Earth needs both hit windows. At 5x, its 42-tick swing retains 8 ticks.
+        // This limit applies only to Unbound bonuses. MeleeTiming checks final ticks separately.
         // Compare only our factors, without re-entering CombinedHooks or
         // slowing the weapon below its rate without Unbound prefixes.
         const float limit = 5f;

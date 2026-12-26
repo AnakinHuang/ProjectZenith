@@ -93,6 +93,7 @@ Double-tap left or right, or use Calamity's dash key. With a full set and no mou
 
 - The strongest speed tier and the strongest bash are selected independently. Statis' Void Sash gives up to 25% more speed and distance. Asgardian Aegis contributes 1,000 base bash damage and God Slayer Inferno. A successful shield hit can extend remaining immunity.
 - Evasion Scarf or Deep Diver reduces the starting cooldown by 25% once. The scarf dodge shares Calamity's cooldown. Ambergris adds a fading burst and an extra recovery step every third tick. The armor finishes the current movement before starting another dash. Wall crossing keeps its own cooldown and 20-tile limit.
+- Old Duke's Scales applies its 25% boost after the suit selects a dash accessory. Both dashes spend 20% of the meter once at launch. Crossing a wall costs no extra stamina. After 1.5 seconds without a dash, stamina starts recovering, faster while standing still. Exhaustion halves dash speed until stamina is full, even if you take the scales off.
 - The pauldron grants knockback protection and 10 percentage points of damage reduction during movement. Diamond of the Deep and Sea Spirit Amulet fire their own charged projectiles. Shield blasts and dash riders use suit hits instead of extra trails. Separate active abilities keep their keybinds.
 
 Solar contact follows the front arc. The Vortex blade deals 25% of that impact once per enemy per dash. The rear amplifier and lingering glow do no damage.
@@ -227,6 +228,7 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 
 - 速度档位和盾击分别取最高值。虚空腰带最多提高 25% 速度与距离，阿斯加德之庇护提供 1000 点基础盾击伤害和弑神怒焰。命中时若盾牌提供的无敌时间更长，则保留较长的时间。
 - 闪避围巾和深潜者可使初始冷却缩短 25%，两者同时装备只计算一次。围巾闪避沿用灾厄冷却。龙涎香提供逐渐衰减的起步加速，每 3 帧额外恢复 1 帧。当前动作结束后才能再次冲刺，穿墙仍有独立冷却和 20 格上限。
+- 套装选定冲刺饰品的速度档位后，硫海遗爵之鳞再提高 25% 冲刺速度。日耀冲撞和星璇穿梭起步时各消耗 20% 耐力，穿墙不重复扣除。停止冲刺 1.5 秒后开始恢复耐力，静止时恢复更快。耐力耗尽后冲刺速度减半，摘下鳞片也要等耐力回满才能解除疲惫。
 - 肩甲在冲刺期间提供抗击退和 10 个百分点的减伤。深海之钻和海灵护符会发射已蓄好的弹幕。盾牌爆炸和冲刺附伤由天顶套结算，省去重复拖尾。独立主动技能仍使用各自的按键。
 
 日耀冲撞按前方火弧判定。星璇剑刃造成日耀冲撞 25% 的伤害，每次冲刺对同一敌人仅命中一次。后方增幅器和残光没有伤害。
@@ -276,9 +278,9 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 
 ## Dormant relics / 沉睡的饰品
 
-You may spot Zenith Mirage, Zenith Rune, Zenith Pact and Zenith Scroll in an item browser. These four relics have lore but no abilities, recipes or drops in v1.3.1.
+You may spot Zenith Mirage, Zenith Rune, Zenith Pact and Zenith Scroll in an item browser. These four relics have lore but no abilities, recipes or drops in v1.3.2.
 
-在物品浏览器里，你或许已经见过天顶幻术、天顶符文、天顶契约和天顶卷轴。四件饰品的传说已经写下，力量还在沉睡。v1.3.1 中它们没有实际效果，也无法通过合成或掉落获得。
+在物品浏览器里，你或许已经见过天顶幻术、天顶符文、天顶契约和天顶卷轴。四件饰品的传说已经写下，力量还在沉睡。v1.3.2 中它们没有实际效果，也无法通过合成或掉落获得。
 
 ## Optional debugging / 可选调试
 

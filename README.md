@@ -9,7 +9,7 @@
 **你的旅途，由你掌控。**<br>
 *From a copper helm to a crown of stars.*
 
-![Source version](https://img.shields.io/badge/version-v1.3.1-83E5E5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v1.3.2-83E5E5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="icon_workshop.png"><img src="docs/assets/project_zenith/icon/workshop.gif" width="360" alt="Project Zenith / 天顶计划 - 六剑升空"></picture>
 
@@ -93,11 +93,11 @@ Too much light in a boss fight? In **Local Settings / Appearance**, turn on **Fo
 
 **适用于 tModLoader 1.4.4 稳定版。** 已有角色和世界可以继续使用。联机时，服务端与所有玩家安装相同版本。原版四职业无需其他模组，盗贼战斗能力需要灾厄。
 
-**Show equipment rarity** under **Local Settings / Appearance** adds the current rarity below the name of vanilla and modded gear. Turning it off leaves the name and its colors intact.
+**Show equipment rarity** under **Local Settings / Appearance** adds the current rarity below the name of vanilla and modded gear. Standard colors include their rank, such as Rank 11 for Purple. Special rarities keep their names. Turning it off leaves the name and its colors intact.
 
 If frames drop, try **Local Settings / Appearance / Reduce effects**. Choose **Disable effects** to hide the six blades and halo as well. With OTC 5.1, **Follow OTC opacity** lets you fade the Apparition while keeping the blades bright.
 
-在 **本地设置 / 外观** 中可切换 **显示装备稀有度**。原版和模组装备的名称下方会显示当前稀有度，关闭后保留原有名称和颜色。
+在 **本地设置 / 外观** 中可切换 **显示装备稀有度**。普通稀有度显示等级和颜色，例如紫色对应 11 级。特殊稀有度保留专名，关闭后保留原有名称和颜色。
 
 跑图或战斗掉帧时，可在 **本地设置 / 外观** 开启 **精简特效**。想连六剑和光环也一起隐藏，选择 **关闭特效**。装有 OTC 5.1 时，开启 **跟随 OTC 透明度**，还能单独调淡神影，保留六剑的亮度。
 

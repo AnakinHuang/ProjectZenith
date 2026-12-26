@@ -205,6 +205,8 @@ public sealed class ZenithGrades : GlobalItem
         if (key != null)
         {
             name = Language.GetTextValue(Ranks + key);
+            if (tier == ItemRarityID.Gray || (uint)tier < vanillaRanks.Length)
+                name = Language.GetTextValue(Ranks + "Numbered", tier, name);
             color = tier switch {
                 ItemRarityID.White => Color.White,
                 ItemRarityID.Expert => Main.DiscoColor,
@@ -223,6 +225,10 @@ public sealed class ZenithGrades : GlobalItem
              : Language.Exists(path) ? Language.GetTextValue(path)
              : rarity.Mod.Name == "CalamityMod" && Language.Exists(Ranks + rarity.Name)
                  ? Language.GetTextValue(Ranks + rarity.Name) : ReadableRank(rarity.Name);
+        // Calamity extends the ordinary prefix ladder by two colors.
+        // Higher unique and special rarities have no universal item level.
+        if (rarity.Mod.Name == "CalamityMod" && rarity.Name is "Turquoise" or "PureGreen")
+            name = Language.GetTextValue(Ranks + "Numbered", rarity.Name == "Turquoise" ? 12 : 13, name);
         try { color = rarity.RarityColor; }
         catch (Exception) { color = Color.White; } // A foreign palette may require an active world.
         return !string.IsNullOrWhiteSpace(name);

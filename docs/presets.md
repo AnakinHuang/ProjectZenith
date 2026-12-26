@@ -1,4 +1,4 @@
-# Project Zenith v1.3.1 presets / 天顶计划 v1.3.1 四套预设
+# Project Zenith v1.3.2 presets / 天顶计划 v1.3.2 四套预设
 
 [Project Zenith](../README.md) / [Player guide / 玩家指南](guide.md) / [Reforging / 天顶重铸](reforging.md)
 
@@ -68,6 +68,12 @@ The server keeps 99 values for each profile. On first use, the game looks for Fa
 | 灾厄剑印回响间隔（毫秒） / Calamity Sigil echo delay (ms) | 133 | 133 | 133 | 133 | 67 - 750 |
 | 回响间隔最多缩短（%） / Max echo delay reduction (%) | 25 | 25 | 25 | 25 | 0 - 45 |
 | 天顶剑充能与冷却加速（%） / Zenith recovery speed (%) | 10 | 10 | 10 | 10 | 0 - 30 |
+
+## Melee timing / 近战挥击保护
+
+Under **Zenith Reforging / Melee timing**, the server can switch minimum swing times on or off. Both sliders run from 1 to 30 game ticks, at 60 ticks per second. Defaults are 9 for Calamity's custom held swings such as Earth and 3 for direct single swings such as Gael's Greatsword. The limit applies after all speed bonuses, with or without Zenith gear. It leaves burst weapons, tools and whips alone. Very low values can skip a hit or combo check.
+
+**天顶重铸 / 近战挥击保护** 默认开启。服务端可分别设置无限大地等灾厄持有型挥击和盖尔大剑等普通单次挥击的最低帧数，默认 9 帧和 3 帧。两个滑条都可在 1 至 30 帧之间调整，每秒 60 帧。所有攻速加成结算后才应用下限，无需穿戴天顶套。工具、鞭子和分段连发不受影响。设得过低可能再次跳过命中或连击判定。
 
 ## 日耀 / 近战与冲撞 / Solar / Melee and dash
 
