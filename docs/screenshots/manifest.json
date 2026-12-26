@@ -10,6 +10,28 @@
     "height": 1080,
     "fps": 60
   },
+  "updateTrailer": {
+    "version": "1.3.0",
+    "url": "https://youtu.be/GDPiBxhyZ3U",
+    "duration_seconds": 34,
+    "width": 1920,
+    "height": 1080,
+    "fps": 60
+  },
+  "homepage": {
+    "feature": "01_thorium",
+    "archiveCommit": "acf8539c7decffa478332e063a5d0e0726b13677",
+    "archive": [
+      "01_ward",
+      "02_zenith",
+      "03_flight",
+      "04_solar",
+      "05_vortex",
+      "06_nebula",
+      "07_stardust",
+      "08_empyrean"
+    ]
+  },
   "selected": [
     "../assets/project_zenith/gameplay/01_thorium.gif",
     "../assets/project_zenith/gameplay/02_zenith.gif",

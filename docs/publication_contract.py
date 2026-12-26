@@ -264,21 +264,41 @@ def artwork(version):
         "01_thorium", "02_zenith", "03_flight", "04_solar",
         "05_vortex", "06_nebula", "07_stardust", "08_empyrean"
     ], "Action sequence")
+    update = gallery["updateTrailer"]
+    check(update["version"] == version and update["url"] != video and
+          re.fullmatch(r"https://youtu\.be/[\w-]{11}", update["url"]), "Update trailer")
+    for page in ("README.md", "RELEASE_NOTES.md", "docs/actions.md",
+                 "docs/screenshots/README.md", "docs/releases/README.md"):
+        check(read(page).count(update["url"]) == 1, f"Expected one update trailer in {page}")
+
+    # The homepage pairs the new Thorium clip with the eight v1.2 previews.
+    # Action replays and the still gallery remain the full current set.
+    home = gallery["homepage"]
+    archived = ["01_ward", *ids[1:]]
+    check(home["feature"] == ids[0] and home["archive"] == archived,
+          "Featured class and original eight previews")
     shots = read("README.md").partition('<a id="screenshots"></a>')[2]
+    previews = [ids[0], *("v1_2/" + slug for slug in archived)]
     check("## 📸 Screenshots / 游戏截图" in shots and
-          re.findall(r'src="docs/assets/project_zenith/gameplay/(\w+)\.gif"', shots) == ids,
+          re.findall(r'src="docs/assets/project_zenith/gameplay/([\w/]+)\.gif"', shots) == previews,
           "Borderless README gallery order")
+    legacy = f"{REPOSITORY}/blob/{home['archiveCommit']}/docs/actions.md#clip-"
+    check(re.fullmatch(r"[0-9a-f]{40}", home["archiveCommit"]) and
+          all(shots.count(f"({legacy}{n:02})") == 1 for n in range(1, 9))
+          and shots.count("(docs/actions.md#clip-01)") == 1, "Versioned replay links")
     check(re.findall(r'src="assets/project_zenith/actions/(\w+)\.gif"', read("docs/actions.md")) == ids,
           "Action page order")
     check(re.findall(r'src="../assets/project_zenith/gameplay/(\w+)_still\.webp"',
                      read("docs/screenshots/README.md")) == ids, "Still gallery order")
-    for page, folder, suffix in (("README.md", "gameplay", "_still"), ("docs/actions.md", "actions", "")):
+    for page, folder, suffix, names in (("README.md", "gameplay", "_still", previews),
+                                       ("docs/actions.md", "actions", "", ids)):
         pictures = re.findall(r"<picture>(.*?)</picture>", read(page))
-        for name in ids:
+        for name in names:
             stem = f"assets/project_zenith/{folder}/{name}"
+            playback = stem + (".webp" if folder == "gameplay" else "_play.webp")
             check(any("prefers-reduced-motion: reduce" in pic and stem + suffix + ".webp" in pic and
-                      stem + ".gif" in pic for pic in pictures),
-                  f"Missing reduced-motion still for {name} in {page}")
+                      playback in pic and stem + ".gif" in pic for pic in pictures),
+                  f"Missing motion or reduced-motion file for {name} in {page}")
     captures = gallery["captures"]
     check(gallery["selected"] == [item["preview"]["motion"] for item in actions]
           and gallery["order"] == [item["path"] for item in captures], "Screenshot index and order")

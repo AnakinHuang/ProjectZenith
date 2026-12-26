@@ -4,7 +4,11 @@
 
 *From a copper helm to a crown of stars.*
 
-[▶ Starlight in the Scales / 星落鳞间 (56s)](https://youtu.be/TV95Ch1i0lQ) / [✦ Explore the five paths / 五职业宣传原画](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/showcase.md)
+[▶ v1.2.1 - Starlight in the Scales / 星落鳞间 (56s)](https://youtu.be/TV95Ch1i0lQ)
+
+[▶ v1.3.0 - A Clearer Sky / 天光澄明 (34s)](https://youtu.be/GDPiBxhyZ3U)
+
+[✦ Explore the five paths / 五职业宣传原画](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/showcase.md)
 
 ## ✨ What's new
 

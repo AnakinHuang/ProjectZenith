@@ -12,9 +12,11 @@
 
 ## v1.3.0 / A Clearer Sky / 天光澄明
 
-Each clip plays once at normal speed, then at half speed. Cuts shorten the waits between attacks and charges. The trailer above shows v1.2.1.
+[▶ Watch the v1.3.0 trailer / 观看《天光澄明》预告片 (34s)](https://youtu.be/GDPiBxhyZ3U)
 
-八段均为 v1.3.0 实录，每段先原速播放，再半速回看。剪辑略去了部分攻击和充能间隔。上方预告片录于 v1.2.1。
+Each clip plays once at normal speed, then at half speed. Cuts shorten the waits between attacks and charges.
+
+八段均为 v1.3.0 实录，每段先原速播放，再半速回看。剪辑略去了部分攻击和充能间隔。
 
 <a id="clip-01"></a>
 

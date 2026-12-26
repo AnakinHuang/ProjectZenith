@@ -15,7 +15,7 @@
 
 [🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/ProjectZenith/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/ProjectZenith/issues) / [🧩 Collection / 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-[English](#english) / [简体中文](#simplified-chinese) / [▶ v1.2.1 Trailer / 预告片 (56s)](https://youtu.be/TV95Ch1i0lQ) / [📸 Screenshots / 游戏截图](#screenshots) / [📦 Installation / 安装](#installation)
+[English](#english) / [简体中文](#simplified-chinese) / [▶ v1.2.1 (56s)](https://youtu.be/TV95Ch1i0lQ) / [▶ v1.3.0 (34s)](https://youtu.be/GDPiBxhyZ3U) / [📸 Screenshots / 游戏截图](#screenshots) / [📦 Installation / 安装](#installation)
 
 </div>
 
@@ -33,6 +33,8 @@ Show the Guide a copper helmet. Forge the **Zenith Helm, Plate and Greaves** in 
 
 Hold the Last Prism on target and watch the Apparition draw a star. Keep fighting with a whip and the stardust gathers around its staff. Your Stardust Dragon is about to get company.
 
+Too much light in a boss fight? In **Local Settings / Appearance**, turn on **Follow OTC opacity** to fade the Apparition and keep the sword wings bright. With OTC v5.1, the game skips drawing fully hidden effects. Hits and cooldowns still count.
+
 <a id="simplified-chinese"></a>
 
 ## 🇨🇳 简体中文
@@ -47,27 +49,37 @@ Hold the Last Prism on target and watch the Apparition draw a star. Keep fightin
 
 让终极棱镜持续命中，看神影在你身后一笔成星。换上鞭子，待星尘回到光环，神影便会举起法杖。你的星尘龙有伴了。
 
+打 Boss 时想看清弹幕？装好 OTC v5.1，在 **本地设置 / 外观** 里开启 **跟随 OTC 透明度**，就能淡化神影，保留六剑的光。完全隐藏的特效会跳过绘制，命中和冷却照常计算。
+
 <a id="screenshots"></a>
 
 ## 📸 Screenshots / 游戏截图
 
-[v1.3 gameplay / 八段原速与慢放](docs/actions.md) &nbsp; | &nbsp; [Full-size stills / 高清静帧](docs/screenshots/README.md) &nbsp; | &nbsp; [Concept gallery / 宣传画廊](docs/showcase.md#paths)
+[v1.3 replays / 新版八段实录](docs/actions.md) &nbsp; | &nbsp; [Full-size stills / 高清静帧](docs/screenshots/README.md) &nbsp; | &nbsp; [Concept gallery / 宣传画廊](docs/showcase.md#paths)
 
-| [01 Thorium / 三种职业](docs/actions.md#clip-01) | [02 Zenith / 三档特效](docs/actions.md#clip-02) |
-| :---: | :---: |
-| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/01_thorium_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/01_thorium.webp"><img src="docs/assets/project_zenith/gameplay/01_thorium.gif" width="420" alt="01 Thorium / 三种职业"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/02_zenith_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/02_zenith.webp"><img src="docs/assets/project_zenith/gameplay/02_zenith.gif" width="420" alt="02 Zenith / 三档特效"></picture> |
+### [v1.3.0 - Thorium / 瑟银三职业](docs/actions.md#clip-01)
 
-| [03 Flight / 剑翼与神影](docs/actions.md#clip-03) | [04 Solar / 格挡与冲撞](docs/actions.md#clip-04) |
-| :---: | :---: |
-| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/03_flight_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/03_flight.webp"><img src="docs/assets/project_zenith/gameplay/03_flight.gif" width="420" alt="03 Flight / 剑翼与神影"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/04_solar_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/04_solar.webp"><img src="docs/assets/project_zenith/gameplay/04_solar.gif" width="420" alt="04 Solar / 格挡与冲撞"></picture> |
+| Three weapons / 三把武器 | Two forms / 两种形态 |
+| :---: | :--- |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/01_thorium_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/01_thorium.webp"><img src="docs/assets/project_zenith/gameplay/01_thorium.gif" width="420" alt="01 Thorium / 三种职业"></picture> | **Thrower** attacks call on Empyrean. **Healer** and **Bard** attacks call on Nebula. Each weapon keeps its damage type.<br><br>**投手**唤起皇天，**牧师**与**吟游诗人**的攻击点亮星云。换形态时，武器保留原本的伤害类型。 |
 
-| [05 Vortex / 穿隙](docs/actions.md#clip-05) | [06 Nebula / 四层共振](docs/actions.md#clip-06) |
-| :---: | :---: |
-| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/05_vortex_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/05_vortex.webp"><img src="docs/assets/project_zenith/gameplay/05_vortex.gif" width="420" alt="05 Vortex / 穿隙"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/06_nebula_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/06_nebula.webp"><img src="docs/assets/project_zenith/gameplay/06_nebula.gif" width="420" alt="06 Nebula / 四层共振"></picture> |
+### v1.2 - Combat and flight / 战斗与飞行
 
-| [07 Stardust / 天顶星尘龙](docs/actions.md#clip-07) | [08 Empyrean / 黑洞](docs/actions.md#clip-08) |
+| [01 Shields and dodge / 充能与闪避](https://github.com/AnakinHuang/ProjectZenith/blob/acf8539c7decffa478332e063a5d0e0726b13677/docs/actions.md#clip-01) | [02 Zenith volley / 天顶六剑](https://github.com/AnakinHuang/ProjectZenith/blob/acf8539c7decffa478332e063a5d0e0726b13677/docs/actions.md#clip-02) |
 | :---: | :---: |
-| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/07_stardust_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/07_stardust.webp"><img src="docs/assets/project_zenith/gameplay/07_stardust.gif" width="420" alt="07 Stardust / 天顶星尘龙"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/08_empyrean_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/08_empyrean.webp"><img src="docs/assets/project_zenith/gameplay/08_empyrean.gif" width="420" alt="08 Empyrean / 黑洞"></picture> |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/v1_2/01_ward_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/v1_2/01_ward.webp"><img src="docs/assets/project_zenith/gameplay/v1_2/01_ward.gif" width="420" alt="01 Shields and dodge / 充能与闪避"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/v1_2/02_zenith_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/v1_2/02_zenith.webp"><img src="docs/assets/project_zenith/gameplay/v1_2/02_zenith.gif" width="420" alt="02 Zenith volley / 天顶六剑"></picture> |
+
+| [03 Flight and hover / 飞行与悬停](https://github.com/AnakinHuang/ProjectZenith/blob/acf8539c7decffa478332e063a5d0e0726b13677/docs/actions.md#clip-03) | [04 Solar / 日耀格挡与冲撞](https://github.com/AnakinHuang/ProjectZenith/blob/acf8539c7decffa478332e063a5d0e0726b13677/docs/actions.md#clip-04) |
+| :---: | :---: |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/v1_2/03_flight_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/v1_2/03_flight.webp"><img src="docs/assets/project_zenith/gameplay/v1_2/03_flight.gif" width="420" alt="03 Flight and hover / 飞行与悬停"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/v1_2/04_solar_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/v1_2/04_solar.webp"><img src="docs/assets/project_zenith/gameplay/v1_2/04_solar.gif" width="420" alt="04 Solar / 日耀格挡与冲撞"></picture> |
+
+| [05 Vortex / 星璇虚化与穿梭](https://github.com/AnakinHuang/ProjectZenith/blob/acf8539c7decffa478332e063a5d0e0726b13677/docs/actions.md#clip-05) | [06 Nebula / 星云四层与终极棱镜](https://github.com/AnakinHuang/ProjectZenith/blob/acf8539c7decffa478332e063a5d0e0726b13677/docs/actions.md#clip-06) |
+| :---: | :---: |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/v1_2/05_vortex_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/v1_2/05_vortex.webp"><img src="docs/assets/project_zenith/gameplay/v1_2/05_vortex.gif" width="420" alt="05 Vortex / 星璇虚化与穿梭"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/v1_2/06_nebula_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/v1_2/06_nebula.webp"><img src="docs/assets/project_zenith/gameplay/v1_2/06_nebula.gif" width="420" alt="06 Nebula / 星云四层与终极棱镜"></picture> |
+
+| [07 Stardust / 双龙与三鞭](https://github.com/AnakinHuang/ProjectZenith/blob/acf8539c7decffa478332e063a5d0e0726b13677/docs/actions.md#clip-07) | [08 Empyrean / 皇天锁敌与黑洞](https://github.com/AnakinHuang/ProjectZenith/blob/acf8539c7decffa478332e063a5d0e0726b13677/docs/actions.md#clip-08) |
+| :---: | :---: |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/v1_2/07_stardust_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/v1_2/07_stardust.webp"><img src="docs/assets/project_zenith/gameplay/v1_2/07_stardust.gif" width="420" alt="07 Stardust / 双龙与三鞭"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/v1_2/08_empyrean_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/v1_2/08_empyrean.webp"><img src="docs/assets/project_zenith/gameplay/v1_2/08_empyrean.gif" width="420" alt="08 Empyrean / 皇天锁敌与黑洞"></picture> |
 
 <a id="installation"></a>
 

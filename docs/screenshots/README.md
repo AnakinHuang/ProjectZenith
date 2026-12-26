@@ -6,7 +6,7 @@
 
 ## 📸 v1.3.0 / A Clearer Sky / 天光澄明
 
-[▶ v1.2.1 trailer / 星落鳞间预告片 (56s)](https://youtu.be/TV95Ch1i0lQ)
+[▶ v1.2.1 trailer / 星落鳞间预告片 (56s)](https://youtu.be/TV95Ch1i0lQ) / [▶ v1.3.0 trailer / 天光澄明预告片 (34s)](https://youtu.be/GDPiBxhyZ3U)
 
 Choose a title to watch the move at normal and half speed. Open an image for the full frame.
 
