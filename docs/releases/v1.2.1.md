@@ -4,7 +4,7 @@
 
 *From a copper helm to a crown of stars.*
 
-[▶ Stars in Accord / 星辰共鸣 (34s)](https://youtu.be/lCGtEt_K3hY) / [✦ Explore the five paths / 五职业宣传原画](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/showcase.md)
+[▶ Starlight in the Scales / 星落鳞间 (56s)](https://youtu.be/TV95Ch1i0lQ) / [✦ Explore the five paths / 五职业宣传原画](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/showcase.md)
 
 ## ✨ What's new
 

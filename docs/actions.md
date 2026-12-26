@@ -4,17 +4,17 @@
 
 [Screenshots / 实机截图](screenshots/README.md) / [Series guide / 系列指南](collection.md)
 
-## v1.1.0 / Stars in Accord / 星辰共鸣
+## v1.2.1 / Starlight in the Scales / 星落鳞间
 
-[![Play the 34-second gameplay trailer on YouTube / 点击播放 34 秒实机预告片](assets/project_zenith/trailer.jpg)](https://youtu.be/lCGtEt_K3hY)
+[![Play the 56-second gameplay trailer on YouTube / 点击播放 56 秒实机预告片](assets/project_zenith/trailer.jpg)](https://youtu.be/TV95Ch1i0lQ)
 
-*Select the image to play the 34-second trailer on YouTube. / 点击封面，在 YouTube 观看 34 秒实机预告片。*
+*Select the image to play the 56-second trailer on YouTube. / 点击封面，在 YouTube 观看 56 秒实机预告片。*
 
 ## v1.3.0 / A Clearer Sky / 天光澄明
 
-Each clip plays once at normal speed, then at half speed. Cuts shorten the waits between attacks and charges. The linked video above is the earlier v1.1.0 trailer.
+Each clip plays once at normal speed, then at half speed. Cuts shorten the waits between attacks and charges. The trailer above shows v1.2.1.
 
-八段均为 v1.3.0 实录，每段先原速播放，再半速回看。剪辑略去了部分攻击和充能间隔。上方视频保留了 v1.1.0 的预告片。
+八段均为 v1.3.0 实录，每段先原速播放，再半速回看。剪辑略去了部分攻击和充能间隔。上方预告片录于 v1.2.1。
 
 <a id="clip-01"></a>
 
