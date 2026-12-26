@@ -276,9 +276,9 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 
 ## Dormant relics / 沉睡的饰品
 
-You may spot Zenith Mirage, Zenith Rune, Zenith Pact and Zenith Scroll in an item browser. These four relics have lore but no abilities, recipes or drops in v1.3.0.
+You may spot Zenith Mirage, Zenith Rune, Zenith Pact and Zenith Scroll in an item browser. These four relics have lore but no abilities, recipes or drops in v1.3.1.
 
-在物品浏览器里，你或许已经见过天顶幻术、天顶符文、天顶契约和天顶卷轴。四件饰品的传说已经写下，力量还在沉睡。v1.3.0 中它们没有实际效果，也无法通过合成或掉落获得。
+在物品浏览器里，你或许已经见过天顶幻术、天顶符文、天顶契约和天顶卷轴。四件饰品的传说已经写下，力量还在沉睡。v1.3.1 中它们没有实际效果，也无法通过合成或掉落获得。
 
 ## Optional debugging / 可选调试
 

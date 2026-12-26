@@ -1,5 +1,15 @@
 # 📋 Changelog
 
+## 1.3.1 - At Your Feet
+
+- Redrew First Fractal underfoot while hovering. Its split blade, guard and tip now match the sword held by the Apparition more closely.
+- Refined the hovering Zenith at its in-game size using the held sword as a guide. Both changes are visual only. Flight and combat are unchanged.
+
+### 🇨🇳 中文更新日志
+
+- 重绘悬浮时脚下的第一分形。剑身镂空、护手和剑尖的比例更接近原版与神影手中的第一分形。
+- 以手持版天顶剑为蓝本，按悬浮时的实际尺寸细化护手宝石和剑刃纹路。本次只调整外观，飞行和战斗机制保持不变。
+
 ## 1.3.0 - A Clearer Sky
 
 - In Local Settings / Appearance, enable Follow OTC opacity to tune the Apparition, sword wings, summons and shots separately with OTC 5.1. The link starts off.
