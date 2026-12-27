@@ -11,6 +11,9 @@ namespace ProjectZenith.Common;
 // frame's physical controls independent of the walk assist.
 public sealed class LedgeInput : ModSystem
 {
+    // Local input preference. Changing this must never clear a real jump or
+    // disable autoJump supplied by the wings or another accessory.
+    internal static bool Enabled => ModContent.GetInstance<VortexDisplay>()?.AutoVault != false;
     public override void Load()=>On_Player.JumpMovement+=Jump;
     public override void Unload()=>On_Player.JumpMovement-=Jump;
     private static void Jump(On_Player.orig_JumpMovement orig, Player p) {
@@ -18,7 +21,7 @@ public sealed class LedgeInput : ModSystem
             orig(p); return;
         }
         var help=state.obstacleJump;
-        help.BeforeMovement(p,state.Wings && !p.GetModPlayer<ZenithRush>().Pose.Moving);
+        help.BeforeMovement(p,state.Wings && Enabled && !p.GetModPlayer<ZenithRush>().Pose.Moving);
         try { orig(p); }
         finally { help.AfterJump(p); }
     }

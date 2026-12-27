@@ -93,10 +93,19 @@ def audit(package, release, props, verify_publish_source=False):
             break
         if key in {"!hideCode", "!hideResources"}:
             continue
+        if key == "sortAfter":
+            # tML stores optional ordering as a sequence ending in an empty string.
+            # It must match build.txt exactly. It does not require either mod.
+            check(key not in values, "Duplicate load order")
+            values[key] = list(iter(lambda: string(info), ""))
+            continue
         check(key in {"author", "version", "displayName", "homepage", "description",
                       "modSource", "buildVersion"} and key not in values, "Unexpected Info key " + key)
         values[key] = string(info)
     check(not info.read(), "Trailing Info data")
+    order = [name.strip() for name in props.get("sortAfter", "").split(",") if name.strip()]
+    check(values.get("sortAfter", []) == order and bool(order) == ("sortAfter" in values),
+          "Stale optional mod load order")
     for key in ("author", "version", "displayName", "homepage"):
         check(values[key] == props[key], "Stale metadata " + key)
     check(values["description"] == read("description.txt") and

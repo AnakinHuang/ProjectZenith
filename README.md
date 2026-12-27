@@ -9,7 +9,7 @@
 **你的旅途，由你掌控。**<br>
 *From a copper helm to a crown of stars.*
 
-![Source version](https://img.shields.io/badge/version-v1.3.3-83E5E5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v1.4.0-83E5E5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="icon_workshop.png"><img src="docs/assets/project_zenith/icon/workshop.gif" width="360" alt="Project Zenith / 天顶计划 - 六剑升空"></picture>
 
@@ -33,6 +33,8 @@ Show the Guide a copper helmet. Forge the **Zenith Helm, Plate and Greaves** in 
 
 Hold the Last Prism on target and watch the Apparition draw a star. Keep fighting with a whip and the stardust gathers around its staff. Your Stardust Dragon is about to get company.
 
+The Goblin Tinkerer can roll accessory modifiers on armor, vanity pieces, pets, light pets, minecarts, mounts and hooks. Collect the Zenith, all three armor pieces and Zenith Wings to unlock Unbound. Only a successful Unbound roll carries the extra fee.
+
 Too much light in a boss fight? In **Local Settings / Appearance**, turn on **Follow OTC opacity** to fade the Apparition and keep the sword wings bright. With OTC v5.1, the game skips drawing fully hidden effects. Hits and cooldowns still count.
 
 <a id="simplified-chinese"></a>
@@ -48,6 +50,8 @@ Too much light in a boss fight? In **Local Settings / Appearance**, turn on **Fo
 带一顶铜盔去问向导。沿途分段锻造，或备齐材料一次合成。穿齐 **天顶战盔、天顶胸甲与天顶护胫**，神影便在你身后握起第一分形。三枚结晶为格挡蓄力。第四枚亮起时，你可以先闪过一击，把三层护盾都留下来。
 
 让终极棱镜持续命中，看神影在你身后一笔成星。换上鞭子，待星尘回到光环，神影便会举起法杖。你的星尘龙有伴了。
+
+找哥布林工匠给盔甲和时装重铸饰品词缀时，也别忘了带上宠物、光照宠物、矿车、坐骑和抓钩。集齐天顶剑、三件天顶盔甲和天顶之翼，还能解锁全解放。只有这次抽到全解放，才会加收词缀费用。
 
 打 Boss 时想看清弹幕？装好 OTC v5.1，在 **本地设置 / 外观** 里开启 **跟随 OTC 透明度**，就能淡化神影，保留六剑的光。完全隐藏的特效会跳过绘制，命中和冷却照常计算。
 
@@ -93,11 +97,11 @@ Too much light in a boss fight? In **Local Settings / Appearance**, turn on **Fo
 
 **适用于 tModLoader 1.4.4 稳定版。** 已有角色和世界可以继续使用。联机时，服务端与所有玩家安装相同版本。原版四职业无需其他模组，盗贼战斗能力需要灾厄。
 
-**Show equipment rarity** under **Local Settings / Appearance** adds the current rarity below the name of vanilla and modded gear. Standard colors include their rank, such as Rank 11 for Purple. Special rarities keep their names. Turning it off leaves the name and its colors intact.
+**Show equipment rarity** under **Local Settings / Status display** adds the current rarity below the name of vanilla and modded gear. Standard colors include their rank, such as Rank 11 for Purple. Special rarities keep their names. Turning it off leaves the name and its colors intact.
 
 If frames drop, try **Local Settings / Appearance / Reduce effects**. Choose **Disable effects** to hide the six blades and halo as well. With OTC 5.1, **Follow OTC opacity** lets you fade the Apparition while keeping the blades bright.
 
-在 **本地设置 / 外观** 中可切换 **显示装备稀有度**。普通稀有度显示等级和颜色，例如紫色对应 11 级。特殊稀有度保留专名，关闭后保留原有名称和颜色。
+在 **本地设置 / 状态显示** 中可切换 **显示装备稀有度**。普通稀有度显示等级和颜色，例如紫色对应 11 级。特殊稀有度保留专名，关闭后保留原有名称和颜色。
 
 跑图或战斗掉帧时，可在 **本地设置 / 外观** 开启 **精简特效**。想连六剑和光环也一起隐藏，选择 **关闭特效**。装有 OTC 5.1 时，开启 **跟随 OTC 透明度**，还能单独调淡神影，保留六剑的亮度。
 

@@ -1,0 +1,209 @@
+// Separate disposable -server -nosteam mod. No modReferences. Accepts
+// either provider, both together, or Equipment Reforge as the baseline.
+using System;
+using System.Linq;
+using System.Reflection;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+using Terraria.ModLoader.Config;
+using Terraria.ModLoader.IO;
+
+namespace MiscProbe;
+
+public sealed class Sample : ModPrefix
+{
+    public override PrefixCategory Category => PrefixCategory.Accessory;
+    public override bool CanRoll(Item item) => item.accessory;
+    public override void ApplyAccessoryEffects(Player player) => player.statDefense += 11;
+}
+
+public sealed class OldBonus : GlobalItem
+{
+    public override bool InstancePerEntity => true;
+    internal int Defense;
+    public override void UpdateEquip(Item item, Player player) => player.statDefense += Defense;
+}
+
+public sealed class OldStyle : ModPrefix
+{
+    public override PrefixCategory Category => PrefixCategory.Accessory;
+    public override bool CanRoll(Item item) => item.accessory;
+    public override void Apply(Item item) => item.GetGlobalItem<OldBonus>().Defense = 17;
+}
+
+public sealed class MiscProbeSystem : ModSystem
+{
+    private const int Id = 193;
+    private int count;
+    private void Check(bool ok, string hint)
+    {
+        if (!ok) throw new Exception(hint);
+        count++;
+    }
+
+    private static void Set(ModConfig cfg, string key, object value)
+    {
+        if (cfg == null) return;
+        var type = cfg.GetType();
+        if (type.GetField(key) is { } f) f.SetValue(cfg, value);
+        else type.GetProperty(key).SetValue(cfg, value);
+    }
+
+    private static int Price(Item item)
+    {
+        bool discount = true;
+        int cost = item.value * item.stack;
+        ItemLoader.ReforgePrice(item, ref cost, ref discount);
+        return cost;
+    }
+
+    public override void PostSetupRecipes()
+    {
+        if (!Main.dedServ) return;
+        var old = (Main.myPlayer, Main.player[Id], Main.gameMenu, Main.GameMode);
+        try {
+            Main.myPlayer = Id;
+            Main.gameMenu = false;
+            Main.GameMode = 0;
+            var p = Main.player[Id] = new Player { active = true, whoAmI = Id };
+            using var local = new Main.CurrentPlayerOverride(p);
+            Test(p);
+            Console.WriteLine("[PZQA] MISC PASS " + count + " DONE");
+        }
+        catch (Exception e) { Console.WriteLine("[PZQA] FAIL " + e); }
+        finally { (Main.myPlayer, Main.player[Id], Main.gameMenu, Main.GameMode) = old; }
+    }
+
+    private void Test(Player p)
+    {
+        ModLoader.TryGetMod("EquipmentReforge", out var er);
+        ModLoader.TryGetMod("ProjectZenith", out var pz);
+        ModLoader.TryGetMod("EquipmentVanitySwitch", out var evs);
+        var owner = er ?? evs ?? pz;
+        var z = pz?.GetConfig("ReforgeSettings");
+        var e = evs?.GetConfig("EVSServerConfig");
+        var rules = er?.GetConfig("EquipmentReforgeConfig") ?? e ?? z;
+        int providers = 0;
+        foreach (Mod mod in new[] { pz, evs }) {
+            if (mod == null) continue;
+            bool hook = mod.GetContent<GlobalItem>().Any(x => x.Name == "MiscReforging");
+            bool bonuses = mod.GetContent<ModPlayer>().Any(x => x.Name == "MiscPrefixPlayer");
+            Check(hook == (mod == owner) && bonuses == hook, "ownership " + mod.Name);
+            if (hook) providers++;
+        }
+        Check(providers == (er == null ? 1 : 0), "one provider");
+        Console.WriteLine("[PZQA] owner " + owner.Name);
+        string modded = er == null ? "MiscModdedPrefixes" : "AllowModdedPrefixes";
+        string legacy = er == null ? "MiscLegacyPricing" : "LegacyPricing";
+        void Cost(int pct) {
+            if (er == null) Set(rules, "MiscCost", pct);
+            else Set(rules, "ReforgeCostMultiplier", pct / 100f);
+        }
+        if (pz != null && pz != owner) {
+            Set(z, "MiscEnabled", false);
+            Set(z, "MiscModdedPrefixes", false);
+            Set(z, "MiscCost", 0);
+        }
+        if (er != null && e != null) {
+            Set(e, "MiscEnabled", false);
+            Set(e, "MiscModdedPrefixes", false);
+            Set(e, "MiscCost", 0);
+        }
+        // Same vanilla catalog in each run, regardless of the provider.
+        int catalog = 0;
+        foreach (var model in ContentSamples.ItemsByType.Values.OrderBy(x => x.type)) {
+            if (model.type <= 0 || model.type >= ItemID.Count || model.IsAir) continue;
+            int buff=model.buffType;
+            bool pet=buff>0 && (Main.vanityPet[buff] || Main.lightPet[buff]);
+            bool hook=model.shoot>0 && Main.projHook[model.shoot];
+            if (model.mountType<0 && !pet && !hook) continue;
+            var gear = new Item(model.type);
+            bool offered = gear.Prefix(-3);
+            int cost = Price(gear);
+            Set(rules,legacy,true);
+            int oldCost=Price(gear);
+            Set(rules,legacy,false);
+            bool applied=gear.Prefix(PrefixID.Warding);
+            bool receipt=applied && ItemIO.Load(ItemIO.Save(gear)).prefix==PrefixID.Warding;
+            Console.WriteLine($"[SLOT] {model.type} {offered} {cost} {oldCost} {applied} {receipt}");
+            catalog++;
+        }
+        Console.WriteLine($"[PZQA] catalog {catalog} vanilla equipment");
+        Check(catalog>100,"catalog");
+        int Bonus() {
+            p.ResetEffects();
+            int before = p.statDefense;
+            PlayerLoader.UpdateEquips(p);
+            return p.statDefense - before;
+        }
+        int baseline = Bonus();
+        int[] types = { ItemID.ZephyrFish, ItemID.WispinaBottle, ItemID.Minecart, ItemID.SlimySaddle, ItemID.GrapplingHook };
+        var normal = new Item(ItemID.HermesBoots);
+        int ordinary = Price(normal);
+        Check(normal.Prefix(-3) && !new Item(ItemID.DirtBlock).Prefix(-3), "ordinary items");
+        for (int k = 0; k < types.Length; k++) {
+            int type = types[k];
+            var item = new Item(type);
+            Check(!item.accessory && item.Prefix(-3), "eligibility " + type);
+            int cost = Price(item);
+            Check(cost > 0, "cost " + type);
+            Set(rules, legacy, true);
+            int classic = Price(item);
+            Set(rules, legacy, false);
+            Cost(0);
+            Check(Price(item) == 0 && Price(normal) == ordinary, "scoped free " + type);
+            Cost(200);
+            Check(Price(item) == 2 * cost, "double " + type);
+            Cost(100);
+            Console.WriteLine($"[MISC] PRICE {type} {cost} {classic}");
+            for (int j = 0; j < 50; j++) {
+                var roll = new Item(type);
+                Check(roll.Prefix(-2) && roll.prefix != 0 && !roll.accessory, "roll " + type);
+            }
+            foreach (var (id, expected) in new[] { ((int)PrefixID.Warding,4), (ModContent.PrefixType<Sample>(),11),
+                    (ModContent.PrefixType<OldStyle>(),17) }) {
+                var copy = new Item(type);
+                Check(copy.CanApplyPrefix(id) && copy.Prefix(id) && copy.prefix == id && !copy.accessory, "apply " + type + " " + id);
+                var saved = ItemIO.Save(copy);
+                var worn = ItemIO.Load(saved);
+                Check(worn.prefix == id && !worn.accessory, "load " + type + " " + id);
+                p.miscEquips[k] = worn;
+                int got = Bonus() - baseline;
+                Check(got == expected && Bonus()-baseline == expected, $"slot {k} prefix {id} expected {expected} got {got}");
+                if (id >= PrefixID.Count) {
+                    Set(rules, modded, false);
+                    Check(Bonus() == baseline && ItemIO.Load(saved).prefix == id, "pause modded " + k);
+                    var vanilla = new Item(type);
+                    Check(vanilla.Prefix(-2) && vanilla.prefix > 0 && vanilla.prefix < PrefixID.Count, "vanilla pool");
+                    Set(rules, modded, true);
+                    Check(Bonus()-baseline == expected, "restore " + k);
+                }
+                worn.expertOnly = true;
+                Check(Bonus() == baseline, "difficulty " + k);
+                worn.expertOnly = false;
+                p.miscEquips[k] = new Item();
+                p.miscEquips[(k+1)%5] = worn;
+                Check(Bonus() == baseline, "wrong slot " + k);
+                p.miscEquips[(k+1)%5] = new Item();
+                Check(Bonus() == baseline, "unequip " + k);
+                if (er == null) {
+                    Set(z, "MiscEnabled", true);
+                    Set(rules, "MiscEnabled", false);
+                    var fresh = new Item(type);
+                    Check(!fresh.Prefix(-3) && !fresh.Prefix(-2) && !ItemLoader.CanReforge(fresh), "off " + k);
+                    fresh.GetPrefixCategories();
+                    Check(ItemIO.Load(saved).prefix == id && normal.Prefix(-3), "off save " + k);
+                    Set(rules, "MiscEnabled", true);
+                    Check(fresh.Prefix(-3) && fresh.Prefix(-2), "reenabled " + k);
+                }
+            }
+        }
+        for (int i=0;i<types.Length;i++) {
+            var item = new Item(types[i]);
+            Check(item.Prefix(PrefixID.Warding), "warding " + i);
+            p.miscEquips[i] = item;
+        }
+        Check(Bonus() == baseline + 20, "five slots, one pass");
+    }
+}

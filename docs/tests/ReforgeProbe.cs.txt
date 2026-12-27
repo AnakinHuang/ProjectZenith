@@ -1,0 +1,678 @@
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+using MonoMod.Cil;
+using Mono.Cecil.Cil;
+using ProjectZenith.Common;
+using ProjectZenith.Items;
+
+namespace PzTests;
+
+// For offline testing, copy this file as ReforgeProbe.cs into a scratch
+// build of ProjectZenith. Use a clean -tmlsavedirectory and -server -nosteam.
+// No player or world files required. Stop at world selection. Look for
+// [PZQA] DONE, then repeat with ArmorReforge, EquipmentReforge and one of
+// AutoReforge / AutoReroll. Calamity and Fargo's Souls are optional.
+// Keep this fixture outside the shipping assembly.
+public sealed class ReforgeProbe : ModSystem
+{
+    private const BindingFlags Flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
+    private int checks;
+    private bool matched;
+    private static void Log(string message) => Console.WriteLine("[PZQA] " + message);
+    private void Check(bool ok, string name)
+    {
+        if (!ok) throw new InvalidOperationException(name);
+        checks++;
+    }
+
+    public override void PostSetupRecipes()
+    {
+        if (!Main.dedServ) return;
+        var old = Main.player[Main.myPlayer];
+        var slot = Main.reforgeItem;
+        bool menu = Main.gameMenu;
+        int who = Main.myPlayer;
+        var prior = Main.player[193];
+        try
+        {
+            Main.gameMenu = false;
+            Main.myPlayer = 193;
+            var p = Main.player[193] = new Player { active = true, whoAmI = 193 };
+            using var current = new Main.CurrentPlayerOverride(p);
+            p.currentShoppingSettings.PriceAdjustment = 1;
+            p.ResetEffects();
+            var book = p.GetModPlayer<UnboundCollection>();
+            book.Receive(true);
+            void Verify(ILContext il)
+            {
+                int n = il.Body.Variables.Count;
+                ModContent.GetInstance<ReforgePayment>().Goblin(il);
+                matched = il.Body.Variables.Count > n;
+            }
+            IL_Main.DrawInventory += Verify;
+            Check(matched, "Goblin IL match");
+            IL_Main.DrawInventory -= Verify;
+            Log("Verified Goblin payment hook");
+            Timing(p);
+            Equipment(p);
+            Compatibility(p);
+            Odds(p);
+            TierPrices();
+            GoblinTest(p);
+            Prices(p);
+            Automatic(p);
+            Log("DONE " + checks);
+        }
+        catch (Exception ex) { Log("FAIL " + ex); }
+        finally
+        {
+            Main.reforgeItem = slot;
+            Main.myPlayer = who;
+            Main.player[193] = prior;
+            Main.player[who] = old;
+            Main.gameMenu = menu;
+        }
+    }
+
+    private void Timing(Player p)
+    {
+        var s = ZenithPrefix.Settings;
+        var sword = p.inventory[0] = new Item(ItemID.CopperBroadsword);
+        p.selectedItem = 0;
+        var suit = p.GetModPlayer<ZenithPlayer>();
+        var stats = p.GetModPlayer<ReforgePlayer>();
+        Check(s.ProtectMeleeTiming && !s.GlobalMeleeTiming && s.SwingTicks == 3 && s.HoldoutTicks == 7, "defaults");
+        s.SwingTicks = 25;
+        void Compare(bool protect, string name)
+        {
+            int raw = CombinedHooks.TotalAnimationTime(sword.useAnimation, p, sword);
+            int use = CombinedHooks.TotalUseTime(sword.useTime, p, sword);
+            p.ApplyItemAnimation(sword);
+            p.ApplyItemTime(sword, 1f, false);
+            Check(p.itemAnimationMax == (protect ? 25 : raw), name + " animation " + p.itemAnimationMax);
+            Check(p.itemTimeMax == (protect ? 25 : use), name + " reuse " + p.itemTimeMax);
+        }
+        Compare(false, "vanilla");
+        p.GetAttackSpeed(DamageClass.Melee) = 4.1f;
+        Compare(false, "external only");
+        suit.Full = true;
+        Compare(false, "set flag alone");
+        suit.Full = false;
+        p.ResetEffects();
+        new Item(ModContent.ItemType<ZenithPlate>()).ModItem.UpdateEquip(p);
+        s.SwingTicks = 3;
+        Compare(false, "plate at ordinary speed");
+        s.SwingTicks = 25;
+        Compare(true, "short at low speed");
+        Check(MeleeTiming.Minimum(p, sword, 25) == 0, "natural floor at low speed");
+        p.GetAttackSpeed(DamageClass.Melee) = 4f;
+        Compare(true, "short at exactly +300%");
+        Check(MeleeTiming.Minimum(p, sword, 25) == 0, "boundary exactly +300%");
+        p.GetAttackSpeed(DamageClass.Melee) = 4.01f;
+        Compare(true, "plate and above +300%");
+        Check(MeleeTiming.Minimum(p, sword.Clone(), 2) == 0, "not held");
+        Check(MeleeTiming.Minimum(p, sword, 25) == 25, "over +300% at floor");
+        Check(MeleeTiming.Minimum(p, sword, 26) == 0, "longer than floor");
+        s.SwingTicks = 3;
+        Compare(false, "over +300% but already long enough");
+        s.SwingTicks = 25;
+        p.ResetEffects();
+        p.GetAttackSpeed(DamageClass.Melee) = 4.1f;
+        new Item(ModContent.ItemType<ZenithSigil>()).ModItem.UpdateAccessory(p, false);
+        Compare(true, "sigil");
+        p.ResetEffects();
+        p.GetAttackSpeed(DamageClass.Melee) = 3.98f;
+        stats.AddUnboundSpeed(4);
+        Compare(true, "accessory crosses threshold");
+        p.ResetEffects();
+        p.GetAttackSpeed(DamageClass.Melee) = 6f;
+        stats.AddUnboundSpeed(4);
+        Compare(false, "all PZ speed trimmed");
+        p.ResetEffects();
+        Compare(false, "removed");
+        var armor = new Item(ItemID.IronHelmet);
+        Check(armor.Prefix(ModContent.PrefixType<SolarPrefix>()), "solar");
+        ModContent.GetInstance<ReforgePool>().UpdateEquip(armor, p);
+        Compare(true, "class armor below custom floor");
+        p.GetAttackSpeed(DamageClass.Melee) = 4.1f;
+        Compare(true, "class armor");
+        p.ResetEffects();
+        Check(sword.Prefix(ModContent.PrefixType<UnboundLegendary>()), "legendary");
+        Compare(true, "weapon below custom floor");
+        p.GetAttackSpeed(DamageClass.Melee) = 3.95f;
+        Compare(true, "weapon crosses threshold");
+        sword.ResetPrefix();
+        p.ResetEffects();
+        s.GlobalMeleeTiming = true;
+        Compare(true, "global");
+        s.ProtectMeleeTiming = false;
+        suit.Full = true;
+        Compare(false, "master off");
+        s.SwingTicks = 3;
+        s.ProtectMeleeTiming = true;
+        s.GlobalMeleeTiming = false;
+        p.ResetEffects();
+        Check(MeleeTiming.Minimum(p, sword, 1) == 0, "off again");
+        Log("Timing passed");
+    }
+
+    private void Equipment(Player p)
+    {
+        var s = ZenithPrefix.Settings;
+        var book = p.GetModPlayer<UnboundCollection>();
+        bool external = !MiscSlots.Provider;
+        int charm = ModContent.PrefixType<UnboundAccessory>();
+        Check(s.MiscEnabled, "misc default");
+        var target = ModContent.GetInstance<UnboundAccessory>();
+        s.MiscEnabled = false;
+        s.AccessoryChance = 100;
+        var boots = new Item(ItemID.HermesBoots);
+        Check(!ReforgePool.MiscEquipment(boots) && ReforgePool.OffersUnbound(boots) &&
+            ReforgePool.AutoTarget(boots, target, true) && boots.Prefix(-2) && boots.prefix == charm,
+            "regular accessories unaffected");
+        s.MiscEnabled = true;
+        int[] types = { ItemID.ZephyrFish, ItemID.WispinaBottle, ItemID.Minecart, ItemID.SlimySaddle, ItemID.GrapplingHook };
+        s.AccessoryChance = 100;
+        for (int k = 0; k < types.Length; k++)
+        {
+            var item = new Item(types[k]);
+            Check(ReforgePool.MiscEquipment(item), "misc classification " + item.Name);
+            s.MiscEnabled = false;
+            Check(!ReforgePool.OffersUnbound(item) && !ReforgePool.AutoTarget(item, target, true) &&
+                ReforgePayment.Premium(item, p, 137) == 0, "disabled targets and price " + item.Name);
+            Check(item.Prefix(-3) == external, "provider retained " + item.Name);
+            s.MiscEnabled = true;
+            Check(ReforgePool.Accessory(item) && item.Prefix(-3), "misc eligibility " + item.Name);
+            Check(item.CanApplyPrefix(charm), "editor eligibility");
+            Check(ReforgePool.AutoTarget(item, ModContent.GetInstance<UnboundAccessory>(), true), "auto eligibility");
+            Check(item.Prefix(-2) && item.prefix == charm && !item.accessory, "misc roll " + item.Name);
+            s.MiscEnabled = false;
+            Check(item.prefix == charm && ReforgePayment.Premium(item, p, 137) == 0, "keep old modifier");
+            var edited = new Item(types[k]);
+            Check(edited.Prefix(charm) && edited.prefix == charm, "direct editor still works");
+            var alternate = new Item(types[k]);
+            Check(alternate.Prefix(-2) == external && alternate.prefix != charm && !alternate.accessory, "outside roll");
+            p.miscEquips[k] = item;
+            p.ResetEffects();
+            int def = p.statDefense;
+            PlayerLoader.UpdateEquips(p);
+            Check(p.statDefense - def == s.CharmArmor, $"slot {k} defense {p.statDefense - def} expected {s.CharmArmor}");
+            p.miscEquips[k] = new Item();
+            s.MiscEnabled = true;
+            Check(ReforgePool.AutoTarget(new Item(types[k]), target, true), "misc restored");
+            p.ResetEffects();
+            item.ResetPrefix();
+            book.Receive(false);
+            item.Prefix(-2);
+            Check(item.prefix != charm, "locked");
+            book.Receive(true);
+            item.ResetPrefix();
+            s.AccessoryChance = 0;
+            item.Prefix(-2);
+            Check(item.prefix != charm, "disabled");
+            s.AccessoryChance = 100;
+        }
+        if (external && !ModLoader.HasMod("EquipmentReforge") &&
+            ModLoader.TryGetMod("EquipmentVanitySwitch", out var evs) &&
+            evs.Call("ProvidesMiscReforgingV1") is true)
+        {
+            var config = evs.GetConfig("EVSServerConfig");
+            var master = config.GetType().GetField("MiscEnabled");
+            var modded = config.GetType().GetField("MiscModdedPrefixes");
+            try
+            {
+                foreach (int type in types)
+                {
+                    var test = new Item(type);
+                    master.SetValue(config, false);
+                    Check(!test.Prefix(-3) && !test.Prefix(-2) && !ReforgePool.OffersUnbound(test) &&
+                        ReforgePayment.Premium(test, p, 137) == 0, "EVS master blocks PZ " + test.Name);
+                    Check(ReforgePool.OffersUnbound(boots), "EVS switch leaves boots alone");
+                    master.SetValue(config, true);
+                    modded.SetValue(config, false);
+                    Check(test.Prefix(-3) && !test.CanApplyPrefix(charm) && !ReforgePool.OffersUnbound(test) &&
+                        ReforgePayment.Premium(test, p, 137) == 0 && test.Prefix(-2) &&
+                        test.prefix > 0 && test.prefix < PrefixID.Count, "EVS vanilla pool " + test.Name);
+                    modded.SetValue(config, true);
+                    test.ResetPrefix();
+                    Check(test.CanApplyPrefix(charm) && ReforgePool.OffersUnbound(test) &&
+                        test.Prefix(-2) && test.prefix == charm, "EVS re-enabled " + test.Name);
+                }
+                Log("EVS ownership and modded-only switch passed");
+            }
+            finally
+            {
+                master.SetValue(config, true);
+                modded.SetValue(config, true);
+            }
+        }
+        s.AccessoryChance = 8;
+        Check(!ReforgePool.Accessory(new Item(ItemID.IronHelmet)), "armor not accessory");
+        Check(!ReforgePool.Accessory(new Item(ItemID.DirtBlock)), "blocks");
+        Log("Equipment passed, external provider " + external);
+    }
+
+    private void Compatibility(Player p)
+    {
+        var rules = ZenithPrefix.Settings;
+        var helmet = new Item(ItemID.IronHelmet);
+        rules.ArmorEnabled = false;
+        Check(!ReforgePool.OffersUnbound(helmet), "disabled armor");
+        Check(ItemLoader.CanReforge(helmet) == !ArmorSlots.Provider, "keep outside armor pool");
+        Check(helmet.Prefix(-3) == !ArmorSlots.Provider, "base eligibility while disabled");
+        if (ArmorSlots.Provider) Check(!helmet.Prefix(-2), "no standalone fallback");
+        rules.ArmorEnabled = true;
+        rules.FullChance = 0;
+        rules.ClassChance = 0;
+        var solar = ModContent.GetInstance<SolarPrefix>();
+        Check(!ReforgePool.AutoTarget(helmet, solar, true), "class disabled in automatic menus");
+        for (int i = 0; i < 50; i++) {
+            var ordinary = new Item(ItemID.IronHelmet);
+            Check(ordinary.Prefix(-2) && ordinary.prefix != 0 && PrefixLoader.GetPrefix(ordinary.prefix) is not ArmorPrefix,
+                "ordinary pool with zero Zenith odds");
+        }
+        rules.ClassChance = 100;
+        Check(ReforgePayment.Premium(helmet, p, 137) == 0, "class price");
+        Check(helmet.Prefix(-2) && PrefixLoader.GetPrefix(helmet.prefix) is ArmorPrefix and not UnboundArmor, "class roll");
+        rules.FullChance = 5;
+        rules.ClassChance = 20;
+        if (!ModLoader.TryGetMod("EquipmentReforge", out var mod)) return;
+        var configType = mod.Code.GetType("EquipmentReforge.EquipmentReforgeConfig");
+        var cfg = typeof(ModContent).GetMethod("GetInstance").MakeGenericMethod(configType).Invoke(null, null);
+        var toggle = configType.GetProperty("AllowModdedPrefixes", Flags);
+        var old = toggle.GetValue(cfg);
+        try
+        {
+            toggle.SetValue(cfg, false);
+            rules.AccessoryChance = 100;
+            var pet = new Item(ItemID.ZephyrFish);
+            Check(ReforgePayment.Premium(pet, p, 137) == 0, "no surcharge on external veto");
+            Check(pet.Prefix(-2) && pet.prefix > 0 && pet.prefix < PrefixID.Count, "external veto");
+        }
+        finally
+        {
+            toggle.SetValue(cfg, old);
+            rules.AccessoryChance = 8;
+        }
+    }
+
+    private static long Cash(Player p) => Utils.CoinsCount(out _, p.inventory);
+
+    private static int[] ZenithTypes => new[] {
+        ModContent.ItemType<ZenithHelm>(), ModContent.ItemType<ZenithPlate>(),
+        ModContent.ItemType<ZenithGreaves>(), ModContent.ItemType<ZenithWings>(),
+        ModContent.ItemType<ZenithSigil>() };
+
+    private void TierPrices()
+    {
+        var s = ZenithPrefix.Settings;
+        Check(s.ZenithBaseCost == 125, "intrinsic tier default");
+        int Quote(Item i, int percent)
+        {
+            s.ZenithBaseCost = percent;
+            int price = i.value;
+            bool discount = true;
+            ItemLoader.ReforgePrice(i, ref price, ref discount);
+            return price;
+        }
+        foreach (int type in ZenithTypes)
+        {
+            var item = new Item(type);
+            int sale = item.value;
+            Check(item.rare == ZenithGrades.Zenith, "intrinsic rarity " + item.Name);
+            int basic = Quote(item, 100);
+            int higher = Quote(item, 125);
+            Check(basic > 0 && higher == basic * 125 / 100, $"tier {item.Name} {basic} -> {higher}");
+            Check(Quote(item, 125) == higher && item.value == sale, "no compounding or resale change");
+            Check(Quote(item, 165) == basic * 165 / 100, "configured tier");
+        }
+        foreach (int type in new[] { ItemID.IronHelmet, ItemID.Zenith, ItemID.HermesBoots, ItemID.ZephyrFish })
+        {
+            var item = new Item(type) { rare = ZenithGrades.Zenith };
+            Check(Quote(item, 100) == Quote(item, 125), "inherited color " + item.Name);
+        }
+        s.ZenithBaseCost = 125;
+        Log("Tier prices passed");
+    }
+
+    private void Prices(Player p)
+    {
+        var s = ZenithPrefix.Settings;
+        var book = p.GetModPlayer<UnboundCollection>();
+        int[] types = { ItemID.IronHelmet, ItemID.HermesBoots, ItemID.CopperBroadsword };
+        int[] costs = { 500, 300, 300 };
+        p.inventory[50] = new Item(ItemID.GoldCoin, 50);
+        for (int k = 0; k < 3; k++)
+        {
+            var item = Main.reforgeItem = new Item(types[k]);
+            long basis = 137;
+            void Test(int chance, bool locked, bool premium)
+            {
+                s.FullChance = s.AccessoryChance = s.WeaponChance = chance;
+                book.Receive(!locked);
+                long before = Cash(p);
+                Check(ReforgePayment.Purchase(item, p, basis, -1, false, out long extra), "purchase");
+                ItemLoader.PreReforge(item);
+                item.ResetPrefix();
+                using (new ReforgePayment.RollScope(item, extra)) Check(item.Prefix(-2), "roll");
+                ItemLoader.PostReforge(item);
+                ReforgePayment.Settle(item, p, extra);
+                bool landed = ReforgePayment.Unbound(item.prefix);
+                Check(landed == premium, "wrong outcome " + item.Name + " " + item.prefix);
+                Check(before - Cash(p) == (premium ? basis * costs[k] / 100 : basis), $"cost {item.Name} paid {before - Cash(p)} extra={extra}");
+            }
+            Test(100, true, false);
+            Test(100, false, true);
+            Test(0, false, false);
+            Test(100, false, true);
+            var plain = new Item(types[k]);
+            int quoted = plain.value;
+            bool discount = true;
+            ItemLoader.ReforgePrice(plain, ref quoted, ref discount);
+            book.Receive(false);
+            int lockedQuote = plain.value;
+            bool lockedDiscount = true;
+            ItemLoader.ReforgePrice(plain, ref lockedQuote, ref lockedDiscount);
+            Check(quoted == lockedQuote && discount == lockedDiscount, "no lasting quote multiplier");
+            book.Receive(true);
+            Check(ReforgePayment.Extra(137, 100) == 0 && ReforgePayment.Extra(137, 173) == 100, "rounding");
+        }
+        s.FullChance = 5; s.WeaponChance = 5; s.AccessoryChance = 8;
+        var boots = new Item(ItemID.HermesBoots);
+        long left = Cash(p);
+        Check(ReforgePayment.Purchase(boots, p, 0, -1, false, out long zero) && zero == 0 && Cash(p) == left, "free");
+        s.AccessoryCost = 100;
+        Check(ReforgePayment.Premium(boots, p, 137) == 0 && ReforgePayment.Hint("base", boots, 137) == "base", "no surcharge");
+        s.AccessoryCost = 173;
+        Check(ReforgePayment.Premium(boots, p, 137) == 100, "configurable price");
+        s.AccessoryCost = 300;
+        int reserve = (int)left - 137;
+        Check(!ReforgePayment.Purchase(boots, p, 137, -1, true, out _, reserve) && Cash(p) == left, "reserve protected");
+        Check(!ReforgePayment.Purchase(boots, p, left, -1, true, out _) && Cash(p) == left, "auto no money");
+        s.AccessoryChance = 100;
+        Check(!ReforgePayment.Purchase(boots, p, left, -1, false, out _) && Cash(p) == left, "guaranteed no money");
+        s.AccessoryChance = 8;
+        Check(ReforgePayment.Purchase(boots, p, left, -1, false, out long marker) && marker < 0, "ordinary only");
+        using (new ReforgePayment.RollScope(boots, marker))
+        {
+            for (int n = 0; n < 200; n++)
+            {
+                var copy = boots.Clone();
+                Check(copy.Prefix(-2) && !ReforgePayment.Unbound(copy.prefix), "ordinary fallback");
+            }
+        }
+        Check(!ReforgePayment.BaseOnly(boots) && Cash(p) == 0, "scope cleared");
+        Log("Prices passed");
+    }
+
+
+    // Run the actual payment and prefix instructions from DrawInventory.
+    // Bypass rendering, sound and mouse input on the isolated server only.
+    private void GoblinTest(Player p)
+    {
+        var config = ZenithPrefix.Settings;
+        string oldHover = Main.hoverItemName;
+        void Capture(ILContext il)
+        {
+            ModContent.GetInstance<ReforgePayment>().Goblin(il);
+            var c = new ILCursor(il);
+            c.GotoNext(i => i.MatchLdsfld<Main>(nameof(Main.reforgeItem)), i => i.MatchLdfld<Item>(nameof(Item.value)), i => i.MatchStloc(out _));
+            var start = c.Next;
+            c.GotoNext(MoveType.After, i => i.MatchLdcI4(3), i => i.OpCode == OpCodes.Div, i => i.MatchStloc(out _));
+            var priceEnd = c.Next;
+            c.GotoNext(i => i.MatchLdsfld<Lang>(nameof(Lang.inter)), i => i.MatchLdcI4(19));
+            var hint = c.Next;
+            c.GotoNext(MoveType.After, i => i.MatchStsfld<Main>(nameof(Main.hoverItemName)));
+            var afterHint = c.Next;
+            c.GotoNext(i => i.MatchLdsfld<Main>(nameof(Main.player)), i => i.MatchLdsfld<Main>(nameof(Main.myPlayer)),
+                i => i.OpCode == OpCodes.Ldelem_Ref, i => i.MatchLdloc(out _), i => i.OpCode == OpCodes.Conv_I8, i => i.MatchLdcI4(-1),
+                i => i.MatchCallOrCallvirt<Player>(nameof(Player.CanAfford)));
+            var purchase = c.Next;
+            ILLabel cancel = null;
+            c.GotoNext(i => i.MatchCall(typeof(ItemLoader), nameof(ItemLoader.CanReforge)), i => i.MatchBrfalse(out cancel));
+            c.GotoNext(MoveType.After, i => i.MatchCall(typeof(ItemLoader), nameof(ItemLoader.PostReforge)));
+            c.GotoNext(i => i.MatchLdcI4(3), i => i.MatchLdsfld<Main>(nameof(Main.reforgeItem)));
+            c.Emit(OpCodes.Ret);
+            cancel.Target = c.Prev;
+            c.Goto(afterHint).Emit(OpCodes.Br, purchase);
+            c.Goto(priceEnd).MoveAfterLabels().Emit(OpCodes.Br, hint);
+            c.Index = 0;
+            c.Emit(OpCodes.Br, start);
+        }
+        IL_Main.DrawInventory += Capture;
+        try
+        {
+            var draw = typeof(Main).GetMethod("DrawInventory", Flags, null, Type.EmptyTypes, null);
+            var main = Main.instance ?? (Main)RuntimeHelpers.GetUninitializedObject(typeof(Main));
+            p.inventory[50] = new Item(ItemID.PlatinumCoin, 500);
+            bool[] flags = { false, true };
+            p.discountAvailable = true;
+            p.currentShoppingSettings.PriceAdjustment = .85;
+            var book = p.GetModPlayer<UnboundCollection>();
+            int count = 0;
+            foreach (int type in new[] { ItemID.HermesBoots, ItemID.CopperBroadsword, ItemID.IronHelmet, ItemID.ZephyrFish,
+                ItemID.WispinaBottle, ItemID.Minecart, ItemID.SlimySaddle, ItemID.GrapplingHook,
+                ZenithTypes[0], ZenithTypes[3], ZenithTypes[4] })
+            {
+                var i = Main.reforgeItem = new Item(type);
+                bool misc = ReforgePool.MiscEquipment(i);
+                foreach (bool enabled in misc || type == ItemID.HermesBoots ? flags : new[]{ true })
+                foreach (bool unlocked in flags)
+                    foreach (int chance in new[] { 100, 0, 8 })
+                    {
+                        config.MiscEnabled = enabled;
+                        if (misc && !enabled && MiscSlots.Provider) {
+                            Check(!ItemLoader.CanReforge(i) && !i.Prefix(-3), "no provider");
+                            continue;
+                        }
+                        config.WeaponChance = config.AccessoryChance = config.FullChance = chance;
+                        book.Receive(unlocked);
+                        for (int j = 0; j < (chance == 8 ? 30 : 1); j++)
+                        {
+                            int raw = i.value * i.stack; bool disc = true;
+                            if (ItemLoader.ReforgePrice(i, ref raw, ref disc))
+                            {
+                                if (disc && p.discountAvailable) raw = (int)(raw * .8);
+                                raw = (int)(raw * p.currentShoppingSettings.PriceAdjustment) / 3;
+                            }
+                            long before = Cash(p);
+                            Main.hoverItemName = "";
+                            draw.Invoke(main, null);
+                            bool hit = ReforgePayment.Unbound(i.prefix);
+                            int rate = type == ItemID.IronHelmet || type == ZenithTypes[0] ? 500 : 300;
+                            long expected = hit ? raw * rate / 100 : raw;
+                            bool offered = unlocked && chance > 0 && raw > 0 && (!misc || enabled);
+                            Check(!hit || offered, "unexpected result");
+                            if (chance == 100 && offered) Check(hit, "forced hit");
+                            Check(before - Cash(p) == expected, $"live {i.Name} price {before - Cash(p)} expected {expected} {i.prefix}");
+                            Check(Main.hoverItemName.Contains("\n") == offered, "price visibility " + Main.hoverItemName);
+                            Check(!Main.hoverItemName.Contains("Mods.ProjectZenith."), "missing text");
+                            if (offered) Check(Main.hoverItemName.Contains(Main.ValueToCoins(raw * rate / 100)), "shown total");
+                            if (count == 32) Log("hover " + Main.hoverItemName.Replace("\n", " / "));
+                            count++;
+                        }
+                    }
+            }
+            config.MiscEnabled = true;
+            config.WeaponChance = config.FullChance = 5; config.AccessoryChance = 8;
+            Log("Real Goblin checks passed " + count);
+        }
+        finally
+        {
+            IL_Main.DrawInventory -= Capture;
+            Main.hoverItemName = oldHover;
+            p.currentShoppingSettings.PriceAdjustment = 1;
+            p.discountAvailable = false;
+        }
+    }
+    private void Odds(Player p)
+    {
+        var old = Main.rand;
+        try
+        {
+            Main.rand = new Terraria.Utilities.UnifiedRandom(20261227);
+            foreach (int type in new[] { ItemID.IronHelmet, ItemID.CopperBroadsword, ItemID.HermesBoots, ItemID.WispinaBottle })
+            {
+                int total = 20_000, hit = 0, other = 0;
+                var item = new Item(type);
+                for (int i = 0; i < total; i++)
+                {
+                    var copy = item.Clone();
+                    Check(copy.Prefix(-2), "failed random roll");
+                    if (ReforgePayment.Unbound(copy.prefix)) hit++;
+                    if (copy.prefix < PrefixID.Count || PrefixLoader.GetPrefix(copy.prefix) is not ZenithPrefix) other++;
+                }
+                int expected = type == ItemID.IronHelmet || type == ItemID.CopperBroadsword ? 5 : 8;
+                Check(Math.Abs(hit * 100.0 / total - expected) < 2, "out of range " + hit);
+                Log(item.Name + " " + hit + "/" + total + " other=" + other);
+            }
+        }
+        finally { Main.rand = old; }
+    }
+
+    private void Automatic(Player p)
+    {
+        foreach (string name in new[] { "AutoReforge", "AutoReroll" })
+        {
+            if (!ModLoader.TryGetMod(name, out var mod)) continue;
+            var quote = mod.Code.GetType("GadgetBox.GadgetMethods")
+                .GetMethod("ReforgePrice", Flags, null, new[] { typeof(Item), typeof(Player) }, null);
+            foreach (int id in ZenithTypes)
+            {
+                var tier = new Item(id);
+                int raw = tier.value;
+                bool disc = true;
+                if (ItemLoader.ReforgePrice(tier, ref raw, ref disc))
+                {
+                    if (disc && p.discountAvailable) raw = (int)(raw * .8f);
+                    raw = (int)(raw * p.currentShoppingSettings.PriceAdjustment) / 3;
+                }
+                int asked = (int)quote.Invoke(null, new object[] { tier, p });
+                Check(raw == asked, name + " tier price " + tier.Name + " " + asked + " vs " + raw);
+            }
+            var link = typeof(AutoReforging).GetMethod("Link", Flags);
+            link.Invoke(ModContent.GetInstance<AutoReforging>(), new object[] { mod });
+            var type = mod.Code.GetType("GadgetBox.GadgetUI.ReforgeMachineUI");
+            var panel = RuntimeHelpers.GetUninitializedObject(type);
+            var field = type.GetField("reforgeSlot", Flags);
+            var slot = RuntimeHelpers.GetUninitializedObject(field.FieldType);
+            field.SetValue(panel, slot);
+            var content = slot.GetType().GetField("item", Flags);
+            var price = type.GetField("reforgePrice", Flags);
+            var targets = new List<int>();
+            type.GetField("selectedPrefixes", Flags).SetValue(panel, targets);
+            var buy = type.GetMethod("ReforgeItem", Flags);
+            var s = ZenithPrefix.Settings;
+            p.inventory[50] = new Item(ItemID.GoldCoin, 10);
+            var moneyField = type.GetField("moneyPanel", Flags);
+            var money = RuntimeHelpers.GetUninitializedObject(moneyField.FieldType);
+            var counters = moneyField.FieldType.GetField("<CounterButtons>k__BackingField", Flags);
+            var child = counters.FieldType.GetElementType();
+            var array = Array.CreateInstance(child, 4);
+            for (int k = 0; k < 4; k++) array.SetValue(RuntimeHelpers.GetUninitializedObject(child), k);
+            counters.SetValue(money, array);
+            moneyField.SetValue(panel, money);
+            var count = child.GetField("<Counter>k__BackingField", Flags);
+            var chance = s.AccessoryChance;
+            s.AccessoryChance = 100;
+            price.SetValue(panel, 137);
+            content.SetValue(slot, new Item(ItemID.HermesBoots));
+            long cash = Cash(p);
+            Check(cash == 100000, "wallet fixture " + cash);
+            count.SetValue(array.GetValue(2), 9);
+            count.SetValue(array.GetValue(1), 98);
+            buy.Invoke(panel, new object[] { true });
+            Check(Cash(p) == cash, "coin reserve");
+            count.SetValue(array.GetValue(2), 0);
+            count.SetValue(array.GetValue(1), 0);
+            s.AccessoryChance = chance;
+            foreach (int n in new[] { 100, 0 })
+            {
+                s.AccessoryChance = n;
+                var item = new Item(ItemID.HermesBoots);
+                content.SetValue(slot, item);
+                price.SetValue(panel, 137);
+                long balance = Cash(p);
+                buy.Invoke(panel, new object[] { true });
+                var result = (Item)content.GetValue(slot);
+                Check(balance - Cash(p) == (n == 0 ? 137 : 411), name + " cost " + (balance - Cash(p)));
+                Check(ReforgePayment.Unbound(result.prefix) == (n == 100), name + " hit");
+            }
+            {
+                // Preserve the provider's cache and real OnItemChanged call. Observe
+                // the filtered list before the menu builds graphics-only label widgets.
+                var view = type.GetMethod("UpdateReforgeList", Flags);
+                var list = type.GetField("reforgeList", Flags);
+                list.SetValue(panel, Activator.CreateInstance(list.FieldType));
+                HashSet<int> visible = null;
+                MonoModHooks.Modify(view, il => {
+                    var c = new ILCursor(il);
+                    c.GotoNext(i => i.MatchCallOrCallvirt<HashSet<int>>("GetEnumerator"));
+                    c.EmitDelegate<Func<HashSet<int>,HashSet<int>>>(actual => {
+                        visible = new HashSet<int>(actual);
+                        return new HashSet<int>();
+                    });
+                });
+                type.GetField("allowedPrefixes", Flags).SetValue(panel, new HashSet<int>());
+                type.GetField("PrefixCountX2", Flags)?.SetValue(panel, PrefixLoader.PrefixCount * 2);
+                type.GetField("air", Flags)?.SetValue(panel, new Item());
+                int charm = ModContent.PrefixType<UnboundAccessory>();
+                s.AccessoryChance = 100;
+                // The menu normally reuses its allowed IDs for the same item type.
+                // Insert it while modded prefixes are off and enable them in place.
+                if (!ModLoader.HasMod("EquipmentReforge"))
+                {
+                    object provider = MiscSlots.Provider ? s :
+                        ModLoader.GetMod("EquipmentVanitySwitch").GetConfig("EVSServerConfig");
+                    var toggle = provider.GetType().GetField("MiscModdedPrefixes");
+                    var item = new Item(ItemID.SlimySaddle);
+                    content.SetValue(slot, item);
+                    toggle.SetValue(provider, false);
+                    type.GetMethod("UpdateAllowedPrefixes", Flags).Invoke(panel, null);
+                    type.GetField("lastItem", Flags).SetValue(panel, item.type);
+                    view.Invoke(panel, null);
+                    Check(!visible.Contains(charm), "initial vanilla-only pool");
+                    long before = Cash(p);
+                    toggle.SetValue(provider, true);
+                    buy.Invoke(panel, new object[] { true });
+                    Check(before == Cash(p) && visible.Contains(charm), "rebuild same-item pool before charging");
+                    Log("Same-item prefix list restored");
+                }
+                foreach (var id in new[] { ItemID.SlimySaddle, ItemID.ZephyrFish, ItemID.WispinaBottle, ItemID.GrapplingHook, ItemID.Minecart })
+                {
+                    var item = new Item(id);
+                    content.SetValue(slot, item);
+                    type.GetMethod("UpdateAllowedPrefixes", Flags).Invoke(panel, null);
+                    type.GetField("lastItem", Flags).SetValue(panel, item.type);
+                    view.Invoke(panel, null);
+                    Check(visible.Contains(charm), "auto target " + item.Name);
+                    targets = (List<int>)type.GetField("selectedPrefixes", Flags).GetValue(panel);
+                    targets.Clear();
+                    targets.Add(charm);
+                    long before = Cash(p);
+                    s.MiscEnabled = false;
+                    buy.Invoke(panel, new object[] { true });
+                    Check(Cash(p) == before && ((Item)content.GetValue(slot)).prefix == 0, "stale automatic target stopped");
+                    Check(!visible.Contains(charm), "misc target removed " + item.Name);
+                    Check(((HashSet<int>)type.GetField("allowedPrefixes", Flags).GetValue(panel)).Contains(charm),
+                        "original cache intact " + item.Name);
+                    s.MiscEnabled = true;
+                    view.Invoke(panel, null);
+                    Check(visible.Contains(charm), "misc target restored " + item.Name);
+                    targets = (List<int>)type.GetField("selectedPrefixes", Flags).GetValue(panel);
+                    targets.Clear();
+                    targets.Add(charm);
+                    buy.Invoke(panel, new object[] { true });
+                    Check(((Item)content.GetValue(slot)).prefix == charm && before - Cash(p) == 411, "auto misc " + item.Name);
+                }
+            }
+            s.AccessoryChance = 8;
+            Log(name + " payments passed");
+        }
+    }
+}

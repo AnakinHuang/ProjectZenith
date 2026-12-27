@@ -10,11 +10,15 @@ public sealed class ReforgePlayer : ModPlayer
 {
     private float life, mana, acceleration, jump, flight, ammo, critPower, velocity, whip;
     private float requestedSpeed, grantedSpeed, manaSaved;
+    private bool classSpeed;
+    private const float UnboundLimit = 5f;
+    internal Item GuardedBlade;
 
     public override void ResetEffects()
     {
         life = mana = acceleration = jump = flight = ammo = critPower = velocity = whip = 0;
         requestedSpeed = grantedSpeed = manaSaved = 0;
+        classSpeed = false;
     }
 
     // One curve for all Unbound slots. Apply the difference so hooks that run
@@ -53,7 +57,10 @@ public sealed class ReforgePlayer : ModPlayer
     {
         Player.GetDamage(DamageClass.Melee) += s.Melee / 100f;
         if (unbound) AddUnboundSpeed(s.MeleeSpeed);
-        else Player.GetAttackSpeed(DamageClass.Melee) += s.MeleeSpeed / 100f;
+        else if (s.MeleeSpeed > 0) {
+            classSpeed = true;
+            Player.GetAttackSpeed(DamageClass.Melee) += s.MeleeSpeed / 100f;
+        }
         Player.statDefense += s.Defense;
         Player.endurance += s.Reduction / 100f;
         Player.statLifeMax2 += s.Life;
@@ -117,24 +124,60 @@ public sealed class ReforgePlayer : ModPlayer
         if (item.useAnimation <= 0 || item.damage <= 0 || (grantedSpeed <= 0 && item.prefix < PrefixID.Count))
             return 1f;
 
-        float inheritance = item.DamageType == DamageClass.Melee ? 1f :
-            item.DamageType.GetModifierInheritance(DamageClass.Melee).attackSpeedInheritance;
-        float weight = inheritance * ItemID.Sets.BonusAttackSpeedMultiplier[item.type];
+        float weight = MeleeWeight(item);
         if (weight <= 0) return 1f;
         float weapon = ReforgedWeapon.SpeedFactor(item);
         if (grantedSpeed <= 0 && weapon <= 1f) return 1f;
 
-        // This limit applies only to Unbound bonuses. MeleeTiming checks final ticks separately.
-        // Compare only our factors, without re-entering CombinedHooks or
-        // slowing the weapon below its rate without Unbound prefixes.
-        const float limit = 5f;
         float rate = Player.GetWeaponAttackSpeed(item);
-        var suit = Player.GetModPlayer<ZenithPlayer>();
-        float gear = suit.Released(item) ? ZenithPlayer.WeaponFactor(item) : 1f;
+        float gear = Player.GetModPlayer<ZenithPlayer>().UseSpeedMultiplier(item);
         float desired = rate * weapon * gear;
-        if (desired <= limit) return 1f;
+        if (desired <= UnboundLimit) return 1f;
         float baseline = (rate - grantedSpeed * weight) * gear;
-        return Math.Min(1f, Math.Max(limit, baseline) / desired);
+        return Math.Min(1f, Math.Max(UnboundLimit, baseline) / desired);
+    }
+
+    private static float MeleeWeight(Item item)
+    {
+        float inheritance = item.DamageType == DamageClass.Melee ? 1f :
+            item.DamageType.GetModifierInheritance(DamageClass.Melee).attackSpeedInheritance;
+        return inheritance * ItemID.Sets.BonusAttackSpeedMultiplier[item.type];
+    }
+
+    // Called after tML has computed both the weapon's class speed and its
+    // independent use/animation modifiers. Never run other mods' hooks twice.
+    internal bool HasSpeedBonus(Item item, ZenithPlayer suit)
+    {
+        if (whip > 0 && WeaponPath.IsWhip(item.shoot)) return true;
+        float weight = MeleeWeight(item);
+        if (weight > 0 && (classSpeed || suit.Plate && Tuning.Gear.MeleeSpeed > 0 || SigilAddsSpeed(suit)))
+            return true;
+        if (suit.Released(item) && ZenithPlayer.WeaponFactor(item) > 1f) return true;
+        bool weapon = ReforgedWeapon.SpeedFactor(item) > 1f;
+        if (weight <= 0) return weapon;
+        if (!weapon && grantedSpeed <= 0) return false;
+        // With only Unbound speed left, the cap cancels all of it when
+        // another source already supplied at least five times base speed.
+        return Player.GetWeaponAttackSpeed(item) - grantedSpeed * weight < UnboundLimit;
+    }
+
+    // MeleeNoSpeed ignores melee speed on its item clock. Terraria still
+    // uses the character's melee speed when launching a boomerang or flail.
+    internal bool HasPathBonus(Item item, ZenithPlayer suit, bool flail)
+    {
+        if (classSpeed || grantedSpeed > 0 || suit.Plate && Tuning.Gear.MeleeSpeed > 0 || SigilAddsSpeed(suit))
+            return true;
+        if (flail) return false; // Release recalculates velocity inside flail AI.
+        return HasSpeedBonus(item, suit) || ReforgedWeapon.AddsVelocity(item) ||
+            velocity > 0 && ZenithStrike.Classify(item) != EchoSource.None;
+    }
+
+    private bool SigilAddsSpeed(ZenithPlayer suit)
+    {
+        if (!suit.Sigil) return false;
+        if (Forge.Elemental == null || Tuning.Gear.GauntletBonus > 0) return true;
+        // Calamity gives only the strongest glove's speed unless EVS stacks them.
+        return SigilGloves.StackSpeed || Player.GetModPlayer<PressureContact>().HighestOtherGlove < 15;
     }
 
     public override void ModifyShootStats(Item item, ref Vector2 position, ref Vector2 speed,

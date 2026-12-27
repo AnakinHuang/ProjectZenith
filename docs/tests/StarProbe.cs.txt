@@ -361,6 +361,11 @@ public sealed partial class StarCheck : ModSystem
         }
     }
 
+    // RC2/RC3 draw twelve separate ticks. Check the actual geometry and
+    // interpolated colors instead of looking for the retired packed texture.
+    static Piece[] Dial(CelestialRig rig) =>
+        rig.Parts.Where(v => v.Tile == 31 && v.Scale == new Vector2(6, 1.55f)).ToArray();
+
     void TestDialAndOverlays(Player p)
     {
         var rig=new CelestialRig();
@@ -368,7 +373,6 @@ public sealed partial class StarCheck : ModSystem
         const BindingFlags hidden=BindingFlags.Instance|BindingFlags.NonPublic;
         var clock=typeof(StarRite).GetField("Clock",hidden);
         var cover=typeof(CelestialRig).GetMethod("GuardCover",BindingFlags.Static|BindingFlags.NonPublic);
-        const int dial=1026;
         try{
             rite.OnEnterWorld();
             var c=new StardustClock();
@@ -377,31 +381,40 @@ public sealed partial class StarCheck : ModSystem
                 c.Step(n<=360,false);
                 clock.SetValue(rite,c);
                 int tick=n<=360?n:360-2*(n-360);
-                int frame=Enumerable.Range(0,12).Sum(i=>Math.Clamp(tick-30*i-24,0,6));
                 foreach(int g in new[]{-1,1}){
                     bool reverse=g<0;
                     var run=new RushPose(RushKind.Rift,1,n%36,22,false);
                     rig.Back(default,1,g,1,3,true,!reverse,reverse?0:1,false,
                         actor:p,blocking:true,guardTicks:23,rush:run);
-                    var marks=rig.Parts.Where(v=>v.Tile==dial).ToArray();
-                    Check(marks.Length==(tick==0?0:1),"one dial until empty");
+                    var marks=Dial(rig);
+                    Check(marks.Length==(tick==0?0:12),"twelve ticks until empty "+tick+" got "+marks.Length);
                     if(tick==0)continue;
-                    Check(marks[0].Shine==frame && marks[0].Palette==0 && marks[0].Tint.A>0,"arc phase and ink");
-                    Check(((int)marks[0].Flip==2)==reverse,"reflected arcs");
+                    var origin=(marks[0].At+marks[6].At)*.5f;
+                    for(int i=0;i<12;i++) {
+                        var axis=(MathHelper.PiOver2+i*MathHelper.Pi/6).ToRotationVector2();
+                        axis.Y*=g;
+                        Check(Vector2.Distance(marks[i].At,origin+axis*23)<.002f,"reflected tick "+i);
+                        Check(Math.Abs(Vector2.Dot(axis,marks[i].Angle.ToRotationVector2()))<.002f,"tangent "+i);
+                        if(tick>=15) {
+                            Color expected=Color.Lerp(new Color(83,100,152),new Color(129,240,255),Math.Clamp((tick-30*i)/30f,0,1));
+                            Check(marks[i].Tint==expected,"tick color "+tick+"/"+i);
+                        }
+                    }
                     if(tick>=15){
-                        Check(marks[0].Tint.A==255,"no veil on arc tips");
                         if(tick%30==0){
                             var ready=new WingMotion();
                             for(int i=0;i<40;i++)ready.Update(1,0,0,false,false,20);
                             rig.Back(ready,1,g,1,3,true,!reverse,reverse?0:1,false,actor:p);
-                            var center=rig.Parts.Single(v=>v.Tile==dial).At;
+                            var idle=Dial(rig);
+                            var center=(idle[0].At+idle[6].At)*.5f;
                             var ring=rig.Parts.Single(v=>v.Tile==CelestialRig.Halo+7);
-                            Check(ring.At==center && (reverse ? -center.Y*g : ready.Follow.Y-center.Y*g)>47,"face on, clear of helmet");
+                            Check(Vector2.Distance(ring.At,center)<.002f && (reverse ? -center.Y*g : ready.Follow.Y-center.Y*g)>47,"face on, clear of helmet");
                             var phase=new MirrorPose(0,default,Vector2.UnitX,0,0,0,0,1);
                             rig.Back(ready,1,g,1,3,true,!reverse,reverse?0:1,false,
                                 actor:p,mirror:phase,blocking:true,guardTicks:25);
                             var shared=rig.Parts.Single(v=>v.Tile>=CelestialRig.Halo && v.Tile<CelestialRig.SweepFrame);
-                            Check(shared.At==rig.Parts.Single(v=>v.Tile==dial).At,"idle phase shares one charging halo");
+                            var phased=Dial(rig);
+                            Check(Vector2.Distance(shared.At,(phased[0].At+phased[6].At)*.5f)<.002f,"idle phase shares one charging halo");
                         }
                     }
                 }
@@ -851,9 +864,9 @@ public sealed partial class StarCheck : ModSystem
                     Check(rig.Parts.Any(q=>Halo(q) && Vector2.Distance(p.Center+Regalia.World(q.At,g),Gate(sign,soul.Age))<.003f),
                         "halo and projectile share dock "+soul.Age+" "+rush.Kind);
                     if(soul.Age>0) {
-                        var dial=rig.Parts.Where(v=>v.Tile==1026).ToArray();
-                        Check(dial.Length==(soul.Age<=52 ? 1 : 0),"single 42-tick dissolve");
-                        if(dial.Length>0)Check(dial[0].Shine==Math.Max(72,soul.Age+62) && dial[0].Palette==0,"no double tint on arc exit");
+                        var dial=Dial(rig);
+                        Check(dial.Length==(soul.Age<36 ? 12 : 0),"36-tick dissolve "+soul.Age);
+                        if(dial.Length>0)Check(dial.All(m=>m.Tint==dial[0].Tint && m.Palette==0),"consistent fully charged color");
                     }
                     Check(rig.Parts.All(q=>float.IsFinite(q.At.LengthSquared()+q.Scale.LengthSquared()+q.Angle)),"pose finite");
                 }

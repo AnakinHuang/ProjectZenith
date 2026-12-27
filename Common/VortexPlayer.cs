@@ -19,16 +19,19 @@ public sealed class VortexDisplay : ModConfig
     public override ConfigScope Mode => ConfigScope.ClientSide;
 
     internal const VisorStyle DefaultHelmetVisor = VisorStyle.SpireGold;
+    internal const int DefaultArmorLightOpacity=75;
 
     [Header("General")]
     [DefaultValue(true), BackgroundColor(43, 80, 94, 224)]
     public bool ShowWelcomeMessage = true;
 
-    [DefaultValue(false), BackgroundColor(43, 80, 94, 224)]
-    public bool ExpandedTips;
+    [Header("Sound")]
+    [DefaultValue(50), Range(0,100), Increment(1)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(43, 80, 94, 224), SliderColor(131,229,229)]
+    public int AbilityVolume = 50;
 
-    [DefaultValue(false), BackgroundColor(43, 80, 94, 224)]
-    public bool DebugMode;
+    [DefaultValue(true), BackgroundColor(43, 80, 94, 224)]
+    public bool LockSounds = true;
 
     [Header("Appearance")]
     [DefaultValue(false), BackgroundColor(38, 78, 82, 224)]
@@ -40,13 +43,6 @@ public sealed class VortexDisplay : ModConfig
     [DefaultValue(false), BackgroundColor(38, 78, 82, 224)]
     public bool FollowOTC;
 
-    // Read the local viewer's live settings. No character data or packets.
-    // Do not uncheck ReduceEffects when temporarily switching everything off.
-    internal EffectDetail Detail => DisableEffects ? EffectDetail.Off :
-        ReduceEffects ? EffectDetail.Reduced : EffectDetail.Full;
-    internal static EffectDetail CurrentDetail =>
-        ModContent.GetInstance<VortexDisplay>()?.Detail ?? EffectDetail.Full;
-
     [DefaultValue(ArmorForm.Zenith), BackgroundColor(43, 80, 94, 224)]
     public ArmorForm DefaultForm=ArmorForm.Zenith;
 
@@ -55,6 +51,24 @@ public sealed class VortexDisplay : ModConfig
 
     [DefaultValue(false), BackgroundColor(43, 80, 94, 224)]
     public bool HideApparition;
+
+    [DefaultValue(75), Range(0,100), Increment(1)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(43, 80, 94, 224), SliderColor(131,229,229)]
+    public int BodyVisibility=75;
+
+    [DefaultValue(DefaultArmorLightOpacity), Range(0,100), Increment(1)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(43, 80, 94, 224), SliderColor(131,229,229)]
+    public int ArmorLightOpacity=DefaultArmorLightOpacity;
+
+    [Header("StatusDisplay")]
+    [DefaultValue(true), BackgroundColor(43, 80, 94, 224)]
+    public bool ShowEquipmentRarity = true;
+
+    [DefaultValue(true), BackgroundColor(43, 80, 94, 224)]
+    public bool RarityShimmer = true;
+
+    [DefaultValue(false), BackgroundColor(43, 80, 94, 224)]
+    public bool ExpandedTips;
 
     [DefaultValue(true), BackgroundColor(43, 80, 94, 224)]
     public bool ShowRogueLock = true;
@@ -68,33 +82,6 @@ public sealed class VortexDisplay : ModConfig
     [DefaultValue(true), BackgroundColor(43, 80, 94, 224)]
     public bool PressureInRow = true;
 
-    [DefaultValue(true), BackgroundColor(43, 80, 94, 224)]
-    public bool ShowEquipmentRarity = true;
-
-    [DefaultValue(true), BackgroundColor(43, 80, 94, 224)]
-    public bool RarityShimmer = true;
-
-    public override void OnChanged()
-    {
-        if (!Enum.IsDefined(DefaultForm)) DefaultForm=ArmorForm.Zenith;
-        if (!Enum.IsDefined(HelmetVisor)) HelmetVisor=DefaultHelmetVisor;
-        BodyVisibility = Math.Clamp(BodyVisibility, 0, 100);
-        ArmorLightOpacity = Math.Clamp(ArmorLightOpacity, 0, 100);
-        PlayerVisibility = Math.Clamp(PlayerVisibility, 0, 100);
-        SpiritVisibility = Math.Clamp(SpiritVisibility, 0, 100);
-        AppearanceSession.Apply(this);
-    }
-
-    [DefaultValue(75), Range(0,100), Increment(1)]
-    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(43, 80, 94, 224), SliderColor(131,229,229)]
-    public int BodyVisibility=75;
-
-    internal const int DefaultArmorLightOpacity=75;
-
-    [DefaultValue(DefaultArmorLightOpacity), Range(0,100), Increment(1)]
-    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(43, 80, 94, 224), SliderColor(131,229,229)]
-    public int ArmorLightOpacity=DefaultArmorLightOpacity;
-
     [Header("Phase")]
     [DefaultValue(50), Range(0,100), Increment(5)]
     [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(38, 78, 82, 224), SliderColor(97, 227, 192)]
@@ -107,14 +94,44 @@ public sealed class VortexDisplay : ModConfig
     [DefaultValue(false), BackgroundColor(38, 78, 82, 224)]
     public bool FollowEVS;
 
+    [DefaultValue(false), BackgroundColor(38, 78, 82, 224)]
+    public bool FollowOTCPhase;
+
     [DefaultValue(true), BackgroundColor(38, 78, 82, 224)]
     public bool SightLine=true;
+
+    [Header("Wings")]
+    [DefaultValue(true), BackgroundColor(43, 80, 94, 224)]
+    public bool AutoVault = true;
+
+    [Header("Diagnostics")]
+    [DefaultValue(false), BackgroundColor(43, 80, 94, 224)]
+    public bool DebugMode;
+
+    // Read the local viewer's live settings. No character data or packets.
+    // Do not uncheck ReduceEffects when temporarily switching everything off.
+    internal EffectDetail Detail => DisableEffects ? EffectDetail.Off :
+        ReduceEffects ? EffectDetail.Reduced : EffectDetail.Full;
+    internal static EffectDetail CurrentDetail =>
+        ModContent.GetInstance<VortexDisplay>()?.Detail ?? EffectDetail.Full;
+
+    public override void OnChanged()
+    {
+        if (!Enum.IsDefined(DefaultForm)) DefaultForm=ArmorForm.Zenith;
+        if (!Enum.IsDefined(HelmetVisor)) HelmetVisor=DefaultHelmetVisor;
+        AbilityVolume = Math.Clamp(AbilityVolume, 0, 100);
+        BodyVisibility = Math.Clamp(BodyVisibility, 0, 100);
+        ArmorLightOpacity = Math.Clamp(ArmorLightOpacity, 0, 100);
+        PlayerVisibility = Math.Clamp(PlayerVisibility, 0, 100);
+        SpiritVisibility = Math.Clamp(SpiritVisibility, 0, 100);
+        AppearanceSession.Apply(this);
+    }
 
     internal float PlayerInk(Player player)
     {
         int value = PlayerVisibility;
-        if (FollowEVS && player.whoAmI == Main.myPlayer)
-            value=OpacityLink.Phase(value);
+        if ((FollowEVS || FollowOTCPhase) && player.whoAmI == Main.myPlayer && !Main.dedServ)
+            value = OpacityLink.Phase(value, FollowEVS, FollowOTCPhase);
         return Math.Clamp(value,0,200)*.01f;
     }
 }
@@ -161,7 +178,10 @@ public sealed class VortexPlayer : ModPlayer
             return;
         }
         Optic.Step(Ranged(Player.HeldItem));
-        if (toggle) Active = !Active;
+        if (toggle) {
+            Active = !Active;
+            ZenithAudio.Play(Player, Active ? ZenithCue.PhaseIn : ZenithCue.PhaseOut);
+        }
         fade = Math.Clamp(fade + (Active ? 1 : -1),0,Transition);
     }
 

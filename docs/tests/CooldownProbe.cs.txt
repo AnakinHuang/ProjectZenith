@@ -1,0 +1,249 @@
+using System;
+using System.Reflection;
+using Microsoft.Xna.Framework;
+using ProjectZenith.Common;
+using ProjectZenith.Projectiles;
+using Terraria;
+using Terraria.ID;
+using Terraria.DataStructures;
+using Terraria.ModLoader;
+
+namespace PzTests;
+
+// Copy into a disposable source tree as CooldownProbe.cs. Run -server -nosteam
+// on a fresh profile, alone and with Calamity + Fargo. Runs before world selection.
+// Real damage, hurt and spawn paths, synthetic stationary targets. Never ship this file.
+public sealed class CooldownProbe : ModSystem
+{
+    private const int Id = 190;
+    private const int Target = 3;
+    private const int Slot = 475;
+    private static void Log(string s) => Console.WriteLine("[PZQA] "+s);
+    private static readonly Action<Player> Contact = typeof(Player).GetMethod("Update_NPCCollision",
+        BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance).CreateDelegate<Action<Player>>();
+    private static Player Actor()
+    {
+        var p=Main.player[Id]=new Player{whoAmI=Id,active=true,direction=1,grapCount=0};
+        p.statLife=p.statLifeMax=p.statLifeMax2=500;
+        p.Center=new Vector2(3100,1800);
+        p.grappling[0]=-1;
+        return p;
+    }
+    private static NPC Enemy(Player p,int timer)
+    {
+        var n=Main.npc[Target]=new NPC();
+        n.SetDefaults(NPCID.BlueSlime);
+        n.whoAmI=Target;n.active=true;n.damage=28;n.defense=0;
+        n.life=n.lifeMax=1000000;n.knockBackResist=0;n.noGravity=true;
+        n.Center=p.Center;n.immune[Id]=timer;n.immune[Id+1]=9;
+        return n;
+    }
+    private static Projectile Shot(int slot, int type,Player p)
+    {
+        var q=Main.projectile[slot]=new Projectile();
+        q.SetDefaults(type);
+        q.active=q.friendly=true;q.hostile=false;q.damage=q.originalDamage=100;
+        q.owner=Id;q.whoAmI=slot;q.identity=slot;q.Center=p.Center;
+        if(q.ModProjectile is ZenithDragon dragon) {
+            var flags=BindingFlags.NonPublic|BindingFlags.Instance;
+            var spine=(Vector2[])typeof(ZenithDragon).GetField("spine",flags).GetValue(dragon);
+            Array.Fill(spine,p.Center);
+            typeof(ZenithDragon).GetField("ready",flags).SetValue(dragon,true);
+            q.ai[0]=200;
+        }
+        // A piercing weapon using the same owner cooldown in both profiles.
+        if(type==ProjectileID.WoodenArrowFriendly){
+            q.penetrate=q.maxPenetrate=-1;
+            q.usesLocalNPCImmunity=q.usesIDStaticNPCImmunity=false;
+        }
+        return q;
+    }
+    private static bool Hit(Projectile q,NPC n){int before=n.life;q.Damage();return n.life<before;}
+    private static int checks;
+    private static readonly FieldInfo Clock=typeof(Main).GetField("_gameUpdateCount",
+        BindingFlags.NonPublic|BindingFlags.Static);
+    private static void Check(bool yes,string message)
+    {
+        if(!yes)throw new Exception(message);
+        checks++;
+    }
+
+    // Match the spawn source used by Player.Hurt, with a deterministic bee type.
+    private static Projectile Accessory(Player p,NPC n,int slot,int type,int item)
+    {
+        var shot=Shot(slot,type,p);
+        var reaction=shot.GetGlobalProjectile<RetaliationSource>();
+        reaction.OnSpawn(shot,new EntitySource_ItemUse_OnHurt(p,new Item(item),n,null));
+        Check(reaction.FromAccessory,"source "+item);
+        return shot;
+    }
+
+    private static void Local(Player p, int type, int item, bool enabled, int timer)
+    {
+        var n=Enemy(p,0);
+        var arrow=Shot(Slot,ProjectileID.WoodenArrowFriendly,p);
+        string context=$"type={type} on={enabled} shared={timer}";
+        if(timer==10)Check(Hit(arrow,n) && n.immune[Id]==10,"initial weapon "+context);
+        else n.immune[Id]=timer;
+        bool segment=type is >=ProjectileID.StardustDragon2 and <=ProjectileID.StardustDragon4;
+        var head=item!=0?Accessory(p,n,Slot+1,type,item):
+            Shot(Slot+1,segment?ProjectileID.StardustDragon1:type,p);
+        var hit=segment?Shot(Slot+2,type,p):head;
+        int interval=item!=0?10:type==ModContent.ProjectileType<ZenithDragon>()?12:7;
+        bool allowed=timer==0 || enabled && timer>0;
+        Check(Hit(hit,n)==allowed,"damage "+context);
+        Check(n.immune[Id]==timer && n.immune[Id+1]==9,"shared write "+context);
+        Check(head.localNPCImmunity[Target]==(allowed?interval:0),"local write "+context);
+        Check(!Hit(head,n),"repeat or segment double hit "+context);
+        Check(Hit(arrow,n)==(timer==0),"next weapon "+context);
+        if(allowed && enabled){
+            head.localNPCImmunity[Target]=1;
+            Check(!Hit(head,n),"last local tick "+context);
+            head.localNPCImmunity[Target]=0;
+            n.dontTakeDamage=true;
+            Check(!Hit(head,n),"invulnerable target "+context);
+            n.dontTakeDamage=false;
+            Check(Hit(head,n),"after local expiry "+context);
+            Check(n.immune[Id]==(timer==0?10:timer),"weapon timer after expiry "+context);
+        }
+    }
+
+    private static void Thorns(Player p,int kind,int timer)
+    {
+        var n=Enemy(p,timer);
+        p.thorns=kind==1?1f:0;
+        p.cactusThorns=kind==2;
+        p.turtleThorns=kind==3;
+        int before=n.life;
+        Contact(p);
+        Check((n.life<before)==(kind!=0),"direct thorns "+kind);
+        Check(n.immune[Id]==timer && n.immune[Id+1]==9,"direct shared write");
+        Check(Hit(Shot(Slot,ProjectileID.WoodenArrowFriendly,p),n)==(timer==0),"thorns -> weapon");
+    }
+
+    private static void Swarm(Player p,bool enabled,int timer,int type,int item)
+    {
+        var n=Enemy(p,timer);
+        var bee=Accessory(p,n,Slot+1,type,item);
+        bool perType=bee.usesIDStaticNPCImmunity;
+        string name=$"bee {type} item={item} on={enabled} static={perType} timer={timer}";
+        bool allowed=enabled || timer==0;
+        Check(Hit(bee,n)==allowed,name);
+        int after=!enabled && timer==0 && !perType?10:timer;
+        Check(n.immune[Id]==after && n.immune[Id+1]==9,"write "+name);
+        var next=Accessory(p,n,Slot+2,perType?type:
+            type==ProjectileID.Bee?ProjectileID.GiantBee:ProjectileID.Bee,item);
+        Check(!Hit(next,n),"repeat "+name);
+        Check(Hit(Shot(Slot,ProjectileID.WoodenArrowFriendly,p),n)==(after==0),"weapon "+name);
+        if(!enabled)return;
+        uint now=Main.GameUpdateCount;
+        Clock.SetValue(null,now+9u);
+        Check(!Hit(next,n),"tick nine "+name);
+        Clock.SetValue(null,now+10u);
+        Check(Hit(next,n),"tick ten "+name);
+        Check(n.immune[Id]==(timer==0?10:timer),"expiry "+name);
+        if(!perType)Check(Hit(next,Enemy(p,5)),"reused target slot "+name);
+    }
+
+    private static void Controls(Player p)
+    {
+        var n=Enemy(p,6);
+        foreach(int type in new[]{ProjectileID.Bee,ProjectileID.GiantBee,ProjectileID.StarCloakStar}){
+            var q=Shot(Slot+1,type,p);
+            var source=q.GetGlobalProjectile<RetaliationSource>();
+            source.OnSpawn(q,p.GetSource_ItemUse(new Item(ItemID.BeeGun)));
+            Check(!source.FromAccessory && !Hit(q,n),"weapon source "+type);
+            source.OnSpawn(q,new EntitySource_ItemUse_OnHurt(p,new Item(ItemID.BeeGun),n,null));
+            Check(!source.FromAccessory && !Hit(q,n),"unrelated hurt "+type);
+        }
+        var plain=Shot(Slot+2,ProjectileID.WoodenArrowFriendly,p);
+        plain.usesLocalNPCImmunity=true;
+        plain.localNPCHitCooldown=7;
+        Check(!Hit(plain,n) && n.immune[Id]==6,"unrelated local projectile");
+    }
+
+    private static void SpawnFromContact(Player p)
+    {
+        var n=Enemy(p,6);
+        p.starCloakItem=new Item(ItemID.StarCloak);
+        p.honeyCombItem=new Item(ItemID.HoneyComb);
+        Contact(p);
+        int stars=0, bees=0, beeHits=0;
+        foreach(var f in Main.ActiveProjectiles){
+            if(f.owner!=Id || f.whoAmI>=Slot)continue;
+            if(!f.TryGetGlobalProjectile<RetaliationSource>(out var source))continue;
+            Check(source.FromAccessory,"real on-hurt source "+f.type);
+            f.Center=n.Center;
+            if(f.type==ProjectileID.StarCloakStar){
+                Check(Hit(f,n),"real star");
+                stars++;
+            }else{
+                bees++;
+                if(Hit(f,n))beeHits++;
+            }
+            Check(n.immune[Id]==6,"real trigger timer");
+        }
+        Check(stars==3 && bees>0 && beeHits==1,$"actual spawns {stars} {bees} {beeHits}");
+    }
+
+    public override void PostSetupRecipes()
+    {
+        if(!Main.dedServ)return;
+        var cfg=ModContent.GetInstance<ZenithBalance>();
+        var save=(Main.myPlayer,Main.netMode,Main.gameMenu,Main.maxTilesX,Main.maxTilesY,
+            Main.player[Id],Main.npc[Target],Main.GameUpdateCount,Main.GameViewMatrix,cfg.IndependentHits);
+        var projectiles=Main.projectile;
+        var text=Main.combatText;
+        var savedBee=Projectile.perIDStaticNPCImmunity[ProjectileID.Bee][Target];
+        var savedGiant=Projectile.perIDStaticNPCImmunity[ProjectileID.GiantBee][Target];
+        try{
+            Main.myPlayer=Id;Main.netMode=0;Main.gameMenu=false;Main.maxTilesX=8400;Main.maxTilesY=2400;
+            Main.GameViewMatrix??=new Terraria.Graphics.SpriteViewMatrix(null);
+            Main.combatText=new CombatText[text.Length];
+            for(int i=0;i<Main.maxCombatText;i++)Main.combatText[i]=new CombatText{active=true};
+            Main.projectile=new Projectile[projectiles.Length];
+            for(int i=0;i<Main.projectile.Length;i++)Main.projectile[i]=new Projectile{whoAmI=i};
+            void Run(Action<Player> test){
+                Clock.SetValue(null,Main.GameUpdateCount+60u);
+                var p=Actor();
+                using var scope=new Main.CurrentPlayerOverride(p);
+                test(p);
+                foreach(var f in Main.ActiveProjectiles)f.active=false;
+                Main.npc[Target].active=false;
+            }
+            Check(cfg.IndependentHits,"default enabled");
+            foreach(bool on in new[]{false,true}){
+                cfg.IndependentHits=on;
+                foreach(int n in new[]{0,6,10,-1}){
+                    foreach(int id in new[]{ModContent.ProjectileType<ZenithDragon>(),
+                        ProjectileID.StardustDragon1,ProjectileID.StardustDragon2,
+                        ProjectileID.StardustDragon3,ProjectileID.StardustDragon4})
+                        Run(p=>Local(p,id,0,on,n));
+                    foreach(var (type,item) in new[]{
+                        (ProjectileID.ManaCloakStar,ItemID.ManaCloak),(ProjectileID.BeeCloakStar,ItemID.BeeCloak),
+                        (ProjectileID.StarVeilStar,ItemID.StarVeil),(ProjectileID.StarCloakStar,ItemID.StarCloak)})
+                        Run(p=>Local(p,type,item,on,n));
+                }
+                foreach(int n in new[]{0,6}){
+                    for(int kind=0;kind<4;kind++) Run(p=>Thorns(p,kind,n));
+                    foreach(int id in new[]{ProjectileID.Bee,ProjectileID.GiantBee})
+                    foreach(int item in new[]{ItemID.HoneyComb,ItemID.BeeCloak,ItemID.HoneyBalloon,
+                        ItemID.BalloonHorseshoeHoney,ItemID.SweetheartNecklace,ItemID.StingerNecklace})
+                        Run(p=>Swarm(p,on,n,id,item));
+                }
+                Run(Controls);
+            }
+            Run(SpawnFromContact);
+            Log($"Cooldowns PASS {checks} DONE");
+        }catch(Exception e){Log("FAIL cooldowns "+e);}
+        finally{
+            Main.projectile=projectiles;
+            Main.combatText=text;
+            Projectile.perIDStaticNPCImmunity[ProjectileID.Bee][Target]=savedBee;
+            Projectile.perIDStaticNPCImmunity[ProjectileID.GiantBee][Target]=savedGiant;
+            (Main.myPlayer,Main.netMode,Main.gameMenu,Main.maxTilesX,Main.maxTilesY,
+                Main.player[Id],Main.npc[Target],_,Main.GameViewMatrix,cfg.IndependentHits)=save;
+            Clock.SetValue(null,save.GameUpdateCount);
+        }
+    }
+}

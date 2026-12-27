@@ -17,8 +17,12 @@ Mods: {
 
 				Headers: {
 					General: "[i:509] General"
+					Sound: "[i:576] Sound"
 					Appearance: "[i:289] Appearance"
+					StatusDisplay: "[i:395] Status display"
 					Phase: "[i:2757] Vortex phase"
+					Wings: "[i:493] Zenith Wings"
+					Diagnostics: "[i:3123] Debug Mode"
 				}
 
 				ShowWelcomeMessage: {
@@ -30,22 +34,22 @@ Mods: {
 						'''
 				}
 
-				ExpandedTips: {
-					Label: Show all gear pages
+				AbilityVolume: {
+					Label: Zenith ability volume (%)
 					Tooltip:
 						'''
-						Off by default. Hover over Zenith gear and tap [c/E3C989:Shift] to turn the page.
-						Move away to return to page one. Turn this on to see all pages at once.
+						Defaults to [c/E3C989:50%] of the game sound level. Set to 0 to mute your ability cues.
+						Hear your own blocks, dodges, dashes, phasing, wall crossings, Nebula charge,
+						potion conversions, target locks and dragon summons. Weapon and whip sounds are separate.
 						'''
 				}
 
-				DebugMode: {
-					Label: Debug mode
+				LockSounds: {
+					Label: Empyrean lock-on sounds
 					Tooltip:
 						'''
-						Off by default. Enable [c/E3C989:/pz] for status and Apparition controls.
-						[c/E3C989:/pz kit] grants the armor, wings and Sigil in single player only.
-						Leave five inventory slots free. Bring your own Zenith.
+						On by default. A soft click marks a new target. A higher chime signals a stealth lock.
+						Switch off to mute these cues without affecting guidance, the reticle or other abilities.
 						'''
 				}
 
@@ -74,7 +78,7 @@ Mods: {
 					Label: Follow OTC opacity
 					Tooltip:
 						'''
-						Off by default. Requires OTC 5.1 or later.
+						Off by default. For player opacity, see Vortex phase below.
 						Apparition and halo follow armor set effects. Sword flight follows wings.
 						The dragon and Apparition whips follow minions.
 						Echoes and mirror shots follow projectiles.
@@ -108,6 +112,51 @@ Mods: {
 						'''
 						Off by default. Hides the Apparition behind you. Solar blocks and dashes keep their doubles.
 						You can also bind a key in Controls to toggle it for this character.
+						'''
+				}
+
+				BodyVisibility: {
+					Label: Resting Apparition opacity (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, default [c/E3C989:75%], step 1%.
+						Adjust the Apparition’s body outside Vortex phase. The halo, blades and weapons stay visible.
+						With Debug mode off, this slider takes priority over any saved command value.
+						'''
+				}
+
+				ArmorLightOpacity: {
+					Label: Armor glow opacity (%)
+					Tooltip:
+						'''
+						Range 0% to 100%, default [c/E3C989:75%], step 1%.
+						Adjust your armor glow and the glow of the Apparition and its doubles. Set to 0% to hide it.
+						[c/AAAAAA:Armor, Empyrean smoke, the halo, visor and weapons stay visible.]
+						'''
+				}
+
+				ShowEquipmentRarity: {
+					Label: Show equipment rarity
+					Tooltip: On by default. Shows the current rarity under the name of weapons, armor, accessories and tools from Terraria and other mods. Turning this off hides the line and keeps names and prefixes intact. Standard colors show ranks from Gray (-1) to Purple (11), plus Calamity Turquoise (12) and Pure Green (13). Special rarities keep their names.
+				}
+
+				RarityShimmer: {
+					Label: Animate rarity text
+					Tooltip:
+						'''
+						On by default. Zenith shimmers in teal and gold.
+						Unbound Zenith also cycles through the five class colors.
+						When off, Zenith fades from teal to gold and Unbound Zenith from violet to gold.
+						The name fades into a gold [c/E3C989:One with the Blade]. The blade still glints.
+						'''
+				}
+
+				ExpandedTips: {
+					Label: Show all gear pages
+					Tooltip:
+						'''
+						Off by default. Hover over Zenith gear and tap [c/E3C989:Shift] to turn the page.
+						Move away to return to page one. Turn this on to see all pages at once.
 						'''
 				}
 
@@ -148,49 +197,13 @@ Mods: {
 						'''
 				}
 
-				ShowEquipmentRarity: {
-					Label: Show equipment rarity
-					Tooltip: On by default. Shows the current rarity under the name of weapons, armor, accessories and tools from Terraria and other mods. Turning this off hides the line and keeps names and prefixes intact. Standard colors show ranks from Gray (-1) to Purple (11), plus Calamity Turquoise (12) and Pure Green (13). Special rarities keep their names.
-				}
-
-				RarityShimmer: {
-					Label: Animate rarity text
-					Tooltip:
-						'''
-						On by default. Zenith shimmers in teal and gold.
-						Unbound Zenith also cycles through the five class colors.
-						When off, Zenith fades from teal to gold and Unbound Zenith from violet to gold.
-						The name fades into a gold [c/E3C989:One with the Blade]. The blade still glints.
-						'''
-				}
-
-				BodyVisibility: {
-					Label: Resting Apparition opacity (%)
-					Tooltip:
-						'''
-						Range 0% to 100%, default [c/E3C989:75%], step 1%.
-						Adjust the Apparition’s body outside Vortex phase. The halo, blades and weapons stay visible.
-						With Debug mode off, this slider takes priority over any saved command value.
-						'''
-				}
-
-				ArmorLightOpacity: {
-					Label: Armor glow opacity (%)
-					Tooltip:
-						'''
-						Range 0% to 100%, default [c/E3C989:75%], step 1%.
-						Adjust your armor glow and the glow of the Apparition and its doubles. Set to 0% to hide it.
-						[c/AAAAAA:Armor, Empyrean smoke, the halo, visor and weapons stay visible.]
-						'''
-				}
-
 				PlayerVisibility: {
 					Label: Player opacity in phase (%)
 					Tooltip:
 						'''
 						Range 0% to 100%, default [c/E3C989:50%], step 5%.
 						Adjust how visible you are in Vortex phase.
-						If you follow EVS below, its invisibility setting takes priority.
+						If neither EVS nor OTC can supply an opacity value, this setting applies.
 						'''
 				}
 
@@ -208,8 +221,18 @@ Mods: {
 					Label: Use EVS invisibility settings
 					Tooltip:
 						'''
-						Off by default. Use the EVS player opacity setting in Vortex phase.
-						Without EVS, the player opacity above still applies.
+						Off by default. Use EVS invisible player opacity for your character in Vortex phase.
+						When both links are on, EVS takes priority unless you choose OTC in its settings.
+						'''
+				}
+
+				FollowOTCPhase: {
+					Label: Use OTC invisibility settings
+					Tooltip:
+						'''
+						Off by default. Use OTC invisible player opacity for your character in Vortex phase.
+						With both links on, turn on “Use OTC character settings” in OTC to override EVS.
+						Requires OTC to be enabled. The Apparition and the Appearance link are independent.
 						'''
 				}
 
@@ -221,14 +244,35 @@ Mods: {
 						Its reticle follows your aim and lights up on mirrored shots.
 						'''
 				}
+
+				AutoVault: {
+					Label: Zenith Wings auto-vault
+					Tooltip:
+						'''
+						On by default. Jump over low obstacles while walking.
+						Turning this off keeps held-key jumps, flight, hovering and normal steps.
+						'''
+				}
+
+				DebugMode: {
+					Label: Enable debug mode
+					Tooltip:
+						'''
+						Off by default. Enable [c/E3C989:/pz] for status and Apparition controls.
+						[c/E3C989:/pz kit] grants the armor, wings and Sigil in single player only.
+						Leave five inventory slots free. Bring your own Zenith.
+						'''
+				}
 			}
 
 			ReforgeSettings: {
 				DisplayName: Zenith Reforging · Server
 
 				Headers: {
+					ArmorReforge: "[i:35] Armor reforging"
+					MiscReforge: "[i:84] Misc. equipment reforging"
 					Goblin: "[i:398] Reforge rules"
-					SwingTiming: "[i:4956] Melee timing"
+					SwingTiming: "[i:4956] Melee timing and hit detection"
 					Growth: "[i:4956] Awakening stages"
 					Solar: "[i:2763] Solar · Melee and protection"
 					Vortex: "[i:2757] Vortex · Ranged and mobility"
@@ -249,10 +293,79 @@ Mods: {
 					Label: Enable armor reforging
 					Tooltip:
 						'''
-						[c/E3C989:On by default]. The Goblin Tinkerer can reforge armor with Project Zenith alone.
-						Works with non-vanity armor from Terraria and other mods. Zenith Armor is optional.
-						Turn this off to stop Project Zenith armor rolls at the Goblin and in remote reforges.
-						Existing modifiers, manual edits and reforging from other mods still work.
+						[c/E3C989:On by default]. Armor and matching vanity pieces can roll accessory modifiers.
+						Turning off reforging preserves existing modifiers and bonuses. Misc. equipment has its own settings.
+						With Project Zenith alone, this switch controls basic rolls, class modifiers and Unbound Armor.
+						With Armor Reforge or EVS, it controls only Project Zenith's armor modifiers.
+						Armor Reforge takes priority over EVS for basic rolls.
+						'''
+				}
+
+				ArmorModdedPrefixes: {
+					Label: Allow modded armor modifiers
+					Tooltip:
+						'''
+						On by default. Turn off to roll only vanilla accessory modifiers on armor.
+						Existing modded modifiers stay on the item. Their bonuses resume when you turn this back on.
+						This option and the two below apply only when Project Zenith handles basic rolls.
+						'''
+				}
+
+				ArmorBaseCost: {
+					Label: Armor reforge cost (%)
+					Tooltip:
+						'''
+						Default 100%, from 0% to 300% in steps of 10%. Set to 0 for free armor reforges.
+						Shopping discounts and NPC happiness still apply. Zenith and Unbound multipliers are separate.
+						'''
+				}
+
+				ArmorLegacyPricing: {
+					Label: Use legacy armor pricing
+					Tooltip:
+						'''
+						Off by default. Prices depend on the item, materials and similar armor of the same rarity.
+						Legacy pricing uses defense and rarity to estimate the price of very low-value armor.
+						'''
+				}
+
+				MiscEnabled: {
+					Label: Enable misc. equipment reforging
+					Tooltip:
+						'''
+						[c/E3C989:On by default]. The Goblin can reforge pets, light pets, minecarts, mounts and hooks.
+						Accessory modifiers apply in their matching slots. Turning off reforging keeps existing modifiers.
+						With Project Zenith alone this controls basic rolls and Unbound Accessory on misc. gear.
+						With EVS or Equipment Reforge this controls only new Unbound Accessory rolls on that gear.
+						Equipment Reforge takes priority over EVS. Regular accessories are unaffected.
+						'''
+				}
+
+				MiscModdedPrefixes: {
+					Label: Allow modded modifiers on misc. gear
+					Tooltip:
+						'''
+						On by default. Turn off to roll only vanilla accessory modifiers on misc. gear.
+						Existing modded modifiers are saved, but their bonuses pause until you turn this back on.
+						This option and the two below it apply only when Project Zenith handles basic reforging.
+						'''
+				}
+
+				MiscCost: {
+					Label: Misc. reforge cost (%)
+					Tooltip:
+						'''
+						Default 100%, from 0% to 300% in steps of 10%. Set to 0 for free misc. reforges.
+						Only affects the five misc. slots. Shopping discounts and NPC happiness still apply.
+						'''
+				}
+
+				MiscLegacyPricing: {
+					Label: Use classic misc. prices
+					Tooltip:
+						'''
+						Off by default. Normal prices consider item and material values, with similar gear as a fallback.
+						Enable for the older rarity estimate. Both methods include a surcharge for mounts and minecarts.
 						'''
 				}
 
@@ -272,7 +385,7 @@ Mods: {
 						'''
 						Range 0% to 100%, default [c/E3C989:20%], step 1%.
 						If Unbound Armor misses, this is the chance to roll a class modifier.
-						Without another armor pool, class modifiers share all remaining rolls.
+						Other rolls use the base pool. Vanity pieces only use the base pool.
 						To stop these rolls, turn off Enable armor reforging.
 						'''
 				}
@@ -293,37 +406,48 @@ Mods: {
 						'''
 						Range 0% to 100%, default [c/E3C989:8%], step 1%.
 						Collect the Zenith sword, the full Zenith armor set and Zenith Wings to unlock this roll.
-						Applies to reforgeable accessories. Set to 0 to stop random rolls.
+						Eligible misc. equipment shares this chance when its reforge option is on.
+						Set to 0 to stop random rolls.
+						'''
+				}
+
+				ZenithBaseCost: {
+					Label: Zenith gear base reforge cost (%)
+					Tooltip:
+						'''
+						Applies to the three Zenith armor pieces, Zenith Wings and Zenith Sigil. Default [c/E3C989:125%], range 100% to 300%.
+						Discounts still apply. An Unbound result multiplies the discounted quote.
+						Set to 100% to restore regular prices. A prefix or color change never adds this cost.
 						'''
 				}
 
 				ArmorCost: {
-					Label: Armor reforge cost (%)
+					Label: Unbound armor roll cost (%)
 					Tooltip:
 						'''
 						Range 100% to 2000%, default [c/E3C989:500%], step 1%.
-						Applies at the Goblin only when a Project Zenith modifier can roll.
-						100% keeps the usual price. Discounts still apply.
+						Applies to the discounted price only when you roll an Unbound armor modifier.
+						Standard and class modifiers keep their usual price. Set to 100% to remove the surcharge.
 						'''
 				}
 
 				WeaponCost: {
-					Label: Weapon reforge cost (%)
+					Label: Unbound weapon roll cost (%)
 					Tooltip:
 						'''
 						Range 100% to 2000%, default [c/E3C989:300%], step 1%.
-						Applies at the Goblin only when a Project Zenith modifier can roll.
-						100% keeps the usual price. Discounts still apply.
+						Applies to the discounted price only when you roll an Unbound weapon modifier.
+						Standard and class modifiers keep their usual price. Set to 100% to remove the surcharge.
 						'''
 				}
 
 				AccessoryCost: {
-					Label: Accessory reforge cost (%)
+					Label: Unbound accessory roll cost (%)
 					Tooltip:
 						'''
 						Range 100% to 2000%, default [c/E3C989:300%], step 1%.
-						Applies at the Goblin only when a Project Zenith modifier can roll.
-						100% keeps the usual price. Discounts still apply.
+						Applies to the discounted price only when you roll an Unbound accessory modifier.
+						Standard and class modifiers keep their usual price. Set to 100% to remove the surcharge.
 						'''
 				}
 
@@ -339,18 +463,52 @@ Mods: {
 				}
 
 				ProtectMeleeTiming: {
-					Label: Protect melee swing timing
-					Tooltip: "Applies to all players with or without Zenith gear. Sets minimum swing and use times after all speed bonuses. Turning this off leaves the separate Unbound speed limit in place."
+					Label: Protect melee and whip hits
+					Tooltip:
+						'''
+						On by default. Your held weapon must gain speed from Project Zenith gear, a set or a modifier.
+						Checks for a speed bonus above +300% or a short animation. Swings with enough time keep their speed.
+						Turning this off also disables path checks. The separate Unbound speed limit still applies.
+						'''
+				}
+
+				GlobalMeleeTiming: {
+					Label: Include other speed sources
+					Tooltip:
+						'''
+						Off by default. Check eligible weapons even if another mod or a potion provides all the speed.
+						Requires Protect melee and whip hits.
+						'''
 				}
 
 				HoldoutTicks: {
 					Label: Held swing minimum (ticks)
-					Tooltip: "For melee swings driven by a held projectile, such as Earth. Defaults to 9 ticks. Shorter swings may miss the meteor hit window. 60 ticks per second."
+					Tooltip: "For swings driven by a held projectile, such as Earth. Defaults to 7 ticks. Shorter swings may miss the meteor hit window. There are 60 ticks in a second."
 				}
 
 				SwingTicks: {
 					Label: Direct swing minimum (ticks)
-					Tooltip: "For single-use swings that hit with the blade, such as Gael's Greatsword. Defaults to 3 ticks. Shorter swings may skip combo checks. Excludes tools, whips and burst attacks."
+					Tooltip: "For single swings that hit with the blade, such as Gael's Greatsword. Defaults to 3 ticks. Shorter swings may skip a combo hit. Excludes tools and burst attacks."
+				}
+
+				ProtectWeaponPaths: {
+					Label: Protect fast projectiles and whips
+					Tooltip:
+						'''
+						On by default. Check gaps between whip segments and along fast spear, flail and returning weapon paths.
+						Keeps projectile speed intact. Leaves yoyos and the Stardust apparition’s whips alone.
+						Turning this off also disables the two minimums below. The two swing minimums above still apply.
+						'''
+				}
+
+				WhipTicks: {
+					Label: Whip minimum (ticks)
+					Tooltip: "Applies to the whip in your hand. Defaults to 4 ticks. Shorter swings may end before the lash extends."
+				}
+
+				SpearTicks: {
+					Label: Spear thrust minimum (ticks)
+					Tooltip: "For weapons using the vanilla spear motion. Defaults to 3 ticks. Shorter thrusts can end before the tip extends."
 				}
 
 				Early: {
@@ -1035,6 +1193,16 @@ Mods: {
 					Stardust: "[i:3381] Stardust · Summons and whips"
 					Empyrean: "[i:963] Empyrean · Rogue and gravity wells"
 					Wings: "[i:493] Zenith Wings · Flight and volley"
+				}
+
+				IndependentHits: {
+					Label: Separate hit cooldowns for dragons and retaliation
+					Tooltip:
+						'''
+						The Zenith Dragon, Stardust Dragon, cloak stars and bees released when hurt
+						no longer compete with weapon hits. Dragon segments and swarms keep their own cooldowns.
+						Bee weapons and direct thorns damage are unchanged. Enabled by default, even without Zenith armor.
+						'''
 				}
 
 				CalamityForge: {
@@ -2184,6 +2352,9 @@ Mods: {
 			Tier: "[c/ADBCCD:Rarity]  {0}"
 			Zenith: Zenith
 			Ascendant: Unbound · Zenith
+			WinPrice: Total if you roll Unbound · {0}
+			ShortStop: Not enough coins for an Unbound roll. No coins spent.
+			ShortNormal: You only have enough coins for a regular roll. Unbound modifiers are excluded this time.
 			Locked: Unbound rolls locked ({0}/5) · Collect {1}
 			Stage0: Pre-Hardmode
 			Stage1: Hardmode
@@ -2435,7 +2606,7 @@ Mods: {
 			TravelInfo:
 				'''
 				Gain {0}% movement speed. The full set also adds {1}% running acceleration
-				Automatically jump obstacles. Hold Jump to keep jumping
+				Hold Jump to keep jumping. Toggle auto-vault in settings
 				Walk on liquids and move more easily on ice
 				Grants immunity to falls, lava, burning and damaging blocks
 				'''
@@ -2664,7 +2835,7 @@ Mods: {
 		Show: Apparition visible.
 		JumpReport:
 			'''
-			Wing boots {0} · Assisted jumps {1} · Last ledge {2} tiles
+			Auto-vault {0} · Assisted jumps {1} · Last ledge {2} tiles
 			Jump speed {3} tiles/s · Gravity {4} tiles/s²
 			'''
 		VolleyStatus: Wing blades | {0} | Last drain {1} HP
@@ -2681,7 +2852,7 @@ Mods: {
 		SwordEarth: Unbound · Zenith (Calamity)
 		SwordStats: "[c/E3C989:{0}] · Damage {1} · Critical chance {2}% · Knockback {3} · Weapon size x{4}"
 		LocalOnly: Claim gear with a living character in single player only.
-		DebugDisabled: Debug commands are off. Enable Debug mode in Local Settings / General.
+		DebugDisabled: Debug commands are off. Enable debug mode at the bottom of Local Settings.
 		Help: Check status, adjust the Apparition or claim a single-player test kit
 		BodyOpacity: Apparition body opacity {0}%. Use /pz opacity to cycle or specify 0 to 100
 		NebulaStatus:

@@ -7,7 +7,7 @@ Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 [h2]💡 Why I Made This Mod[/h2]
 Your old swords fight together in the Zenith. What if your old armor fought beside you too?
 
-Put on the [b]Zenith Helm, Plate and Greaves[/b]. Behind you, a figure made of starlight takes up the First Fractal. Three crystals charge your guard. When the fourth lights up, you can dodge a hit and keep all three charges. Echoes inflict Zenith Pressure. The Sigil strengthens it.
+Equip the [b]Zenith Helm, Plate and Greaves[/b]. The Apparition raises the First Fractal. Three crystals charge your guard. The fourth lets you dodge without spending them. Echoes inflict Zenith Pressure. The Sigil strengthens it.
 
 [h2]✨ One Guardian, Five Answers[/h2]
 [list]
@@ -19,19 +19,19 @@ Put on the [b]Zenith Helm, Plate and Greaves[/b]. Behind you, a figure made of s
 [/list]
 
 [h2]🎮 Getting Started[/h2]
-Show the Guide a copper helmet. Craft in stages or in one go. In Classic worlds, the wings can use an extra Hoverboard and 8 Luminite Bars in place of the Celestial Starboard. Tap [b]Shift[/b] for more.
+Show the Guide a copper helmet. Craft in stages or all at once. In Classic, an extra Hoverboard and 8 Luminite Bars can replace the Celestial Starboard. Tap [b]Shift[/b] for details.
 [list]
 [*][b]Ride a blade.[/b] With Zenith Wings, hold Down to dive or Down + Jump to hover. Attack at full charge to release all six swords.
 [*][b]Cross the wall.[/b] Double-tap Down to phase (Up if reversed). Double-tap left or right to dash. Crossing a wall starts a 4-second cooldown by default.
-[*][b]Stack dash accessories.[/b] Solar and Vortex keep supported speed, damage and cooldown bonuses with a single trail.
+[*][b]Stack dash accessories.[/b] Solar and Vortex keep compatible speed, damage and cooldown bonuses in one trail.
 [*][b]Keep a second Zenith.[/b] The armor unlocks the sword. Add the Zenith Sigil to unlock other eligible weapons. Crafting the Sigil consumes one Zenith.
-[*][b]Visit the Goblin.[/b] Roll 14 new modifiers. Unlock Unbound rolls with Zenith, its armor and wings. Eligible rolls cost 5x for armor and 3x for weapons and accessories. Hosts can toggle armor reforging and set prices in Zenith Reforging.
-[*][b]Local Settings / Appearance.[/b] Six forms, five visors. Reduce effects, Disable effects and Follow OTC opacity all start off.
+[*][b]14 modifiers.[/b] Reforge armor, vanity pieces, pets, light pets, mounts, carts and hooks. Collect Zenith, its armor and wings to unlock Unbound. Only Unbound rolls cost 5x for armor or 3x for weapons and accessories. Zenith armor, wings and Sigil have a 25% higher base price. Hosts can set prices and odds.
+[*][b]Local settings.[/b] Pick from six forms and five visors. Set sound levels, effects, OTC opacity and auto-vault.
 [*][b]Playing Thorium?[/b] Throwers call on Empyrean. Healers and Bards call on Nebula. Your weapon keeps its damage class.
 [/list]
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Standalone. Match versions in multiplayer. Tune Vanilla, Calamity, Fargo's Souls and Custom separately. Reload recipe edits. Debug off by default. Zenith overrides Fargo's dash. SBM groups all five armor icons. EVS shows the greaves toggle.
+Standalone. Match versions in multiplayer. Debug commands start off. Separate Vanilla, Calamity, Fargo's Souls and Custom presets. Reload recipe edits. Zenith takes over dashes. SBM groups five armor icons. EVS shows the greaves switch.
 
 [hr][/hr]
 [h1]🇨🇳 天顶计划[/h1]
@@ -53,19 +53,19 @@ Standalone. Match versions in multiplayer. Tune Vanilla, Calamity, Fargo's Souls
 [/list]
 
 [h2]🎮 使用方式[/h2]
-带一顶铜头盔去问向导。从早期盔甲一路往上合，也可以备齐材料直接锻造。经典世界想做天顶之翼？多一块悬浮板和 8 块夜明锭，就能替代天界星盘。轻按 [b]Shift[/b] 翻页。
+带铜头盔去问向导。分段锻造，或备齐材料一次合成。经典世界可用额外的悬浮板和 8 块夜明锭替代天界星盘。按 [b]Shift[/b] 翻页。
 [list]
 [*][b]六剑为翼。[/b]装备天顶之翼，空中按住下键快速坠落，下键加跳跃键御剑悬停。蓄满后再出手，六剑齐发。
 [*][b]星璇穿隙。[/b]双击下键切换虚化，反转套装按键时改用上键。双击左或右方向键冲刺，成功穿墙后默认冷却 4 秒。
-[*][b]冲刺饰品可以一起戴。[/b]日耀冲撞和星璇穿梭继承已适配饰品的提速、撞击伤害和冷却缩减，身后只留天顶套的轨迹。
+[*][b]冲刺饰品可以一起戴。[/b]日耀冲撞和星璇穿梭继承适配饰品的提速、撞击伤害和冷却缩减，只留天顶套的轨迹。
 [*][b]留好第二把剑。[/b]穿齐三件套即可让天顶剑全解放。再佩戴剑印，其他适用武器也能全解放。锻造剑印会消耗一把天顶剑。
-[*][b]哥布林重铸。[/b]新增 14 种词缀。集齐天顶剑、三件天顶盔甲和天顶之翼，解锁全解放词缀。能抽到新词缀时，盔甲默认 5 倍价，武器和饰品 3 倍。房主可在「天顶重铸」里调价、开关盔甲重铸。
-[*][b]本地设置的「外观」。[/b]六种形态，五款镜片。「精简特效」「关闭特效」和「跟随 OTC 透明度」默认关闭。
+[*][b]14 种词缀。[/b]盔甲、时装、宠物、光照宠物、坐骑、矿车和抓钩都能重铸。集齐天顶剑、三件盔甲和天顶之翼解锁全解放。抽中才收 5 倍（盔甲）或 3 倍（武器、饰品）。天顶三件套、天顶之翼和天顶剑印的基价提高 25%。价格和几率可调。
+[*][b]本地设置。[/b]六种形态，五款镜片。可调音量和特效、跟随 OTC 透明度，或关闭自动跃障。
 [*][b]装了瑟银？[/b]投手唤起皇天，牧师和吟游诗人唤起星云，武器保留原本的伤害类型。
 [/list]
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-无需前置，联机版本须一致。房主可分别调整原版、灾厄、法狗魂灵和自定义预设。改灾厄配方需重载。调试默认关。天顶套接管法狗冲刺。SBM 归组五个盔甲状态，EVS 盔甲袋显示护胫开关。
+无需前置，联机版本须一致。原版、灾厄、法狗魂灵和自定义预设独立。改配方需重载。调试默认关闭。天顶套接管冲刺。SBM 归组五个盔甲状态，EVS 盔甲袋显示护胫开关。
 
 [hr][/hr]
 💬 [url=https://github.com/AnakinHuang/ProjectZenith]GitHub - Guides & Feedback / 指南与反馈[/url]

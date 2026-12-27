@@ -4,7 +4,8 @@
 
 | Version / 版本 | Title / 主题 | Notes / 说明 |
 | --- | --- | --- |
-| v1.3.3 | A Single Dash / 冲刺联动兼容 | [Release notes / 发行说明](../../RELEASE_NOTES.md) / [Workshop change notes / 工坊更新日志](../../changelog.txt) / [Verification / 校验](v1.3.3.json) |
+| v1.4.0 | At the Goblin's Anvil / 哥布林的锻台 | [Release notes / 发行说明](../../RELEASE_NOTES.md) / [Workshop change notes / 工坊更新日志](../../changelog.txt) / [Verification / 校验](v1.4.0.json) |
+| v1.3.3 | A Single Dash / 冲刺联动兼容 | [Release notes / 发行说明](v1.3.3.md) / [Workshop change notes / 工坊更新日志](v1.3.3.txt) / [Verification / 校验](v1.3.3.json) |
 | v1.3.2 | Sure Footing / 脚踏实地 | [Release notes / 发行说明](v1.3.2.md) / [Workshop change notes / 工坊更新日志](v1.3.2.txt) / [Verification / 校验](v1.3.2.json) |
 | v1.3.1 | At Your Feet / 足下双剑 | [Release notes / 发行说明](v1.3.1.md) / [Workshop change notes / 工坊更新日志](v1.3.1.txt) / [Verification / 校验](v1.3.1.json) |
 | v1.3.0 | A Clearer Sky / 天光澄明 | [Release notes / 发行说明](v1.3.0.md) / [Workshop change notes / 工坊更新日志](v1.3.0.txt) / [Trailer / 预告片](https://youtu.be/GDPiBxhyZ3U) / [Verification / 校验](v1.3.0.json) |

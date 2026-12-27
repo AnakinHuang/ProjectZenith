@@ -230,6 +230,7 @@ public sealed class ZenithRush : ModPlayer
             side=Player.controlLeft==Player.controlRight?Player.direction:Player.controlRight?1:-1;
         if(side!=0 && !Pose.Moving && Wait==0 && Player.dashDelay==0 && !Main.gameMenu && !Player.noItems) {
             Begin(side,vortex.Active,Player.HeldItem.type==ItemID.Zenith);
+            ZenithAudio.Play(Player, vortex.Active ? ZenithCue.VortexDash : ZenithCue.SolarDash);
             Player.timeSinceLastDashStarted=0;
             Player.GetModPlayer<ZenithPlayer>().obstacleJump.Reset();
             Protect(vortex.Active?RiftFrames:SolarFrames);
@@ -299,6 +300,7 @@ public sealed class ZenithRush : ModPlayer
         exitPoint=plan.Exit;
         Pose=a.Cross(distance,before.Y-plan.Exit.Y,RiftFrames);
         Prints.Clear();
+        ZenithAudio.Play(Player, ZenithCue.CrossWall);
         Notify(1);
         if(Main.netMode==NetmodeID.MultiplayerClient)
             NetMessage.SendData(MessageID.PlayerControls,number:Player.whoAmI);

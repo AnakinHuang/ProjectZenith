@@ -69,11 +69,28 @@ The server keeps 99 values for each profile. On first use, the game looks for Fa
 | 回响间隔最多缩短（%） / Max echo delay reduction (%) | 25 | 25 | 25 | 25 | 0 - 45 |
 | 天顶剑充能与冷却加速（%） / Zenith recovery speed (%) | 10 | 10 | 10 | 10 | 0 - 30 |
 
-## Melee timing / 近战挥击保护
+<a id="melee-timing"></a>
 
-Under **Zenith Reforging / Melee timing**, the server can switch minimum swing times on or off. Both sliders run from 1 to 30 game ticks, at 60 ticks per second. Defaults are 9 for Calamity's custom held swings such as Earth and 3 for direct single swings such as Gael's Greatsword. The limit applies after all speed bonuses, with or without Zenith gear. It leaves burst weapons, tools and whips alone. Very low values can skip a hit or combo check.
+## Melee timing and hit detection / 近战挥击与轨迹保护
 
-**天顶重铸 / 近战挥击保护** 默认开启。服务端可分别设置无限大地等灾厄持有型挥击和盖尔大剑等普通单次挥击的最低帧数，默认 9 帧和 3 帧。两个滑条都可在 1 至 30 帧之间调整，每秒 60 帧。所有攻速加成结算后才应用下限，无需穿戴天顶套。工具、鞭子和分段连发不受影响。设得过低可能再次跳过命中或连击判定。
+**Zenith Reforging / Melee timing and hit detection** checks for speed from your Project Zenith gear, set or modifiers. Enable **Include other speed sources** to extend it to other builds. A held weapon above +300% attack speed (over 4× base) can need protection, and a potion can cut its animation short at a lower speed. Only short use times and animations are raised. The host can set each minimum from 1 to 30 ticks at 60 ticks per second.
+
+**天顶重铸 / 近战挥击与轨迹保护** 默认检查天顶计划装备、套装或词缀实际提供的加速。开启 **全局保护近战与鞭子** 可覆盖其他来源。面板攻速加成超过 300%（总攻速超过 4 倍）或实际帧数过低时检查挥击。药水也可能让面板未到 4 倍的武器提前收招。仅补足过短的动作和使用间隔。房主可以分别调节下限，范围 1 至 30 帧，每秒 60 帧。
+
+| Attack / 动作 | Default ticks / 默认帧数 | Example / 示例 |
+| --- | ---: | --- |
+| Held swing / 持有型挥击 | 7 | Earth / 无限大地 |
+| Direct swing / 普通挥击 | 3 | Gael's Greatsword / 盖尔大剑 |
+| Whip / 挥鞭 | 4 | Kaleidoscope / 万花筒 |
+| Spear thrust / 长矛突刺 | 3 | Gungnir / 永恒之枪 |
+
+**Protect fast projectiles and whips** checks for missed contact between adjacent whip segments and along supported thrusts, flail launches, boomerangs, axes and hammers. It also covers the Terra Blade beam and Daybreak. Fast shots keep their launch speed. A vanilla spear that would outrun its own hit check stays inside that distance for the affected step. Yoyos and apparition whips keep their own behavior.
+
+**保护高速弹体与鞭子** 会检查相邻鞭节之间的空隙，以及长矛、连枷、回旋镖、飞斧和飞锤本次移动实际经过的路径。泰拉刃剑气和破晓之光也在支持范围内。保留原有发射速度。原版长矛单步伸展超过自身命中判定距离时，只收回该步越界的部分。悠悠球和星尘神影挥鞭保持原样。
+
+Switch off **Protect fast projectiles and whips** to keep only the first two swing minimums. Switching off **Protect melee and whip hits** disables all four minimums and path checks. The separate Unbound speed curve stays in effect.
+
+关闭 **保护高速弹体与鞭子** 后，仅保留前两类挥击的帧数保护。关闭 **保护近战与鞭子命中** 会停用四类帧数保护和轨迹检查。全解放词缀自身的攻速限制独立生效。
 
 ## 日耀 / 近战与冲撞 / Solar / Melee and dash
 

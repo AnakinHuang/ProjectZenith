@@ -4,9 +4,13 @@
 
 ## Armor reforging / 盔甲重铸
 
-The Goblin can reforge non-vanity armor from Terraria and other mods with Project Zenith alone. The host can toggle **Zenith Reforging / Reforge rules / Enable armor reforging**. It starts on. Turning it off stops Project Zenith armor rolls at the Goblin and in standard remote reforges. Existing modifiers, direct edits and other mods' armor rolls still work.
+With Project Zenith alone the Goblin Tinkerer can roll accessory modifiers on armor and vanity head, body and leg pieces, including modded gear. Find **Enable armor reforging** under **Zenith Reforging / Armor reforging**. The host can set the cost from 0% to 300% (default 100%), use legacy pricing or allow only vanilla modifiers. Turning off reforging keeps equipped bonuses. Disabling modded modifiers preserves them on items but pauses their bonuses.
 
-只安装天顶计划，哥布林工匠就能重铸原版和其他模组的非时装盔甲。房主可在 **天顶重铸 / 重铸规则 / 开启盔甲重铸** 中调整，默认开启。关闭后，哥布林和使用标准接口的远程重铸都不再抽取天顶计划的盔甲词缀。已有词缀、手动编辑和其他模组的盔甲重铸仍然有效。
+**Armor Reforge** manages basic armor rolls when enabled, followed by **Equipment & Vanity Switch (EVS)**, then **Project Zenith**. With a different provider active, the Project Zenith switch only controls new class and Unbound Armor rolls. These require a functional armor piece and permission to roll modded modifiers. Turning off EVS armor reforging leaves it off. Equipment Reforge only manages the five miscellaneous slots.
+
+单独启用天顶计划，哥布林工匠就能为原版和模组的头盔、胸甲、护腿及对应时装重铸饰品词缀。房主可在 **天顶重铸 / 盔甲重铸** 中开关此功能、选择旧版计价，或将费用调为 0% 至 300%（默认 100%）。关闭重铸后已有词缀仍然生效。关闭模组词缀后，已有模组词缀保留，加成暂停。
+
+基础盔甲重铸优先由 **Armor Reforge** 管理，其次是 **EVS**，最后是 **天顶计划**。其他模组接管时，天顶计划的开关只控制新抽到的职业词缀和全解放·甲。这两类词缀仅限功能盔甲，还需要负责基础重铸的模组允许模组词缀。关闭 EVS 的盔甲重铸后，天顶计划不会接手。Equipment Reforge 只管理五类杂项装备。
 
 ## Unlocking Unbound / 解锁全解放词缀
 
@@ -28,23 +32,39 @@ Existing characters get credit for items found by the game's normal entry check,
 
 ## Odds and prices / 几率与价格
 
-The Goblin's multiplier applies on every attempt that can roll a Project Zenith modifier. Before you unlock Unbound, weapons, tools and accessories keep their usual prices. Class armor rolls are already available. Existing discounts still apply.
+The Goblin shows the base quote after discounts. The three Zenith armor pieces, Zenith Wings and Zenith Sigil start at **125%** of the usual reforge price. Set **Zenith gear base reforge cost** to 100% to remove the difference. This leaves sale prices unchanged. Gaining Zenith rarity from a prefix or holding the Zenith sword never adds this cost.
 
-哥布林只在能抽到天顶计划词缀时按倍率收费，即使这次最终抽到普通词缀。解锁前武器、工具和饰品沿用原价，盔甲仍可抽到职业词缀。已有折扣照常生效。
+Hover over the reforge button to see the total for an Unbound result. **Only a roll that ends with an Unbound modifier multiplies the displayed quote.** Replacing an Unbound modifier with a normal or class modifier costs the displayed price.
 
-| Gear / 部位 | Chance per attempt / 每次几率 | Cost / 价格 |
+哥布林显示折后基础报价。天顶三件套、天顶之翼和天顶剑印默认按原重铸基价的 **125%** 报价。将 **天顶装备重铸基价** 设为 100% 即可恢复原价。出售价格保持不变。普通装备靠词缀升到天顶级，或手持天顶剑临时变色，都不收这笔差价。
+
+悬停重铸按钮可查看抽中全解放时的总价。**只有本次最终抽中全解放才按报价乘以下表倍率。** 假设一件天顶盔甲原价 1 金，调价后为 1 金 25 银。没有折扣时，洗出职业词缀只收 1 金 25 银，洗出全解放·甲共收 6 金 25 银。
+
+| Gear / 部位 | Chance per attempt / 每次几率 | Total on an Unbound result / 抽中全解放时的总价 |
 | --- | --- | --- |
 | Armor / 盔甲 | 5% Unbound Armor / 全解放·甲 | 5x |
 | Weapons and tools / 武器与工具 | 5% shared by eligible Unbound rolls / 对应全解放词缀合计 | 3x |
 | Accessories / 饰品 | 8% Unbound Accessory / 全解放·饰 | 3x |
 
-When another mod such as Zenith Armor offers armor modifiers, a miss on Unbound Armor gives the class modifiers a 20% chance. The other mod handles the rest. If there is no other pool, the available class modifiers split all remaining rolls. Drops and crafting never roll these new modifiers.
+Pets, light pets, minecarts, mounts and grappling hooks can roll accessory modifiers at the Goblin Tinkerer by default. Equip them in their matching slots to gain the bonuses. **Equipment Reforge** takes priority when enabled, followed by **Equipment Vanity Switch** (EVS), then Project Zenith. The active mod controls the base price, the choice of pricing formula and whether modded modifiers are allowed. The default price scale is 100% and can be adjusted from 0% to 300%.
 
-若已启用 Zenith Armor 等提供盔甲词缀的模组，未抽中全解放·甲后，再以 20% 几率抽取职业词缀，其余交还原有词缀池。只有天顶计划提供盔甲词缀时，可用职业平分全解放以外的机会。掉落和制作不会直接获得这批新词缀。
+宠物、光照宠物、矿车、坐骑和抓钩默认可在哥布林工匠处重铸饰品词缀，放入对应杂项栏后生效。启用 **Equipment Reforge** 时优先使用它的规则，其次是 **Equipment Vanity Switch**（EVS），最后是天顶计划。请在负责基础重铸的模组中设置计价方式、费用倍率和是否允许模组词缀。EVS 和天顶计划的倍率默认 100%，可调范围为 0% 至 300%。
+
+When Project Zenith runs alone, **Enable misc. equipment reforging** controls both ordinary rolls and Unbound Accessory on these five slots. With another provider active, this switch only controls new Unbound Accessory rolls on these items. They share the regular accessory chance and Unbound multiplier. Turning off the provider's reforging keeps existing modifiers and prevents new rolls. Turning off modded modifiers in EVS or Project Zenith also pauses their bonuses. Neither switch changes regular accessories.
+
+单独使用天顶计划时，**开启杂项重铸**同时控制基础重铸和全解放·饰。由其他模组接管时，天顶计划的开关只决定杂项能否新抽到全解放·饰，几率和全解放倍率沿用饰品设置。关闭 EVS 的基础重铸后，天顶计划不会接手。关闭重铸会保留已有词缀，关闭负责重铸的 EVS 或天顶计划中的模组词缀选项还会暂停模组词缀的加成。普通饰品不受影响。
+
+On functional armor the Goblin tries Unbound Armor first if unlocked. On a miss, or before unlocking it, the default chance for a class modifier is 20%. All remaining rolls use the basic pool. Found and crafted items can roll ordinary modifiers only.
+
+重铸功能盔甲时，解锁后先抽全解放·甲。未抽中或尚未解锁时，再以默认 20% 几率抽职业词缀，其余使用基础词缀池。掉落和制作的装备只能获得基础词缀。
 
 Auto Reforge and Auto Reforge Plus use the same unlock, chances and cost multipliers as the Goblin. Their discounts still apply. Unavailable Zenith targets disappear when the rules change. Automatic reforging stops if no selected target remains.
 
 Auto Reforge 和 Auto Reforge Plus 沿用哥布林的解锁条件、几率和费用倍率，保留各自的折扣。规则改变后，无法再抽到的天顶计划词缀会从目标列表移除。没有剩余目标时，自动重铸停止。
+
+If you can only afford the ordinary price, a manual roll draws from the ordinary pool, including eligible class modifiers. A guaranteed Unbound roll or an automatic search targeting Unbound stops before payment if you cannot cover the higher price. Auto Reforge keeps its coin reserve.
+
+若余额只够基础价，手动重铸仍可抽取普通和适用的职业词缀。若全解放几率为 100%，或自动重铸目标包含全解放词缀，余额不足时会在扣款前停止。自动重铸设置的保留金额也会计入检查。
 
 Remote mods using standard reforging share the unlock and odds. They set their own prices. HERO's Mod and DragonLens let you choose a compatible modifier directly, even before collecting the set. Existing items and edited modifiers keep their world-stage bonuses.
 
@@ -109,9 +129,9 @@ Unbound armor and accessories share one melee speed bonus. The first 60 percenta
 
 全解放盔甲和饰品共用一条近战攻速曲线。前 60% 全额生效，面板上各件合计 +100% 时实际获得 +80%，再往上逐渐接近 +100%。单件提示显示叠加前的数值。
 
-When a melee swing would exceed 5× speed, only the extra speed from Unbound gear and weapon prefixes is trimmed. Earth keeps eight ticks at 5×. Other mods can still change the final timing. Whip speed is separate. Unbound discounts can make spells free without restoring mana on cast.
+Above 5× speed, only the extra speed from Unbound gear and weapon modifiers is trimmed. [Melee timing](presets.md#melee-timing) separately protects short swings. Default minimums are 7 ticks for Earth, 3 for Gael's Greatsword, 4 for whips and 3 for spear thrusts. Path checks cover gaps between whip segments and skipped contacts on fast throws. Unbound discounts can make spells free without restoring mana on cast.
 
-近战挥舞超过 5 倍速时，只收回全解放装备和武器词缀多给的加速。以无限大地为例，5 倍速仍留有 8 帧挥舞时间。其他模组仍能改变最终时长，鞭子攻速独立计算。全解放词缀可以把魔耗降至零，施法不会因此倒加魔力。
+近战挥舞超过 5 倍速时，只收回全解放装备和武器词缀多给的加速。[近战挥击保护](presets.md#melee-timing) 单独生效。触发保护时，无限大地默认至少保留 7 帧，盖尔大剑 3 帧，挥鞭 4 帧，长矛突刺 3 帧。轨迹保护会补上鞭节之间和高速投掷时漏掉的碰撞。全解放词缀可以把魔耗降至零，施法不会因此倒加魔力。
 
 ## Rarity / 稀有度
 
@@ -141,9 +161,9 @@ Relative uses Zenith when an increase would pass purple or the original item alr
 
 逐级提升时，超过紫色上限或遇到模组自定义稀有度，统一使用天顶级。调整规则不会改变售价或战斗加成。重新应用词缀或重新加载物品后，按新规则计算。
 
-Turn off **Animate rarity text** under **Local Settings / Appearance** for a still teal and gold Zenith gradient. The Unbound Zenith tier label fades from violet to gold. The sword name fades from blade violet into gold, with **One with the Blade** in solid gold. The blade keeps its own glint.
+Turn off **Animate rarity text** under **Local Settings / Status display** for a still teal and gold Zenith gradient. The Unbound Zenith tier label fades from violet to gold. The sword name fades from blade violet into gold, with **One with the Blade** in solid gold. The blade keeps its own glint.
 
-在 **本地设置 / 外观** 中关闭 **稀有度文字流光**，天顶级保留静态青金渐变。全解放 · 天顶的稀有度文字从浅紫渐变至金色。剑名由剑身浅紫色渐变至金色，**人剑合一** 四字均为金色。剑身流光不受影响。
+在 **本地设置 / 状态显示** 中关闭 **稀有度文字流光**，天顶级保留静态青金渐变。全解放 · 天顶的稀有度文字从浅紫渐变至金色。剑名由剑身浅紫色渐变至金色，**人剑合一** 四字均为金色。剑身流光不受影响。
 
 ## Settings / 设置
 

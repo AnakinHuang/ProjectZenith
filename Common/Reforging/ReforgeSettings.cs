@@ -27,12 +27,39 @@ public sealed class ReforgeSettings : ModConfig
             if (field.GetCustomAttribute<RangeAttribute>() is { Min: int min, Max: int max } &&
                 field.GetValue(this) is int value)
                 field.SetValue(this, Math.Clamp(value, min, max));
+        ArmorBaseCost = UI.IntegerPrecisionPolicy.Normalize(ArmorBaseCost, 0, 300, 10);
+        MiscCost = UI.IntegerPrecisionPolicy.Normalize(MiscCost, 0, 300, 10);
     }
 
-    [Header("Goblin")]
+    [Header("ArmorReforge")]
     [DefaultValue(true), BackgroundColor(87, 72, 62, 224)]
     public bool ArmorEnabled = true;
 
+    [DefaultValue(true), BackgroundColor(87, 72, 62, 224)]
+    public bool ArmorModdedPrefixes = true;
+
+    [DefaultValue(100), Range(0, 300), Increment(10), SliderColor(240, 202, 115)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(87, 72, 62, 224)]
+    public int ArmorBaseCost = 100;
+
+    [DefaultValue(false), BackgroundColor(87, 72, 62, 224)]
+    public bool ArmorLegacyPricing;
+
+    [Header("MiscReforge")]
+    [DefaultValue(true), BackgroundColor(87, 72, 62, 224)]
+    public bool MiscEnabled = true;
+
+    [DefaultValue(true), BackgroundColor(87, 72, 62, 224)]
+    public bool MiscModdedPrefixes = true;
+
+    [DefaultValue(100), Range(0, 300), Increment(10), SliderColor(240, 202, 115)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(87, 72, 62, 224)]
+    public int MiscCost = 100;
+
+    [DefaultValue(false), BackgroundColor(87, 72, 62, 224)]
+    public bool MiscLegacyPricing;
+
+    [Header("Goblin")]
     [DefaultValue(5), Range(0, 100), Increment(1), SliderColor(240, 202, 115)]
     [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(87, 72, 62, 224)]
     public int FullChance = 5;
@@ -48,6 +75,10 @@ public sealed class ReforgeSettings : ModConfig
     [DefaultValue(8), Range(0, 100), Increment(1), SliderColor(240, 202, 115)]
     [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(87, 72, 62, 224)]
     public int AccessoryChance = 8;
+
+    [DefaultValue(125), Range(100, 300), Increment(1), SliderColor(240, 202, 115)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(87, 72, 62, 224)]
+    public int ZenithBaseCost = 125;
 
     [DefaultValue(500), Range(100, 2000), Increment(1), SliderColor(240, 202, 115)]
     [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(87, 72, 62, 224)]
@@ -68,13 +99,27 @@ public sealed class ReforgeSettings : ModConfig
     [DefaultValue(true), BackgroundColor(91, 60, 55, 224)]
     public bool ProtectMeleeTiming = true;
 
-    [DefaultValue(9), Range(1, 30), Increment(1), SliderColor(243, 156, 88)]
+    [DefaultValue(false), BackgroundColor(91, 60, 55, 224)]
+    public bool GlobalMeleeTiming;
+
+    [DefaultValue(7), Range(1, 30), Increment(1), SliderColor(243, 156, 88)]
     [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(91, 60, 55, 224)]
-    public int HoldoutTicks = 9;
+    public int HoldoutTicks = 7;
 
     [DefaultValue(3), Range(1, 30), Increment(1), SliderColor(243, 156, 88)]
     [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(91, 60, 55, 224)]
     public int SwingTicks = 3;
+
+    [DefaultValue(true), BackgroundColor(91, 60, 55, 224)]
+    public bool ProtectWeaponPaths = true;
+
+    [DefaultValue(4), Range(1, 30), Increment(1), SliderColor(243, 156, 88)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(91, 60, 55, 224)]
+    public int WhipTicks = 4;
+
+    [DefaultValue(3), Range(1, 30), Increment(1), SliderColor(243, 156, 88)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(91, 60, 55, 224)]
+    public int SpearTicks = 3;
 
     [Header("Growth")]
     [DefaultValue(33), Range(0, 100), Increment(1), SliderColor(131, 229, 229)]

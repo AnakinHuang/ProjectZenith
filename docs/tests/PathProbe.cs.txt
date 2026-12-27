@@ -1,0 +1,117 @@
+// Disposable offline -server -nosteam build, before world selection.
+// Exercise both the geometric boundary and tML's live Colliding method.
+using System;
+using Microsoft.Xna.Framework;
+using ProjectZenith.Common;
+using ProjectZenith.Items;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace ProjectZenith;
+
+public sealed class PathProbe : ModSystem
+{
+    private int checks;
+    private void Check(bool pass, string name)
+    {
+        if (!pass) throw new Exception(name);
+        checks++;
+    }
+
+    public override void PostSetupRecipes()
+    {
+        if (!Main.dedServ) return;
+        var config = ZenithPrefix.Settings;
+        var saved = (Main.maxTilesX, Main.maxTilesY, Main.myPlayer, Main.player[190], Main.netMode,
+            config.ProtectMeleeTiming, config.GlobalMeleeTiming, config.ProtectWeaponPaths);
+        try {
+            Geometry();
+            Main.myPlayer = 190;
+            Main.netMode = NetmodeID.SinglePlayer;
+            Main.maxTilesX = 8400;
+            Main.maxTilesY = 2400;
+            var owner = Main.player[190] = new Player { active=true, whoAmI=190, selectedItem=0, direction=1 };
+            using var scope = new Main.CurrentPlayerOverride(owner);
+            owner.Center = new Vector2(4096, 36000);
+            var target = new Rectangle(4216, 35976, 32, 48);
+            var item = owner.inventory[0] = new Item(ItemID.PaladinsHammer);
+            Projectile Shot(bool secondary=false) {
+                var p = new Projectile();
+                p.SetDefaults(item.shoot);
+                p.owner = owner.whoAmI;
+                p.active = p.friendly = true;
+                p.damage = 42;
+                p.Center = owner.Center;
+                var path = p.GetGlobalProjectile<WeaponPath>();
+                path.OnSpawn(p, secondary ? new EntitySource_Parent(owner) : owner.GetSource_ItemUse(item));
+                path.PreAI(p);
+                p.oldPosition = p.position;
+                p.oldVelocity = p.velocity = Vector2.UnitX * 651;
+                p.position += p.velocity;
+                return p;
+            }
+            bool Hits(Projectile p) => p.Colliding(p.Hitbox, target);
+            config.ProtectMeleeTiming = config.ProtectWeaponPaths = true;
+            config.GlobalMeleeTiming = false;
+            owner.GetAttackSpeed(DamageClass.Melee) = 8f;
+            Check(!Hits(Shot()), "external speed only");
+            owner.GetModPlayer<ZenithPlayer>().Full = true;
+            Check(!Hits(Shot()), "set flag without a speed bonus");
+            owner.GetModPlayer<ZenithPlayer>().Full = false;
+            config.GlobalMeleeTiming = true;
+            Check(Hits(Shot()), "opt-in global mode");
+            config.GlobalMeleeTiming = false;
+            new Item(ModContent.ItemType<ZenithPlate>()).ModItem.UpdateEquip(owner);
+            var boosted = Shot();
+            Check(Hits(boosted), "fast flight");
+            Check(boosted.velocity.X == 651 && boosted.Center == owner.Center + Vector2.UnitX * 651, "unchanged travel");
+            Check(!Hits(Shot(true)), "secondary projectile");
+            var blink = Shot();
+            blink.position += Vector2.UnitX * 2000;
+            Check(!Hits(blink), "teleport is not a path");
+            var hostile = Shot();
+            hostile.hostile = true;
+            Check(!Hits(hostile), "reflected hostile projectile");
+            Check(!boosted.Colliding(boosted.Hitbox, new Rectangle(4216, 36200, 32, 48)), "parallel miss");
+            Check(!boosted.Colliding(boosted.Hitbox, new Rectangle(4900, 35976, 32, 48)), "past endpoint");
+            for (int j=2246; j<=2254; j++) {
+                var t = Main.tile[260,j];
+                t.ClearEverything();
+                t.TileType = TileID.Stone;
+                t.HasTile = true;
+            }
+            Check(!Hits(boosted), "solid wall");
+            config.ProtectWeaponPaths = false;
+            Check(!Hits(Shot()) && !Hits(boosted), "paths disabled");
+            Check(boosted.Colliding(boosted.Hitbox, boosted.Hitbox), "native collision remains");
+            config.ProtectWeaponPaths = true;
+            config.ProtectMeleeTiming = false;
+            config.GlobalMeleeTiming = true;
+            Check(!Hits(Shot()) && !Hits(boosted), "master disabled");
+            Console.WriteLine($"[PZQA] Paths PASS {checks}");
+        }
+        catch (Exception e) { Console.WriteLine($"[PZQA] Paths FAIL after {checks} {e}"); }
+        finally {
+            for (int j=2246; j<=2254; j++) Main.tile[260,j].ClearEverything();
+            (Main.maxTilesX, Main.maxTilesY, Main.myPlayer, Main.player[190], Main.netMode,
+                config.ProtectMeleeTiming, config.GlobalMeleeTiming, config.ProtectWeaponPaths) = saved;
+        }
+    }
+
+    private void Geometry()
+    {
+        var hitbox = new Rectangle(0,0,12,12);
+        var target = new Rectangle(100,100,16,16);
+        bool Hit(float x,float y,float u,float v,bool first=false) =>
+            WeaponPath.Crosses(new(x,y),new(u,v),hitbox,target,first);
+        Check(Hit(0,108,200,108) && Hit(200,108,0,108), "horizontal both ways");
+        Check(Hit(108,0,108,200) && Hit(108,200,108,0), "vertical both ways");
+        Check(Hit(20,20,180,180) && !Hit(0,55,180,235), "diagonal");
+        Check(!Hit(0,94,200,94) && !Hit(0,122,200,122), "touching only");
+        Check(!Hit(0,108,108,108), "native endpoint");
+        Check(!Hit(108,108,200,108) && Hit(108,108,200,108,true), "first step only");
+        Check(!Hit(0,108,0,108) && !Hit(float.NaN,108,200,108), "invalid motion");
+    }
+}

@@ -24,6 +24,16 @@ Run `python docs/check_release.py` from the repository root. To verify a downloa
 
 在仓库根目录运行 `python docs/check_release.py`。核对下载的安装包时，追加 `--tmod` 和 `ProjectZenith.tmod` 的路径。仅在原始构建电脑上使用 `--check-publish-source`。
 
+## Reforging regression checks / 重铸回归检查
+
+Build [MiscProbe.cs.txt](tests/MiscProbe.cs.txt) as a separate disposable mod named MiscProbe, with no required mods. Start a fresh isolated tModLoader server profile for each combination of Project Zenith, Equipment Vanity Switch and Equipment Reforge. Compare the 159 vanilla equipment rows with Equipment Reforge on its own. Five Warding items in the five matching slots should add 20 defense. Test both pricing modes, a disabled slot, modded modifiers, saving and loading.
+
+For automatic menus, add [ReforgeProbe.cs.txt](tests/ReforgeProbe.cs.txt) to a test copy of Project Zenith. Load Auto Reforge and Auto Reforge Plus separately. Put a mount in the slot while modded modifiers are disabled. Restore the permission with the same item still in place. The modifier list must refresh before the next payment. Never include probes in published builds.
+
+将 [MiscProbe.cs.txt](tests/MiscProbe.cs.txt) 单独编译成没有前置的临时测试模组 MiscProbe。为天顶计划、EVS 和 Equipment Reforge 的每种启用组合建立独立测试目录。以单独启用 Equipment Reforge 为对照，核对 159 件原版装备的结果。五件护佑装备放入对应杂项栏后应合计增加 20 点防御。另测两种定价、关闭重铸、模组词缀和存读。
+
+将 [ReforgeProbe.cs.txt](tests/ReforgeProbe.cs.txt) 加入天顶计划的临时副本，分别搭配两款自动重铸模组。禁用模组词缀时放入坐骑，保留同一物品并重新允许模组词缀。下次扣费前，菜单应刷新可选列表。正式构建不包含测试代码。
+
 ## Dash regression checks / 冲刺回归检查
 
 Use a disposable copy of the ProjectZenith source. Copy [DashProbe.cs.txt](tests/DashProbe.cs.txt) and [CompatibilityProbe.cs.txt](tests/CompatibilityProbe.cs.txt) into its root as .cs files. Build in an isolated profile and start a fresh dedicated server with `-nosteam` and no world selected. Run once with only PZ and once with Calamity 2.2.4 and its music mod. Look for `[DASH] PASS` and `[COMPAT] DONE` before world selection. These tests simulate movement and inspect cooldown data. Check the visible meter separately in a client. Keep both probes out of release builds.

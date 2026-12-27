@@ -48,12 +48,14 @@ public sealed class Timing:ModSystem
     void CheckTimingAndRanks(Player player)
     {
         var config = ModContent.GetInstance<ReforgeSettings>();
-        bool on = config.ProtectMeleeTiming;
+        bool on = config.ProtectMeleeTiming, global = config.GlobalMeleeTiming;
         int held = config.HoldoutTicks, direct = config.SwingTicks;
         try
         {
-            Check(on && held == 9 && direct == 3, "default server settings");
+            Check(on && held == 7 && direct == 3 && config.ProtectWeaponPaths && config.WhipTicks == 4 && config.SpearTicks == 3, "default server settings");
             player.ResetEffects();
+            // This block isolates the floor independently of its opt-in conditions.
+            config.GlobalMeleeTiming = true;
             player.GetAttackSpeed(DamageClass.Melee) = 50;
             void Duration(Item item, int expected)
             {
@@ -68,8 +70,31 @@ public sealed class Timing:ModSystem
             var sword = new Item(ItemID.CopperBroadsword);
             Log($"sword={sword.useTime}/{sword.useAnimation} style={sword.useStyle} dmg={sword.damage} noMelee={sword.noMelee} noGraphic={sword.noUseGraphic} animOnly={sword.attackSpeedOnlyAffectsWeaponAnimation} min={MeleeTiming.Minimum(sword)}");
             Duration(sword, 3);
-            foreach (int type in new[] {ItemID.CopperPickaxe, ItemID.RainbowWhip, ItemID.WaterBolt, ItemID.Minishark, ItemID.Zenith})
+            foreach (int type in new[] {ItemID.CopperPickaxe, ItemID.WoodYoyo, ItemID.WaterBolt, ItemID.Minishark, ItemID.Zenith})
                 Check(MeleeTiming.Minimum(new Item(type)) == 0, "excluded weapon " + type);
+            int whip = config.WhipTicks, spear = config.SpearTicks;
+            try {
+                Duration(new Item(ItemID.RainbowWhip), whip);
+                Duration(new Item(ItemID.Spear), spear);
+                config.ProtectWeaponPaths = false;
+                Check(MeleeTiming.Minimum(new Item(ItemID.RainbowWhip)) == 0, "whip opt-out");
+                Check(MeleeTiming.Minimum(new Item(ItemID.Spear)) == 0, "thrust opt-out");
+                Duration(sword, 3);
+                config.ProtectWeaponPaths = true;
+                config.WhipTicks = 8;
+                config.SpearTicks = 5;
+                Duration(new Item(ItemID.RainbowWhip), 8);
+                Duration(new Item(ItemID.Spear), 5);
+                config.WhipTicks = 50;
+                config.SpearTicks = -1;
+                config.OnChanged();
+                Check(config.WhipTicks == 30 && config.SpearTicks == 1, "whip and thrust bounds");
+            }
+            finally {
+                config.ProtectWeaponPaths = true;
+                config.WhipTicks = whip;
+                config.SpearTicks = spear;
+            }
             var burst = sword.Clone(); burst.useTime = 2;
             Check(MeleeTiming.Minimum(burst) == 0, "burst exclusion");
             var items = ContentSamples.ItemsByType.Values.Where(i => MeleeTiming.IsHeldSwing(i.shoot)).ToList();
@@ -77,7 +102,7 @@ public sealed class Timing:ModSystem
             foreach (var item in items)
             {
                 int ticks = MeleeTiming.Minimum(item);
-                if (ticks == 9) matched++;
+                if (ticks == 7) matched++;
                 else Log("excluded held weapon " + item.ModItem?.Name + " " + item.useAnimation + "/" + item.useTime);
             }
             Log($"held weapons {matched}/{items.Count}");
@@ -86,7 +111,18 @@ public sealed class Timing:ModSystem
             {
                 var earth = new Item(model.Type);
                 var gael = new Item(ModContent.Find<ModItem>("CalamityMod/GaelsGreatsword").Type);
-                Duration(earth, 9); Duration(gael, 3);
+                config.GlobalMeleeTiming = false;
+                Duration(earth, 1); Duration(gael, 1);
+                var plate = new Item(ModContent.ItemType<ProjectZenith.Items.ZenithPlate>());
+                plate.ModItem.UpdateEquip(player);
+                Duration(earth, 7); Duration(gael, 3);
+                player.inventory[0] = earth;
+                player.ApplyItemAnimation(earth);
+                Log("protected Earth " + Swing(player, earth, player.itemAnimationMax, 100, true));
+                player.ResetEffects();
+                player.GetAttackSpeed(DamageClass.Melee) = 50;
+                config.GlobalMeleeTiming = true;
+                Duration(earth, 7); Duration(gael, 3);
                 config.HoldoutTicks = 14; config.SwingTicks = 6;
                 Duration(earth, 14); Duration(gael, 6);
                 config.ProtectMeleeTiming = false;
@@ -115,6 +151,7 @@ public sealed class Timing:ModSystem
         finally
         {
             config.ProtectMeleeTiming = on;
+            config.GlobalMeleeTiming = global;
             config.HoldoutTicks = held; config.SwingTicks = direct;
             player.ResetEffects();
         }
@@ -245,7 +282,7 @@ public sealed class Timing:ModSystem
             if(--q.timeLeft<=0)break;
         }
         if(verify){
-            Check(ticks>=9,"Earth animation below 9 ticks: "+ticks);
+            Check(ticks>=7,"Earth animation below 7 ticks: "+ticks);
             Check(live==frames && windows>=2 && active>=2,"No sustained Earth hit windows");
         }
         return $"age={live} swings={ReadInt(h,"swingCount")} windows={windows} hitTicks={active} first={first} life={q.timeLeft} rotation={q.rotation}";

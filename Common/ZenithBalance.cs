@@ -24,6 +24,9 @@ public sealed partial class ZenithBalance : ModConfig
     [DefaultValue(true), ReloadRequired, DataMember, BackgroundColor(43, 80, 94, 224)]
     public bool CalamityForge = true;
 
+    [DefaultValue(true), DataMember, BackgroundColor(43, 80, 94, 224)]
+    public bool IndependentHits = true;
+
     [Header("Loadouts")]
     [DataMember, BackgroundColor(89, 73, 47, 224)]
     public ArmoryProfile Profile { get => Enum.IsDefined(chosen) ? chosen :

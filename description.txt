@@ -8,11 +8,13 @@ Sustain magic hits to complete a six-pointed star. With at least one Nebula stac
 
 Ask the Guide about crafting. Forge each piece directly or collect fragments along the way. In Classic worlds you can replace the Celestial Starboard with one extra Hoverboard and 8 Luminite Bars. Shimmer returns the materials you used.
 
-The Goblin Tinkerer offers 14 new modifiers. Class armor modifiers are available from the start. Collect the Zenith sword, all three pieces of Zenith armor and Zenith Wings on one character to unlock Unbound rolls. Eligible attempts cost 5x for armor and 3x for weapons and accessories by default. Armor reforging works with Project Zenith alone. The host can toggle it and adjust prices, odds and stats in Zenith Reforging.
+The Goblin Tinkerer offers 14 new modifiers. Armor and vanity pieces can roll accessory modifiers. Functional armor can also roll class modifiers from the start. Collect the Zenith sword, all three pieces of Zenith armor and Zenith Wings on one character to unlock Unbound rolls. Zenith armor, Wings and Sigil have a 25% higher base reforge cost. Only an Unbound result multiplies the quote by 5 for armor or 3 for weapons and accessories. Armor reforging works with Project Zenith alone. The host can toggle it and adjust prices, odds and stats in Zenith Reforging.
 
 Hover over gear and tap Shift to turn the page.
+Pets, light pets, minecarts, mounts and hooks can roll accessory modifiers. Armor Reforge takes priority on armor and Equipment Reforge on miscellaneous gear. EVS takes precedence over Project Zenith for both. Adjust ability volume under Local Settings / Sound.
+
 Open Local Settings / Appearance to change your resting form or visor style, hide the Apparition or adjust its opacity. Try Reduce effects or Disable effects if frames drop. Both start off. Enable Follow OTC opacity to adjust the Apparition, wings and summons separately with OTC 5.1.
-Debug mode is off by default. Turn it on in Local Settings / General to use chat commands.
+Debug mode is off by default. Turn it on at the bottom of Local Settings to use chat commands.
 
 The host can tune Vanilla, Calamity, Fargo's Souls and Custom separately. Use the same mod version on clients and server. No other mods required. English and Simplified Chinese.
 
@@ -26,11 +28,13 @@ The host can tune Vanilla, Calamity, Fargo's Souls and Custom separately. Use th
 
 在向导处查看配方。每件装备都可以直接锻造，也可以沿途收集旅途起点与终点碎片再合成。经典模式世界可用额外一块悬浮板和 8 块夜明锭替代天界星盘。投入微光可取回锻造材料。
 
-哥布林工匠新增 14 种词缀。开局即可重铸职业盔甲词缀。同一角色集齐天顶剑、三件天顶盔甲和天顶之翼后，才能抽到全解放词缀。可抽到新词缀时，盔甲默认收取 5 倍价格，武器和饰品默认 3 倍。只安装天顶计划即可重铸盔甲。房主可在「天顶重铸」里开关这项功能，调整价格、几率和属性。
+哥布林工匠新增 14 种词缀。盔甲和时装能重铸饰品词缀，功能盔甲从开局起还能重铸职业词缀。同一角色集齐天顶剑、三件天顶盔甲和天顶之翼后，才能抽到全解放词缀。天顶三件套、天顶之翼和天顶剑印的重铸基价默认提高 25%。只有本次抽到全解放才按报价收取更高费用，盔甲默认 5 倍，武器和饰品 3 倍。只安装天顶计划即可重铸盔甲。房主可在「天顶重铸」里开关这项功能，调整价格、几率和属性。
 
 悬停在装备上，轻按 Shift 翻页。
+宠物、光照宠物、矿车、坐骑和抓钩也可以重铸饰品词缀。盔甲优先由 Armor Reforge 接管，杂项优先由 Equipment Reforge 接管。其余由 EVS 优先于天顶计划管理基础重铸。在「本地设置 / 声音」中可调整技能音量。
+
 在「本地设置 / 外观」中选择常驻形态和镜片样式、隐藏神影或调整不透明度。跑图或战斗掉帧时，可选择「精简特效」或「关闭特效」。两项默认关闭。可选开启「跟随 OTC 透明度」，通过 OTC 5.1 分别调节神影、剑翼与召唤物。
-调试模式默认关闭。在「本地设置 / 常规设置」中开启后，才可使用聊天指令。
+调试模式默认关闭。在「本地设置」底部开启后，才可使用聊天指令。
 
 房主可分别调整原版、灾厄、Fargo 魂灵和自定义四套装备预设。客户端和服务端请安装相同版本。无需其他模组，支持简体中文和英文。
 

@@ -22,6 +22,8 @@ public sealed class ZenithMod : Mod
     // Editors can enumerate all loaded IDs or ask for compatible IDs on a
     // specific item. Never return the mutable internal list or sample a roll.
     public override object Call(params object[] args) => args switch {
+        ["RegisterPrefixEquipEffects", ModPrefix prefix, System.Action<Item, Player> callback] =>
+            MiscPrefixCompat.Register(prefix, callback),
         ["GetPrefixIds"] => ModContent.GetInstance<PrefixEditors>().Ids(null),
         ["GetPrefixIds", Item item] => ModContent.GetInstance<PrefixEditors>().Ids(item),
         _ => base.Call(args)

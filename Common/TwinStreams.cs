@@ -120,6 +120,7 @@ public sealed class TwinStreams : ModPlayer
             if (!azure.Drink(g.AzureBottles,g.AzureDelay,n>0)) return;
             Player.Heal(n);
         }
+        ZenithAudio.Play(Player, red ? ZenithCue.ToMana : ZenithCue.ToLife);
         Enqueue(red);
         if (Main.netMode == NetmodeID.MultiplayerClient) Send(red);
     }

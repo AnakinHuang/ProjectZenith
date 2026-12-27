@@ -113,7 +113,7 @@ public sealed class Playtest : ModCommand
         }
         if (args.Length == 1 && args[0].Equals("jump",StringComparison.OrdinalIgnoreCase)) {
             var jump=p.obstacleJump;
-            caller.Reply(Language.GetTextValue("Mods.ProjectZenith.JumpReport",Toggle(p.Wings),jump.Launches,(jump.LastRise/16f).ToString("0.##"),
+            caller.Reply(Language.GetTextValue("Mods.ProjectZenith.JumpReport",Toggle(p.Wings && LedgeInput.Enabled),jump.Launches,(jump.LastRise/16f).ToString("0.##"),
                 (Player.jumpSpeed*60f/16f).ToString("0.##"),(player.gravity*3600f/16f).ToString("0.##")),Color.Aquamarine);
             return;
         }

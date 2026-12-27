@@ -284,7 +284,7 @@ public sealed class ZenithPlayer : ModPlayer
         if (Full && Player.active && !Player.dead && !Main.dedServ && !Main.gameMenu)
             Motion.Wave.Tick(Math.Min(3,LensStage),
                 Main.LocalPlayer.GetModPlayer<ZenithPlayer>().Hidden,Stroke>=1,Motion.Charging);
-        obstacleJump.FinishStep(Player, Wings);
+        obstacleJump.FinishStep(Player, Wings && LedgeInput.Enabled);
         Volley.Tick(Player, Wings);
         Focus.Tick(Player,Full);
         Whips.Update(Player, Full);
@@ -585,6 +585,7 @@ public sealed class ZenithPlayer : ModPlayer
         for (int i = 0; i < Player.hurtCooldowns.Length; i++)
             Player.hurtCooldowns[i] = System.Math.Max(ticks, Player.hurtCooldowns[i]);
         BeginBlink();
+        ZenithAudio.Play(Player, ZenithCue.Dodge);
         if (SendsWard) SendState(2);
         return true;
     }
@@ -620,6 +621,7 @@ public sealed class ZenithPlayer : ModPlayer
         if(attacker is Projectile stopped && !Main.dedServ && Player.whoAmI==Main.myPlayer &&
            stopped.TryGetGlobalProjectile<SolarAfterglow>(out var glow))glow.Deflect(stopped);
         BeginParry(incoming.Confirm(Player, attacker, info.HitDirection));
+        ZenithAudio.Play(Player, ZenithCue.Guard);
         if (SendsWard) SendState(BlockSide);
     }
     private void SendState(int side)

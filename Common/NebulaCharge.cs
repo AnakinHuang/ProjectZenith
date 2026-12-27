@@ -78,7 +78,11 @@ public struct NebulaCharge
         bool fired = pulse && !p.CCed && !p.noItems && IsSpell(p.HeldItem);
         bool spell = IsSpell(p.HeldItem);
         if (!spell) hot = 0;
+        int before = Stage;
         Step(fired || UsingSpell(p), pendingHit && spell);
+        int after = Stage;
+        if (after > before)
+            ZenithAudio.Play(p, after == 4 ? ZenithCue.FullCharge : ZenithCue.Charge, after);
     }
 
     // Count half-ticks exactly. Neither high hit rates nor extraUpdates

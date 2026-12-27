@@ -23,7 +23,7 @@ public abstract class ZenithGear : ForgedPiece
         Item.height = 26;
         Item.defense = Defense;
         Item.value = Item.sellPrice(gold: 20);
-        Item.rare = ItemRarityID.Red;
+        Item.rare = ModContent.RarityType<ZenithAureate>();
     }
 }
 
@@ -187,7 +187,7 @@ public sealed class ZenithWings : ForgedPiece
         Item.width = 32;
         Item.height = 28;
         Item.accessory = true;
-        Item.rare = ItemRarityID.Red;
+        Item.rare = ModContent.RarityType<ZenithAureate>();
         Item.value = Item.sellPrice(gold: 30);
     }
     // Keep the setting on the individual item, including its modded save and

@@ -1,0 +1,148 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using Mono.Cecil.Cil;
+using MonoMod.Cil;
+using ProjectZenith.Common;
+using Terraria;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
+
+namespace PzTests;
+
+// Scratch builds only, alongside StarProbe (+ its partials) and DashProbe.
+// Observe calls before the dedicated-server guard without opening an audio device.
+public sealed class AudioProbe : ModSystem
+{
+    private static readonly List<(ZenithCue Cue, int Stage)> emitted = new();
+    private int count;
+    private void Check(bool ok, string name)
+    {
+        if (!ok) throw new Exception(name);
+        count++;
+    }
+
+    public override void Load()
+    {
+        if (!Main.dedServ) return;
+        var play = typeof(ZenithAudio).GetMethod("Play", BindingFlags.NonPublic | BindingFlags.Static);
+        MonoModHooks.Modify(play, il => {
+            var c = new ILCursor(il);
+            c.Emit(OpCodes.Ldarg_1);
+            c.Emit(OpCodes.Ldarg_2);
+            c.EmitDelegate<Action<ZenithCue, int>>((cue, stage) => emitted.Add((cue, stage)));
+        });
+    }
+
+    public override void PostSetupRecipes()
+    {
+        if (!Main.dedServ) return;
+        int me = Main.myPlayer, mode = Main.netMode;
+        var old = Main.player[0];
+        try {
+            Main.myPlayer = 0;
+            Main.netMode = NetmodeID.SinglePlayer;
+            var p = Main.player[0] = new Player { whoAmI = 0, active = true };
+            using var scope = new Main.CurrentPlayerOverride(p);
+            var z = p.GetModPlayer<ZenithPlayer>();
+            var mix = p.GetModPlayer<ZenithAudio>();
+            var cfg = ModContent.GetInstance<VortexDisplay>();
+            Check(cfg.AbilityVolume == 50 && cfg.LockSounds, "defaults");
+            string header = "Mods.ProjectZenith.Configs.VortexDisplay.Headers.Sound";
+            Check(Language.Exists(header) && Language.GetTextValue(header).StartsWith($"[i:{ItemID.MusicBox}]"),
+                "sound header "+ItemID.MusicBox+" "+Language.GetTextValue(header));
+            var fields = typeof(VortexDisplay).GetFields(BindingFlags.Instance|BindingFlags.Public);
+            var expected = new (string Header, string Names)[] {
+                ("General", "ShowWelcomeMessage"),
+                ("Sound", "AbilityVolume LockSounds"),
+                ("Appearance", "ReduceEffects DisableEffects FollowOTC DefaultForm HelmetVisor HideApparition BodyVisibility ArmorLightOpacity"),
+                ("StatusDisplay", "ShowEquipmentRarity RarityShimmer ExpandedTips ShowRogueLock HaloReticle ShowPressure PressureInRow"),
+                ("Phase", "PlayerVisibility SpiritVisibility FollowEVS FollowOTCPhase SightLine"),
+                ("Wings", "AutoVault"),
+                ("Diagnostics", "DebugMode"),
+            };
+            int fieldIndex = 0;
+            foreach (var (group, names) in expected) {
+                Check(Language.Exists("Mods.ProjectZenith.Configs.VortexDisplay.Headers." + group), "header " + group);
+                bool first = true;
+                foreach (string name in names.Split(' ')) {
+                    var field = fields[fieldIndex++];
+                    var mark = field.CustomAttributes.SingleOrDefault(a => a.AttributeType.Name == "HeaderAttribute");
+                    Check(field.Name == name && (first ? mark != null && (string)mark.ConstructorArguments[0].Value == group :
+                        mark == null), "section " + group + " / " + name);
+                    first = false;
+                }
+            }
+            Check(fieldIndex == fields.Length, "debug section last");
+            foreach (string key in new[] { "VortexDisplay.AbilityVolume", "VortexDisplay.LockSounds",
+                "VortexDisplay.FollowOTCPhase", "VortexDisplay.FollowEVS",
+                "VortexDisplay.AutoVault", "ReforgeSettings.MiscEnabled", "ReforgeSettings.ProtectWeaponPaths",
+                "ReforgeSettings.WhipTicks", "ReforgeSettings.SpearTicks",
+                "ReforgeSettings.ZenithBaseCost", "ReforgeSettings.ProtectMeleeTiming" })
+                foreach (string end in new[] { "Label", "Tooltip" }) {
+                    string path = "Mods.ProjectZenith.Configs." + key + "." + end;
+                    Check(Language.Exists(path) && !string.IsNullOrWhiteSpace(Language.GetTextValue(path)), path);
+                }
+            foreach (var cue in Enum.GetValues<ZenithCue>()) {
+                var (lead, accent) = ZenithAudio.Mix(cue, 2);
+                void Verify(ZenithAudio.Layer layer)
+                {
+                    var sound = layer.Style(.5f);
+                    Check(!string.IsNullOrEmpty(sound.SoundPath) && !sound.IsLooped, cue + " asset");
+                    Check(sound.MaxInstances == 1 && sound.Identifier.StartsWith("PZ."), cue + " isolation");
+                    Check(sound.Volume > 0 && sound.Volume <= .5f && layer.Style(0f).Volume == 0, cue + " volume");
+                }
+                Verify(lead);
+                if (accent.HasValue) Verify(accent.Value);
+                Check(lead.Gain + (accent?.Gain ?? 0f) <= 1f, cue + " mix");
+                mix.OnEnterWorld();
+                Check(mix.Admit(cue, 0) && !mix.Admit(cue, 1) && mix.Admit(cue, 100), cue + " cooldown");
+            }
+            float Pitch(int n) => ZenithAudio.Mix(n == 4 ? ZenithCue.FullCharge : ZenithCue.Charge, n).Lead.Style(1f).Pitch;
+            for (int n = 2; n <= 4; n++) Check(Pitch(n) > Pitch(n-1), "ascending charge " + n);
+            Check(ZenithAudio.Target(true, false, false) == ZenithCue.Lock, "normal lock");
+            Check(ZenithAudio.Target(true, true, false) == ZenithCue.StealthLock, "instant stealth");
+            Check(ZenithAudio.Target(false, true, false) == ZenithCue.StealthLock, "upgrade");
+            Check(ZenithAudio.Target(false, true, true) == null && ZenithAudio.Target(false, false, true) == null,
+                "sustained and downgraded targets");
+            mix.OnEnterWorld();
+            Check(mix.Admit(ZenithCue.Lock, 5) && mix.Admit(ZenithCue.StealthLock, 6) &&
+                !mix.Admit(ZenithCue.Lock, 10) && mix.Admit(ZenithCue.Lock, 36), "target churn");
+            Check(mix.Admit(ZenithCue.VortexDash, 37) && mix.Admit(ZenithCue.CrossWall, 37), "wall during dash");
+            z.Full = true;
+            int phaseStart = emitted.Count;
+            var phase = p.GetModPlayer<VortexPlayer>();
+            phase.Advance(true, true);
+            phase.Advance(true, false);
+            phase.Advance(true, true);
+            phase.Advance(false, true);
+            Check(emitted.Skip(phaseStart).Select(x => x.Cue).SequenceEqual(new[] { ZenithCue.PhaseIn,
+                ZenithCue.PhaseOut }), "phase edges");
+            for (int i = 0; i < 4 * Resonance.LayerTicks; i++) z.Ward.Step(true, true);
+            var hit = new Player.HurtInfo { Damage = 10, Dodgeable = true };
+            int ward = emitted.Count;
+            Check(z.ConsumableDodge(hit) && !z.ConsumableDodge(hit), "one dodge");
+            z.OnHitByNPC(new NPC { friendly = true }, hit);
+            z.OnHitByNPC(new NPC(), hit);
+            Check(emitted.Skip(ward).Select(x => x.Cue).SequenceEqual(new[] { ZenithCue.Dodge,
+                ZenithCue.Guard }), "defense edges");
+            p.inventory[0] = new Item(ItemID.WaterBolt);
+            p.selectedItem = 0;
+            int charge = emitted.Count;
+            for (int n = 0; n < NebulaCharge.Max + 80; n++) {
+                z.Nebula.Begin();
+                z.Nebula.ConfirmHit();
+                z.Nebula.Update(p, true);
+            }
+            z.Nebula.Update(p, false);
+            Check(emitted.Skip(charge).Select(x => x.Stage).SequenceEqual(new[] { 1, 2, 3, 4 }) &&
+                emitted.Last().Cue == ZenithCue.FullCharge, "charge stages");
+            Console.WriteLine("[AUDIO] PASS " + count + " events " +
+                string.Join(" ", emitted.GroupBy(x => x.Cue).Select(g => g.Key + "=" + g.Count())));
+        }
+        catch (Exception e) { Console.WriteLine("[AUDIO] FAIL " + e); }
+        finally { Main.player[0] = old; Main.netMode = mode; Main.myPlayer = me; }
+    }
+}

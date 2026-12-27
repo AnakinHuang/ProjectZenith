@@ -1,0 +1,108 @@
+// Disposable -nosteam build only. Exercise the real JumpMovement hook before world selection.
+using System;
+using System.Reflection;
+using Microsoft.Xna.Framework;
+using ProjectZenith.Common;
+using ProjectZenith.Items;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace ProjectZenith;
+
+public sealed class VaultProbe : ModSystem
+{
+    private int count;
+    private void Check(bool pass, string context)
+    {
+        if (!pass) throw new Exception(context);
+        count++;
+    }
+
+    public override void PostAddRecipes()
+    {
+        if (!Main.dedServ) return;
+        var saved = (Main.netMode, Main.myPlayer, Main.gameMenu, Main.player[0], Main.maxTilesX,
+            Main.maxTilesY, Player.jumpHeight, Player.jumpSpeed);
+        var options = ModContent.GetInstance<VortexDisplay>();
+        bool wasOn = options.AutoVault;
+        try {
+            Check(wasOn, "default auto-vault");
+            var jump = typeof(Player).GetMethod("JumpMovement", BindingFlags.Public | BindingFlags.NonPublic |
+                BindingFlags.Instance).CreateDelegate<Action<Player>>();
+            Main.maxTilesX = 8400;
+            Main.maxTilesY = 2400;
+            Main.myPlayer = 0;
+            Main.netMode = NetmodeID.SinglePlayer;
+            Main.gameMenu = false;
+            Player.jumpHeight = 15;
+            Player.jumpSpeed = 5.01f;
+            var wings = new Item(ModContent.ItemType<ZenithWings>());
+            foreach (int x in new[] { 500, 2048, 5000, 8250 })
+            foreach (int y in new[] { 300, 1200, 2047, 2048, 2049, 2250 })
+            foreach (int side in new[] { -1, 1 }) {
+                for (int i = x - 4; i <= x + 4; i++) Block(i,y);
+                int face = side > 0 ? x : x - 1;
+                Block(face,y - 1);
+                Block(face,y - 2);
+                try {
+                    var p = Main.player[0] = new Player { whoAmI = 0, active = true, direction = side,
+                        grapCount = 0, gravity = .4f, gravDir = 1f, controlRight = side > 0, controlLeft = side < 0 };
+                    p.grappling[0] = -1;
+                    var state = p.GetModPlayer<ZenithPlayer>();
+                    var help = state.obstacleJump;
+                    string at = $"{x},{y} dir={side}";
+                    void Ground() {
+                        p.position = new Vector2(x * 16 - (side > 0 ? p.width : 0), y * 16 - p.height);
+                        p.velocity = Vector2.Zero;
+                        p.jump = 0;
+                        p.controlJump = false;
+                        p.releaseJump = true;
+                        p.justJumped = false;
+                    }
+                    Ground();
+                    options.AutoVault = true;
+                    wings.ModItem.UpdateAccessory(p,false);
+                    Check(p.autoJump && state.Wings, "wings " + at);
+                    jump(p);
+                    jump(p);
+                    Check(help.Launches == 1 && help.LastRise == 32 && p.velocity.Y < 0 &&
+                        !p.controlJump, $"vault {at} launches={help.Launches} vy={p.velocity.Y}");
+                    options.AutoVault = false;
+                    jump(p);
+                    Check(!p.controlJump, "release synthetic key " + at);
+                    Ground();
+                    for (int j = 0; j < 4; j++) jump(p);
+                    Check(help.Launches == 1 && p.velocity.Y == 0, "disabled " + at);
+                    p.controlJump = true;
+                    jump(p);
+                    Check(p.controlJump && p.autoJump && p.velocity.Y < 0, "real jump " + at);
+                    Ground();
+                    options.AutoVault = true;
+                    jump(p);
+                    jump(p);
+                    Check(help.Launches == 2, "re-enable " + at);
+                }
+                finally {
+                    for (int i = x - 4; i <= x + 4; i++)
+                    for (int j = y - 2; j <= y; j++) Main.tile[i,j].ClearEverything();
+                }
+            }
+            Console.WriteLine($"[PZQA] Vault PASS {count}");
+        }
+        catch (Exception e) { Console.WriteLine($"[PZQA] Vault FAIL after {count} {e}"); }
+        finally {
+            options.AutoVault = wasOn;
+            (Main.netMode, Main.myPlayer, Main.gameMenu, Main.player[0], Main.maxTilesX,
+                Main.maxTilesY, Player.jumpHeight, Player.jumpSpeed) = saved;
+        }
+    }
+
+    private static void Block(int x, int y)
+    {
+        var tile = Main.tile[x,y];
+        tile.ClearEverything();
+        tile.TileType = TileID.Stone;
+        tile.HasTile = true;
+    }
+}

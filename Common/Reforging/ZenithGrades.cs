@@ -176,12 +176,8 @@ public sealed class ZenithGrades : GlobalItem
 
     private static bool IsGear(Item item) =>
         item.accessory || item.headSlot >= 0 || item.bodySlot >= 0 || item.legSlot >= 0 ||
-        item.mountType >= 0 || item.pick > 0 || item.axe > 0 || item.hammer > 0 || item.fishingPole > 0 ||
-        (item.damage > 0 && item.ammo == 0) ||
-        (item.shoot > ProjectileID.None && ContentSamples.ProjectilesByType.TryGetValue(item.shoot, out var shot) &&
-         shot.aiStyle == ProjAIStyleID.Hook) ||
-        (item.buffType > 0 && item.buffType < Main.vanityPet.Length &&
-         (Main.vanityPet[item.buffType] || Main.lightPet[item.buffType]));
+        item.pick > 0 || item.axe > 0 || item.hammer > 0 || item.fishingPole > 0 ||
+        (item.damage > 0 && item.ammo == 0) || ReforgePool.MiscEquipment(item);
 
     private const string Ranks = "Mods.ProjectZenith.Reforging.Ranks.";
     private static readonly string[] vanillaRanks = {

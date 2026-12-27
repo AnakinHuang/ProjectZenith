@@ -12,8 +12,8 @@ namespace ProjectZenith.Common;
 // collision, projectile ownership, the summon clock or network state.
 public sealed class OpacityLink : ModSystem
 {
-    private static Mod vanity;
-    private static Func<object,int> phaseOpacity;
+    private static Func<int?> evsPhase;
+    private static Func<(int? Opacity, bool Preferred)> otcPhase;
     private static Func<int> armor;
     private static Func<EquipType,int,int> equipment;
     private static Func<Projectile,int> projectile;
@@ -22,24 +22,48 @@ public sealed class OpacityLink : ModSystem
 
     public override void PostSetupContent()
     {
-        if(Main.dedServ)return;
-        if(ModLoader.TryGetMod("ProjectileEffectOpacity",out var otc))Connect(otc);
-        // EVS and OTC are independent. Resolve a field or property once,
-        // then read the current config, even after the user changes presets.
-        if(ModLoader.TryGetMod("EquipmentVanitySwitch",out var evs) &&
-            evs.GetConfig("EVSClientConfig") is { } cfg) {
-            try {
-                var arg=Expression.Parameter(typeof(object));
-                var member=Expression.PropertyOrField(Expression.Convert(arg,cfg.GetType()),"InvisiblePlayerOpacity");
-                if(member.Type!=typeof(int))return;
-                phaseOpacity=Expression.Lambda<Func<object,int>>(member,arg).Compile();
-                vanity=evs;
-            }catch(ArgumentException) { /* Earlier EVS without the opacity setting. */ }
+        if (Main.dedServ) return;
+        // The two phase links borrow only the local opacity slider. The
+        // effects bridge and vanilla invisibility rendering stay independent.
+        if (ModLoader.TryGetMod("EquipmentVanitySwitch", out var evs) &&
+            evs.GetConfig("EVSClientConfig") is { } vanity &&
+            Reader<int>(vanity, "InvisiblePlayerOpacity") is { } evsOpacity) {
+            evsPhase = () => evs.GetConfig("EVSClientConfig") is { } cfg ? evsOpacity(cfg) : null;
+        }
+        if (!ModLoader.TryGetMod("ProjectileEffectOpacity", out var otc)) return;
+        Connect(otc);
+        if (otc.GetConfig("OpacityConfig") is { } opacity &&
+            Reader<int>(opacity, "InvisiblePlayerOpacity") is { } otcOpacity) {
+            var enabled = Reader<bool>(opacity, "Enabled");
+            var prefer = Reader<bool>(opacity, "PreferOtcInvisibleSelf");
+            otcPhase = () => {
+                if (otc.GetConfig("OpacityConfig") is not { } cfg || enabled?.Invoke(cfg) == false)
+                    return default;
+                return (otcOpacity(cfg), prefer?.Invoke(cfg) == true);
+            };
         }
     }
 
-    internal static int Phase(int fallback) => vanity?.GetConfig("EVSClientConfig") is { } cfg
-        ? phaseOpacity(cfg) : fallback;
+    // Bind each available field/property once. A preset switch can replace
+    // the config instance, so the delegates above always fetch the live one.
+    private static Func<object,T> Reader<T>(object config, string name)
+    {
+        try {
+            var arg = Expression.Parameter(typeof(object));
+            var member = Expression.PropertyOrField(Expression.Convert(arg, config.GetType()), name);
+            return member.Type == typeof(T) ? Expression.Lambda<Func<object,T>>(member, arg).Compile() : null;
+        } catch (ArgumentException) {
+            return null;
+        }
+    }
+
+    internal static int Phase(int fallback, bool followEVS, bool followOTC)
+    {
+        var otc = followOTC && otcPhase != null ? otcPhase() : default;
+        if (otc.Preferred && otc.Opacity is int chosen) return chosen;
+        if (followEVS && evsPhase?.Invoke() is int evs) return evs;
+        return otc.Opacity ?? fallback;
+    }
 
     private void Connect(Mod otc)
     {
@@ -66,8 +90,8 @@ public sealed class OpacityLink : ModSystem
     public override void Unload()
     {
         Reset();
-        vanity=null;
-        phaseOpacity=null;
+        evsPhase=null;
+        otcPhase=null;
     }
 
     internal static bool Enabled => armor!=null && !Main.dedServ &&

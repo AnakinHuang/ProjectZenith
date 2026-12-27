@@ -30,9 +30,9 @@ Shimmer returns the materials recorded when you crafted the gear, including the 
 
 ### At the Goblin Tinkerer
 
-Project Zenith lets you [reforge armor](reforging.md) from the start, including gear from other mods. The host can turn this off in **Zenith Reforging / Reforge rules / Enable armor reforging**. Pick up or craft the Zenith sword, Helm, Plate, Greaves and Wings on one character to unlock Unbound rolls. Hover over the item in the Goblin's reforge slot to see which pieces you still need. The Sigil is optional.
+Project Zenith lets you [reforge armor](reforging.md) from the start, including gear from other mods. The host can turn this off in **Zenith Reforging / Armor reforging / Enable armor reforging**. Pick up or craft the Zenith sword, Helm, Plate, Greaves and Wings on one character to unlock Unbound rolls. Hover over the item in the Goblin's reforge slot to see which pieces you still need. The Sigil is optional.
 
-With the full set, hold the Zenith to unlock golden First Fractal echoes and reveal its Unbound name. Wear the Zenith Sigil with the set to give other eligible weapons echoes too. An Unbound modifier adds **One with the Blade** and grants the exclusive Unbound Zenith rarity. With the Zenith Sigil, other weapons follow the same naming pattern, such as **Unbound · Unreal S.D.M.G.** Turn off **Animate rarity text** in **Local Settings / Appearance** to see the Unbound Zenith rarity fade from violet to gold. The sword name ends in a gold **One with the Blade**.
+With the full set, hold the Zenith to unlock golden First Fractal echoes and reveal its Unbound name. Wear the Zenith Sigil with the set to give other eligible weapons echoes too. An Unbound modifier adds **One with the Blade** and grants the exclusive Unbound Zenith rarity. With the Zenith Sigil, other weapons follow the same naming pattern, such as **Unbound · Unreal S.D.M.G.** Turn off **Animate rarity text** in **Local Settings / Status display** to see the Unbound Zenith rarity fade from violet to gold. The sword name ends in a gold **One with the Blade**.
 
 **Unbound Accessory** adds 4% critical strike chance and 4% melee speed per accessory by default. Adjust Lucky and Violent separately in [Zenith Reforging](reforging.md). Set either one to 0% to remove just that bonus.
 
@@ -46,7 +46,7 @@ With the full set, hold the Zenith to unlock golden First Fractal echoes and rev
 
 ### Zenith Pressure
 
-Every class can apply Zenith Pressure by landing a First Fractal echo. Pressure joins Calamity's debuff row when available. Otherwise a separate seal appears near the lower right of the target. Hover over that seal or hold **Shift** over the affected target to see the remaining time and penalties. In **Local Settings / Appearance**, turn off **Prefer Calamity's debuff row** to keep the seal separate, or hide it entirely.
+Every class can apply Zenith Pressure by landing a First Fractal echo. Pressure joins Calamity's debuff row when available. Otherwise a separate seal appears near the lower right of the target. Hover over that seal or hold **Shift** over the affected target to see the remaining time and penalties. In **Local Settings / Status display**, turn off **Prefer Calamity's debuff row** to keep the seal separate, or hide it entirely.
 
 | Seal | Duration | Vanilla DPS | Calamity base DPS | Damage dealt | Defense loss after 2s | Soft cap |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -128,18 +128,26 @@ In **Server Settings / Empyrean**, adjust lock-on from 0 to 4000 pixels. Normal 
 
 Hold a rogue weapon with the full set. Press **comma** to toggle guidance and **period** to switch targets. Point at an eligible enemy to pin it or cycle through visible targets in range. A segmented enemy counts as one. Losing a pin returns you to automatic selection. The toggle lasts for this world session. With guidance off, aim directly at an enemy to land a throw echo. Empty space cannot redirect it to a nearby enemy. Weapon homing, minion orders and manual hits still work. Rebind both keys in **Controls**.
 
-The default Empyrean halo closes around your target. Gold marks light up at all four tips of the crosshair when a stealth strike is ready. For corner blades, disable **Use the Empyrean halo reticle** under **Local Settings / Appearance**. Hiding the reticle keeps guidance enabled. Each player sees their own marker.
+The default Empyrean halo closes around your target. Gold marks light up at all four tips of the crosshair when a stealth strike is ready. For corner blades, disable **Use the Empyrean halo reticle** under **Local Settings / Status display**. Hiding the reticle keeps guidance enabled. Each player sees their own marker.
 
 ### [Flight](actions.md#clip-03) and controls
 
 - **Shift + right-click** the Greaves in your inventory to toggle Stride. Do the same on the Wings to switch between flight and boots. Boot mode turns off flight, hover and fast fall.
 - **Hold Down** in midair to fall faster, even with no flight time left. Release Down to fall normally. Hold **Down + Jump** to hover on a blade. With the full set, hold **Up + Jump** to climb faster.
 - **Double-tap Down** to toggle Vortex phase. Use Up if you reversed the armor set controls. Successful crossings have a 4-second base cooldown. You can still dash while it recovers.
+
+### Local settings
+
+- General contains the welcome message switch.
+- **Local Settings / Sound** contains **Zenith ability volume** and **Empyrean lock-on sounds**. Volume defaults to 50%. Set it to 0 to mute all ability cues, or turn off just the lock-on sounds. The rising Nebula tones mark each new stage. A higher target chime signals a stealth lock.
 - **Local Settings / Appearance** controls the resting form, visor style, visibility and glow. The default visor is D, a pointed cross with gold trim. Combat changes the visor color and keeps your chosen shape. The helmet icon cycles through all five designs independently. You can also bind **Toggle apparition** in Controls. Hiding it keeps its abilities and Solar doubles.
 - **Reduce effects** keeps the six blades, halo, shield gems and Stardust dial. The full Apparition, action doubles, afterimages and elaborate transitions are skipped.
 - **Disable effects** also hides the rack, halo and gems. Your armor, the dragon, attack sprites, the black hole boundary and the lock and pressure indicators remain readable. Both switches are under **Local Settings / Appearance**, start off and affect only your screen. Disable effects takes priority. Turn both off to restore the full show with your previous visibility settings.
-- **Follow OTC opacity** is optional and off by default. With OTC 5.1, try armor set effects at 50% and wings at 100%. A 75% Apparition will draw at 37.5% before lighting and animation. Minions control the dragon and its guardian's whips. Custom and excluded projectile lists still apply. EVS only supplies your own Vortex phase opacity. The PZ switches never turn hidden effects back on.
-- **Local Settings / General** lets you show every tooltip page at once or turn off the welcome message.
+- **Follow OTC opacity** is optional and off by default. With OTC 5.1, try armor set effects at 50% and wings at 100%. A 75% Apparition will draw at 37.5% before lighting and animation. Minions control the dragon and its guardian's whips. Custom and excluded projectile lists still apply. The PZ switches never turn hidden effects back on.
+- **Local Settings / Status display** groups equipment rarity, animated rarity text, expanded tooltips, Empyrean targeting and the Zenith Pressure indicator.
+- **Local Settings / Vortex phase** lets you use the invisible player opacity slider from **EVS** or **OTC** for your own character. Both links default to off. If both are on, EVS takes priority unless you enable **Use OTC character settings** in OTC. The OTC master switch must be on for its slider to apply. If neither selected slider is available, PZ uses your own phase setting. Apparition opacity stays independent.
+- Turn off **Zenith Wings auto-vault** under **Local Settings / Zenith Wings** to walk up to ledges without jumping. Holding Jump still works in both modes.
+- Debug Mode is the last section. It starts off.
 
 <a id="simplified-chinese"></a>
 
@@ -165,9 +173,9 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 
 ### 哥布林工匠的铁砧
 
-只安装天顶计划，开局就能找哥布林工匠[重铸盔甲](reforging.md)。房主可在 **天顶重铸 / 重铸规则 / 开启盔甲重铸** 中关闭这项功能。用同一角色拾取或制作天顶剑、天顶战盔、天顶胸甲、天顶护胫和天顶之翼，即可解锁全解放词缀。把鼠标移到哥布林重铸槽里的装备上，就能看到还缺哪几件。无需天顶剑印。
+只安装天顶计划，开局就能找哥布林工匠[重铸盔甲](reforging.md)。房主可在 **天顶重铸 / 盔甲重铸 / 开启盔甲重铸** 中关闭这项功能。用同一角色拾取或制作天顶剑、天顶战盔、天顶胸甲、天顶护胫和天顶之翼，即可解锁全解放词缀。把鼠标移到哥布林重铸槽里的装备上，就能看到还缺哪几件。无需天顶剑印。
 
-穿齐三件盔甲，天顶剑会唤出金色的第一分形回响，稀有度升至天顶级，剑名前加上「全解放」。如果这把剑还带有全解放词缀，剑名末尾会出现「人剑合一」，稀有度升至专属的「全解放 · 天顶」。再佩戴天顶剑印，其他适用武器也能触发回响，名称采用相同格式，例如 **全解放 · 虚幻 太空海豚机枪**。在 **本地设置 / 外观** 中关闭 **稀有度文字流光**，「全解放 · 天顶」从浅紫渐变至金色，剑名以金色的「人剑合一」收尾。
+穿齐三件盔甲，天顶剑会唤出金色的第一分形回响，稀有度升至天顶级，剑名前加上「全解放」。如果这把剑还带有全解放词缀，剑名末尾会出现「人剑合一」，稀有度升至专属的「全解放 · 天顶」。再佩戴天顶剑印，其他适用武器也能触发回响，名称采用相同格式，例如 **全解放 · 虚幻 太空海豚机枪**。在 **本地设置 / 状态显示** 中关闭 **稀有度文字流光**，「全解放 · 天顶」从浅紫渐变至金色，剑名以金色的「人剑合一」收尾。
 
 **全解放 · 饰** 每件默认增加 4% 暴击率和 4% 近战攻速。在[天顶重铸](reforging.md)里可以分别调整幸运和暴力，设为 0% 只会关闭对应加成。
 
@@ -181,7 +189,7 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 
 ### 天顶威压
 
-各职业的第一分形回响命中后都会施加威压。灾厄绘制减益栏时，印记排入同一行。其他敌怪会在身体右下侧显示独立印记。悬停独立印记，或按住 **Shift** 指向敌怪，即可查看剩余时间与当前减益。可在 **本地设置 / 外观** 中关闭「优先使用灾厄减益栏」来固定显示独立印记，也可完全隐藏印记。
+各职业的第一分形回响命中后都会施加威压。灾厄绘制减益栏时，印记排入同一行。其他敌怪会在身体右下侧显示独立印记。悬停独立印记，或按住 **Shift** 指向敌怪，即可查看剩余时间与当前减益。可在 **本地设置 / 状态显示** 中关闭「优先使用灾厄减益栏」来固定显示独立印记，也可完全隐藏印记。
 
 | 印记 | 持续时间 | 原版每秒伤害 | 灾厄基础每秒伤害 | 敌怪造成的伤害 | 2 秒时削减防御 | 破防软上限 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -263,18 +271,26 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 
 穿齐套装并手持盗贼武器，按 **逗号键** 开关锁敌，按 **句号键** 切换目标。鼠标指向另一只可锁定的敌怪可直接选中，也可在视线和射程内轮换。切换时跳过同一只分节敌怪的其他部位，目标失效后恢复自动选择。开关在本次进入世界期间有效，不影响武器自带追踪、仆从指令和手动命中。自由瞄准时把鼠标放在敌怪身上，投掷回响便能命中。指向空处时不会转向附近的敌怪。两键都可在按键设置中修改。
 
-默认使用向内聚焦的皇天光环准星。潜伏攻击就绪时，十字准星的上、下、左、右四端同时亮起金色角标。在 **本地设置 / 外观** 关闭 **使用皇天光环准星** 可切换到四角刃纹。每位玩家只看到自己的准星，隐藏准星仍会锁敌。
+默认使用向内聚焦的皇天光环准星。潜伏攻击就绪时，十字准星的上、下、左、右四端同时亮起金色角标。在 **本地设置 / 状态显示** 关闭 **使用皇天光环准星** 可切换到四角刃纹。每位玩家只看到自己的准星，隐藏准星仍会锁敌。
 
 ### [飞行](actions.md#clip-03)与操作
 
 - **Shift + 右键** 点击背包里的护胫切换疾行。对天顶之翼使用相同操作，可切换翼靴和跑鞋。跑鞋模式会关闭飞行、悬停和快速坠落。
 - 空中按住 **下键** 快速坠落，松开恢复正常下落。飞行时间耗尽后也能用。按住 **下 + 跳跃** 御剑悬停，穿齐天顶套后还可按住 **上 + 跳跃** 加速爬升。
 - **双击下键** 切换星璇虚化。反转套装按键后改用上键。成功穿墙后默认冷却 4 秒，期间仍然可以普通冲刺。
+
+### 本地设置
+
+- 常规设置中可以关闭进入世界时的欢迎语。
+- **本地设置 / 声音** 可调整 **天顶套技能音量**，默认 50%，设为 0 即可静音。星云共振每升一层，提示音就会升高，满层时会多一声回响。皇天锁敌时轻响一声，潜伏攻击就绪时会多一声高音。可单独关闭 **皇天锁敌提示音**。
 - **本地设置 / 外观** 可选择常驻形态和镜片样式、隐藏神影或调整甲光。镜片默认选用 D 款「尖角金纹」。战斗时镜片随盔甲变色，保留选中的形状。战盔图标会依次展示五款镜片。也可以在按键设置中绑定神影快捷键。隐藏后各项能力和日耀分身仍在。
 - 在 **本地设置 / 外观** 开启 **精简特效**，保留六剑、光环、护盾宝石和星尘进度，收起神影、分身、残影和复杂转场。
 - **关闭特效** 会进一步隐藏六剑、光环和宝石。盔甲、攻击本体、天顶星尘龙、黑洞范围、锁敌与威压提示仍可见。两项默认关闭，只影响自己的画面。同时开启时，**关闭特效** 优先。关闭两个开关后，原有的显示偏好继续生效。
-- **跟随 OTC 透明度** 默认关闭。装好 OTC 5.1 后，试试套装特效 50%、翅膀 100%。神影原本设为 75% 时，叠加光照和动作前为 37.5%，六剑仍保持原亮度。召唤物控制天顶龙和神影挥出的鞭子。弹幕自定义列表与排除名单仍然有效。EVS 只提供本地角色的星璇虚化透明度。联动不会重新开启 PZ 已隐藏的特效。
-- **本地设置 / 常规设置** 可展开全部装备说明，或关闭欢迎语。
+- **跟随 OTC 透明度** 默认关闭。装好 OTC 5.1 后，试试套装特效 50%、翅膀 100%。神影原本设为 75% 时，叠加光照和动作前为 37.5%，六剑仍保持原亮度。召唤物控制天顶龙和神影挥出的鞭子。弹幕自定义列表与排除名单仍然有效。联动不会重新开启 PZ 已隐藏的特效。
+- **本地设置 / 状态显示** 可以调整装备稀有度、文字流光、装备说明、皇天锁敌标记和准星，以及天顶威压印记与灾厄减益栏。
+- **本地设置 / 星璇虚化** 中可选择跟随 **EVS** 或 **OTC** 的隐身人物不透明度，只影响自己的角色。两个开关默认关闭。同时开启时默认采用 EVS。想用 OTC，就在 OTC 打开总开关和 **优先使用 OTC 的人物设置**。所选来源均不可用时，沿用 PZ 的玩家不透明度。神影仍可单独调节。
+- 若不想在步行遇到障碍时自动起跳，可在 **本地设置 / 天顶之翼** 关闭 **天顶之翼自动跃障**。两种模式下均可按住跳跃键连跳。
+- 调试模式在最下方，默认关闭。
 
 ## Dormant relics / 沉睡的饰品
 
@@ -284,9 +300,9 @@ You may spot Zenith Mirage, Zenith Rune, Zenith Pact and Zenith Scroll in an ite
 
 ## Optional debugging / 可选调试
 
-**Off by default.** Enable **Local Settings / General / Debug mode** to use any command below. Turn it off at any time. The keybind and appearance settings work independently.
+**Off by default.** Turn on **Enable debug mode** at the bottom of **Local Settings** to use any command below. Turn it off at any time. The keybind and appearance settings work independently.
 
-**默认关闭。** 在 **本地设置 / 常规设置 / 调试模式** 中开启后，才能使用下列指令。关闭后立即停用所有指令，快捷键和外观设置照常可用。
+**默认关闭。** 在 **本地设置** 底部打开 **启用调试模式** 后，才能使用下列指令。关闭后立即停用所有指令，快捷键和外观设置照常可用。
 
 | Command / 指令 | English | 简体中文 |
 | --- | --- | --- |

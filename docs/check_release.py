@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -37,6 +38,12 @@ def main():
     props = dict(line.split(" = ", 1) for line in read("build.txt").splitlines() if " = " in line)
     version = props["version"]
     check(props["side"] == "Both", "Client/server installation")
+    sections = re.findall(r'\[Header\("(\w+)"\)\]', read("Common/Reforging/ReforgeSettings.cs"))
+    check(sections[:3] == ["ArmorReforge", "MiscReforge", "Goblin"], "Armor and misc. reforging precede reforge rules")
+    for lang in ("en-US", "zh-Hans"):
+        config = read(f"Localization/{lang}.hjson").split("ReforgeSettings: {", 1)[1]
+        titles = config.split("Headers: {", 1)[1].split("}", 1)[0]
+        check(re.findall(r"(?m)^\s*(\w+):", titles) == sections, f"{lang} reforging section order")
     # Keep the release manifest pinned to our own files. Detect upstream
     # capabilities at runtime without binding to a particular build.
     rush = read("Common/RushIntegration.cs")

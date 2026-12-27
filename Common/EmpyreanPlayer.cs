@@ -347,6 +347,8 @@ public sealed class EmpyreanPlayer : ModPlayer
         if (Player.whoAmI==Main.myPlayer) {
             var now=lockOn ? Main.npc[sight].GetGlobalNPC<PressureState>() : null;
             lockAge=now==null ? 0 : now!=marked ? 1 : Math.Min(8,lockAge+1);
+            if (now != null && ZenithAudio.Target(now != marked, enhanced, enhancedLock) is { } cue)
+                ZenithAudio.Play(Player, cue);
             marked=now;
             enhancedLock=enhanced;
         }

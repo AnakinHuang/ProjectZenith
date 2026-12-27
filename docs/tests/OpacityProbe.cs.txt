@@ -311,20 +311,69 @@ public sealed class JointProbe : ModSystem
         Test(Lines(blade)[1].Name=="ZenithTier","PZ rank");
         Console.WriteLine("[JOINT] equipment rarity, title, duplicate, toggle, non-equipment");
     }
+    void PhaseLinks(VortexDisplay settings, Mod otc) {
+        ModLoader.TryGetMod("EquipmentVanitySwitch",out var evs);
+        var a=evs?.GetConfig("EVSClientConfig");
+        var b=otc?.GetConfig("OpacityConfig");
+        object Get(ModConfig cfg,string key)=>cfg?.GetType().GetProperty(key).GetValue(cfg);
+        void Set(ModConfig cfg,string key,object value)=>cfg?.GetType().GetProperty(key).SetValue(cfg,value);
+        const string opacity="InvisiblePlayerOpacity", preference="PreferOtcInvisibleSelf";
+        var old=(Get(a,opacity),Get(b,opacity),Get(b,preference),Get(b,"Enabled"));
+        var before=(settings.PlayerVisibility,settings.SpiritVisibility,settings.FollowOTC);
+        try {
+            settings.PlayerVisibility=70;
+            settings.SpiritVisibility=30;
+            Set(a,opacity,150);
+            Set(b,opacity,75);
+            foreach(bool effects in new[]{false,true})
+            foreach(bool followEVS in new[]{false,true})
+            foreach(bool followOTC in new[]{false,true})
+            foreach(bool prefer in new[]{false,true})
+            foreach(bool enabled in new[]{false,true}) {
+                settings.FollowOTC=effects;
+                settings.FollowEVS=followEVS;
+                settings.FollowOTCPhase=followOTC;
+                Set(b,"Enabled",enabled);
+                Set(b,preference,prefer);
+                bool evsAvailable=followEVS && a!=null;
+                bool otcAvailable=followOTC && b!=null && enabled;
+                float expected=otcAvailable && (prefer || !evsAvailable) ? .75f : evsAvailable ? 1.5f : .7f;
+                Near(settings.PlayerInk(Main.player[0]),expected,
+                    $"phase EVS={followEVS} OTC={followOTC} priority={prefer} master={enabled}");
+                Near(settings.PlayerInk(Main.player[1]),.70f,"other player");
+                Test(settings.SpiritVisibility==30 && settings.PlayerVisibility==70,"local sliders preserved");
+                Test(OpacityLink.Enabled==(effects && otc!=null),"appearance link independent");
+            }
+            if (b!=null) {
+                settings.FollowEVS=false;
+                settings.FollowOTC=false;
+                settings.FollowOTCPhase=true;
+                Set(b,preference,false);
+                foreach (int n in new[]{0,5,75,100,150,200}) {
+                    Set(b,opacity,n);
+                    Near(settings.PlayerInk(Main.player[0]),n*.01f,"live OTC "+n);
+                }
+                settings.FollowOTCPhase=false;
+                Near(settings.PlayerInk(Main.player[0]),.70f,"restore own setting");
+            }
+            Console.WriteLine($"[JOINT] Phase OK EVS={a!=null} OTC={b!=null}");
+        } finally {
+            Set(a,opacity,old.Item1);
+            Set(b,opacity,old.Item2);
+            Set(b,preference,old.Item3);
+            Set(b,"Enabled",old.Item4);
+            (settings.PlayerVisibility,settings.SpiritVisibility,settings.FollowOTC)=before;
+            settings.FollowEVS=settings.FollowOTCPhase=false;
+        }
+    }
     void Link(Mod otc) {
         var settings=ModContent.GetInstance<VortexDisplay>();
         var link=ModContent.GetInstance<OpacityLink>();
-        Test(!settings.FollowOTC&&!settings.FollowEVS && !settings.DisableEffects && !settings.ReduceEffects,"defaults");
+        Test(!settings.FollowOTC&&!settings.FollowEVS&&!settings.FollowOTCPhase && !settings.DisableEffects && !settings.ReduceEffects,"defaults");
         link.PostSetupContent();
         Test(!OpacityLink.Enabled,"off");
         settings.FollowOTC=true;
         Test(!OpacityLink.Enabled,"server is inert");
-        if(otc==null) {
-            Main.dedServ=false;
-            link.PostSetupContent();
-            Test(!OpacityLink.Enabled && OpacityLink.Back==(1f,1f),"standalone");
-            return;
-        }
         Main.myPlayer=0;
         Main.netMode=0;
         Main.player[0]=new Player{active=true,whoAmI=0};
@@ -332,9 +381,14 @@ public sealed class JointProbe : ModSystem
         Main.gameMenu=Main.dedServ=false;
         Main.GameViewMatrix=new Terraria.Graphics.SpriteViewMatrix(null);
         Main.GameViewMatrix.SetViewportOverride(new Viewport(0,0,800,600));
-        var drawing=otc.Find<ModSystem>("ZeroOpacityDrawing");
-        drawing.PostSetupContent();
+        var drawing=otc?.Find<ModSystem>("ZeroOpacityDrawing");
+        drawing?.PostSetupContent();
         link.PostSetupContent();
+        PhaseLinks(settings,otc);
+        if(otc==null) {
+            Test(!OpacityLink.Enabled && OpacityLink.Back==(1f,1f),"standalone");
+            return;
+        }
         Test(OpacityLink.Enabled,"bridge loaded");
         DialRegression();
         GearLabels(settings);

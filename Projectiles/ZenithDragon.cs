@@ -238,6 +238,9 @@ public sealed class ZenithDragon : ModProjectile
                 tangent[i]=dir;
                 spine[i]=i==0 ? Projectile.Center : spine[i-1]-dir*DragonProcession.Spacing(i);
             }
+            // Only the first valid head update, including a newly synced head.
+            // Joining an existing fight or receiving a correction stays quiet.
+            if (Age is >= 0 and <= 2) ZenithAudio.Play(p, ZenithCue.Dragon);
             ready=true;
         }
         if(Age<0){
