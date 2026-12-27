@@ -71,12 +71,13 @@ Standalone. Match client and server versions. Tune Vanilla, Calamity, Fargo's So
 💬 [url=https://github.com/AnakinHuang/ProjectZenith]GitHub - Guides & Feedback / 指南与反馈[/url]
 
 [h2]🧩 Anakin's QoL Collection / 同系列模组[/h2]
-🔗 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975]Collection / 创意工坊合集[/url]
-🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]Movement Speed Limiter 移动速度限制器[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
-🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config 模组实时配置器[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
-🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Opacity & Transparency Controller 透明度控制器[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
-🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Summon & Buff Manager 召唤与Buff管理器[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
-🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Equipment & Vanity Switch 装备与时装切换器[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975]Workshop / 合集[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]Movement Speed Limiter 移动速度限制器[/url] [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config 模组实时配置器[/url] [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Opacity & Transparency Controller 透明度控制器[/url] [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Summon & Buff Manager 召唤与Buff管理器[/url] [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Equipment & Vanity Switch 装备与时装切换器[/url] [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
+🌐 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863511478]The Stars Above 简中汉化[/url]
 
 Thanks to Re-Logic, tModLoader, the modding community and every playtester. / 感谢 Re-Logic、tModLoader、模组社区与每一位参与测试的玩家。
 
