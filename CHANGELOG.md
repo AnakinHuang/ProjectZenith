@@ -1,5 +1,15 @@
 # 📋 Changelog
 
+## 1.3.3 - A Single Dash
+
+- Fixed a conflict with newer versions of Fargo's Souls. When the Zenith suit takes over a dash, Solar and Vortex now receive the input once. Removing the suit restores the original dash.
+- The suit now matches Fargo's dash bonuses by name. If a new dash has no matching bonus, the suit keeps its base movement.
+
+### 🇨🇳 中文更新日志
+
+- 修复新版 Fargo 魂灵的冲刺与天顶套冲突的问题。天顶套接管冲刺时，日耀冲撞和星璇穿梭只响应一次输入。脱下套装后恢复原有冲刺。
+- 天顶套按冲刺名称识别法狗饰品的加成。遇到尚未适配的新冲刺时，仍可使用天顶套的基础冲刺。
+
 ## 1.3.2 - Sure Footing
 
 - Solar and Vortex dashes now work on solid ground deep in large worlds, including the Underworld. The suit could mistake the floor for a wall.

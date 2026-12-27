@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Microsoft.Xna.Framework;
@@ -21,6 +22,7 @@ public sealed class RushIntegration : ModSystem
     private static FieldInfo scalesOn,tired,fatigue,recoverTimer;
     private static int fatigueCost,maxFatigue,recoverTime;
     private static PropertyInfo fargoDash;
+    private static readonly Dictionary<object,int> dashKinds=new();
     private static Func<Player,StatModifier> best;
     private static Func<Player,string,bool> cooling;
     private static Func<Player,int> dodge;
@@ -111,7 +113,26 @@ public sealed class RushIntegration : ModSystem
     private void BindFargo()
     {
         if (!ModLoader.TryGetMod("FargowiltasSouls",out var souls) || !souls.TryFind("FargoSoulsPlayer",out soul)) return;
-        fargoDash=soul.GetType().GetProperty("FargoDash");
+        // Bind by the current owner's callable signature. An update to a separate
+        // accessory effect must not prevent arbitration of the two dash inputs.
+        var dashType=souls.Code.GetType("FargowiltasSouls.Core.Systems.DashManager");
+        var method=dashType?.GetMethod("ManageDashes",Static|BindingFlags.DeclaredOnly,null,new[]{typeof(Player)},null);
+        if (dashType?.Assembly==souls.Code && method?.ReturnType==typeof(void) && method.IsStatic &&
+            !method.ContainsGenericParameters && method.GetMethodBody()!=null)
+            manager=new Hook(method,(Action<Action<Player>,Player>)Manage);
+        else Mod.Logger.Warn("Unknown Fargo dash manager, keeping original handling.");
+
+        // Map semantic names to PZ bonuses once. Unknown kinds
+        // get the base suit dash even if the upstream enum has been reordered.
+        var selection=soul.GetType().GetProperty("FargoDash",BindingFlags.Instance|BindingFlags.Public);
+        if (selection?.CanRead==true && selection.GetIndexParameters().Length==0 &&
+            selection.PropertyType.IsEnum && selection.PropertyType.Assembly==souls.Code) {
+            string[] kinds={"None","Shadow","Supersonic","Valhalla","Monk","Jungle","Crystal","DeerSinew"};
+            for (int i=0;i<kinds.Length;i++)
+                if (Enum.TryParse(selection.PropertyType,kinds[i],out object value))
+                    dashKinds.TryAdd(value,i);
+            if (dashKinds.Count>0) fargoDash=selection;
+        }
         const string enchants="FargowiltasSouls.Content.Items.Accessories.Enchantments.";
         var has=souls.Code.GetType("FargowiltasSouls.Core.AccessoryEffectSystem.AccessoryEffectLoader")?.GetMethods(Static)
             .FirstOrDefault(m=>m.Name=="HasEffect" && m.IsGenericMethodDefinition && m.GetGenericArguments().Length==1 &&
@@ -125,13 +146,6 @@ public sealed class RushIntegration : ModSystem
         monkDamage=souls.Code.GetType(enchants+"MonkDashEffect")?
             .GetMethod("BaseDamage",Static,null,new[]{typeof(Player)},null)?.CreateDelegate<Func<Player,int>>();
         shadowTimer=soul.GetType().GetField("IFrameDashTimer",BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic);
-        // Fargo launches in PostUpdateEquips, before vanilla/Calamity's
-        // shared input pass. Only intercept the reviewed static entry point.
-        var method=souls.Code.GetType("FargowiltasSouls.Core.Systems.DashManager")?
-            .GetMethod("ManageDashes",Static,null,new[]{typeof(Player)},null);
-        if (method?.ReturnType==typeof(void) && method.Module.ModuleVersionId==new Guid("83211c96-6118-402b-82c3-554a0aaea9ed"))
-            manager=new Hook(method,(Action<Action<Player>,Player>)Manage);
-        else Mod.Logger.Warn("Unknown Fargo dash manager, keeping original handling.");
         Mod.Logger.Info($"Rush Fargo {souls.Version}: manager={manager!=null}, selection={fargoDash!=null}, effects={FargoReady}");
     }
 
@@ -141,7 +155,7 @@ public sealed class RushIntegration : ModSystem
         cal=null; role=soul=null; diamond=spirit=shell=turtle=reaver=null;
         scales=null; scalesOn=tired=fatigue=recoverTimer=null;
         fatigueCost=maxFatigue=recoverTime=0;
-        fargoDash=null; best=null; cooling=null; cooldown=null; key=null; jungle=null; dodge=null;
+        dashKinds.Clear(); fargoDash=null; best=null; cooling=null; cooldown=null; key=null; jungle=null; dodge=null;
         monk=shinobi=spooky=crystal=null; monkDamage=null; shadowTimer=null; firstStrike=0;
         deepType=spiritType=veilType=flame=inferno=riptide=crunch=0;
     }
@@ -150,8 +164,8 @@ public sealed class RushIntegration : ModSystem
         if (!player.TryGetModPlayer<ZenithRush>(out var dash) || !dash.ReplacesDash) original(player);
     }
     internal static bool Hotkey => key?.Invoke()?.JustPressed==true;
-    internal static int Fargo(Player p) => fargoDash!=null && p.TryGetModPlayer(soul,out ModPlayer mp) ?
-        Convert.ToInt32(fargoDash.GetValue(mp)):0;
+    internal static int Fargo(Player p) => fargoDash!=null && p.TryGetModPlayer(soul,out ModPlayer mp) &&
+        fargoDash.GetValue(mp) is object value && dashKinds.TryGetValue(value,out int kind) ? kind : 0;
     internal static bool FargoReady => firstStrike>0 && monkDamage!=null && monk!=null && shinobi!=null &&
         spooky!=null && crystal!=null && jungle!=null && shadowTimer?.FieldType==typeof(int);
     internal static (int frames,int damage,int delay) FargoBonus(Player p,int selected)

@@ -8,6 +8,8 @@
 
 ## English
 
+For Fargo's Souls, the suit checks the live dash method and matches dash bonuses by name. An unrecognized dash keeps the suit's base movement. If the manager cannot be matched, the original Fargo handler stays in place.
+
 ### Choose your adventure
 
 Start with Project Zenith alone for melee, ranged, magic and summon play. Add Calamity if you want to open a gravity well with a rogue weapon. You can wear the Empyrean colors in either world.
@@ -66,6 +68,8 @@ The bilingual text update was checked separately in an isolated tModLoader profi
 <a id="simplified-chinese"></a>
 
 ## 简体中文
+
+与 Fargo 魂灵联动时，天顶套按实际冲刺方法接管输入，按冲刺名称识别加成。未识别的冲刺沿用天顶套基础移动。若找不到兼容的冲刺管理方法，保留法狗原有处理。
 
 ### 选择你的旅途
 

@@ -37,6 +37,13 @@ def main():
     props = dict(line.split(" = ", 1) for line in read("build.txt").splitlines() if " = " in line)
     version = props["version"]
     check(props["side"] == "Both", "Client/server installation")
+    # Keep the release manifest pinned to our own files. Detect upstream
+    # capabilities at runtime without binding to a particular build.
+    rush = read("Common/RushIntegration.cs")
+    logic = "\n".join(line for line in rush.splitlines() if "Logger." not in line)
+    check("ManageDashes" in logic and "Enum.TryParse" in logic and
+          not any(key in logic for key in (".Version", "ModuleVersionId", ".MetadataToken")),
+          "Use the loaded dash API and enum names, independently of release metadata")
     release = json.loads(read(f"docs/releases/v{version}.json"))
     check(release["version"] == version, "Version mismatch")
     files = source_files()

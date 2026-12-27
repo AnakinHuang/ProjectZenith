@@ -3,6 +3,7 @@
 using System;
 using System.Collections;
 using System.IO;
+using System.Reflection;
 using Microsoft.Xna.Framework;
 using ProjectZenith.Common;
 using Terraria;
@@ -42,6 +43,7 @@ public sealed class DashProbe : ModSystem
             Main.netMode=NetmodeID.SinglePlayer;
             Main.gameMenu=false;
             Paths(Actor(0));
+            if (ModLoader.HasMod("FargowiltasSouls")) Fargo(Actor(0));
             if (ModLoader.TryGetMod("CalamityMod",out var cal)) Meter(Actor(0),cal);
             Observer(Actor(1));
             Console.WriteLine($"[DASH] PASS {checks}");
@@ -51,6 +53,36 @@ public sealed class DashProbe : ModSystem
             if (existed) keys[DashKey]=original; else keys.Remove(DashKey);
             (Main.netMode,Main.myPlayer,Main.gameMenu,Main.player[0],Main.player[1],Main.maxTilesX,Main.maxTilesY)=saved;
         }
+    }
+
+    // Run against both an archived and an updated Souls. Confirm the live
+    // manager is hooked, the selected bonuses and the delegate's routing.
+    private void Fargo(Player p)
+    {
+        const BindingFlags hidden = BindingFlags.NonPublic;
+        var type=typeof(RushIntegration);
+        var hook=type.GetField("manager", hidden | BindingFlags.Instance)
+            ?.GetValue(ModContent.GetInstance<RushIntegration>()) as MonoMod.RuntimeDetour.Hook;
+        Check(hook?.IsApplied==true, "Fargo manager");
+        var kinds=(IDictionary)type.GetField("dashKinds", hidden | BindingFlags.Static).GetValue(null);
+        var names=new[]{"None","Shadow","Supersonic","Valhalla","Monk","Jungle","Crystal","DeerSinew"};
+        foreach (DictionaryEntry pair in kinds)
+            Check(names[(int)pair.Value]==pair.Key.ToString(),"Fargo selection "+pair.Key);
+        Check(kinds.Count==names.Length,"Fargo mapped kinds");
+        var route=type.GetMethod("Manage", hidden | BindingFlags.Static)
+            .CreateDelegate<Action<Action<Player>,Player>>();
+        int called=0;
+        void Original(Player _) => called++;
+        var armor=p.GetModPlayer<ZenithPlayer>();
+        armor.Full=false;
+        route(Original,p);
+        Check(called==1,"Fargo normal input");
+        armor.Full=true;
+        route(Original,p);
+        Check(called==1,"PZ takes input once");
+        p.noItems=true;
+        route(Original,p);
+        Check(called==2,"Fargo unavailable suit input");
     }
 
     private static void Block(int x,int y,int type=TileID.Ash) {
