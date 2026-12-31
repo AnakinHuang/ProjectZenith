@@ -247,8 +247,29 @@ def artwork(version):
     check(thumb == brand / "trailer.jpg" and thumb.read_bytes().startswith(b"\xff\xd8\xff") and
           f"](assets/project_zenith/trailer.jpg)]({video})" in read("docs/actions.md"),
           "The approved trailer thumbnail must link to the video")
-    check("v" + version + "</div>" in read("docs/Project_Zenith.html"),
+    # The interactive guide tracks the released game. The older capture manifest
+    # still pins the original trailer and the v1.3 replays above.
+    current = json.loads(read("docs/screenshots/v2.json"))
+    release = dict(s.split(" = ", 1) for s in read("build.txt").splitlines() if " = " in s)["version"]
+    check(current["version"] == release and "v" + release + "</div>" in read("docs/Project_Zenith.html"),
           "Interactive gallery footer version")
+    for page in ("README.md", "docs/actions.md", "docs/screenshots/README.md", "docs/screenshots/v2.md"):
+        for link in current["trailers"].values():
+            check(read(page).count(link) == 1, f"Expected one {current['version']} trailer link for {link} in {page}")
+    check(set(current["trailers"]) == {"en", "zh"} and
+          re.fullmatch(r"https://youtu\.be/[\w-]{11}", current["trailers"]["en"]) and
+          re.fullmatch(r"https://www\.bilibili\.com/video/BV[A-Za-z0-9]{10}/", current["trailers"]["zh"]),
+          "Bilingual trailer URLs")
+    check(len(current["clips"]) == len({c["clip"] for c in current["clips"]}) == 16, "Expected 16 v2 replays")
+    for clip in current["clips"]:
+        stem = clip["clip"]
+        check(set(clip["files"]) == {stem + tail for tail in (".gif", ".webp", "_play.webp")},
+              "Missing v2 replay media " + stem)
+        for name, meta in clip["files"].items():
+            path = brand / "v2" / name
+            check(path.stat().st_size == meta["bytes"] and digest(path) == meta["sha256"]
+                  and (not name.endswith(".gif") or meta["bytes"] < 1_000_000)
+                  and "project_zenith/v2/" + name in read("docs/screenshots/v2.md"), "v2 capture " + name)
     plates = gallery["plates"]
     check(len({item["sha256"] for item in plates}) == 6, "Expected six distinct plates")
     for item in plates:

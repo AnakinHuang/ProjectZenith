@@ -4,7 +4,7 @@
 
 | Version / 版本 | Title / 主题 | Notes / 说明 |
 | --- | --- | --- |
-| v2.0.1 | The Third Knock / 第三下 | [Release notes / 发行说明](../../RELEASE_NOTES.md) / [Workshop change notes / 工坊更新日志](../../changelog.txt) / [Verification / 校验](v2.0.1.json) |
+| v2.0.1 | The Third Knock / 第三下 | [Release notes / 发行说明](../../RELEASE_NOTES.md) / [Workshop change notes / 工坊更新日志](../../changelog.txt) / [Verification / 校验](v2.0.1.json) / [Trailer and clips / 双语预告与实录](../screenshots/v2.md) |
 | v1.4.0 | At the Goblin's Anvil / 哥布林的锻台 | [Release notes / 发行说明](v1.4.0.md) / [Workshop change notes / 工坊更新日志](v1.4.0.txt) / [Verification / 校验](v1.4.0.json) |
 | v1.3.3 | A Single Dash / 冲刺联动兼容 | [Release notes / 发行说明](v1.3.3.md) / [Workshop change notes / 工坊更新日志](v1.3.3.txt) / [Verification / 校验](v1.3.3.json) |
 | v1.3.2 | Sure Footing / 脚踏实地 | [Release notes / 发行说明](v1.3.2.md) / [Workshop change notes / 工坊更新日志](v1.3.2.txt) / [Verification / 校验](v1.3.2.json) |

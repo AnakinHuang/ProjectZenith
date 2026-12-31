@@ -2,6 +2,8 @@
 
 [Home / 首页](../README.md) / [Player guide / 玩家指南](guide.md) / [Art notes / 美术设计](artwork.md) / [Interactive edition / 下载交互版](https://github.com/AnakinHuang/ProjectZenith/raw/refs/heads/main/docs/Project_Zenith.html)
 
+[▶ The Third Knock / 第三下](screenshots/v2.md) / [Eight trials / 八阶试炼](trials.md)
+
 [▶ Starlight in the Scales / 星落鳞间 (56s)](https://youtu.be/TV95Ch1i0lQ) / [Eight gameplay clips / 八段实录](actions.md) / [Series guide / 系列指南](collection.md)
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/campaign/01_zenith.webp"><img src="assets/project_zenith/campaign/01_zenith.gif" width="1080" alt="A Crown of Stars / 群星加冕"></picture>
@@ -45,13 +47,13 @@
 
 **你指向何处，星尘便追到何处。** 仆从或哨兵命中，神影挥起暗黑收割、万花筒和晨星。散落的星尘回到光环，龙眼缓缓睁开。天顶星尘龙与你的星尘龙并肩出击，不额外占用仆从栏。
 
-### Empyrean / 皇天 &nbsp; | &nbsp; Rogue / Calamity / 盗贼 / 需灾厄
+### Empyrean / 皇天 &nbsp; | &nbsp; Throwing and Rogue / 投掷与盗贼
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/campaign/06_empyrean.webp"><img src="assets/project_zenith/campaign/06_empyrean.gif" width="1080" alt="Empyrean / 皇天"></picture>
 
-**All things fall inward.** Lock on, switch targets and send a gravity well into the fray. A stealth strike creates a stronger well. At full strength, it periodically swallows ordinary enemy projectiles in reach.
+**All things fall inward.** Lock on, switch targets and send a gravity well into the fray. Calamity's rogue stealth strikes create stronger wells. At full strength, it periodically swallows ordinary enemy projectiles in reach.
 
-**万物归于一点。** 准星合拢，锁定敌人。切换目标，投刃在敌阵中打开黑洞。潜伏攻击能唤出更强的引力。等它成长至满层，连飞向你的普通敌弹也会被一批批吞没。
+**万物归于一点。** 准星合拢，锁定敌人。切换目标，投刃在敌阵中打开黑洞。灾厄盗贼的潜伏攻击能唤出更强的引力。等它成长至满层，连飞向你的普通敌弹也会被一批批吞没。
 
 ## From sketch to sprite / 从原画到像素
 

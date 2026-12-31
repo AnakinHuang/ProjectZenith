@@ -4,6 +4,8 @@
 
 [Series guide / 系列指南](../collection.md) / [Shared frames / 系列边框](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/assets/README.md)
 
+[▶ The Third Knock / 第三下](../screenshots/v2.md) / [16 clips and stills / 十六段实录与静帧](../screenshots/README.md)
+
 [▶ Starlight in the Scales / 星落鳞间](https://youtu.be/TV95Ch1i0lQ) / [Trailer thumbnail / 预告封面](project_zenith/trailer.jpg) / [Eight gameplay clips / 八段实录](../actions.md)
 
 [Promotional gallery / 宣传画廊](../showcase.md) / [Concept and draw replay / 原画和回放](project_zenith/campaign/07_from_sketch_to_sprite.gif)

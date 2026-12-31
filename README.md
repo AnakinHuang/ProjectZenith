@@ -15,11 +15,17 @@
 
 [🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/ProjectZenith/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/ProjectZenith/issues) / [🧩 Collection / 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-[English](#english) / [简体中文](#simplified-chinese) / [▶ v1.2.1 (56s)](https://youtu.be/TV95Ch1i0lQ) / [▶ v1.3.0 (34s)](https://youtu.be/GDPiBxhyZ3U) / [📸 Screenshots / 游戏截图](#screenshots) / [📦 Installation / 安装](#installation)
+[English](#english) / [简体中文](#simplified-chinese) / v2.0.1 (3:01) / [▶ YouTube (EN)](https://youtu.be/etj8C6fIGlo) / [▶ 哔哩哔哩（中文）](https://www.bilibili.com/video/BV1fq2tzCEPR/) / [📸 Screenshots / 游戏截图](#screenshots) / [📦 Installation / 安装](#installation)
 
 </div>
 
-![The Third Knock / 第三下](docs/third_knock/The_Third_Knock.png)
+<a href="docs/screenshots/v2.md"><img src="docs/third_knock/The_Third_Knock.png" alt="The Third Knock - 16 gameplay clips / 第三下 - 十六段实录"></a>
+
+<div align="center">
+
+*Video unavailable? [Watch 16 gameplay clips](docs/screenshots/v2.md) / 若视频尚未开放，可直接观看十六段实录。*
+
+</div>
 
 <a id="english"></a>
 
@@ -53,7 +59,7 @@ Leave a room for the Zenith Remnant. Each spirit you bring home fills another li
 
 ### v2.0.1 - The Third Knock / 第三下
 
-[16 gameplay clips / 十六段实录](docs/screenshots/v2.md)
+[Trailer and all 16 clips / 双语预告与全部十六段实录](docs/screenshots/v2.md#replays)
 
 From the first parry to the last turn of the prisms. Select a title for the still frame.  
 从替你挡刀的神影，到八束棱镜交汇的那一刻。点击标题查看高清静帧。
@@ -76,6 +82,8 @@ From the first parry to the last turn of the prisms. Select a title for the stil
 
 <details>
 <summary>Earlier footage - Thorium, class abilities and flight / 往期实录 - 瑟银、职业招式与飞行</summary>
+
+[▶ v1.2.1 (56s)](https://youtu.be/TV95Ch1i0lQ) / [▶ v1.3.0 (34s)](https://youtu.be/GDPiBxhyZ3U)
 
 [v1.3 replays / 往期八段实录](docs/actions.md) &nbsp; | &nbsp; [Full-size stills / 高清静帧](docs/screenshots/README.md) &nbsp; | &nbsp; [Concept gallery / 宣传画廊](docs/showcase.md#paths)
 

@@ -1,6 +1,6 @@
 # The Third Knock / 第三下
 
-[Project Zenith](../README.md) | [Equipment / 装备](guide.md) | [English](#en) | [简体中文](#cn)
+[Project Zenith](../README.md) | [Equipment / 装备](guide.md) | [Trailer and clips / 双语预告与实录](screenshots/v2.md) | [English](#en) | [简体中文](#cn)
 
 <a id="en"></a>
 

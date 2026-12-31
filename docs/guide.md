@@ -108,11 +108,11 @@ Thorium throwers use Empyrean lock-on, echoes and normal gravity wells. The orig
 
 Other mods keep their damage types. Project Zenith checks explicit class mappings, inherited effects, damage inheritance, then class names and weapon traits. A summon, ammunition or mana cost can resolve an ambiguous weapon. A weapon with no useful signal keeps the general echo.
 
-### [Empyrean](actions.md#clip-08) and rogue lock-on
+### [Empyrean](actions.md#clip-08) lock-on
 
 In **Server Settings / Empyrean**, adjust lock-on from 0 to 4000 pixels. Normal throws default to 1600 pixels (100 tiles) and stealth strikes to 2200 pixels (137.5 tiles). At 0, manual hits still open gravity wells.
 
-Hold a rogue weapon with the full set. Press **comma** to toggle guidance and **period** to switch targets. Point at an eligible enemy to pin it or cycle through visible targets in range. A segmented enemy counts as one. Losing a pin returns you to automatic selection. The toggle lasts for this world session. With guidance off, aim directly at an enemy to land a throw echo. Empty space cannot redirect it to a nearby enemy. Weapon homing, minion orders and manual hits still work. Rebind both keys in **Controls**.
+Equip the full set and hold a compatible throwing or rogue weapon. Press **comma** to toggle guidance and **period** to switch targets. Point at an eligible enemy to pin it or cycle through visible targets in range. A segmented enemy counts as one. Losing a pin returns you to automatic selection. The toggle lasts for this world session. With guidance off, aim directly at an enemy to land a throw echo. Empty space cannot redirect it to a nearby enemy. Weapon homing, minion orders and manual hits still work. Rebind both keys in **Controls**.
 
 The default Empyrean halo closes around your target. Gold marks light up at all four tips of the crosshair when a stealth strike is ready. For corner blades, disable **Use the Empyrean halo reticle** under **Local Settings / Status display**. Hiding the reticle keeps guidance enabled. Each player sees their own marker.
 
@@ -241,7 +241,7 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 
 打开 **服务端设置 / 皇天** 可调整锁敌距离。普通攻击默认 1600 像素（100 格），潜伏攻击默认 2200 像素（137.5 格），可分别调整至 4000 像素。设为 0 可关闭自动锁敌，手动命中仍能触发黑洞。
 
-穿齐套装并手持盗贼武器，按 **逗号键** 开关锁敌，按 **句号键** 切换目标。鼠标指向另一只可锁定的敌怪可直接选中，也可在视线和射程内轮换。切换时跳过同一只分节敌怪的其他部位，目标失效后恢复自动选择。开关在本次进入世界期间有效，不影响武器自带追踪、仆从指令和手动命中。自由瞄准时把鼠标放在敌怪身上，投掷回响便能命中。指向空处时不会转向附近的敌怪。两键都可在按键设置中修改。
+穿齐套装并手持适配的投掷或盗贼武器，按 **逗号键** 开关锁敌，按 **句号键** 切换目标。鼠标指向另一只可锁定的敌怪可直接选中，也可在视线和射程内轮换。切换时跳过同一只分节敌怪的其他部位，目标失效后恢复自动选择。开关在本次进入世界期间有效，不影响武器自带追踪、仆从指令和手动命中。自由瞄准时把鼠标放在敌怪身上，投掷回响便能命中。指向空处时不会转向附近的敌怪。两键都可在按键设置中修改。
 
 默认使用向内聚焦的皇天光环准星。潜伏攻击就绪时，十字准星的上、下、左、右四端同时亮起金色角标。在 **本地设置 / 状态显示** 关闭 **使用皇天光环准星** 可切换到四角刃纹。每位玩家只看到自己的准星，隐藏准星仍会锁敌。
 

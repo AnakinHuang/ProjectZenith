@@ -60,9 +60,9 @@ The Zenith Helm icon shows D, T, A, B and C in order, holding each style for two
 
 物品栏和地上掉落的天顶战盔每 2 秒换一款镜片，按 D、T、A、B、C 循环。穿戴后，角色头盔始终保留你选中的样式。胸甲、护胫、天顶之翼和剑印沿用同一套盔甲色阶和像素网格。
 
-The eight fragments keep their shield frames. A blue rim marks the beginning of the journey. A gold rim and violet center mark its end. Match the visor, breast star, greaves or six blades on the shield to the equipment you want to craft.
+The eight retired fragments keep their shield frames. Return old fragments to Shimmer to recover their materials. A blue rim marks the beginning of the journey. A gold rim and violet center mark its end. Match the visor, breast star, greaves or six blades on the shield to the piece it once belonged to.
 
-八枚碎片保留盾形边框。青边代表旅途起点，金边紫心代表旅途终点。看中央的 T 形镜片、胸星、护胫或六剑，就能认出对应的装备。
+旧版八枚碎片仍有盾形边框。投入微光即可取回材料。青边代表旅途起点，金边紫心代表旅途终点。看中央的 T 形镜片、胸星、护胫或六剑，就能认出对应的装备。
 
 ## A guardian in motion / 神影动作
 
