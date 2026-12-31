@@ -50,8 +50,8 @@ public sealed class WingVolley
 {
     // Network progress stays normalized to sixty units per blade.
     public const int CellTime = 60, MaxCharge = CellTime * 6;
-    public static int BaseDamage=>Tuning.Gear.BladeDamage;
-    public static int HealLimit=>Tuning.Gear.HealCap;
+    public static int BaseDamage=>Ascent.At(Ascent.Wing).BladeDamage;
+    public static int HealLimit=>Ascent.At(Ascent.Wing).HealCap;
     public static int SoloHealLimit=>HealLimit*3/4;
     // Progress is shared across equipment changes. Fifths preserve the
     // 60/75 ratio without rounding away time on rapid armor swaps.
@@ -59,7 +59,8 @@ public sealed class WingVolley
     private int fraction, fractionStep, flightCap = HealLimit;
     public int Charge { get; private set; }
     public int LastHeal { get; private set; }
-    public bool Ready => Charge == MaxCharge;
+    private int limit=MaxCharge;
+    public bool Ready => Charge >= limit;
     public WingFlight Flight { get; private set; }
     private int activity, victim = -1, kind, damage, credit;
     private ulong readyAt, lastStep = ulong.MaxValue;
@@ -95,9 +96,13 @@ public sealed class WingVolley
             player.altFunctionUse == 2 && (item.sentry || (uint)item.shoot < ProjectileID.Sets.MinionTargettingFeature.Length &&
                 ProjectileID.Sets.MinionTargettingFeature[item.shoot])) return;
         var state = player.GetModPlayer<ZenithPlayer>();
-        if (!state.Wings) return;
+        if (!state.Wings || state.WingRank<3) return;
         // An animation may launch charged wings but cannot generate charge.
         if (!Ready) return;
+        if (TerraBotWard.Autonomous(player)) {
+            Engage(player,TerraBotWard.Opponent(player,ZenithStrike.Range));
+            return;
+        }
         Vector2 aim = Main.netMode == NetmodeID.SinglePlayer ? Main.MouseWorld : state.AimPoint;
         Engage(player, Select(player, aim));
     }
@@ -112,7 +117,7 @@ public sealed class WingVolley
 
     private void Engage(Player player, NPC target)
     {
-        if (!Ready || Main.netMode == NetmodeID.MultiplayerClient || Flight.Active || !InReach(player, target)) return;
+        if (player.GetModPlayer<ZenithPlayer>().WingRank<3 || !Ready || Main.netMode == NetmodeID.MultiplayerClient || Flight.Active || !InReach(player, target)) return;
         victim = target.whoAmI;
         kind = target.type;
         if (Main.GameUpdateCount == readyAt) return;
@@ -160,6 +165,13 @@ public sealed class WingVolley
 
     internal void Tick(Player player, bool equipped)
     {
+        int nextLimit=Math.Max(2,2*Ascent.PairCount(player.GetModPlayer<ZenithPlayer>().WingRank))*CellTime;
+        if(nextLimit!=limit) {
+            if(Flight.Active && Main.netMode!=NetmodeID.MultiplayerClient)Clear(player);
+            limit=nextLimit;
+            Charge=Math.Min(Charge,limit);
+            if(!Flight.Active)Flight=Flight with {Cells=Charge/CellTime};
+        }
         bool replica = Main.netMode == NetmodeID.MultiplayerClient;
         if (player.dead || !player.active || (!equipped && !replica)) {
             Clear(player);
@@ -172,7 +184,7 @@ public sealed class WingVolley
             // A killing blow also earns the full second. No target is needed until launch.
             activity--;
             var state=player.GetModPlayer<ZenithPlayer>();
-            int step=100*Unit*Tuning.Gear.BladeTicks;
+            int step=100*Unit*Ascent.At(Ascent.Wing).BladeTicks;
             // Only the partial unit depends on the current delay. Rebase it
             // before adding progress when a live preset changes that delay.
             if (fraction!=0 && fractionStep!=step)
@@ -181,7 +193,7 @@ public sealed class WingVolley
             fraction+=CellTime*(state.Full?Unit:4)*(100+state.LinkPercent);
             if(fraction<step)return;
             int before=Charge/CellTime;
-            Charge=Math.Min(MaxCharge,Charge+fraction/step);
+            Charge=Math.Min(limit,Charge+fraction/step);
             fraction%=step;
             if (Ready) readyAt = Main.GameUpdateCount;
             if (Charge / CellTime != before) {
@@ -190,7 +202,7 @@ public sealed class WingVolley
             }
             return;
         }
-        if (Flight.Age >= WingFlight.Duration) {
+        if (Flight.Age >= WingFlight.Duration - (6-limit/CellTime)*WingFlight.Stagger) {
             // Only the authoritative clock releases the single heal.
             Flight = default;
             victim = -1;
@@ -213,6 +225,7 @@ public sealed class WingVolley
         };
         if (replica) return;
         for (int i = 0; i < 6; i++) {
+            if(i%3>=Ascent.PairCount(Ascent.Wing)) continue;
             int t = Flight.LocalTime(i);
             if (t < 1 || t > 18) continue;
             Vector2 at = Flight.Pass(i, t);
@@ -326,6 +339,7 @@ public sealed class WingVolley
 
     internal void Read(BinaryReader input, Player player)
     {
+        using var scope = new Ascent.Scope(player);
         Stream data = input.BaseStream;
         if (data.CanSeek && data.Length - data.Position < 8) return;
         uint id = input.ReadUInt32();

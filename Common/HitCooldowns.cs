@@ -31,7 +31,7 @@ public sealed class RetaliationSource : GlobalProjectile
         ProjectileID.Bee or ProjectileID.GiantBee => item is ItemID.HoneyComb or ItemID.BeeCloak or
             ItemID.HoneyBalloon or ItemID.BalloonHorseshoeHoney or
             ItemID.SweetheartNecklace or ItemID.StingerNecklace,
-        _ => item is ItemID.StarCloak or ItemID.StarVeil or ItemID.BeeCloak or ItemID.ManaCloak
+        _ => item is ItemID.StarCloak or ItemID.StarVeil or ItemID.BeeCloak or ItemID.ManaCloak || item==ModContent.ItemType<Items.ZenithRune>()
     };
 }
 
@@ -46,7 +46,14 @@ public sealed class HitCooldowns : GlobalNPC
 
     private static bool Separate(Projectile p)
     {
+        // Owner-side Zenith shots carry the actual use source. The item can
+        // change before the returning blade lands. Keep both its local clock
+        // and the old owner's shared timer, even on the last crossing.
         bool candidate = p.type switch {
+            ProjectileID.FinalFractal => p.usesLocalNPCImmunity && p.localNPCHitCooldown>0 &&
+                p.TryGetGlobalProjectile<WeaponOrigin>(out var origin) && origin.NativeZenith,
+            _ when p.ModProjectile is FractalEcho echo => echo.Dedicated &&
+                p.usesLocalNPCImmunity && p.localNPCHitCooldown==-1,
             >= ProjectileID.StardustDragon1 and <= ProjectileID.StardustDragon4 =>
                 p.usesLocalNPCImmunity && p.localNPCHitCooldown > 0,
             ProjectileID.Bee or ProjectileID.GiantBee or ProjectileID.ManaCloakStar or

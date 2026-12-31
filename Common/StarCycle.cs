@@ -39,15 +39,23 @@ public sealed class StarCycle
         view = pose;
     }
     public static bool Specialist(Item w) => CombatAffinity.Weapon(w) == Affinity.Stardust;
-    public static int ItemFor(int index) => index switch {
-        0 => ItemID.ScytheWhip, 1 => ItemID.RainbowWhip, _ => ItemID.MaceWhip
+    private static int Length => Ascent.Rank switch {<=3=>1,<=6=>2,_=>3};
+    public static int ItemFor(int index) => Ascent.Rank switch {
+        2=>ItemID.ThornWhip,
+        3=>ItemID.BoneWhip,
+        4=>index==0?ItemID.BoneWhip:ItemID.SwordWhip,
+        5=>index==0?ItemID.SwordWhip:ItemID.MaceWhip,
+        6=>index==0?ItemID.ScytheWhip:ItemID.MaceWhip,
+        _=>index switch {
+        0 => ItemID.ScytheWhip, 1 => ItemID.RainbowWhip, _ => ItemID.MaceWhip }
     };
     public static int ItemForShot(int type) => type switch {
         ProjectileID.ScytheWhip => ItemID.ScytheWhip, ProjectileID.RainbowWhip => ItemID.RainbowWhip,
-        ProjectileID.MaceWhip => ItemID.MaceWhip, _ => 0
+        ProjectileID.ThornWhip=>ItemID.ThornWhip, ProjectileID.BoneWhip=>ItemID.BoneWhip,
+        ProjectileID.SwordWhip=>ItemID.SwordWhip, ProjectileID.MaceWhip => ItemID.MaceWhip, _ => 0
     };
     private Item Tool(int index) {
-        if (weapons[index] != null) return weapons[index];
+        if (weapons[index]?.type == ItemFor(index)) return weapons[index];
         var item = new Item(ItemFor(index));
         item.Prefix(PrefixID.Legendary);
         return weapons[index] = item;
@@ -134,14 +142,15 @@ public sealed class StarCycle
             ? Main.npc[manual] : null;
         if (!valid && designated == null) { live=0; return; }
         // An out-of-reach Morning Star may yield to a longer whip.
-        for (int offset=0; offset<3; ++offset) {
-            int i = (next + offset) % 3;
+        for (int offset=0; offset<Length; ++offset) {
+            int i = (next + offset) % Length;
             var whip = Tool(i);
             if (ItemForShot(whip.shoot) != whip.type) continue;
             float reach = Reach(whip,owner);
             if (!TryAim(owner,designated ?? struck,reach,out var axis)) continue;
             int duration = Duration(owner,whip);
             float power = summon ? SummonPower : OtherPower;
+            if(power<=0f)return;
             int damage = Math.Max(1,(int)MathF.Floor(owner.GetWeaponDamage(whip)*power));
             var source = owner.GetSource_ItemUse(whip, Source);
             if (!ZenithStrike.RoomForShot()) return;
@@ -155,7 +164,7 @@ public sealed class StarCycle
             if ((uint)index >= Main.maxProjectiles || !Main.projectile[index].active) return;
             owner.GetModPlayer<ZenithPlayer>().Focus.Observe(owner,designated ?? struck,true);
             live=0; // One encounter must be renewed by another real hit.
-            next=(i+1)%3;
+            next=(i+1)%Length;
             gap=duration; credit=0;
             LastInterval=Cadence(duration,fast);
             return;

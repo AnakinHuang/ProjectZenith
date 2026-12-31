@@ -27,8 +27,10 @@ public sealed partial class CelestialRig
             // the player without changing the carrier used for collision.
             motion.Departure=0;
             Span<WingBlade> rack=stackalloc WingBlade[6];
-            ZenithMotion.Wings(rack,motion,time,ring,1f);
+            int pairs=Ascent.PairCount(Ascension.DisplayRank(true));
+            ZenithMotion.Wings(rack,motion,time,ring,1f,pairs);
             foreach (var blade in rack) {
+                if(blade.Index%3>=pairs)continue;
                 int t=flight.LocalTime(blade.Index);
                 int slot=dir>0 ? (blade.Index+3)%6 : blade.Index;
                 int shine=WingFlight.Order(slot)<flight.Cells ? 7 : -1;
@@ -45,14 +47,16 @@ public sealed partial class CelestialRig
             int frame=open ? 7 : ZenithMotion.HaloFrame(motion);
             var face=flip | (dir>0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
             Add((full && charge>=4 ? RadiantHalo : Halo)+frame,center,open ? 1f : .88f,0,.95f,face);
+            SetArcPose(Ascent.PairCount(Ascension.DisplayRank(wings)),motion,0f);
         }
         if (!full) return;
         if (dial>0)
             DrawStarDial(rite,center,gravity,1f);
         else if (lens>=3)
             Add(Hexagram,center,.86f,0,lens==4 ? 1f : .58f,flip);
-        for (int i=0;i<4;i++) {
-            float x=(i-1.5f)*11f;
+        int sockets=Math.Clamp(Ascent.Rank-1,0,4);
+        for (int i=0;i<sockets;i++) {
+            float x=(i-(sockets-1)*.5f)*11f;
             var at=center+V(new Vector2(x,(i==0 || i==3 ? -25 : -28)-10*dial-18*transfer),1,gravity);
             Parts.Add(new Piece(27,at,new Vector2(i==3 ? 1.08f : .90f),0,flip,
                 charge>i ? Color.White : new Color(98,89,124,207),i==3 ? (charge>=4 ? 1 : 0) : -1));

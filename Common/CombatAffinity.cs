@@ -66,6 +66,11 @@ public sealed class CombatAffinity : ModSystem
         if (type.CountsAsClass(DamageClass.Summon) || type.CountsAsClass(DamageClass.SummonMeleeSpeed))
             return Affinity.Stardust;
         if (type.CountsAsClass(DamageClass.Throwing)) return Affinity.Empyrean;
+        // A custom throwing class can also inherit ranged effects. Recognize
+        // class identity before the ranged fallback without catching flamethrowers.
+        if (type.Name.StartsWith("Throwing",StringComparison.OrdinalIgnoreCase) ||
+            type.Name.StartsWith("Thrower",StringComparison.OrdinalIgnoreCase) ||
+            type.Name.StartsWith("Rogue",StringComparison.OrdinalIgnoreCase))return Affinity.Empyrean;
         if (type.CountsAsClass(DamageClass.Melee)) return Affinity.Solar;
         if (type.CountsAsClass(DamageClass.Ranged)) return Affinity.Vortex;
         if (type.CountsAsClass(DamageClass.Magic)) return Affinity.Nebula;
@@ -90,7 +95,7 @@ public sealed class CombatAffinity : ModSystem
         // Last resort for independent classes. No translated display text.
         string name = type.Name;
         bool Has(string token) => name.Contains(token,StringComparison.OrdinalIgnoreCase);
-        if (Has("Throw") || Has("Rogue")) return Affinity.Empyrean;
+        if (Has("Throwing") || Has("Rogue") || Has("Thrower") && !Has("Flamethrower")) return Affinity.Empyrean;
         if (Has("Bard") || Has("Healer") || Has("Support") || Has("Magic") || Has("Sorcer") || Has("Radiant"))
             return Affinity.Nebula;
         if (Has("Summon") || Has("Minion") || Has("Sentry")) return Affinity.Stardust;
@@ -109,9 +114,28 @@ public sealed class CombatAffinity : ModSystem
     internal static bool HealingCast(Item item) => item != null && !item.IsAir && item.useStyle>0 &&
         item.damage==0 && item.DamageType?.FullName=="ThoriumMod/HealerTool";
 
+    // Some modded hand throws use Default / Ranged for their actual damage.
+    // Require an unambiguous hand launch. Do not reinterpret vanilla ranged
+    // items, return hammers, controllers, ammunition or thrown melee blades.
+    private static bool HandThrow(Item item)
+    {
+        if (item.ModItem==null || item.useAmmo!=0 || item.ammo!=0 || !item.noMelee ||
+            item.useStyle!=ItemUseStyleID.Swing || item.shoot<=0 || item.shootSpeed<=0 ||
+            item.channel || item.mana>0 || item.sentry || item.useAnimation<=0 ||
+            item.DamageType!=DamageClass.Default && item.DamageType!=DamageClass.Ranged &&
+            item.DamageType!=DamageClass.Generic) return false;
+        if(!ContentSamples.ProjectilesByType.TryGetValue(item.shoot,out var p) ||
+            !p.friendly || p.hostile || p.minion || p.sentry || p.npcProj || p.trap ||
+            ProjectileID.Sets.MinionShot[p.type] || ProjectileID.Sets.SentryShot[p.type])return false;
+        // Arrow-like javelins and hand-thrown stars/knives. Never use a
+        // substring of the translated name or classify a whole mod at once.
+        return p.aiStyle is 1 or 2 && !p.arrow || Of(p.DamageType)==Affinity.Empyrean;
+    }
+
     internal static Affinity Weapon(Item item)
     {
         if (!Attack(item)) return Affinity.Unknown;
+        if(HandThrow(item))return Affinity.Empyrean;
         var form = Of(item.DamageType);
         if (form != Affinity.Unknown) return form;
         if (item.sentry) return Affinity.Stardust;

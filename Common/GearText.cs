@@ -68,9 +68,10 @@ internal static class GearText
         earth=ZenithRelease.EarthTuning;rogue=Empyrean.Available;
         string common=Text("SetBonus",g.SetPower,g.LifeRate,g.SetMinions,g.SetSentries,g.WhipReach,
             Seconds(g.WardTicks),g.WardLow,g.WardHigh,g.DodgeSeconds,g.MeleeSize,g.ManaSave,
-            Text(seed?"SeedBreath":"Breath"),ProfileName);
+            Text(ZenithDive.BreathKey),ProfileName);
         string sword=Text(earth?"EarthPower":"BasePower",g.SwordBoost,ZenithRelease.EarthTarget.ToString("0.###"));
         // Keep the set bonus useful to other mods which read Player.setBonus.
+        common+=ZenithDive.Describe(Ascent.Final);
         summary=common+"\n"+sword;
         var tabs=new List<Page>(6) {
             new(Text("Pages.General"),common+"\n"+Text("Pages.CommonEcho",Seconds(g.OtherWait),Seconds(g.OtherChannel),PressureState.DamagePerSecond(false),elementNote),Ice),
@@ -85,6 +86,8 @@ internal static class GearText
             new(Text("Pages.Stardust"),Text("Pages.StardustInfo",g.WhipPower,g.MixedPower,Seconds(g.CompanionWait),
                 g.WhipReach,g.WhipInterval,g.HybridInterval,g.DragonPower),new(137,201,255))
         };
+        tabs.Add(new(Text("Pages.Throws"),Text("Pages.ThrowInfo",LockDistance(g.RogueRange),
+            g.Pulse,g.Collapse,Seconds(GravityWell.NormalLife)),new(255,151,170)));
         if(rogue)tabs.Add(new(Text("Pages.Empyrean"),Text("Empyrean",g.Stealth,g.StealthRegen,g.RogueSpeed,g.StealthPower,
             Seconds(g.DodgeAdvance),Seconds(g.WardAdvance),g.Pulse,g.StealthPulse,g.Collapse,g.StealthCollapse,
             g.WellSeconds,GravityWell.Limit,Seconds(GravityWell.NormalLife),Seconds(GravityWell.StealthLife),Seconds(GravityWell.SweepInterval),
@@ -100,10 +103,10 @@ internal static class GearText
         seal=[
             new(Text("Pages.Glove"),Text("SigilGlove",Lang.GetItemNameValue(glove),g.GauntletBonus,PressureState.DamagePerSecond(true),elementNote)+"\n"+
                 (SigilGauntlet.Linked ? Text("SigilMix")+"\n" : SigilGauntlet.FireLinked ? Text("SigilFire")+"\n" : "")+
-                Text("Pages.GloveInfo",100+g.SigilBoost,g.ZenithRecovery),Gold),
+                Text("Pages.GloveInfo",100+g.SigilBoost,g.ZenithRecovery,ZenithPlayer.SwordBonus),Gold),
             new(Text("Pages.Unbound"),Text("SigilRule",100+g.SigilBoost,Seconds(Resonance.SigilPeriod),g.HasteLimit)+"\n"+
                 Text("Pages.UnboundInfo",Seconds(Resonance.Hasted(Resonance.SigilPeriod,10000))),new(208,188,255)),
-            new(Text("Pages.Link"),Text("SwordLink",g.ZenithRecovery)+"\n"+
+            new(Text("Pages.Link"),Text("SwordLink",g.ZenithRecovery,ZenithPlayer.SwordBonus)+"\n"+
                 Text("Pages.LinkInfo",Seconds(ZenithRelease.PulsePeriod)),Ice)
         ];
         return summary;
@@ -133,6 +136,38 @@ internal static class GearText
         }
         if(!expanded)lines.Insert(index,new TooltipLine(item.Mod,"PZNext",Text("Pages.Next",pages[(current+1)%pages.Length].Title)){OverrideColor=Hint});
     }
+    private static Page[] RelicPages(ZenithRelic piece)
+    {
+        var g=Tuning.Endgame;
+        var source=piece.Inherited;
+        bool cal=source!=null;
+        float factor=1f+ZenithRelic.Extra;
+        static string Num(float v)=>v.ToString("0.##");
+        string Stat(int n)=>Num(n*factor);
+        int basis=piece.Basis;
+        string pairing=piece is ZenithRune && !cal ? Text("FlowerPair")
+            : Text("RelicPair",Lang.GetItemNameValue(basis));
+        string traits=piece switch {
+            ZenithMirage=>Text(cal?"PouchStats":"ScopeStats",Stat(cal?15:10),Stat(cal?7:10),Stat(20))+
+                (cal?"\n"+CalamityRelics.AmmoHint(source.Item):""),
+            ZenithRune r=>(cal ? Text("TalismanStats",Stat(15),Stat(5),Stat(8),MathF.Round(60*factor)) :
+                Text("FlowerStats",Stat(15),Stat(8)))+"\n"+Text("FlowerCalm")+" · "+Text("FlowerMagnet")+
+                "\n"+Text("FlowerCloak")+"\n"+Text("FlowerToggle",Text(r.AutoMana?"Enabled":"Disabled")),
+            ZenithPact=>Text("PactStats",Stat(25),Stat(cal?3:2),cal?5:2,ZenithPact.Sentries(cal))+
+                (cal?"\n"+Text("PactCal"):""),
+            _=>cal?Text("NanoStats",Stat(15)):Text("MirrorStats",Stat(12),ZenithPlayer.MirrorCap,Stat(2))
+        };
+        string path=Text("Relic"+piece.Form);
+        return [
+            new(Text("RelicSource"),Text("RelicBasis",Lang.GetItemNameValue(basis),g.GauntletBonus)+"\n"+traits+"\n"+pairing+
+                "\n"+Text("RelicSummary",path,100+g.SigilBoost),Gold),
+            new(Text("Pages.Unbound"),Text("RelicRelease",path,100+g.SigilBoost,
+                Seconds(Resonance.SigilPeriod),g.HasteLimit),new(208,188,255)),
+            new(Text("PressureUnbound"),Text("RelicPressure",path,PressureState.DamagePerSecond(true))+
+                (PressureElements.Registered?"\n"+Text("PressureElements"):""),Ice)
+        ];
+    }
+
     internal static void Describe(ForgedPiece piece,List<TooltipLine> lines)
     {
         // Auric Tesla body and leg tooltips can delegate their own lines to
@@ -141,11 +176,16 @@ internal static class GearText
             ReferenceEquals(Main.LocalPlayer?.armor?[0]?.ModItem, piece))
             return;
 
+        if(piece.Rank<11){
+            JourneyText.Describe(piece,lines);
+            if(Main.keyState.PressingShift() && !piece.NoSource)
+                lines.Add(new TooltipLine(piece.Mod,"PZReturn",Text("Recycling")){OverrideColor=Hint});
+            return;
+        }
         if(piece is Component){
+            // Every old fragment already explains Shimmer. Only pre-journey receipts need a note.
             if(piece.ArchivedFragment)
                 lines.Add(new TooltipLine(piece.Mod,"PZLegacy",Text("LegacyFragment")){OverrideColor=Hint});
-            if(Main.keyState.PressingShift())
-                lines.Add(new TooltipLine(piece.Mod,"PZReturn",Text("Recycling")){OverrideColor=Hint});
             return;
         }
         Set();
@@ -166,6 +206,7 @@ internal static class GearText
             Display(piece,lines,armor,1);
         }else if(piece is ZenithWings)Display(piece,lines,wings,2);
         else if(piece is ZenithSigil)Display(piece,lines,seal,3);
+        else if(piece is ZenithRelic relic)Display(piece,lines,RelicPages(relic),4+(int)relic.Form);
         if(piece.MissingMaterials || !piece.NoSource && Main.keyState.PressingShift())
             lines.Add(new TooltipLine(piece.Mod,"PZReturn",Text(piece.MissingMaterials?"NeedCal":"Recycling")){OverrideColor=Hint});
     }

@@ -16,7 +16,7 @@ def source_files():
         "ProjectZenith.csproj", "build.txt", "description.txt", "icon.png", "ZenithMod.cs",
         "icon_small.png", "icon_workshop.png", "LICENSE", "changelog.txt"
     )]
-    for folder in ("Art", "Buffs", "Common", "Items", "Localization", "Projectiles"):
+    for folder in ("Art", "Buffs", "Common", "Items", "Localization", "Projectiles", "Keepsakes", "Music", "Relics", "Remnant", "Sounds"):
         files.extend(p for p in (ROOT / folder).rglob("*")
                      if p.is_file() and p.name not in {".DS_Store", "Thumbs.db"})
     return {p.relative_to(ROOT).as_posix(): digest(p) for p in files}

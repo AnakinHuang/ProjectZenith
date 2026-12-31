@@ -27,6 +27,12 @@ public sealed class ZenithDragon : ModProjectile
     private readonly Vector2[] tangent=new Vector2[Tail+1],departure=new Vector2[Tail+1];
     private bool ready,retreating;
     private int target=-1,through;
+    private int count;
+    private int Last => count==0 ? Tail : count+1;
+    internal int FullyOut => Last==Tail ? Emergence : Birth+Last*LinkInterval+FadeIn;
+    private int FirstHit => Last==Tail ? Birth+9 : FullyOut;
+    public override void SendExtraAI(System.IO.BinaryWriter w) => w.Write((byte)count);
+    public override void ReceiveExtraAI(System.IO.BinaryReader r) {int n=r.ReadByte();count=n is 3 or 5 or 7?n:0;}
     public int Age => (int)Projectile.ai[0];
     public override string Texture => "ProjectZenith/Art/ZenithDragon";
     internal static ZenithDragon FindZenithDragonHeadOfOwner(int owner)
@@ -72,16 +78,16 @@ public sealed class ZenithDragon : ModProjectile
         if(Main.netMode==NetmodeID.Server)
             NetMessage.SendData(MessageID.SyncProjectile,number:Projectile.whoAmI);
     }
-    public static float Visibility(int age,int i)
+    private float Visibility(int age,int i)
     {
-        if(age<0)return 1-ZenithMotion.Ease((-age-(Tail-i)*ExitInterval)/(float)FadeOut);
+        if(age<0)return 1-ZenithMotion.Ease((-age-(Last-i)*ExitInterval)/(float)FadeOut);
         return ZenithMotion.Ease((age-Birth-LinkInterval*i)/(float)FadeIn);
     }
-    public override bool? CanDamage() => Age<Birth+9 || !Projectile.friendly ? false : null;
+    public override bool? CanDamage() => Age<FirstHit || !Projectile.friendly ? false : null;
     public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
     {
-        if(!ready || Age<Birth+9)return false;
-        for(int i=0;i<spine.Length;i++){
+        if(!ready || Age<FirstHit)return false;
+        for(int i=0;i<=Last;i++){
             if(Visibility(Age,i)<.60f)break;
             float radius=i==0?16:10;
             if (Vector2.DistanceSquared(targetHitbox.ClosestPointInRect(spine[i]),spine[i])<=radius*radius) return true;
@@ -170,7 +176,7 @@ public sealed class ZenithDragon : ModProjectile
     {
         Vector2 gate=DragonProcession.Gate(p,GateSide,Age);
         int frame=Math.Max(Age,Birth);
-        for(int i=0;i<=Tail;i++){
+        for(int i=0;i<=Last;i++){
             var sample=DragonProcession.Sample(frame,i);
             spine[i]=gate+Project(sample.Offset,p);
             tangent[i]=Project(sample.Tangent,p);
@@ -184,16 +190,16 @@ public sealed class ZenithDragon : ModProjectile
     {
         spine[0]=Projectile.Center;
         tangent[0]=Projectile.velocity.SafeNormalize(tangent[0]);
-        for(int i=1;i<=Tail;i++){
+        for(int i=1;i<=Last;i++){
             var forward=(spine[i-1]-spine[i]).SafeNormalize(tangent[i-1]);
             if(i>1)forward=(forward+.13f*(spine[i-2]-spine[i-1]).SafeNormalize(forward)).SafeNormalize(forward);
             spine[i]=spine[i-1]-forward*DragonProcession.Spacing(i);
         }
         // Use the tangent at the plate itself, not the angle of the link
         // ahead. Blend out the last sampled tangent during the handoff.
-        float blend=ZenithMotion.Ease((Age-DragonProcession.Released)/6f);
-        for(int i=1;i<=Tail;i++){
-            var axis=(spine[i-1]-spine[Math.Min(Tail,i+1)]).SafeNormalize(tangent[i-1]);
+        float blend=ZenithMotion.Ease((Age-(Last==Tail?DragonProcession.Released:FullyOut))/6f);
+        for(int i=1;i<=Last;i++){
+            var axis=(spine[i-1]-spine[Math.Min(Last,i+1)]).SafeNormalize(tangent[i-1]);
             tangent[i]=blend<1 ? Vector2.Lerp(tangent[i],axis,blend).SafeNormalize(axis) : axis;
         }
     }
@@ -209,7 +215,7 @@ public sealed class ZenithDragon : ModProjectile
             retreating=true;
         }
         var gate=DragonProcession.Gate(p,GateSide,Age);
-        for(int i=Tail;i>=0;i--){
+        for(int i=Last;i>=0;i--){
             float u=1-Visibility(Age,i);
             spine[i]=Vector2.Lerp(departure[i],gate,u)-Vector2.UnitY*(29*p.gravDir*MathF.Sin(MathHelper.Pi*u));
         }
@@ -218,7 +224,7 @@ public sealed class ZenithDragon : ModProjectile
 
     public override void OnKill(int timeLeft)
     {
-        if(Age<=-End && (uint)Projectile.owner<Main.maxPlayers)
+        if(Age<=-(Last*ExitInterval+FadeOut) && (uint)Projectile.owner<Main.maxPlayers)
             Main.player[Projectile.owner].GetModPlayer<StarRite>().FinishReturn(this);
     }
     public override void AI()
@@ -226,7 +232,9 @@ public sealed class ZenithDragon : ModProjectile
         int id=Projectile.owner;
         if ((uint)id>=Main.maxPlayers){Projectile.Kill();return;}
         Player p=Main.player[id];
-        if(!p.active || p.dead || !p.GetModPlayer<ZenithPlayer>().Full ||
+        var state=p.GetModPlayer<ZenithPlayer>();
+        if(count==0)count=Ascent.Segments(state.Rank);
+        if(!p.active || p.dead || !state.Full || state.Rank<5 || count!=Ascent.Segments(state.Rank) ||
             (Age%30==0 && FindZenithDragonHeadOfOwner(id)!=this)){
             Projectile.friendly=false; Projectile.Kill(); return;
         }
@@ -234,7 +242,7 @@ public sealed class ZenithDragon : ModProjectile
         if(!ready){
             if(Projectile.ai[1]==0)Projectile.ai[1]=p.direction;
             var dir=Projectile.velocity.SafeNormalize(new Vector2(side,0));
-            for(int i=0;i<=Tail;i++){
+            for(int i=0;i<=Last;i++){
                 tangent[i]=dir;
                 spine[i]=i==0 ? Projectile.Center : spine[i-1]-dir*DragonProcession.Spacing(i);
             }
@@ -250,11 +258,11 @@ public sealed class ZenithDragon : ModProjectile
         }
         if(Age<36000)Projectile.ai[0]++;
         else Projectile.ai[0]=360;
-        Projectile.friendly=Age>=Birth+9;
+        Projectile.friendly=Age>=FirstHit;
         if(Age%30==0)Projectile.damage=StarRite.BaseDamage(p);
-        if(Age<=DragonProcession.Released){
+        if(Age<=(Last==Tail?DragonProcession.Released:FullyOut)){
             Enter(p);
-            if(Age>=Emergence)Seek(p);
+            if(Age>=FullyOut)Seek(p);
         }else { Pursue(p); Follow(); }
         if(Age>Birth && Age%30==0) SyncHead();
     }
@@ -279,10 +287,10 @@ public sealed class ZenithDragon : ModProjectile
         var player=Main.player[Projectile.owner];
         var flip=side*player.gravDir<0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
         Vector2 adjustment=Vector2.Zero;
-        if(Age<DragonProcession.Released+8){
+        if(Age<(Last==Tail?DragonProcession.Released:FullyOut)+8){
             var gate=DragonProcession.Gate(player,GateSide,Age);
             adjustment=player.RotatedRelativePoint(gate)-gate;
-            if(Age>=0)adjustment*=1-ZenithMotion.Ease((Age-DragonProcession.Released)/8f);
+            if(Age>=0)adjustment*=1-ZenithMotion.Ease((Age-(Last==Tail?DragonProcession.Released:FullyOut))/8f);
         }
         int age=Age;
         bool full=VortexDisplay.CurrentDetail==EffectDetail.Full;
@@ -290,11 +298,11 @@ public sealed class ZenithDragon : ModProjectile
         // Never retain screen coordinates across cameras or simulation ticks.
         Span<Vector2> screen=stackalloc Vector2[Tail+1];
         Span<float> alpha=stackalloc float[Tail+1];
-        for(int i=Tail;i>=0;i--){
+        for(int i=Last;i>=0;i--){
             float a=alpha[i]=Visibility(age,i);
             screen[i]=spine[i]-Main.screenPosition+adjustment*(age<0?1-a:1);
         }
-        for(int i=Tail;i>=1;i--){
+        for(int i=Last;i>=1;i--){
             float a=alpha[i]*alpha[i-1];
             if(a<=0)continue;
             var delta=screen[i-1]-screen[i];
@@ -310,12 +318,12 @@ public sealed class ZenithDragon : ModProjectile
             Link(8,new Color(50,105,160));
             if(full)Link(2,new Color(135,252,236),2);
         }
-        for(int i=Tail;i>=0;i--){
+        for(int i=Last;i>=0;i--){
             float a=alpha[i];
             if(a<=.001f)continue;
             var pos=screen[i];
             int frame=((int)(Main.GameUpdateCount/7)+i)&3;
-            int row=i==0?0:i==Tail?2:1;
+            int row=i==0?0:i==Last?2:1;
             var rect=new Rectangle(frame*64,row*64,64,64);
             Main.EntitySpriteDraw(tex,pos,rect,Color.White*(a*ink),tangent[i].ToRotation(),new Vector2(32),
                 .65f+.35f*a,flip);
@@ -327,7 +335,7 @@ public sealed class ZenithDragon : ModProjectile
                     Spark(at,(j%2==0?new Color(255,214,139):new Color(121,244,255))*(glow*ink),1.5f);
                 }
             }
-            else if(Age<=DragonProcession.Released && DragonProcession.Sample(Age,i).AtMouth)
+            else if(Age<=(Last==Tail?DragonProcession.Released:FullyOut) && DragonProcession.Sample(Age,i).AtMouth)
             {
                 Spark(pos,Color.White*(glow*ink),4);
             }

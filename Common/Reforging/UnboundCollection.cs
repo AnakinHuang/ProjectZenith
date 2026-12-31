@@ -21,6 +21,7 @@ public sealed class UnboundCollection : ModPlayer
     private const byte Complete = 0b1_1111;
     private static int[] required;
     private byte pieces;
+    private bool sentEntryState;
 
     public override void SetStaticDefaults() => required = [
         ItemID.Zenith, ItemType<ZenithHelm>(), ItemType<ZenithPlate>(),
@@ -28,6 +29,12 @@ public sealed class UnboundCollection : ModPlayer
     ];
 
     internal bool Unlocked => pieces == Complete;
+
+    // Bit 0 = Zenith. Bits 1..4 = helm, plate, greaves, wings. The same
+    // character data is used for both the reforge and the personal story.
+    internal byte Acquired => pieces;
+    internal static byte Remembered(Player p) =>
+        p != null && p.TryGetModPlayer<UnboundCollection>(out var book) ? book.Acquired : (byte)0;
 
     internal static bool CanRoll(Player player) =>
         player != null && (uint)player.whoAmI < Main.maxPlayers &&
@@ -63,12 +70,18 @@ public sealed class UnboundCollection : ModPlayer
     internal static void Record(Player player, int type)
     {
         if (Main.netMode == NetmodeID.Server || player == null || player.whoAmI != Main.myPlayer ||
-            (uint)player.whoAmI >= Main.maxPlayers || !player.TryGetModPlayer<UnboundCollection>(out var progress) ||
-            progress.Unlocked) return;
+            (uint)player.whoAmI >= Main.maxPlayers || !player.TryGetModPlayer<UnboundCollection>(out var progress)) return;
+        if(!Main.gameMenu && type>=ItemID.Count && ItemLoader.GetItem(type) is ForgedPiece)
+            TrialScale.Learn(player,TrialScale.Find(type));
+        if(progress.Unlocked) return;
         int index = Array.IndexOf(required, type);
         if (index < 0) return;
+        byte before = progress.pieces;
         progress.pieces |= (byte)(1 << index);
-        if (progress.Unlocked) progress.Send();
+        if (before == progress.pieces) return;
+        if (Main.netMode == NetmodeID.SinglePlayer && player.active)
+            SoulWorld.For(player).Obtained = progress.Acquired;
+        progress.Send();
     }
 
     internal string Missing()
@@ -80,8 +93,27 @@ public sealed class UnboundCollection : ModPlayer
             required.Length - icons.Count, string.Join(" ", icons));
     }
 
-    // Local UI rolls need no round trip. A server-side reforge using
-    // Main.CurrentPlayer only needs the sender's completion status.
+    // Share partial character acquisition on join and on newly collected items.
+    // Neither craft receipts nor world progression travel in this packet.
+    public override void OnEnterWorld()
+    {
+        if (Player.whoAmI != Main.myPlayer) return;
+        if (Main.netMode == NetmodeID.SinglePlayer)
+            SoulWorld.For(Player).Obtained = Acquired;
+        else Send();
+        // One entry scan also recovers old saves with items in a bank or another loadout.
+        ushort mask=0;
+        void Scan(Item[] items){
+            if(items==null)return;
+            foreach(var i in items)if(i!=null&&!i.IsAir&&i.ModItem is ForgedPiece)
+                mask|=TrialScale.Find(i.type);
+        }
+        Scan(Player.inventory);Scan(Player.armor);
+        Scan(Player.bank.item);Scan(Player.bank2.item);Scan(Player.bank3.item);Scan(Player.bank4.item);
+        foreach(var set in Player.Loadouts)Scan(set.Armor);
+        TrialScale.Learn(Player,mask);
+    }
+
     public override void SyncPlayer(int toWho, int fromWho, bool newPlayer) => Send();
 
     private void Send()
@@ -89,17 +121,32 @@ public sealed class UnboundCollection : ModPlayer
         if (Main.netMode != NetmodeID.MultiplayerClient || Player.whoAmI != Main.myPlayer) return;
         var packet = Mod.GetPacket();
         packet.Write((byte)13);
-        packet.Write(Unlocked);
+        packet.Write(pieces);
         packet.Send();
     }
 
     public override void PlayerDisconnect()
     {
         // Only the server's temporary mirror belongs to the connection.
-        if (Main.netMode == NetmodeID.Server) pieces = 0;
+        if (Main.netMode == NetmodeID.Server) { pieces = 0; sentEntryState = false; }
     }
 
-    internal void Receive(bool complete) => pieces = complete ? Complete : (byte)0;
+    internal void Receive(byte mask)
+    {
+        if (Main.netMode != NetmodeID.Server || (mask & ~Complete) != 0) return;
+        // Never downgrade during a connection if the join snapshot arrives late.
+        pieces |= mask;
+        if (!Player.active || string.IsNullOrEmpty(Player.name)) return;
+        var journal = SoulWorld.For(Player);
+        // Clients report even an empty collection on entry. A waiting lobby has
+        // no periodic broadcast. Send the roster and personal ledger once to
+        // this connection even if the saved collection has not changed.
+        if (sentEntryState && journal.Obtained == Acquired) return;
+        if (!sentEntryState && DuelField.Running) DuelField.Sync(Player.whoAmI);
+        sentEntryState = true;
+        journal.Obtained = Acquired;
+        SoulWire.Sync(Player);
+    }
 }
 
 // As in Boss Checklist, only acquisition contexts count. Editor previews,

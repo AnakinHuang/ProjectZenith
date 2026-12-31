@@ -1,42 +1,43 @@
-Project Zenith
-Your journey. Your control.
-From a copper helm to a crown of stars.
+Project Zenith · 天顶计划
 
-Wear all three armor pieces to summon the Zenith Apparition. It guards you, mirrors shots and amplifies spells. When a minion, sentry or Zenith Stardust Dragon hits, it cycles through Dark Harvest, Kaleidoscope and Morning Star with their original on-hit effects. With Calamity, rogues can track marked targets and open gravity wells. First Fractal echoes inflict Zenith Pressure, draining life and weakening enemy attacks and defense. The Zenith Sigil upgrades this effect. With Zenith Wings, hold Down in midair to fall faster or Down and Jump to hover on a blade. Wear the Sigil with the set to unlock the weapon in your hand.
+「以前我总站在你身后。今天，让我看看你拔剑的样子。」
 
-Sustain magic hits to complete a six-pointed star. With at least one Nebula stack, hold a magic weapon to draw a second resource from potions. Sustain summon hits to call a slot-free Zenith Stardust Dragon. In Vortex phase, the blade of your dash can strike enemies.
+从一柄铜短剑，到十剑归位。为天顶残魂留一间空房，带回神魄，逐阶锻造盔甲与剑翼。前七场是试炼。第八场，轮到你和天顶神过招。
 
-Ask the Guide about crafting. Forge each piece directly or collect fragments along the way. In Classic worlds you can replace the Celestial Starboard with one extra Hoverboard and 8 Luminite Bars. Shimmer returns the materials you used.
+【从旧世界归来】
+已有的天顶装备可以继续使用。旅途起点与终点的碎片不再拼合，投入微光即可取回材料。
+打开「神魄与试炼」，看看残魂记起了哪些旧敌。带回的神魄需要亲手交付，八场试炼也要亲自应战。
 
-The Goblin Tinkerer offers 14 new modifiers. Armor and vanity pieces can roll accessory modifiers. Functional armor can also roll class modifiers from the start. Collect the Zenith sword, all three pieces of Zenith armor and Zenith Wings on one character to unlock Unbound rolls. Zenith armor, Wings and Sigil have a 25% higher base reforge cost. Only an Unbound result multiplies the quote by 5 for armor or 3 for weapons and accessories. Armor reforging works with Project Zenith alone. The host can toggle it and adjust prices, odds and stats in Zenith Reforging.
+【发起试炼】
+在「神魄与试炼」免费邀战。通关后可用凝胶和钱币购买试炼印，开战才消耗。备战时按 Esc 可整理背包。
+默认开启界壁，界壁内默认禁骑。可在服务端设置的「试炼与终章」调整。关掉界壁后，当心视野之外的斩波与终式。
+灾厄七阶按发起人在本世界获得过的头、胸、腿三件共同淬炼档开战，金源封顶。
 
-Hover over gear and tap Shift to turn the page.
-Pets, light pets, minecarts, mounts and hooks can roll accessory modifiers. Armor Reforge takes priority on armor and Equipment Reforge on miscellaneous gear. EVS takes precedence over Project Zenith for both. Adjust ability volume under Local Settings / Sound.
+【走到门前】
+同一角色曾经制作或拾取天顶战盔、胸甲、护胫、天顶之翼和天顶剑即可记入收集。五件不必同时携带。其余条件见残魂的终章记录。
+本世界个人首胜天顶神共得 5 枚天人合一凝胶，复战每胜 1 枚。专家及以上每袋 1 枚，首胜另向残魂领取 4 枚。
+各阶纪念章掉率 10%。大师每胜掉落 1 件纯金圣物，可投入微光换色。每阶世界首胜时，在线玩家各得一份传颂之物。按住 Shift 阅读，也能在书架用同阶纪念章补做。
 
-Open Local Settings / Appearance to change your resting form or visor style, hide the Apparition or adjust its opacity. Try Reduce effects or Disable effects if frames drop. Both start off. Enable Follow OTC opacity to adjust the Apparition, wings and summons separately with OTC 5.1.
-Debug mode is off by default. Turn it on at the bottom of Local Settings to use chat commands.
+“I always stood behind you. Today, let me see you draw your blade.”
 
-The host can tune Vanilla, Calamity, Fargo's Souls and Custom separately. Use the same mod version on clients and server. No other mods required. English and Simplified Chinese.
+It began with a copper shortsword. Give the Zenith Remnant a home, return the spirits and forge your armor and wings one piece at a time. Seven trials lead to a duel with the Zenith God.
 
-天顶计划
-你的旅途，由你掌控。
-从第一顶铜盔，到群星加冕。
+Returning to an old world
+Keep wearing your Zenith gear. Journey’s Beginning and Journey’s End fragments no longer combine. Drop them into Shimmer to recover their materials.
+Open the Spirit Record to see which past foes the Remnant remembers. You still need to offer those spirits and earn each trial victory.
 
-持续施法命中，绘成六芒星。星云至少一层且手持魔法武器时，生命与魔力药水可以相互转化。召唤攻击持续命中可唤出不占栏位的天顶星尘龙。星璇穿隙时，化身的剑刃也能伤敌。
+Starting a trial
+Challenge the Remnant for free in the Spirit Record. After a win, trade gel and coins for a portable trial seal. It is consumed only when the fight starts. Press Esc to manage your inventory while preparing.
+Arena walls start on, with mounts disabled inside. Change both under Trials and finale in Server Settings. In an open field, watch for waves and final attacks from beyond the screen.
+With Calamity, trial VII uses the highest tier the challenger has reached on all three armor pieces in this world, up to Auric.
 
-穿齐三件天顶盔甲，唤出天顶神影。它为你格挡，镜射弹幕，也能增幅魔法。仆从、哨兵或天顶星尘龙命中后，神影轮用暗黑收割、万花筒和晨星，保留原版命中效果。启用灾厄后，盗贼还能锁定标记的敌怪，唤出引力黑洞。第一分形回响会施加天顶威压，使敌怪持续失血、伤害降低，防御逐渐削弱。剑印可强化威压。装备天顶之翼，在空中按住下键快速坠落，同时按住下键和跳跃键御剑悬停。天顶剑印与三件套共鸣，解放你手中的武器。
+At the door
+Craft or collect the final helm, plate, greaves, wings and Zenith on one character. You can put them away. Check the finale page for the remaining requirements.
+Your first victory against the Zenith God in each world earns 5 Unity Gel. Each rematch grants 1. In Expert and above, open your bag for 1 and claim 4 more from the Remnant on your first win.
+Each trial has a 10% trophy chance. Master victories add a gold relic. Shimmer swaps its finish. Everyone online receives the lore on the first clear of each trial in a world. Hold Shift to read it or craft another at a Bookcase with the matching trophy.
 
-在向导处查看配方。每件装备都可以直接锻造，也可以沿途收集旅途起点与终点碎片再合成。经典模式世界可用额外一块悬浮板和 8 块夜明锭替代天界星盘。投入微光可取回锻造材料。
-
-哥布林工匠新增 14 种词缀。盔甲和时装能重铸饰品词缀，功能盔甲从开局起还能重铸职业词缀。同一角色集齐天顶剑、三件天顶盔甲和天顶之翼后，才能抽到全解放词缀。天顶三件套、天顶之翼和天顶剑印的重铸基价默认提高 25%。只有本次抽到全解放才按报价收取更高费用，盔甲默认 5 倍，武器和饰品 3 倍。只安装天顶计划即可重铸盔甲。房主可在「天顶重铸」里开关这项功能，调整价格、几率和属性。
-
-悬停在装备上，轻按 Shift 翻页。
-宠物、光照宠物、矿车、坐骑和抓钩也可以重铸饰品词缀。盔甲优先由 Armor Reforge 接管，杂项优先由 Equipment Reforge 接管。其余由 EVS 优先于天顶计划管理基础重铸。在「本地设置 / 声音」中可调整技能音量。
-
-在「本地设置 / 外观」中选择常驻形态和镜片样式、隐藏神影或调整不透明度。跑图或战斗掉帧时，可选择「精简特效」或「关闭特效」。两项默认关闭。可选开启「跟随 OTC 透明度」，通过 OTC 5.1 分别调节神影、剑翼与召唤物。
-调试模式默认关闭。在「本地设置」底部开启后，才可使用聊天指令。
-
-房主可分别调整原版、灾厄、Fargo 魂灵和自定义四套装备预设。客户端和服务端请安装相同版本。无需其他模组，支持简体中文和英文。
+星尘神影轮用暗黑收割、万花筒和晨星。你的第四鞭，由你自己挥出。
+The Stardust Apparition cycles through Dark Harvest, Kaleidoscope and Morning Star. The fourth whip is yours.
 
 Steam Workshop / 创意工坊
 https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726

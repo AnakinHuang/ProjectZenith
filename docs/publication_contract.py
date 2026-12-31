@@ -88,7 +88,7 @@ def links():
 
 def publication(version):
     md, workshop = read("README.md"), read("description_workshop.txt")
-    check(f"version-v{version}-" in md, "Version badge")
+    check(f"Source version v{version}](docs/badges/version.svg)" in md and f"v{version}" in read("docs/badges/version.svg"), "Version badge")
     check("](docs/collection.md)" in md, "Series guide")
     header = md.partition('<a id="english">')[0]
     # The same 30 px artwork is shown at 2x in the header and 1x in the series list.

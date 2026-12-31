@@ -18,9 +18,10 @@ public sealed class PressureContact : ModPlayer
     private struct Contact
     {
         public PressureState Target;
-        public ulong Echo, Strike, Pending, Sent;
-        public byte Tickets;
-        public bool Glove, SentStrong;
+        public ulong Strike, Pending, Sent;
+        public (ulong Tick,byte Count)[] Echoes;
+        public bool SentStrong;
+        public Origin Report;
     }
     private Contact[] slots;
     internal bool SoleFire { get; private set; }
@@ -58,52 +59,97 @@ public sealed class PressureContact : ModPlayer
     private static bool Recent(ulong stamp, ulong limit) =>
         stamp!=0 && Main.GameUpdateCount-(stamp-1)<=limit;
 
-    internal void Launched(int slot)
+    private readonly record struct Origin(Affinity Family, bool Echo, int Identity=-1)
+    {
+        internal bool Strong(ZenithPlayer z) => !Echo || z.StrongEcho(Family);
+    }
+
+    internal void Launched(int slot,Affinity form)
     {
         if ((uint)slot>=Main.maxNPCs || !Main.npc[slot].active) return;
         ref var c=ref For(Main.npc[slot]);
-        c.Tickets=Recent(c.Echo,120) ? (byte)Math.Min(16,c.Tickets+1) : (byte)1;
-        c.Echo=Main.GameUpdateCount+1;
+        c.Echoes??=new (ulong,byte)[(int)Affinity.Empyrean+1];
+        ref var launch=ref c.Echoes[(int)form];
+        launch.Count=Recent(launch.Tick,120) ? (byte)Math.Min(16,launch.Count+1) : (byte)1;
+        launch.Tick=Main.GameUpdateCount+1;
     }
 
     internal void Record(NPC n)
     {
         ref var c=ref For(n);
         c.Strike=Main.GameUpdateCount+1;
-        if (Recent(c.Pending,6)) Resolve(n,c.Glove);
+        if (Recent(c.Pending,6)) Resolve(n,c.Report);
     }
-    private void Resolve(NPC n, bool glove)
+
+    private bool ValidClassHit(ZenithPlayer z, Origin source)
+    {
+        if (!z.Wears(source.Family)) return false;
+        if (source.Identity>=0) {
+            foreach(var shot in Main.ActiveProjectiles) {
+                if (shot.owner!=Player.whoAmI || shot.identity!=source.Identity) continue;
+                if (!WeaponOrigin.Accept(shot)) return false;
+                // Remote vanilla throws arrive without an item-use source
+                // and with the ranged class. Match the concrete weapon/shot
+                // pair before falling back to the projectile damage class.
+                if (Player.HeldItem.shoot==shot.type &&
+                    shot.TryGetGlobalProjectile<WeaponOrigin>(out var origin) && origin.Weapon==0 &&
+                    RelicWeapons.Form(Player.HeldItem)==Affinity.Empyrean)
+                    return source.Family==Affinity.Empyrean;
+                return RelicWeapons.Form(shot)==source.Family;
+            }
+        }
+        // A single-hit projectile may already have been removed.
+        return RelicWeapons.Form(Player.HeldItem)==source.Family;
+    }
+    private void Resolve(NPC n, Origin source)
     {
         var z=Player.GetModPlayer<ZenithPlayer>();
         ref var c=ref For(n);
-        if (!Player.active || Player.dead || !n.active || !CombatContact.Valid(n) ||
-            (glove ? !z.Sigil || !(SigilGauntlet.Linked || SigilGauntlet.FireLinked) : !z.Full || c.Tickets==0 || !Recent(c.Echo,120))) return;
+        if (!Player.active || Player.dead || !n.active || !DuelField.MayAttack(Player,n) || !CombatContact.Valid(n)) return;
+        int family=(int)source.Family;
+        if (source.Echo) {
+            if (!z.Full || c.Echoes==null || c.Echoes[family].Count==0 || !Recent(c.Echoes[family].Tick,120)) return;
+        } else if (source.Family==Affinity.Solar) {
+            if (!z.Sigil || !(SigilGauntlet.Linked || SigilGauntlet.FireLinked)) return;
+        } else if (!ValidClassHit(z,source)) return;
         if (Recent(c.Strike,6)) {
             c.Strike=c.Pending=0;
-            if (!glove) c.Tickets--;
-            PressureState.Apply(n,z.Sigil);
+            if (source.Echo) c.Echoes[family].Count--;
+            PressureState.Apply(n,source.Strong(z),source.Echo?z.Rank:11);
         } else {
             c.Pending=Main.GameUpdateCount+1;
-            c.Glove=glove;
+            c.Report=source;
         }
     }
 
-    internal static void Hit(Player p, NPC n, bool glove)
+    internal static void Hit(Player p,NPC n,bool glove,Affinity family=Affinity.Unknown) =>
+        ReportHit(p,n,new Origin(glove?Affinity.Solar:family,!glove));
+
+    internal static void ClassHit(Player p,NPC n,Affinity family,int identity) =>
+        ReportHit(p,n,new Origin(family,false,identity));
+
+    private static void ReportHit(Player p, NPC n, Origin source)
     {
-        if (p==null || !p.active || p.dead || n==null || !n.active || (uint)n.whoAmI>=Main.maxNPCs) return;
+        if (p==null || !p.active || p.dead || n==null || !n.active || (uint)n.whoAmI>=Main.maxNPCs || !DuelField.MayAttack(p,n)) return;
         var z=p.GetModPlayer<ZenithPlayer>();
-        if (glove ? !z.Sigil : !z.Full) return;
-        if (Main.netMode!=NetmodeID.MultiplayerClient) { PressureState.Apply(n,z.Sigil); return; }
+        if (source.Echo ? !z.Full : source.Family==Affinity.Solar ? !z.Sigil : !z.Wears(source.Family)) return;
+        bool strong=source.Strong(z);
+        if (Main.netMode!=NetmodeID.MultiplayerClient) {
+            PressureState.Apply(n,strong,source.Echo?z.Rank:11);
+            return;
+        }
         if (p.whoAmI!=Main.myPlayer) return;
         var contact=p.GetModPlayer<PressureContact>();
         ref var c=ref contact.For(n);
-        if (Recent(c.Sent,5) && c.SentStrong==z.Sigil) return;
+        if (Recent(c.Sent,5) && c.SentStrong==strong) return;
         c.Sent=Main.GameUpdateCount+1;
-        c.SentStrong=z.Sigil;
+        c.SentStrong=strong;
         var packet=contact.Mod.GetPacket();
         packet.Write((byte)16);
         packet.Write((byte)n.whoAmI);
-        packet.Write(glove);
+        packet.Write((byte)source.Family);
+        packet.Write(source.Echo);
+        if (!source.Echo && source.Family!=Affinity.Solar) packet.Write(source.Identity);
         packet.Send();
     }
 
@@ -111,9 +157,12 @@ public sealed class PressureContact : ModPlayer
     {
         if (Main.netMode!=NetmodeID.Server || (uint)sender>=Main.maxPlayers) return;
         int slot=r.ReadByte();
-        bool glove=r.ReadBoolean();
-        if (slot>=Main.maxNPCs || !Main.player[sender].active || !Main.npc[slot].active) return;
-        Main.player[sender].GetModPlayer<PressureContact>().Resolve(Main.npc[slot],glove);
+        Affinity family=(Affinity)r.ReadByte();
+        bool echo=r.ReadBoolean();
+        if (slot>=Main.maxNPCs || family>Affinity.Empyrean || !Main.player[sender].active || !Main.npc[slot].active) return;
+        int identity=echo || family==Affinity.Solar ? -1 : r.ReadInt32();
+        if (identity < -1) return;
+        Main.player[sender].GetModPlayer<PressureContact>().Resolve(Main.npc[slot],new Origin(family,echo,identity));
     }
 }
 

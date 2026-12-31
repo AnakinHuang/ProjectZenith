@@ -4,6 +4,18 @@
 
 [Series guide / 系列指南](../collection.md) / [Combat and flight / 战斗与飞行实录](../actions.md)
 
+## 📸 [v2.0.1 / The Third Knock / 第三下](v2.md)
+
+| [Home and Spirit Record / 残魂与神魄](../assets/project_zenith/v2/04_keeper.webp) | [The third knock / 第三下](../assets/project_zenith/v2/12_arrival.webp) |
+| :---: | :---: |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/project_zenith/v2/04_keeper.webp"><source type="image/webp" srcset="../assets/project_zenith/v2/04_keeper_play.webp"><img src="../assets/project_zenith/v2/04_keeper.gif" width="420" alt="Home and Spirit Record / 残魂与神魄"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/project_zenith/v2/12_arrival.webp"><source type="image/webp" srcset="../assets/project_zenith/v2/12_arrival_play.webp"><img src="../assets/project_zenith/v2/12_arrival.gif" width="420" alt="The third knock / 第三下"></picture> |
+
+| [Echo and dragon / 回响与天顶龙](../assets/project_zenith/v2/14_echo.webp) | [Three singularities / 三重黑洞](../assets/project_zenith/v2/15_triple.webp) |
+| :---: | :---: |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/project_zenith/v2/14_echo.webp"><source type="image/webp" srcset="../assets/project_zenith/v2/14_echo_play.webp"><img src="../assets/project_zenith/v2/14_echo.gif" width="420" alt="Echo and dragon / 回响与天顶龙"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/project_zenith/v2/15_triple.webp"><source type="image/webp" srcset="../assets/project_zenith/v2/15_triple_play.webp"><img src="../assets/project_zenith/v2/15_triple.gif" width="420" alt="Three singularities / 三重黑洞"></picture> |
+
+[Eight trials and five keepsakes / 八阶试炼与终章五饰](v2.md)
+
 ## 📸 v1.3.0 / A Clearer Sky / 天光澄明
 
 [▶ v1.2.1 trailer / 星落鳞间预告片 (56s)](https://youtu.be/TV95Ch1i0lQ) / [▶ v1.3.0 trailer / 天光澄明预告片 (34s)](https://youtu.be/GDPiBxhyZ3U)

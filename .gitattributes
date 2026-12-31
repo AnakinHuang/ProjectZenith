@@ -4,3 +4,16 @@
 *.gif binary
 *.webp binary
 *.tmod binary
+
+*.bin binary
+*.wav binary
+*.ogg binary
+*.mp4 binary
+# Keep compiler inputs identical across Windows, macOS and Linux.
+*.cs -text
+*.hjson -text
+*.csproj -text
+/description.txt -text
+/build.txt -text
+/changelog.txt -text
+/LICENSE -text

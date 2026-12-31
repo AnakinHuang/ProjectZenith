@@ -133,13 +133,15 @@ public sealed class SwordAspect : GlobalItem
         }
         if(held.type!=ItemID.Zenith) {
             int ticks=Resonance.Hasted(Resonance.SigilPeriod,owner.GetWeaponAttackSpeed(held));
-            tooltips.Add(new TooltipLine(Mod,"SigilRelease",GearText.Text("SigilActive",100+Tuning.Gear.SigilBoost,GearText.Seconds(ticks)))
+            tooltips.Add(new TooltipLine(Mod,"SigilRelease",GearText.Text("SigilActive",100+Tuning.Gear.SigilBoost,GearText.Seconds(ticks),
+                owner.GetModPlayer<ZenithPlayer>().Sigil ? Lang.GetItemNameValue(ModContent.ItemType<Items.ZenithSigil>()) :
+                GearText.Text("Relic"+RelicWeapons.Form(held))))
                 { OverrideColor = new Color(227,201,137) });
             return;
         }
         int rate=owner.GetModPlayer<ZenithPlayer>().LinkPercent;
-        if(rate>0)
-            tooltips.Add(new TooltipLine(Mod,"SwordLink",GearText.Text("SwordLink",rate)){OverrideColor=new Color(131,229,229)});
+        if(owner.GetModPlayer<ZenithPlayer>().Sigil)
+            tooltips.Add(new TooltipLine(Mod,"SwordLink",GearText.Text("SwordLink",rate,ZenithPlayer.SwordBonus)){OverrideColor=new Color(131,229,229)});
         string key = ZenithRelease.EarthTuning ? "EarthPower" : "BasePower";
         tooltips.Add(new TooltipLine(Mod, "ReleasePower", Language.GetTextValue("Mods.ProjectZenith." + key,Tuning.Gear.SwordBoost,ZenithRelease.EarthTarget.ToString("0.###")))
             { OverrideColor = new Color(227,201,137) });

@@ -116,17 +116,54 @@ public sealed partial class CelestialArt
 {
     private static Asset<Texture2D> panoply;
 
-    internal static void EmitPlayer(Vector2 center,List<DrawData> cache,int gravity,float compact=0,
-        float opacity=1,float wingOpacity=1)
+    // Find the slots the client actually queued, before a combat palette
+    // can replace their textures. Vanity may hide a functional set or vice
+    // versa. Mixed outfits must use the vanilla skeleton in either case.
+    internal const int HelmPart=1, ChestPart=2, LegPart=4, CompleteSuit=7;
+    private static Asset<Texture2D> collaredVisors;
+
+    internal static int VisibleArmor(List<DrawData> entries)
     {
-        Emit(center+Regalia.Lift(gravity),cache,Regalia.Size,compact,opacity,wingOpacity);
+        Texture2D h=helmet?.IsLoaded==true?helmet.Value:null;
+        Texture2D b=plate?.IsLoaded==true?plate.Value:null;
+        Texture2D l=greaves?.IsLoaded==true?greaves.Value:null;
+        int shown=0;
+        for(int i=0;i<entries.Count && shown!=CompleteSuit;i++) {
+            var d=entries[i];
+            if(d.texture==null || d.sourceRect is not Rectangle r || r.Width!=40 || r.Height<=0)continue;
+            if(d.texture==h)shown|=HelmPart;
+            else if(d.texture==b)shown|=ChestPart;
+            else if(d.texture==l)shown|=LegPart;
+        }
+        return shown;
+    }
+
+    private static void SeatHelmet(ref DrawData draw, ref Rectangle crop, Rectangle source,
+        int material, VisorStyle style)
+    {
+        int row=source.Y/56;
+        int rise=row is >=7 and <=9 or >=14 and <=16 ? 2 : 0;
+        int top=(source.Y%56*64+28)/56;
+        int band=material switch { 1=>1, 2=>2, 12=>3, 3=>4, 4=>5, 5=>6, 13=>7, 6=>8, _=>0 };
+        int column=Math.Clamp((int)style,0,4);
+        var fitted=new Rectangle(46*column,66*band+rise+top,46,crop.Height);
+        if(collaredVisors==null || fitted.Bottom>collaredVisors.Value.Height)return;
+        draw.texture=collaredVisors.Value;
+        crop=fitted;
+    }
+
+    internal static void EmitPlayer(Vector2 center,List<DrawData> cache,int gravity,float compact=0,
+        float opacity=1,float wingOpacity=1,float rackWeight=-1)
+    {
+        Emit(center+Regalia.Lift(gravity),cache,Regalia.Size,compact,opacity,wingOpacity,rackWeight:rackWeight);
     }
 
     // Called after native pose and color substitution, before saving
     // silhouettes. Never transform another mod's wings, held items or dyes.
-    internal static void Dress(ref PlayerDrawSet info)
+    internal static void Dress(ref PlayerDrawSet info, int shown)
     {
-        if(panoply?.IsLoaded!=true)return;
+        if(panoply?.IsLoaded!=true || shown==0)return;
+        bool suit=shown==CompleteSuit && !info.headOnlyRender;
         var p=info.drawPlayer;
         var cache=info.DrawDataCache;
         var pivot=info.Position+p.Size*.5f-Main.screenPosition;
@@ -154,30 +191,46 @@ public sealed partial class CelestialArt
             bool isLeg=d.texture==feet || (stride||climb) && r.X==0;
             if(plain){
                 crop.X+=d.texture==head?414:d.texture==feet?460:0;
-                if(d.texture==feet)crop=Regalia.Footing(p,r,crop);
+                if(suit && d.texture==feet)crop=Regalia.Footing(p,r,crop);
                 d.texture=panoply.Value;
             }
             if(crop.Right>d.texture.Width || crop.Bottom>d.texture.Height)continue;
             // The engine and each combat form have already chosen their
             // head frame and palette. Swap only that entry before fitting.
-            if(isHelmet && style!=VisorStyle.Classic)
+            if(View(p,isHelmet?0:isLeg?2:1)!=0)
+                ApplyMaterial(p,ref d,ref crop,isHelmet,isLeg,plain,style);
+            else if(isHelmet && style!=VisorStyle.Classic)
                 TryVisor(ref d,ref crop,style,plain);
-            Regalia.Fit(ref d,crop);
-            var offset=d.position-pivot;
-            d.position=pivot+offset*Regalia.Size+lift;
-            d.scale*=Regalia.Size;
-            // Aim and channel animations use the native grip. Offset the
-            // moving sleeve back toward it without relocating the item.
-            if(arm){
-                Vector2 hand=rear
-                    ? p.GetBackHandPosition(p.compositeBackArm.stretch,p.compositeBackArm.rotation)
-                    : p.compositeFrontArm.enabled
-                    ? p.GetFrontHandPosition(p.compositeFrontArm.stretch,p.compositeFrontArm.rotation)
-                    : p.HandPosition??p.itemLocation;
-                Vector2 contact=hand-p.Center;
-                if(contact.LengthSquared()<48*48)d.position+=contact-Regalia.World(contact,(int)p.gravDir);
+            // A bare shirt starts below the pointed lower face. The liner
+            // fills only the throat and uses the same dye, crop and flip.
+            if(plain && isHelmet && (shown&ChestPart)==0 && !info.headOnlyRender)
+                SeatHelmet(ref d,ref crop,r,View(p,0),style);
+            // Preserve the original transform, including item/arm pivots,
+            // for all partial combinations. Only the two exposed pauldrons
+            // settle by one native pixel pair beneath an uncovered face.
+            if(!suit && (shown&HelmPart)==0 && d.texture!=null && !isLeg && !isHelmet &&
+                !stride && !climb && r.X%360<80 && r.Y%112>=56) {
+                float side=(d.effect&SpriteEffects.FlipVertically)==0?1f:-1f;
+                d.position+=new Vector2(0,2f*side*d.scale.Y).RotatedBy(d.rotation);
             }
-            d.position=new Vector2(MathF.Round(d.position.X),MathF.Round(d.position.Y));
+            Regalia.Fit(ref d,crop);
+            if(suit){
+                var offset=d.position-pivot;
+                d.position=pivot+offset*Regalia.Size+lift;
+                d.scale*=Regalia.Size;
+                // Aim and channel animations use the native grip. Offset the
+                // moving sleeve back toward it without relocating the item.
+                if(arm){
+                    Vector2 hand=rear
+                        ? p.GetBackHandPosition(p.compositeBackArm.stretch,p.compositeBackArm.rotation)
+                        : p.compositeFrontArm.enabled
+                        ? p.GetFrontHandPosition(p.compositeFrontArm.stretch,p.compositeFrontArm.rotation)
+                        : p.HandPosition??p.itemLocation;
+                    Vector2 contact=hand-p.Center;
+                    if(contact.LengthSquared()<48*48)d.position+=contact-Regalia.World(contact,(int)p.gravDir);
+                }
+                d.position=new Vector2(MathF.Round(d.position.X),MathF.Round(d.position.Y));
+            }
             cache[i]=d;
             OpacityLink.Replaced(p,cache,i,isHelmet ? Terraria.ModLoader.EquipType.Head :
                 isLeg ? Terraria.ModLoader.EquipType.Legs : Terraria.ModLoader.EquipType.Body);

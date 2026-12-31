@@ -12,11 +12,11 @@ namespace ProjectZenith.Common;
 
 // Match the original equipment by type. The displayed rarity can change
 // after a prefix, and the vanilla Zenith can change color while held.
-// Only these five items participate in this standard tML pricing hook.
+// Only finished Zenith gear and its seals participate in this standard tML pricing hook.
 public sealed class ZenithBasePrice : GlobalItem
 {
     public override bool AppliesToEntity(Item item, bool lateInstantiation) =>
-        item.ModItem is ZenithGear or ZenithWings or ZenithSigil;
+        item.ModItem is ZenithGear or ZenithWings or ZenithSigil or ZenithRelic;
 
     public override bool ReforgePrice(Item item, ref int reforgePrice, ref bool canApplyDiscount)
     {

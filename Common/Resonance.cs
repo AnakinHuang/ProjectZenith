@@ -7,6 +7,16 @@ namespace ProjectZenith.Common;
 public sealed class Resonance
 {
     public const int MaxLayers = 3;
+    private int capacity=3;
+    private bool canDodge=true;
+    private bool Saturated => Layers>=capacity && !canDodge;
+    internal void Limit(int rank) {
+        capacity=Ascent.Shields(rank);
+        canDodge=rank>=5;
+        if (!canDodge) DodgeReady=false;
+        Layers=Math.Min(capacity,Layers);
+        if (Saturated) Meter=0;
+    }
     public static int LayerTicks => Tuning.Gear.WardTicks;
     public static int DodgeTicks => Tuning.Gear.DodgeSeconds * 60;
     public bool DodgeReady { get; private set; }
@@ -19,6 +29,7 @@ public sealed class Resonance
     public static int BloomWindow => Math.Clamp((LayerTicks*3+9)/10,1,45);
     public int BloomTicks {
         get {
+            if (Saturated) return 0;
             int left=Layers<MaxLayers ? LayerTicks-Meter : DodgeWait;
             return !DodgeReady && left>0 && left<=BloomWindow ? left : 0;
         }
@@ -62,7 +73,7 @@ public sealed class Resonance
         // The cooldown is time, not charge. Swapping gear cannot cancel it.
         if (Cooldown > 0) Cooldown--;
         if (!alive) { Layers = Meter = 0; DodgeReady = false; return; }
-        if (!equipped || DodgeReady) return;
+        if (!equipped || Saturated || DodgeReady) return;
         Meter=Math.Min(Meter,LayerTicks);
         if (++Meter < LayerTicks) return;
         if (Layers < MaxLayers) Layers++;
@@ -73,7 +84,7 @@ public sealed class Resonance
 
     public void StealthHit()
     {
-        if (DodgeReady) return;
+        if (DodgeReady || Saturated) return;
         Cooldown = Math.Max(0,Cooldown-Tuning.Gear.DodgeAdvance);
         Meter += Math.Min(Tuning.Gear.WardAdvance,LayerTicks);
         if (Meter < LayerTicks) return;
@@ -117,6 +128,9 @@ public sealed class Resonance
     public bool Begin(EchoSource source, ulong tick, int item = 0, bool channelHit = false,
         bool seal=false,float speed=1f)
     {
+        if (Ascent.Rank<3) return false;
+        if (Ascent.Rank<11 && source==EchoSource.Zenith) source=EchoSource.Blade;
+        if (Ascent.Rank<4 && source!=EchoSource.Blade) return false;
         if (source is EchoSource.None or EchoSource.Return || tick == lastSwing) return false;
         if (source == EchoSource.Zenith) {
             if (channelHit || tick < nextZenith) return false;
@@ -142,6 +156,7 @@ public sealed class Resonance
 
     public bool Companion(ulong tick)
     {
+        if (Ascent.Rank<4) return false;
         if (tick == lastCompanion || tick < nextCompanion) return false;
         lastCompanion = tick;
         CompanionHits ^= 1;

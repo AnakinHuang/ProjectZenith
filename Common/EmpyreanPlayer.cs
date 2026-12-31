@@ -57,6 +57,10 @@ public sealed class EmpyreanPlayer : ModPlayer
     private int Acquire(Vector2 aim,bool enhanced,int previous=-1)
     {
         if (!Guidance) return -1;
+        if (TerraBotWard.Autonomous(Player)) {
+            var target=TerraBotWard.Opponent(Player,Empyrean.LockRange(enhanced),true);
+            return target!=null && Reachable(target.whoAmI,enhanced) ? target.whoAmI : -1;
+        }
         int id=Selected(enhanced);
         if (id>=0 && Reachable(id,enhanced)) return id;
         return Empyrean.Pick(Player,aim,enhanced,true,previous);
@@ -97,7 +101,7 @@ public sealed class EmpyreanPlayer : ModPlayer
         if (toggle) { hoveredRoot=-1; Choose(!Guidance,-1); }
         else {
             if (!Guidance) { Main.NewText(GearText.Text("RogueOff"),Color.Silver); return; }
-            int id=Next(Cursor,Empyrean.Ready(Player) || hold>0 && Group?.Charged==true);
+            int id=Next(Cursor,Empyrean.Ready(Player) || Empyrean.Native(Player.HeldItem) && hold>0 && Group?.Charged==true);
             if (id<0) { Main.NewText(GearText.Text("RogueNone"),Color.Silver); return; }
             Choose(true,id);
         }
@@ -120,9 +124,10 @@ public sealed class EmpyreanPlayer : ModPlayer
                 owner==Main.myPlayer)) return;
         var player=Main.player[owner];
         if (!player.active) return;
+        using var scope=new Ascent.Scope(player);
         var state=player.GetModPlayer<EmpyreanPlayer>();
         if (id>=0 && (!enabled || player.dead || !state.State.Full || !Empyrean.Weapon(player.HeldItem) ||
-            !state.Reachable(id,Empyrean.Ready(player) || state.Group?.Charged==true))) return;
+            !state.Reachable(id,Empyrean.Ready(player) || Empyrean.Native(player.HeldItem) && state.Group?.Charged==true))) return;
         state.Choose(enabled,id);
         if (server) state.SendControl(-1,owner);
     }
@@ -142,7 +147,8 @@ public sealed class EmpyreanPlayer : ModPlayer
     private ZenithPlayer State=>Player.GetModPlayer<ZenithPlayer>();
     internal bool Local => Main.netMode==NetmodeID.SinglePlayer ||
         Main.netMode==NetmodeID.MultiplayerClient && Main.myPlayer==Player.whoAmI || TerraBotWard.Owns(Player);
-    private Vector2 Cursor => Player.whoAmI==Main.myPlayer && !Main.dedServ ? Main.MouseWorld : State.AimPoint;
+    private Vector2 Cursor => TerraBotWard.Autonomous(Player) ? TerraBotWard.PoseAim(Player) :
+        Player.whoAmI==Main.myPlayer && !Main.dedServ ? Main.MouseWorld : State.AimPoint;
     private ThrowGroup Make(Item item,ushort id) => new() {
         Sequence=id,Weapon=item.type,Power=Player.GetWeaponDamage(item),Channel=item.channel,Aim=Cursor
     };
@@ -187,7 +193,20 @@ public sealed class EmpyreanPlayer : ModPlayer
     public override void ModifyShootStats(Item item,ref Vector2 position,ref Vector2 velocity,
         ref int type,ref int damage,ref float knockback)
     {
-        if (!Guidance || !State.Full || !Local || !Empyrean.Launched(item)) return;
+        if (!Guidance || !State.Full || !Local || Player.HeldItem.type!=item.type) return;
+        if (Empyrean.Compatible(item)) {
+            // Only aim a standard primary throw at release. Do not touch
+            // custom steering, resource costs, children, spread or hit logic.
+            if(item.channel || type!=item.shoot || !ContentSamples.ProjectilesByType.TryGetValue(type,out var primary) ||
+                !StandardThrow(primary) || !float.IsFinite(velocity.LengthSquared()) || velocity.LengthSquared()<.001f ||
+                Empyrean.Near<=0) return;
+            int id=Acquire(Cursor,false,sight);
+            if(id<0 || !Reachable(id,false))return;
+            Vector2 lead=Empyrean.Lead(position,Main.npc[id],velocity.Length()*primary.MaxUpdates);
+            velocity=AimedThrow(velocity,lead-position);
+            return;
+        }
+        if(!Empyrean.Launched(item))return;
         if (Group==null || Group.Weapon!=item.type) Start(item);
         var g=Group;
         if (!Empyrean.Valid(Player,g.Lock,Empyrean.LockRange(Empyrean.Ready(Player))) ||
@@ -199,6 +218,11 @@ public sealed class EmpyreanPlayer : ModPlayer
         Vector2 aim=Empyrean.Lead(position,target,velocity.Length()*sample.MaxUpdates);
         velocity=(aim-position).SafeNormalize(velocity.SafeNormalize(Vector2.UnitX))*velocity.Length();
     }
+    internal static bool StandardThrow(Projectile p) => p.friendly && !p.hostile && !p.npcProj && !p.trap &&
+        !p.minion && !p.sentry && !p.arrow && p.aiStyle is 1 or 2 && !ProjectileID.Sets.MinionShot[p.type] &&
+        !ProjectileID.Sets.SentryShot[p.type];
+    internal static Vector2 AimedThrow(Vector2 velocity,Vector2 direction) =>
+        direction.SafeNormalize(velocity.SafeNormalize(Vector2.UnitX))*velocity.Length();
     void Pose(ThrowGroup g)
     {
         hold=23;
@@ -259,13 +283,17 @@ public sealed class EmpyreanPlayer : ModPlayer
         if (visual) {
             if (Main.netMode!=NetmodeID.MultiplayerClient || sender<Main.maxPlayers) return;
             int player=r.ReadByte();
-            if (player<Main.maxPlayers) Main.player[player].GetModPlayer<EmpyreanPlayer>().Well.Read(r);
+            if (player<Main.maxPlayers){
+                using var view=new Ascent.Scope(Main.player[player]);
+                Main.player[player].GetModPlayer<EmpyreanPlayer>().Well.Read(r);
+            }
             return;
         }
         if (!Empyrean.Available || Main.netMode!=NetmodeID.Server || (uint)sender>=Main.maxPlayers) return;
         Player owner=Main.player[sender];
         int id=r.ReadInt32(); ushort seq=r.ReadUInt16(); int victim=r.ReadInt16(); bool charged=r.ReadBoolean();
         if (!owner.active || owner.dead || (uint)victim>=Main.maxNPCs) return;
+        using var scope=new Ascent.Scope(owner);
         var data=owner.GetModPlayer<EmpyreanPlayer>();
         NPC n=Main.npc[victim];
         foreach (var p in Main.ActiveProjectiles) {
@@ -320,11 +348,12 @@ public sealed class EmpyreanPlayer : ModPlayer
     {
         if (Player.dead) return;
         bool worn=State.Full && Player.active;
-        Well.Tick(Player,worn);
+        Well.Tick(Player,worn && State.Rank>=4);
         if (wardDelay>0) wardDelay=System.Math.Max(0,wardDelay-1-(worn?Player.GetModPlayer<ZenithPlayer>().BonusTick:0));
         if (!worn) { ClearTarget(); return; }
         bool held=Empyrean.Weapon(Player.HeldItem);
         if (!held) hoveredRoot=-1;
+        if (Group!=null && Group.Weapon!=Player.HeldItem.type) Group=null;
         if (pinned>=0 && (!held || Selected(true)<0 && Selected(false)<0)) { pin=null; pinned=-1; }
         if (Main.dedServ) return;
         bool native=held && Empyrean.Native(Player.HeldItem);

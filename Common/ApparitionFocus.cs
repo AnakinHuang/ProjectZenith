@@ -19,7 +19,7 @@ public sealed class ApparitionFocus
     internal static bool Hostile(Player p,NPC n)
     {
         if (n==null || n.life<=0 || n.type<=0 || n.type==NPCID.TargetDummy ||
-            !n.CanBeChasedBy(p) || n.townNPC) return false;
+            !DuelField.MayAttack(p,n) || !n.CanBeChasedBy(p) || n.townNPC) return false;
         int t=n.type;
         if (NPCID.Sets.CountsAsCritter[t] || NPCID.Sets.TownCritter[t] ||
             NPCID.Sets.ActsLikeTownNPC[t] || NPCID.Sets.TakesDamageFromHostilesWithoutBeingFriendly[t]) return false;

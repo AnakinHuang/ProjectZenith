@@ -99,8 +99,13 @@ public sealed class TwinStreams : ModPlayer
     public static int Amount(int value, bool red, int stage)
     {
         if (stage < 1) return 0;
-        int percent = red ? (stage >= 4 ? 125 : stage == 3 ? 100 : 75)
-                          : (stage >= 4 ? 50 : stage == 3 ? 40 : 25);
+        int percent = Ascent.Rank switch {
+            <=2=>0,3=>red?50:0,
+            4=>red?40+10*Math.Min(2,stage):5*Math.Min(2,stage),
+            5=>red?45+10*Math.Min(3,stage):10+5*Math.Min(3,stage),
+            6=>red?60+10*Math.Min(3,stage):20+5*Math.Min(3,stage),
+            _=>red ? (stage >= 4 ? 125 : stage == 3 ? 100 : 75)
+                          : (stage >= 4 ? 50 : stage == 3 ? 40 : 25) };
         return (int)Math.Clamp((long)value * percent / 100,0,int.MaxValue);
     }
     private void Convert(bool red,int potency,int stage)

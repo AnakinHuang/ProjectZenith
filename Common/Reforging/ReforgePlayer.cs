@@ -152,7 +152,7 @@ public sealed class ReforgePlayer : ModPlayer
         float weight = MeleeWeight(item);
         if (weight > 0 && (classSpeed || suit.Plate && Tuning.Gear.MeleeSpeed > 0 || SigilAddsSpeed(suit)))
             return true;
-        if (suit.Released(item) && ZenithPlayer.WeaponFactor(item) > 1f) return true;
+        if (suit.Released(item) && suit.WeaponFactor(item) > 1f) return true;
         bool weapon = ReforgedWeapon.SpeedFactor(item) > 1f;
         if (weight <= 0) return weapon;
         if (!weapon && grantedSpeed <= 0) return false;

@@ -95,3 +95,7 @@ The gold halo frames the helm. The visor and chest crystal take on the same colo
 金色光环托起战盔。五职业的光芒依次点亮十字镜片与胸前晶石，边框上的宝石始终泛着天顶青。
 
 [D visor / D 款战盔](assets/project_zenith/icon/helmet_d.png) / [Artwork and branding / 美术与品牌](../ARTWORK_LICENSE.md)
+
+## The Third Knock / 第三下
+
+The [v2 banner](third_knock/The_Third_Knock.png) pairs pixel art from the final encounter with a procedural night sky. The [trial plates](trials.md) use source sprites and staged renders. / 终章横幅使用模组演出帧和程序绘制的星空。八阶图鉴取材于项目原始像素素材与演出帧。

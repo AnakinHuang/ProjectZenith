@@ -15,6 +15,8 @@ namespace ProjectZenith.Items;
 // resolved at load, so receipts survive a changed load order.
 public abstract class ForgedPiece : ModItem
 {
+    internal virtual int Rank => Ascent.Final;
+    internal virtual bool Crimson => false;
     const ulong Forged=1UL<<63, Cal=1UL<<62, LegacyPlate=1UL<<61, JourneyLayout=1UL<<60;
     // Slot zero is always a fixed ingredient. Its unused choice bits on
     // new final equipment record legacy fragments. A mixed pair can have
@@ -29,11 +31,30 @@ public abstract class ForgedPiece : ModItem
     internal bool OldFragment => this is Component && (receipt&JourneyLayout)==0;
     internal bool ArchivedFragment => OldFragment && receipt!=0;
     private ulong receipt;
-    internal bool NoSource => this is ZenithSigil && receipt==0;
+    // Pre-journey v1.4 equipment carried the Forge09 receipt without Ascent1.
+    internal bool LegacyForged => History==null && (receipt&Forged)!=0;
+    [field: CloneByReference]
+    internal int[] History {get;private set;}
+    internal void AssignPlate(int key) => History=[key];
+    internal bool NoSource => History!=null ? !Ledger.TryRead(Type,History,out _,false) : this is ScalePiece or ZenithRelic || Rank<11 || this is ZenithSigil && receipt==0;
     internal bool MissingMaterials => (receipt&Cal)!=0 &&
         (!Forge.Paths.TryGetValue(Type,out var p)||p.Cal==null);
     public override void OnCreated(ItemCreationContext context)
     {
+        if(context is RecipeItemCreationContext craft){
+            if(TrialForge.Other(Type) is int from && from!=0 && craft.Recipe.HasIngredient(from)){
+                foreach(var input in craft.ConsumedItems){
+                    if(input.type!=from || input.ModItem is not ForgedPiece paid)continue;
+                    History=paid.History is null ? [] : (int[])paid.History.Clone();
+                    if(input.prefix>0 && Item.prefix!=input.prefix)Item.Prefix(input.prefix);
+                    if(this is ZenithGreaves greaves && paid is ZenithGreaves old)greaves.CopyStride(old);
+                    return;
+                }
+                History=[];return;
+            }
+            if((History=Ledger.Record(craft))!=null)return;
+        }
+        if(this is ZenithGear or ZenithWings or ScalePiece or ZenithRelic){History??=[];return;}
         if(context is not RecipeItemCreationContext c || !Forge.Paths.TryGetValue(Type,out var path))return;
         var parts=path.Materials(Forge.Extended);
         receipt=Forged | JourneyLayout | (path.Final && Forge.Extended?Cal:0UL);
@@ -67,6 +88,10 @@ public abstract class ForgedPiece : ModItem
     }
     internal IEnumerable<Item> Recover()
     {
+        if(History!=null){
+            if(Ledger.TryRead(Type,History,out var paid))foreach(var item in paid) yield return item;
+            yield break;
+        }
         if(!Forge.Paths.TryGetValue(Type,out var path)||MissingMaterials||NoSource)yield break;
         bool cal=(receipt&Cal)!=0;
         var pieces=path.Materials(cal);
@@ -108,8 +133,21 @@ public abstract class ForgedPiece : ModItem
     public override void ModifyTooltips(List<TooltipLine> lines) => GearText.Describe(this,lines);
     public override bool CanStack(Item other) => other.ModItem is ForgedPiece b && receipt==b.receipt;
     public override bool CanStackInWorld(Item other) => CanStack(other);
-    public override void SaveData(TagCompound tag){ if(receipt!=0)tag["Forge09"]=unchecked((long)receipt); }
-    public override void LoadData(TagCompound tag)=>receipt=unchecked((ulong)tag.GetLong("Forge09"));
-    public override void NetSend(BinaryWriter writer)=>writer.Write(receipt);
-    public override void NetReceive(BinaryReader reader)=>receipt=reader.ReadUInt64();
+    public override void SaveData(TagCompound tag){ if(History!=null)tag["Ascent1"]=History; if(receipt!=0)tag["Forge09"]=unchecked((long)receipt); }
+    public override void LoadData(TagCompound tag){
+        receipt=unchecked((ulong)tag.GetLong("Forge09"));
+        History=tag.ContainsKey("Ascent1")?tag.GetIntArray("Ascent1"):null;
+    }
+    public override void NetSend(BinaryWriter writer){
+        writer.Write(receipt);
+        writer.Write((short)(History?.Length ?? -1));
+        if(History!=null) foreach(int code in History)writer.Write(code);
+    }
+    public override void NetReceive(BinaryReader reader){
+        receipt=reader.ReadUInt64();
+        int n=reader.ReadInt16();
+        if(n>Ledger.Max || n< -1)throw new InvalidDataException("Invalid ascent record length");
+        History=n<0?null:new int[n];
+        for(int i=0;i<n;i++)History[i]=reader.ReadInt32();
+    }
 }

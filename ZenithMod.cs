@@ -86,6 +86,9 @@ public sealed class ZenithMod : Mod
     {
         try {
             switch (reader.ReadByte()) {
+                case 19:
+                    ProjectZenith.Common.SoulWire.Read(reader,whoAmI);
+                    break;
                 case 18:
                     EmpyreanPlayer.ReceiveControl(reader,whoAmI);
                     break;
@@ -128,7 +131,7 @@ public sealed class ZenithMod : Mod
                     Main.player[from].GetModPlayer<ZenithPlayer>().ReceiveMark(Main.npc[target]);
                     break;
                 case 13 when Main.netMode == NetmodeID.Server && (uint)whoAmI < Main.maxPlayers:
-                    Main.player[whoAmI].GetModPlayer<UnboundCollection>().Receive(reader.ReadBoolean());
+                    Main.player[whoAmI].GetModPlayer<UnboundCollection>().Receive(reader.ReadByte());
                     break;
                 case 11:
                     EmpyreanPlayer.Receive(reader,whoAmI,false);

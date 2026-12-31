@@ -69,8 +69,8 @@ public sealed class Empyrean : ModSystem
     internal static bool Compatible(Item item) => Weapon(item) && !Native(item);
     internal static bool Launched(Item item) => Native(item) && item.ModItem!=null && item.shoot>0;
 
-    public static float Near => Tuning.Gear.RogueRange;
-    public static float Far => Tuning.Gear.StealthRange;
+    public static float Near => Tuning.Gear.RogueRange*Ascent.Range(Ascent.Rank);
+    public static float Far => Tuning.Gear.StealthRange*Ascent.Range(Ascent.Rank);
     public static float LockRange(bool stealth) => stealth ? Far : Near;
     // Manual hits keep their original reach even with guidance disabled.
     internal static float HitRange(bool stealth) => Math.Max(2000f, LockRange(stealth));

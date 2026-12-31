@@ -139,6 +139,13 @@ public readonly record struct RiftPath(float Travel, bool Blocked, int Columns, 
                 // A complete player-width opening is required beyond it.
                 int column=x+side*n;
                 if(!WorldGen.InWorld(column,top,44)||!WorldGen.InWorld(column,bottom,44))break;
+                if (!NPC.downedGolemBoss) {
+                    for(int y=top;y<=bottom;y++) {
+                        var t=Main.tile[column-side,y];
+                        if(t.HasTile && t.TileType==Terraria.ID.TileID.LihzahrdBrick ||
+                            Main.tile[column,y].WallType==Terraria.ID.WallID.LihzahrdBrickUnsafe) return stop;
+                    }
+                }
                 var dest=new Vector2((side>0?column*16:(column+1)*16-p.width)+side*.5f,pos.Y);
                 if(!Landing(p,dest,side,out var exit,out bool danger)){
                     if(danger)return stop;

@@ -1,13 +1,13 @@
 [h1]Project Zenith[/h1]
-[b]Your journey. Your control.[/b]
-[i]From a copper helm to a crown of stars.[/i]
+[b]v2.0.1 - The Third Knock[/b]
+[i]I always stood behind you. Today, let me see you draw your blade.[/i]
 
-Terraria / tModLoader 1.4.4 Stable / English / 简体中文
+The first time he met you, he nudged your copper shortsword forward. Seven trials later, the figure who used to take a hit for you steps into the arena. He brings two swords. Ten more circle overhead.
 
-[h2]💡 Why I Made This Mod[/h2]
-Your old swords fight together in the Zenith. What if your old armor fought beside you too?
+[h2]🌙 Give the Remnant a home[/h2]
+Open the Spirit Record. Return spirits, forge armor and wings, and challenge each stage alone or with friends. The first invitation is free. So is the hundredth. After a win, you can buy a portable seal for gel and coins.
 
-Equip the [b]Zenith Helm, Plate and Greaves[/b]. The Apparition raises the First Fractal. Three crystals charge your guard. The fourth lets you dodge without spending them. Echoes inflict Zenith Pressure. The Sigil strengthens it.
+Returning from v1.4? Keep your equipment and presets. Drop retired fragments in Shimmer to recover their materials. The record remembers past foes. Offerings and trial victories are tracked separately.
 
 [h2]✨ One Guardian, Five Answers[/h2]
 [list]
@@ -15,33 +15,29 @@ Equip the [b]Zenith Helm, Plate and Greaves[/b]. The Apparition raises the First
 [*][b]Vortex / Ranged[/b] - The Apparition mirrors your shot at no extra ammo cost. Phase and cut through enemies and thin walls.
 [*][b]Nebula / Magic[/b] - Sustained hits close the star at four stacks. With a magic weapon and at least one stack, mana potions also heal and healing potions restore mana.
 [*][b]Stardust / Summon[/b] - The Apparition wields Dark Harvest, Kaleidoscope and Morning Star. Sustain hits to call a slot-free Zenith Stardust Dragon.
-[*][b]Empyrean / Rogue[/b] - With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url], mark your target and open a gravity well. At full strength it swallows ordinary enemy shots.
+[*][b]Empyrean / Throwing and rogue[/b] - Pin a target and pull enemies into a gravity well. Compatible throwers can use this path without Calamity.
 [/list]
 
-[h2]🎮 Getting Started[/h2]
-Show the Guide a copper helmet. Craft in stages or all at once. In Classic, an extra Hoverboard and 8 Luminite Bars can replace the Celestial Starboard. Tap [b]Shift[/b] for details.
-[list]
-[*][b]Ride a blade.[/b] With Zenith Wings, hold Down to dive or Down + Jump to hover. Attack at full charge to release all six swords.
-[*][b]Cross the wall.[/b] Double-tap Down to phase (Up if reversed). Double-tap left or right to dash. Crossing a wall starts a 4-second cooldown by default.
-[*][b]Stack dash accessories.[/b] Solar and Vortex keep compatible speed, damage and cooldown bonuses in one trail.
-[*][b]Keep a second Zenith.[/b] The armor unlocks the sword. Add the Zenith Sigil to unlock other eligible weapons. Crafting the Sigil consumes one Zenith.
-[*][b]14 modifiers.[/b] Reforge armor, vanity pieces, pets, light pets, mounts, carts and hooks. Collect Zenith, its armor and wings to unlock Unbound. Only Unbound rolls cost 5x for armor or 3x for weapons and accessories. Zenith armor, wings and Sigil have a 25% higher base price. Hosts can set prices and odds.
-[*][b]Local settings.[/b] Pick from six forms and five visors. Set sound levels, effects, OTC opacity and auto-vault.
-[*][b]Playing Thorium?[/b] Throwers call on Empyrean. Healers and Bards call on Nebula. Your weapon keeps its damage class.
-[/list]
+[h2]⚔ At the door[/h2]
+Collect the final helm, plate, greaves, wings and Zenith on one character. The record remembers what you crafted or picked up. Check the finale page for remaining milestones and both Divine Souls.
+The first personal win in a world earns five Unity Gel. Open your bag in Expert or above and collect the rest from the Remnant. Find a trophy, change a Master relic's finish in Shimmer, or hold Shift to read a forgotten chapter.
 
-[h2]🛠️ Stability & Compatibility[/h2]
-Standalone. Match versions in multiplayer. Debug commands start off. Separate Vanilla, Calamity, Fargo's Souls and Custom presets. Reload recipe edits. Zenith takes over dashes. SBM groups five armor icons. EVS shows the greaves switch.
+[h2]🎮 Playing together[/h2]
+tModLoader 1.4.4 Stable. No required mods. Enable the same version on every client and the server. Join the roster before the fight. Press Esc to manage your inventory during preparation. The host can adjust arena walls, mounts and progression. Back up worlds and characters before upgrading.
 
 [hr][/hr]
+
 [h1]🇨🇳 天顶计划[/h1]
-[b]你的旅途，由你掌控。[/b]
-[i]从第一顶铜盔，到群星加冕。[/i]
+[b]v2.0.1 - 第三下[/b]
+[i]「以前我总站在你身后。今天，让我看看你拔剑的样子。」[/i]
 
-[h2]💡 开发初衷[/h2]
-还记得第一只箱子放在哪儿吗？那顶陪你下过矿洞的铜盔，也许还躺在里面。天顶剑让一路挥过的剑再度并肩。我也想让那些替你挡过伤害的盔甲，陪你再战一次。
+初见时，他只是替你把铜短剑往前送了半寸。七场试炼之后，那个总替你挡刀的家伙走到了你对面。
+他带了两把剑。哦，头顶那十把也算他带的。
 
-穿齐[b]天顶战盔、天顶胸甲与天顶护胫[/b]。第一分形的剑尖垂向大地，神影在你身后睁开双眼。三枚结晶为格挡蓄力。第四枚亮起时，你可以先闪过一击，保留三层护盾。回响施加天顶威压，剑印使其全解放。
+[h2]🌙 给残魂留一间房[/h2]
+翻开「神魄与试炼」，交付神魄，逐件锻造盔甲与剑翼。一个人也好，叫上朋友也好，找他邀战永远免费。打赢之后，还能用凝胶和钱币买一枚随身携带的试炼印。
+
+从 v1.4 回来？旧装备和预设继续用。旧碎片扔进微光即可取回材料。残魂记得一部分旧敌，交付与试炼胜场另记。
 
 [h2]✨ 一位神影，五种回应[/h2]
 [list]
@@ -49,23 +45,15 @@ Standalone. Match versions in multiplayer. Debug commands start off. Separate Va
 [*][b]星璇 / 远程[/b] - 一发子弹，两声枪响。神影镜射不额外消耗弹药，虚化后可化剑穿敌，越过薄墙。
 [*][b]星云 / 魔法[/b] - 持续命中，四层成星。至少一层且手持法器时，喝红药回蓝，喝蓝药回血。
 [*][b]星尘 / 召唤[/b] - 神影轮用暗黑收割、万花筒和晨星。持续命中唤出不占栏位的天顶星尘龙。
-[*][b]皇天 / 盗贼[/b] - 启用[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]后，锁定目标，投刃唤出黑洞。成长至满层后，连普通敌弹也会被吞没。
+[*][b]皇天 / 投掷与盗贼[/b] - 锁定敌人，投刃唤出黑洞。适配的投掷武器在独立环境也能唤起皇天。
 [/list]
 
-[h2]🎮 使用方式[/h2]
-带铜头盔去问向导。分段锻造，或备齐材料一次合成。经典世界可用额外的悬浮板和 8 块夜明锭替代天界星盘。按 [b]Shift[/b] 翻页。
-[list]
-[*][b]六剑为翼。[/b]装备天顶之翼，空中按住下键快速坠落，下键加跳跃键御剑悬停。蓄满后再出手，六剑齐发。
-[*][b]星璇穿隙。[/b]双击下键切换虚化，反转套装按键时改用上键。双击左或右方向键冲刺，成功穿墙后默认冷却 4 秒。
-[*][b]冲刺饰品可以一起戴。[/b]日耀冲撞和星璇穿梭继承适配饰品的提速、撞击伤害和冷却缩减，只留天顶套的轨迹。
-[*][b]留好第二把剑。[/b]穿齐三件套即可让天顶剑全解放。再佩戴剑印，其他适用武器也能全解放。锻造剑印会消耗一把天顶剑。
-[*][b]14 种词缀。[/b]盔甲、时装、宠物、光照宠物、坐骑、矿车和抓钩都能重铸。集齐天顶剑、三件盔甲和天顶之翼解锁全解放。抽中才收 5 倍（盔甲）或 3 倍（武器、饰品）。天顶三件套、天顶之翼和天顶剑印的基价提高 25%。价格和几率可调。
-[*][b]本地设置。[/b]六种形态，五款镜片。可调音量和特效、跟随 OTC 透明度，或关闭自动跃障。
-[*][b]装了瑟银？[/b]投手唤起皇天，牧师和吟游诗人唤起星云，武器保留原本的伤害类型。
-[/list]
+[h2]⚔ 走到门前[/h2]
+同一角色制作或拾取过天顶战盔、胸甲、护胫、天顶之翼和天顶剑，即可记入收集。装备放心存进箱子。终章页会告诉你还差哪些进度和光暗神魂。
+角色在本世界首胜可得五枚天人合一凝胶。专家及以上记得先开袋，再找残魂补领。纪念章可以挂墙，大师圣物投入微光可换色。拿到传颂之物，按住 Shift 读读他没说出口的话。
 
-[h2]🛠️ 稳定性与兼容性[/h2]
-无需前置，联机版本须一致。原版、灾厄、法狗魂灵和自定义预设独立。改配方需重载。调试默认关闭。天顶套接管冲刺。SBM 归组五个盔甲状态，EVS 盔甲袋显示护胫开关。
+[h2]🎮 和朋友一起[/h2]
+适用于 tModLoader 1.4.4 稳定版，无强制前置。更新前请备份角色与世界。主机和队友启用同一版本，开战前记得入阵。备战时按 Esc 可以整理背包，房主可调整界壁、坐骑和进度路线。
 
 [hr][/hr]
 💬 [url=https://github.com/AnakinHuang/ProjectZenith]GitHub - Guides & Feedback / 指南与反馈[/url]

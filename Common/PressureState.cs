@@ -31,9 +31,10 @@ public sealed class PressureState : GlobalNPC
     }
     internal int ElementalLoss { get; set; }
     public float CurrentDps => PressureElements.Registered && ElementalLoss>0 ? ElementalLoss*.5f : Dps;
-    public int Dps => DamagePerSecond(Unbound);
-    public int Weaken => Unbound ? 10 : 5;
-    public int Cap => Unbound ? 24 : 12;
+    internal int Rank {get;private set;}=11;
+    public int Dps => Rank switch {5=>0,6=>8,7=>24,8=>45,9=>80,10=>130,_=>DamagePerSecond(Unbound)};
+    public int Weaken => Rank==5?0:Rank==6?3:Unbound ? 10 : 5;
+    public int Cap => Rank==5?2:Rank==6?6:Unbound ? 24 : 12;
     // Half the limit at two seconds. Rounded only for the actual defense change.
     public int Erosion => (Cap * Age + (Age + 120) / 2) / (Age + 120);
     private bool applied, dirty;
@@ -104,19 +105,22 @@ public sealed class PressureState : GlobalNPC
         dirty=false;
     }
 
-    internal static void Apply(NPC victim, bool unbound)
+    internal static void Apply(NPC victim, bool unbound,int rank=11)
     {
         if (Main.netMode==NetmodeID.MultiplayerClient || !victim.active || victim.friendly ||
             victim.dontTakeDamage || victim.life<=0) return;
         NPC n=Root(victim);
-        if (n.friendly || n.life<=0 || n.buffImmune[Id]) return;
+        if (n.friendly || n.life<=0 || n.buffImmune[Id] || n.ModNPC is TrialAvatar or AscentKeeper) return;
         var mark=n.GetGlobalNPC<PressureState>();
         bool fresh=!mark.applied || Remaining(n)<=0;
+        if (rank<5 || !fresh && mark.Rank>rank) return;
         if (fresh) mark.Clear();
+        if(rank!=mark.Rank)mark.ElementalLoss=0;
+        mark.Rank=rank;
         // A weaker teammate cannot keep a stronger cast alive indefinitely.
         if (mark.Unbound && !unbound) return;
         bool upgrade=unbound && !mark.Unbound;
-        int duration=unbound ? UnboundTime : BaseTime;
+        int duration=rank==5?120:rank==6?180:unbound ? UnboundTime : BaseTime;
         if (Remaining(n)<=0) n.AddBuff(Id,duration,quiet:true);
         int slot=n.FindBuffIndex(Id);
         if (slot<0) return; // A full set of debuff slots or an immunity veto.
@@ -137,6 +141,7 @@ public sealed class PressureState : GlobalNPC
         bits.WriteBit(Unbound);
         w.Write((ushort)Age);
         w.Write((ushort)left);
+        w.Write((byte)Rank);
     }
 
     public override void ReceiveExtraAI(NPC npc, BitReader bits, BinaryReader r)
@@ -145,8 +150,9 @@ public sealed class PressureState : GlobalNPC
         bool strong=active && bits.ReadBit();
         int age=active ? r.ReadUInt16() : 0;
         int ticks=active ? r.ReadUInt16() : 0;
+        int incoming=active?r.ReadByte():11;
         if (Main.netMode!=NetmodeID.MultiplayerClient) return;
-        if (!active || ticks<=0) {
+        if (!active || ticks<=0 || npc.buffImmune[Id] || npc.ModNPC is TrialAvatar or AscentKeeper) {
             int slot=npc.FindBuffIndex(Id);
             if (slot>=0) npc.DelBuff(slot);
             Clear();
@@ -158,6 +164,7 @@ public sealed class PressureState : GlobalNPC
         npc.buffTime[index]=Math.Min(ticks,strong ? UnboundTime : BaseTime);
         applied=true;
         if (!applied || Unbound!=strong) ElementalLoss=0;
+        Rank=Math.Clamp(incoming,5,11);
         Unbound=strong;
         Age=age;
     }
@@ -167,7 +174,7 @@ public sealed class PressureState : GlobalNPC
 
     public override void UpdateLifeRegen(NPC npc, ref int damage)
     {
-        if (PressureElements.Registered || !CanDrain(npc)) return;
+        if (PressureElements.Registered && Rank==11 || Rank==5 || !CanDrain(npc)) return;
         int dps=Dps;
         npc.lifeRegen=Math.Min(npc.lifeRegen,0)-2*dps;
         // Use whole pulses so a standalone DoT deals the full amount in 60 ticks.

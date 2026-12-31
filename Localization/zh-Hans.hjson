@@ -2,9 +2,141 @@ Mods: {
 	ProjectZenith: {
 		DisplayName: "[c/83E5E5:Project] [c/E3C989:Zenith] [c/83E5E5:天顶][c/E3C989:计划]"
 
+		Voices: {
+			DuelThought1: "「我试试……这回，草会不会记住我的脚步？」"
+			DuelThought2: "「怪了。下雨的时候，剑里也有回声。」"
+			DuelThought3: "「我数过了。夜里，咱俩的影子加起来只有一道。」"
+			DuelThought4: "「第三道裂纹……嗯，还撑得住。」"
+			DuelThought5: "「太阳落了，我这半边还亮着。」"
+			DuelThought6: "「右边那块空地……我怎么又给你留出来了。」"
+			DuelThought7: "「一、二……十把剑。怎么还听见第十一声？」"
+			DuelThought8: "「原来握剑久了，手心真的会出汗。」"
+			DuelPass1: "「咦？我明明瞄准了……再来！」"
+			DuelPass2: "「好身法。那一剑只挑破了雨。」"
+			DuelPass3: "「你从我的影子里穿过去了。漂亮。」"
+			DuelPass4: "「擦着盾沿过去的？胆子倒不小。」"
+			DuelPass5: "「只差一线。那一线，是你自己留的吧？」"
+			DuelPass6: "「这步我认得。以前是我替你迈的。」"
+			DuelPass7: "「十把剑都看走了眼。」"
+			DuelPass8: "「好一个错身！我这一剑，倒替你开了路。」"
+			DuelBruise1: "「疼吗？下次别拿额头接了。」"
+			DuelBruise2: "「同一个坑，史莱姆都知道跳过去了。」"
+			DuelBruise3: "「闭着眼也能躲？你还真试啊。」"
+			DuelBruise4: "「听我说，头盔跟盾牌还是有点区别的。」"
+			DuelBruise5: "「你是来接招的，还是来集齐每一招的？」"
+			DuelBruise6: "「别光顾着打。倒下了，我可腾不出手扶你。」"
+			DuelBruise7: "「天顶套挺结实。咱们不必每一剑都验一遍。」"
+			DuelBruise8: "「挨了两下，还想等我敲第三下？」"
+			DuelPotion1: "「慢点喝，我听见你咬瓶子了。」"
+			DuelPotion2: "「总算喝了。那瓶子在腰间晃得我心慌。」"
+			DuelPotion3: "「药水还热着吧？那就别让夜色把你带走。」"
+			DuelPotion4: "「这一瓶喝得准。药剂师会喜欢你的。」"
+			DuelPotion5: "「好，还能再迎一次日出。」"
+			DuelPotion6: "「喝完就走。我替你看着右边……糟了，习惯了。」"
+			DuelPotion7: "「药水见底，剑还握得稳。那就好。」"
+			DuelPotion8: "「别急着把这条命交给我。你还欠我一剑。」"
+			DuelClear1: "「一圈下来，连衣角都没焦。你怎么做到的？」"
+			DuelClear2: "「连雨点都被切开了，你倒毫发无伤。」"
+			DuelClear3: "「夜幕都裂了，你还站在原处笑。」"
+			DuelClear4: "「光绕过你了……不，是你绕过了光。」"
+			DuelClear5: "「我看见了。你从日冕的缝里走了出来。」"
+			DuelClear6: "「这回两边都归你。我没什么可教了。」"
+			DuelClear7: "「走得好。那条路，连我都只看见了一瞬。」"
+			DuelClear8: "「八道星光，竟没能在你身上落下一道。好！」"
+			DuelAnswer1: "「对！就是我松手的那一刻。」"
+			DuelAnswer2: "「这一剑倒比雨来得快。」"
+			DuelAnswer3: "「天还没亮，你的剑先到了。」"
+			DuelAnswer4: "「盾刚垂下你就出手了。学得真快。」"
+			DuelAnswer5: "「抓得好。日月交替，也就这么一眨眼。」"
+			DuelAnswer6: "「好快。差点又顺手替你挡了。」"
+			DuelAnswer7: "「十剑还没归位，你倒先到了。」"
+			DuelAnswer8: "「趁我换气递这一剑……漂亮！」"
+			DuelMusing1: "「等打完了，教我怎么把剑收回鞘里吧。」"
+			DuelMusing2: "「身上的颜色洗不掉，剑上的锈倒是掉了。」"
+			DuelMusing3: "「怪不得你总带火把。」"
+			DuelMusing4: "「等会儿得去找哥布林……他收凝胶吗？」"
+			DuelMusing5: "「若我只剩半轮月亮，就拿它照你回家的路。」"
+			DuelMusing6: "「这片大地记性真好。还认得我们俩。」"
+			DuelMusing7: "「腰间那把小的又在响。它也想上场？」"
+			DuelMusing8: "「明明有了自己的影子，怎么还想站回你身后。」"
+			SealBack: "「印呢？先把试炼印放回背包。阵还在，慢慢来。」"
+			BotJoined: "「{0}，算你一个。说好了，挨打也有你的份。」"
+			BotOut: "「{0} 留在阵外了。下回跟紧入阵的同伴，别跑出场地。」"
+			BotSite: "「{0} 的落脚处不安全，这次先在阵外观战。」"
+			Challenge0: "「我只记得，你伸手的时候，我该挡在哪一边。」"
+			Won0: "「你听得见？……那就好。刚才那一下，你没受伤吧？」"
+			Challenge1: "「这把短剑，你还认得吗？别怕，先试着接住我这一剑。」"
+			Won1: "「握得挺稳。三枚凝胶，正好够打一身甲。」"
+			Challenge2: "「那边的我也做过这个梦。只不过，他梦里的雨是红的。」"
+			Won2: "「不管是紫色的雨，还是红色的雨，落在掌心都一样凉。」"
+			Challenge3: "「我以为我挡住了夜色。原来，被困在月影里的是我。」"
+			Won3: "「你把月亮斩成了两半。我终于可以从里面走出来了。」"
+			Challenge4: "「看见盾上的三道裂痕了吗？每一道后面，都站着你。」"
+			Won4: "「我已经学会了三次格挡。第四次，我要试着躲开。」"
+			Challenge5: "「那天我只看见半轮太阳。现在我知道，另一半在你那里。」"
+			Won5: "「金环合拢了。这次，我能看见完整的太阳。」"
+			Challenge6: "「你走左边，右边归我。和头一回一样……我记起来了。」"
+			Won6: "「你的泰拉刃已经比我的更快了。下一次，试着追上星辰吧。」"
+			Challenge7: "「举起泰拉刃。还记得那柄铜短剑有多重吗？」"
+			Won7: "「等天顶剑和四件装备都经了你的手，替我带回光与暗。」"
+			Challenge8: "「光与暗，魂与魄……门里响了两声。第三下，换我来。」"
+			Won8: "「十剑皆已归鞘。你腰间那柄铜短剑，怎么还在得意地响？」"
+			Ready: "「从前，我总在你身后。今天，让我看看你拔剑的样子。」"
+			Again: "「还来？老规矩。左边归你，右边留给我。」"
+			Copper: "「那柄铜短剑，你当年可是用两只手才举起来的。」"
+			Claim: "试炼奖励已备好。向天顶残魂领取。"
+			ClaimBag: "凝胶在宝藏袋里。额外装备和未发放的奖励可向残魂领取。"
+			Union: "《第三下》 · 向天顶残魂领取天人合一凝胶。"
+			UnionBag: "《第三下》 · 袋内有 1 枚天人合一凝胶。个人首胜另向残魂领取 4 枚。"
+			MovedIn: "天顶残魂已入驻。   「门口那盏灯，是为我留的吗？」"
+			Sale: "「收好了。万一打碎了，我可不包修。」物品已送到脚边。"
+			Money: "请检查随身钱币、对应凝胶和找零空位。"
+			Collected: "已收存 · {0}"
+			Awoke: "神魂显现 · {0}"
+			Missing: "{0} · 再胜一次，神魄必定掉落。"
+			Already: "{0}已在本世界收存或显现。"
+			Offered: "已交付神魄 ×{0}"
+			Gained: "发起人的淬炼已升至{0}。请重新发起试炼。"
+			Locked: "本场淬炼档位 · {0}（随发起人）"
+			WallNear: "「离界壁远点。它要合拢了。」"
+			LastCircle: "「最后一圈，留给你我。」"
+			WallHeld: "「界印未散。你还在阵中。」"
+			Level0: "月后"
+			Level1: "龙蒿"
+			Level2: "宇宙"
+			Level3: "金源"
+			Fight: "已有交锋，或本场试炼尚未解锁。"
+			Sky: "上空没有安全的落脚处。换个位置，或到野外原地开阵。"
+			Ground: "这里太靠近城镇、世界边缘或障碍。去野外，或试试上空。"
+			Gate: "场地或挑战条件已经变化，本场已撤阵。"
+			Step: "请先找一处安全的落脚点，再发起试炼。"
+			Site: "落点被占用，已撤阵。"
+			Fail: "召唤失败，已撤阵。试炼印未消耗。"
+			Talk: "暂时没有可交付的神魄。交还双魂前，记得先集齐天顶四件和天顶剑。"
+			Check: "先交齐本章神魄，满足世界进度并通过前一阶。"
+			Empty: "没有待领的奖励。"
+			Paid: "奖励已送到脚边。"
+			Sunlit: "天顶 · 光之女皇苏醒了！"
+			Daybreak: "残魂开始出售破晓印。七彩草蛉会像往常一样召来光之女皇。"
+			NotReady: "神魂尚未显现。请先制作或拾取天顶四件和天顶剑，并存活至战斗结束。"
+			Lace: "请由集齐装备的角色在白天的神圣之地击杀七彩草蛉，挑战天顶 · 光之女皇。"
+			Sun: "神魂 · 光要求全程在白天造成伤害，持续伤害也算。"
+			Rest: "「喘口气。我就在这里，等你准备好。」"
+			Home: "「你听得见？……那就好。刚才那一下，没伤到你吧？」天顶残魂需要一间空房。"
+		}
+
+		Rush: {
+			First: "硫火熄了。听，门里有人敲了两下。"
+			Mutant: 突变体收起了攻势。寂静里，响起两声叩门。
+			Home: "十剑归鞘。你腰间的铜短剑，轻轻应了一声。"
+			Second: 门外那人，怎么会带着你最初的那把剑？
+			Third: "……第三下。原来这一次，轮到你来应门。"
+			Last: "Boss Rush  ·  第 {0} 战  ·  天顶神，完全显现"
+		}
+
 		Welcome: {
 			Title: "[c/83E5E5:［PZ］天顶][c/E3C989:计划]"
-			Greeting: 欢迎使用！愿群星为你加冕。
+			Greeting: "群星见证你的第一剑。往后的路，咱们一起走。"
 			Guide: 悬停在天顶装备上，轻按 [c/E3C989:Shift] 翻页。
 			Hide: 在 [c/E3C989:本地设置 / 外观] 中隐藏神影或调整不透明度。
 			Toggle: 按 [c/E3C989:{0}] 显示或隐藏神影。
@@ -23,6 +155,15 @@ Mods: {
 					Phase: "[i:2757] 星璇虚化"
 					Wings: "[i:493] 天顶之翼"
 					Diagnostics: "[i:3123] 调试模式"
+				}
+
+				TrialRemarks: {
+					Label: 试炼战中对白
+					Tooltip:
+						'''
+						首领战中偶尔在聊天框显示残魂或天顶神的评语。仅自己可见。
+						默认开启。关闭后仍显示剧情、招式预警与结算提示。
+						'''
 				}
 
 				ShowWelcomeMessage: {
@@ -59,7 +200,7 @@ Mods: {
 						'''
 						跑图或战斗掉帧时，可以先试这一档。
 						保留六剑、光环、护盾宝石和星尘刻度。
-						[c/AAAAAA:收起神影，略去分身、拖尾、闪光和复杂转场。]
+						[c/AAAAAA:收起神影、分身、拖尾和闪光，升阶动画仍按专属设置播放。]
 						[c/AAAAAA:只影响本机画面，默认关闭。]
 						'''
 				}
@@ -136,7 +277,12 @@ Mods: {
 
 				ShowEquipmentRarity: {
 					Label: 显示装备稀有度
-					Tooltip: 默认开启。在武器、盔甲、饰品和工具名称下显示当前稀有度，原版和模组装备均适用。关闭只隐藏此行，不改变物品名称与词缀。 普通颜色附带等级（灰色 -1 至紫色 11，灾厄绿松石色 12、纯绿色 13），特殊稀有度保留名称。
+					Tooltip:
+						'''
+						默认开启。在武器、盔甲、饰品和工具名称下显示当前稀有度，原版和模组装备均适用。
+						关闭只隐藏此行，不改变物品名称与词缀。 普通颜色附带等级（灰色 -1 至紫色 11，
+						灾厄绿松石色 12、纯绿色 13），特殊稀有度保留名称。
+						'''
 				}
 
 				RarityShimmer: {
@@ -162,7 +308,7 @@ Mods: {
 					Label: 显示皇天锁敌标记
 					Tooltip:
 						'''
-						标记当前盗贼目标，潜伏攻击就绪时点亮金色。
+						标记投掷和盗贼武器的目标。仅灾厄潜伏攻击就绪时显示金色。
 						隐藏标记后仍会锁敌。可在按键设置中绑定开关。
 						'''
 				}
@@ -256,9 +402,31 @@ Mods: {
 					Label: 启用调试模式
 					Tooltip:
 						'''
-						默认关闭。开启后，输入 [c/E3C989:/pz] 查看状态，也可用指令调整神影。
-						[c/E3C989:/pz kit] 仅限单人模式，直接领取三件盔甲、天顶之翼和天顶剑印。
-						请在主背包留出 5 个空位。天顶剑需自备。
+						默认关闭。启用后输入 [c/E3C989:/pz] 查看状态或调整神影。
+						[c/E3C989:/pz sword] 手持天顶剑攻击 10 秒，统计出剑与命中。
+						单人调试时，每次领取请留出 5 格，天顶剑自备。
+						[c/E3C989:/pz kit] 领取三件盔甲、天顶之翼与剑印。
+						[c/E3C989:/pz relics] 领取四件职业饰品与暮血镜。
+						'''
+				}
+
+				FullscreenAscension: {
+					Label: 全屏换装动画
+					Tooltip:
+						'''
+						开启时播放全屏演出，关闭时在角色身边播放短版动画。
+						两种演出共用首次播放记录。
+						'''
+				}
+
+				StageAnimation: {
+					Label: 升阶动画播放
+					Tooltip:
+						'''
+						可选每阶首次、每次穿齐或关闭。邪染分支和淬炼档位单独记录。
+						关掉背包后开始播放，受伤时中断。
+						精简特效仍会播放，关闭特效时跳过。
+						调试模式下输入 [c/E3C989:/pz replay] 可重看。
 						'''
 				}
 			}
@@ -413,7 +581,7 @@ Mods: {
 					Label: 天顶装备重铸基价（%）
 					Tooltip:
 						'''
-						默认 [c/E3C989:125%]，范围 100% 至 300%。适用于天顶三件套、天顶之翼和天顶剑印。
+						默认 [c/E3C989:125%]，范围 100% 至 300%。适用于天顶三件套、天顶之翼和五件天顶饰品。
 						折扣照常生效。抽中全解放时，按折后报价再乘对应倍率。
 						设为 100% 恢复原价。其他装备即使升到天顶级也不加价。
 						'''
@@ -481,12 +649,16 @@ Mods: {
 
 				HoldoutTicks: {
 					Label: 持有型挥击最低帧数
-					Tooltip: "无限大地等由持有弹幕驱动的挥击。默认 7 帧，过低可能错过落陨石的命中阶段。每秒 60 帧。"
+					Tooltip: 无限大地等由持有弹幕驱动的挥击。默认 7 帧，过低可能错过落陨石的命中阶段。每秒 60 帧。
 				}
 
 				SwingTicks: {
 					Label: 普通挥击最低帧数
-					Tooltip: "盖尔大剑等由武器本体命中的单次挥击。默认 3 帧，过低可能跳过连击判定。工具和分段连发不受影响。"
+					Tooltip:
+						'''
+						盖尔大剑等由武器本体命中的单次挥击。
+						默认 3 帧，过低可能跳过连击判定。工具和分段连发不受影响。
+						'''
 				}
 
 				ProtectWeaponPaths: {
@@ -501,12 +673,12 @@ Mods: {
 
 				WhipTicks: {
 					Label: 挥鞭最低帧数
-					Tooltip: "手持鞭子时生效。默认 4 帧，过低可能来不及展开鞭身。"
+					Tooltip: 手持鞭子时生效。默认 4 帧，过低可能来不及展开鞭身。
 				}
 
 				SpearTicks: {
 					Label: 长矛突刺最低帧数
-					Tooltip: "使用原版长矛突刺动作的武器。默认 3 帧，过低可能在伸出矛头前结束攻击。"
+					Tooltip: 使用原版长矛突刺动作的武器。默认 3 帧，过低可能在伸出矛头前结束攻击。
 				}
 
 				Early: {
@@ -1153,27 +1325,30 @@ Mods: {
 				DisplayName: 服务端设置
 
 				Headers: {
-					ServerSettings: "[i:327] 服务端设置"
+					ServerSettings: "[i:327] 配方与获取"
+					TrialRules: "[i:4956] 试炼与终章"
+					HitRules: "[i:156] 装备命中规则"
 					Loadouts: "[i:149] 装备预设"
 					General: "[i:509] 通用属性"
 					Guard: "[i:938] 天顶护盾与闪避"
 					Echo: "[i:4956] 第一分形回响与天顶剑"
-					Seal: "[i:1343] 天顶剑印与攻速"
+					Seal: "[i:1343] 天顶饰品与攻速"
 					Solar: "[i:2763] 日耀 · 近战与冲撞"
 					Vortex: "[i:2757] 星璇 · 远程与穿隙"
 					Nebula: "[i:2760] 星云 · 魔法与共振"
 					Stardust: "[i:3381] 星尘 · 召唤与挥鞭"
-					Empyrean: "[i:963] 皇天 · 盗贼与黑洞"
+					Empyrean: "[i:963] 皇天 · 投掷、盗贼与黑洞"
 					Wings: "[i:493] 天顶之翼 · 飞行与六剑"
 				}
 
 				IndependentHits: {
-					Label: 龙与反击的独立命中冷却
+					Label: "天顶剑、星尘龙与反击 · 独立命中冷却"
 					Tooltip:
 						'''
 						天顶星尘龙、原版星尘龙，以及受击时召来的落星和蜜蜂，不再与武器争用命中冷却。
 						同一条龙的各节仍共用冷却，蜂群也保留原有间隔。蜂类武器与直接反伤不变。
-						默认开启，无需装备天顶套。关闭后沿用原有判定。
+						全解放天顶剑和专属回响只检查自身命中间隔。
+						其他列出的效果无需天顶套。默认开启，关闭后恢复原判定。
 						'''
 				}
 
@@ -1182,7 +1357,8 @@ Mods: {
 					Tooltip:
 						'''
 						默认开启。启用灾厄后，最终锻造需要灾厄材料和嘉登熔炉。
-						关闭后使用原版配方。两条路线共用旅途起点和终点碎片。
+						月后逐件淬炼的顺序为雏形、龙蒿、宇宙、金源，最后完成天顶套。
+						关闭此项或未加载灾厄时，月后直接锻造天顶套。
 						[c/E3C989:更改后需要重新加载模组。]
 						'''
 				}
@@ -1506,11 +1682,11 @@ Mods: {
 				}
 
 				GauntletBonus: {
-					Label: 剑印的手套加成（%）
+					Label: 天顶饰品继承加成（%）
 					Tooltip:
 						'''
 						范围 0% 至 100%，默认 [c/E3C989:25%]，步长 1%。
-						仅放大天顶剑印继承的手套数值。例如，12% 的加成提高 25% 后为 15%。
+						提高五件天顶饰品的主要继承数值。例如，12% 的加成提高 25% 后为 15%。栏位数不变。
 						'''
 				}
 
@@ -1519,26 +1695,27 @@ Mods: {
 					Tooltip:
 						'''
 						范围 0% 至 100%，默认 [c/E3C989:25%]，步长 1%。
-						同时佩戴剑印和三件套时，其他武器全解放的加成。天顶剑保留专属倍率。
+						穿齐天顶套时，剑印解放其他武器，职业饰品解放对应武器。
+						同一武器只增幅一次。天顶剑使用专属倍率。
 						'''
 				}
 
 				SigilInterval: {
-					Label: 剑印回响间隔（毫秒）
+					Label: 全解放武器回响间隔（毫秒）
 					Tooltip:
 						'''
 						范围 67 至 750 毫秒，默认 [c/E3C989:167 毫秒]。
-						未启用灾厄时，剑印解放的其他武器触发单道回响的基础间隔。
+						未启用灾厄时，剑印或职业饰品解放的其他武器触发单道回响的基础间隔。
 						[c/AAAAAA:1000 毫秒 = 1 秒。实际效果取最近可用时长，每档约 17 毫秒。]
 						'''
 				}
 
 				CalSigilInterval: {
-					Label: 灾厄剑印回响间隔（毫秒）
+					Label: 灾厄全解放武器回响间隔（毫秒）
 					Tooltip:
 						'''
 						范围 67 至 750 毫秒，默认 [c/E3C989:133 毫秒]。
-						启用灾厄时，剑印解放的其他武器触发单道回响的基础间隔。
+						启用灾厄时，剑印或职业饰品解放的其他武器触发单道回响的基础间隔。
 						[c/AAAAAA:1000 毫秒 = 1 秒。实际效果取最近可用时长，每档约 17 毫秒。]
 						'''
 				}
@@ -1548,7 +1725,7 @@ Mods: {
 					Tooltip:
 						'''
 						范围 0% 至 45%，默认 [c/E3C989:25%]，步长 1%。
-						攻速越高，普通回响和剑印回响的间隔越短，最多缩短这一比例。
+						攻速越高，普通回响和全解放武器回响的间隔越短，最多缩短这一比例。
 						天顶剑专属回响和仆从、哨兵回响的间隔固定。
 						'''
 				}
@@ -2166,6 +2343,78 @@ Mods: {
 						六把翼剑回归时合计回复的生命上限。未穿齐时上限降低 25%。
 						'''
 				}
+
+				TrialScale: {
+					Label: "前七阶 · 残魂大小（%）"
+					Tooltip:
+						'''
+						默认 175%，范围 150% 至 240%，每次调整 5%。
+						立即调整残魂本体、接触范围与普通招式。
+						黑洞、终式和扩散斩保留原有范围与速度。
+						'''
+				}
+
+				FargoFinal: {
+					Label: "终章 · 适配 Fargo 难度"
+					Tooltip:
+						'''
+						单开 Fargo 魂灵时，终战跟随永恒或受虐难度。
+						联动 DLC 在传奇受虐死亡下启用专属数值。
+						关闭后沿用独立版或灾厄数值。下场生效，不影响装备和前七阶。
+						'''
+				}
+
+				ScaleFinalMechanics: {
+					Label: "终章 · 高生命倍率适配"
+					Tooltip:
+						'''
+						默认开启。爆发虚化门槛按灾厄首领生命倍率的平方根增长。
+						关闭后门槛按完整倍率增长。下场战斗生效。
+						天顶龙始终使用完整生命倍率，不计入天顶神的套装加血。
+						'''
+				}
+
+				TrialLifeFloor: {
+					Label: "终式与坍塌的最低伤害"
+					Tooltip:
+						'''
+						所有试炼默认开启。按受击者的最大生命值计算。
+						濒死 360 至少造成 75% 伤害，黑洞坍塌至少造成 80%。
+						关闭时仅使用各阶固定真伤。两种模式都保留闪避与保命。
+						'''
+				}
+
+				TrialMounts: {
+					Label: "界壁内允许骑乘"
+					Tooltip:
+						'''
+						默认关闭。开启后，所有参战者都能在界壁内使用坐骑。
+						开场、退场与天顶威压的禁飞仍会让你下马。
+						无界壁时自由骑乘。下次发起备战时生效。
+						'''
+				}
+
+				TrialWalls: {
+					Label: "试炼界壁"
+					Tooltip:
+						'''
+						默认始终开启。也可只在传奇世界开启，或始终关闭。
+						前七阶界壁逐渐收缩，终章固定为 192 × 120 格。
+						关闭后仍可组队和选址。斩波与终式会越过原来的边界。
+						发起备战时锁定本场规则。
+						'''
+				}
+
+				RemnantRoute: {
+					Label: "凝胶获取与锻造"
+					Tooltip:
+						'''
+						试炼中击败各阶首领即可获得对应凝胶。
+						纯商店另开凝胶柜台，随世界进度补货。
+						免胶锻造仍需支付兑换和邪染互转费用。
+						[c/E3C989:更改后需要重新加载模组。]
+						'''
+				}
 			}
 
 			RarityPolicy: {
@@ -2273,6 +2522,63 @@ Mods: {
 					Tooltip: 单独保存这套预设。切换后，装备说明会随之更新。
 				}
 			}
+
+			AscensionPlayback: {
+				Tooltip: "选择何时播放升阶演出。"
+
+				First: {
+					Label: 每阶首次
+					Tooltip: "每个阶位首次穿齐时播放。"
+				}
+
+				Every: {
+					Label: 每次穿齐
+					Tooltip: "每次穿齐一套盔甲时播放。"
+				}
+
+				Off: {
+					Label: 关闭
+					Tooltip: "跳过升阶演出。"
+				}
+			}
+
+			TrialBoundary: {
+				Tooltip: "决定试炼场的边界。"
+
+				LegendaryOnly: {
+					Label: 仅传奇
+					Tooltip: "仅传奇世界启用界壁。"
+				}
+
+				Always: {
+					Label: 始终开启
+					Tooltip: "所有难度启用界壁。"
+				}
+
+				Never: {
+					Label: 始终关闭
+					Tooltip: "关掉界壁，保留选址和组队。"
+				}
+			}
+
+			RemnantMode: {
+				Tooltip: "决定凝胶的来源与用途。"
+
+				Trials: {
+					Label: 试炼
+					Tooltip: "击败试炼首领，获得对应凝胶。"
+				}
+
+				Shop: {
+					Label: 纯商店
+					Tooltip: "也可在残魂的凝胶柜台购买。"
+				}
+
+				NoGel: {
+					Label: 免胶锻造
+					Tooltip: "锻造免胶，兑换照常收费。"
+				}
+			}
 		}
 
 		Prefixes: {
@@ -2294,7 +2600,7 @@ Mods: {
 
 		Reforging: {
 			Ranks: {
-				Numbered: "等级 {0} · {1}"
+				Numbered: 等级 {0} · {1}
 				BurnishedAuric: 灿金色
 				CalamityRed: 灾厄红
 				CosmicPurple: 宇宙紫
@@ -2362,6 +2668,497 @@ Mods: {
 		}
 
 		Items: {
+			DawnSeal: {
+				DisplayName: 试炼印 · 雏形
+				Tooltip:
+					'''
+					随地发起第 I 阶试炼，开战才消耗 1 枚
+					取消或开战失败时保留，可在残魂处免费挑战
+					'''
+			}
+
+			DawnBag: {
+				DisplayName: 宝藏袋（天顶残魂 · 雏形）
+				Tooltip:
+					'''
+					{$CommonItemTooltip.RightClickToOpen}
+					雏形凝胶 ×3  ·  金币 ×1
+					'''
+			}
+
+			BlightSeal: {
+				DisplayName: 试炼印 · 邪染
+				Tooltip:
+					'''
+					随地发起第 II 阶试炼，开战才消耗 1 枚
+					取消或开战失败时保留，可在残魂处免费挑战
+					'''
+			}
+
+			BlightBag: {
+				DisplayName: 宝藏袋（天顶残魂 · 邪染）
+				Tooltip:
+					'''
+					{$CommonItemTooltip.RightClickToOpen}
+					邪染凝胶 ×4  ·  金币 ×2
+					'''
+			}
+
+			NightfallSeal: {
+				DisplayName: 试炼印 · 永夜
+				Tooltip:
+					'''
+					随地发起第 III 阶试炼，开战才消耗 1 枚
+					取消或开战失败时保留，可在残魂处免费挑战
+					'''
+			}
+
+			NightfallBag: {
+				DisplayName: 宝藏袋（天顶残魂 · 永夜）
+				Tooltip:
+					'''
+					{$CommonItemTooltip.RightClickToOpen}
+					永夜凝胶 ×4  ·  金币 ×3
+					'''
+			}
+
+			HallowedSeal: {
+				DisplayName: 试炼印 · 神圣
+				Tooltip:
+					'''
+					随地发起第 IV 阶试炼，开战才消耗 1 枚
+					取消或开战失败时保留，可在残魂处免费挑战
+					'''
+			}
+
+			HallowedBag: {
+				DisplayName: 宝藏袋（天顶残魂 · 神圣）
+				Tooltip:
+					'''
+					{$CommonItemTooltip.RightClickToOpen}
+					神圣凝胶 ×4  ·  金币 ×5
+					'''
+			}
+
+			HeroSeal: {
+				DisplayName: 试炼印 · 英雄
+				Tooltip:
+					'''
+					随地发起第 V 阶试炼，开战才消耗 1 枚
+					取消或开战失败时保留，可在残魂处免费挑战
+					'''
+			}
+
+			HeroBag: {
+				DisplayName: 宝藏袋（天顶残魂 · 英雄）
+				Tooltip:
+					'''
+					{$CommonItemTooltip.RightClickToOpen}
+					英雄凝胶 ×4  ·  金币 ×6
+					'''
+			}
+
+			TerraSeal: {
+				DisplayName: 试炼印 · 泰拉
+				Tooltip:
+					'''
+					随地发起第 VI 阶试炼，开战才消耗 1 枚
+					取消或开战失败时保留，可在残魂处免费挑战
+					'''
+			}
+
+			TerraBag: {
+				DisplayName: 宝藏袋（天顶残魂 · 泰拉）
+				Tooltip:
+					'''
+					{$CommonItemTooltip.RightClickToOpen}
+					泰拉凝胶 ×4  ·  金币 ×8
+					'''
+			}
+
+			CrownSeal: {
+				DisplayName: 试炼印 · 天顶
+				Tooltip:
+					'''
+					随地发起第 VII 阶试炼，开战才消耗 1 枚
+					取消或开战失败时保留，可在残魂处免费挑战
+					'''
+			}
+
+			CrownBag: {
+				DisplayName: 宝藏袋（天顶残魂 · 天顶）
+				Tooltip:
+					'''
+					{$CommonItemTooltip.RightClickToOpen}
+					天顶凝胶 ×4  ·  金币 ×12
+					'''
+			}
+
+			UnionSeal: {
+				DisplayName: 试炼印 · 天顶神
+				Tooltip:
+					'''
+					随地发起第 VIII 阶试炼，开战才消耗 1 枚
+					取消或开战失败时保留，可在残魂处免费挑战
+					'''
+			}
+
+			UnionBag: {
+				DisplayName: 宝藏袋（天顶神）
+				Tooltip:
+					'''
+					{$CommonItemTooltip.RightClickToOpen}
+					天人合一凝胶 ×1  ·  金币 ×25
+					本世界个人首胜另向残魂领取 4 枚凝胶
+					'''
+			}
+
+			DaybreakSeal: {
+				DisplayName: 破晓印
+				Tooltip:
+					'''
+					在白天的神圣之地召唤天顶 · 光之女皇
+					召唤成功才消耗 1 枚
+					「你确定要挑正午？」
+					'''
+			}
+
+			RemnantPrototypeRelicPrismatic: {
+				DisplayName: 幻彩天顶残魂圣物 · 雏形
+				Tooltip: "{$Mods.ProjectZenith.Items.RemnantPrototypeRelic.Tooltip}"
+			}
+
+			RemnantBlightRelicPrismatic: {
+				DisplayName: 幻彩天顶残魂圣物 · 邪染
+				Tooltip: "{$Mods.ProjectZenith.Items.RemnantBlightRelic.Tooltip}"
+			}
+
+			RemnantNightfallRelicPrismatic: {
+				DisplayName: 幻彩天顶残魂圣物 · 永夜
+				Tooltip: "{$Mods.ProjectZenith.Items.RemnantNightfallRelic.Tooltip}"
+			}
+
+			RemnantHallowedRelicPrismatic: {
+				DisplayName: 幻彩天顶残魂圣物 · 神圣
+				Tooltip: "{$Mods.ProjectZenith.Items.RemnantHallowedRelic.Tooltip}"
+			}
+
+			RemnantHeroRelicPrismatic: {
+				DisplayName: 幻彩天顶残魂圣物 · 英雄
+				Tooltip: "{$Mods.ProjectZenith.Items.RemnantHeroRelic.Tooltip}"
+			}
+
+			RemnantTerraRelicPrismatic: {
+				DisplayName: 幻彩天顶残魂圣物 · 泰拉
+				Tooltip: "{$Mods.ProjectZenith.Items.RemnantTerraRelic.Tooltip}"
+			}
+
+			RemnantZenithRelicPrismatic: {
+				DisplayName: 幻彩天顶残魂圣物 · 天顶
+				Tooltip: "{$Mods.ProjectZenith.Items.RemnantZenithRelic.Tooltip}"
+			}
+
+			ZenithGodRelicPrismatic: {
+				DisplayName: 天顶神圣物 · 幻彩
+				Tooltip: "{$Mods.ProjectZenith.Items.ZenithGodRelic.Tooltip}"
+			}
+
+			RemnantPrototypeTrophy: {
+				DisplayName: 天顶残魂纪念章 · 雏形
+				Tooltip:
+					'''
+					铜短剑上的结，是你亲手系的。
+					可在书架制成《铜短剑的缺口》
+					'''
+			}
+
+			RemnantPrototypeLore: {
+				DisplayName: 传颂之物 · 铜短剑的缺口
+				Tooltip:
+					'''
+					[c/F0AF77:天顶残魂 · 雏形]
+					那柄铜短剑很短。
+					[c/98DCD9:按住 Shift 阅读残魂的回忆]
+					'''
+				Memory:
+					'''
+					[c/F0AF77:那柄铜短剑很短。]
+					你第一次拔剑，连脚边的史莱姆都够不着。
+					我替你把剑尖往前送了半寸。
+					后来你问，剑上这个缺口是怎么来的。
+					那是我第一次，没来得及把手收回来。
+					'''
+			}
+
+			RemnantBlightTrophy: {
+				DisplayName: 天顶残魂纪念章 · 邪染
+				Tooltip:
+					'''
+					两色雨水，顺着同一副面甲滴落。
+					可在书架制成《两色雨》
+					'''
+			}
+
+			RemnantBlightLore: {
+				DisplayName: 传颂之物 · 两色雨
+				Tooltip:
+					'''
+					[c/E295C9:天顶残魂 · 邪染]
+					昨夜有两场雨。
+					[c/98DCD9:按住 Shift 阅读残魂的回忆]
+					'''
+				Memory:
+					'''
+					[c/E295C9:昨夜有两场雨。]
+					一场紫的，落在我的左肩。一场红的，落在右肩。
+					隔着雨幕，有人也在给你撑着披风。
+					他先松了手，抹去面甲上的水。
+					我这才发现，自己的手套也是湿的。
+					'''
+			}
+
+			RemnantNightfallTrophy: {
+				DisplayName: 天顶残魂纪念章 · 永夜
+				Tooltip:
+					'''
+					断刃上还挂着一弯月。
+					可在书架制成《月背》
+					'''
+			}
+
+			RemnantNightfallLore: {
+				DisplayName: 传颂之物 · 月背
+				Tooltip:
+					'''
+					[c/C499F8:天顶残魂 · 永夜]
+					月亮里也有回声。
+					[c/98DCD9:按住 Shift 阅读残魂的回忆]
+					'''
+				Memory:
+					'''
+					[c/C499F8:月亮里也有回声。]
+					每晚我都敲三下。很久以后，外面回了两下。
+					我认得这个暗号。从前你怕黑，
+					睡前总要隔着墙，听我把最后一下补上。
+					这回是你先敲碎了那堵墙。
+					'''
+			}
+
+			RemnantHallowedTrophy: {
+				DisplayName: 天顶残魂纪念章 · 神圣
+				Tooltip:
+					'''
+					三道裂痕，背面有两个人的指印。
+					可在书架制成《第四声》
+					'''
+			}
+
+			RemnantHallowedLore: {
+				DisplayName: 传颂之物 · 第四声
+				Tooltip:
+					'''
+					[c/BBD7FE:天顶残魂 · 神圣]
+					盾上只有三道裂痕。
+					[c/98DCD9:按住 Shift 阅读残魂的回忆]
+					'''
+				Memory:
+					'''
+					[c/BBD7FE:盾上只有三道裂痕。]
+					第一击震麻了手。第二击，皮带断了。
+					第三击过后，你从背后托住了盾。
+					我一直在等第四声。
+					却只听见你笑着说，往旁边挪一步呀。
+					'''
+			}
+
+			RemnantHeroTrophy: {
+				DisplayName: 天顶残魂纪念章 · 英雄
+				Tooltip:
+					'''
+					两柄剑合在一起，恰好是一个日落。
+					可在书架制成《日落之前》
+					'''
+			}
+
+			RemnantHeroLore: {
+				DisplayName: 传颂之物 · 日落之前
+				Tooltip:
+					'''
+					[c/FFDE91:天顶残魂 · 英雄]
+					我们约好在日落前碰头。
+					[c/98DCD9:按住 Shift 阅读残魂的回忆]
+					'''
+				Memory:
+					'''
+					[c/FFDE91:我们约好在日落前碰头。]
+					我守着白昼，你走进长夜。
+					我怕你赶不回来，把半轮太阳藏进了剑鞘。
+					重逢时，两柄剑刚好交错。
+					原来你也偷偷留下了另一半。
+					'''
+			}
+
+			RemnantTerraTrophy: {
+				DisplayName: 天顶残魂纪念章 · 泰拉
+				Tooltip:
+					'''
+					守剑的龙蜕下了第一枚角鳞。
+					可在书架制成《空出来的右侧》
+					'''
+			}
+
+			RemnantTerraLore: {
+				DisplayName: 传颂之物 · 空出来的右侧
+				Tooltip:
+					'''
+					[c/83E5AC:天顶残魂 · 泰拉]
+					龙记得我们练剑的地方。
+					[c/98DCD9:按住 Shift 阅读残魂的回忆]
+					'''
+				Memory:
+					'''
+					[c/83E5AC:龙记得我们练剑的地方。]
+					草又长高了。它伏在地上，用尾巴扫出两道弧。
+					你照旧走左边，右边空着。
+					我试着往那里踏了一步。
+					这次，草叶也在我的脚下弯了下去。
+					'''
+			}
+
+			RemnantZenithTrophy: {
+				DisplayName: 天顶残魂纪念章 · 天顶
+				Tooltip:
+					'''
+					面甲熄灭后，镜片里还留着一颗星。
+					可在书架制成《第七个位置》
+					'''
+			}
+
+			RemnantZenithLore: {
+				DisplayName: 传颂之物 · 第七个位置
+				Tooltip:
+					'''
+					[c/84EAEF:天顶残魂 · 天顶]
+					六柄剑在你身后排开。
+					[c/98DCD9:按住 Shift 阅读残魂的回忆]
+					'''
+				Memory:
+					'''
+					[c/84EAEF:六柄剑在你身后排开。]
+					我替每一柄剑找到了归处，唯独少了一柄。
+					翻遍剑匣，却在你腰间看到了它。
+					那柄铜短剑，剑穗早已褪了色。
+					你说，回家的路上，用它割草正合适。
+					'''
+			}
+
+			ZenithGodTrophy: {
+				DisplayName: 天顶神纪念章
+				Tooltip:
+					'''
+					十剑归位，门外传来第三声。
+					可在书架制成《第三下》
+					'''
+			}
+
+			ZenithGodLore: {
+				DisplayName: 传颂之物 · 第三下
+				Tooltip:
+					'''
+					[c/FFEAB1:天顶神]
+					这一次，我站在门外。
+					[c/98DCD9:按住 Shift 阅读残魂的回忆]
+					'''
+				Memory:
+					'''
+					[c/FFEAB1:这一次，我站在门外。]
+					光与暗都已归位。我终于想起了自己的名字。
+					门那边传来两声轻响。
+					我把本该说给你的长篇开场白忘得干干净净，
+					抬起手，轻轻补上了第三下。
+					'''
+			}
+
+			RemnantPrototypeRelic: {
+				DisplayName: 天顶残魂圣物 · 雏形
+				Tooltip:
+					'''
+					剑未出鞘，已替你挡下第一击。
+					投入微光可在纯金与幻彩之间互换
+					也可在铁砧或铅砧消耗 1 枚{$Mods.ProjectZenith.Items.DawnGel.DisplayName}换色
+					'''
+			}
+
+			RemnantBlightRelic: {
+				DisplayName: 天顶残魂圣物 · 邪染
+				Tooltip:
+					'''
+					两道歧途，铸成同一副面甲。
+					投入微光可在纯金与幻彩之间互换
+					也可在铁砧或铅砧消耗 1 枚{$Mods.ProjectZenith.Items.BlightGel.DisplayName}换色
+					'''
+			}
+
+			RemnantNightfallRelic: {
+				DisplayName: 天顶残魂圣物 · 永夜
+				Tooltip:
+					'''
+					他用断刃，托住了最后一弯月。
+					投入微光可在纯金与幻彩之间互换
+					也可在铁砧或铅砧消耗 1 枚{$Mods.ProjectZenith.Items.NightfallGel.DisplayName}换色
+					'''
+			}
+
+			RemnantHallowedRelic: {
+				DisplayName: 天顶残魂圣物 · 神圣
+				Tooltip:
+					'''
+					第一缕晨光，停在了翼尖。
+					投入微光可在纯金与幻彩之间互换
+					也可在秘银砧或山铜砧消耗 1 枚{$Mods.ProjectZenith.Items.SanctumGel.DisplayName}换色
+					'''
+			}
+
+			RemnantHeroRelic: {
+				DisplayName: 天顶残魂圣物 · 英雄
+				Tooltip:
+					'''
+					白昼与黑夜，在他肩上交剑。
+					投入微光可在纯金与幻彩之间互换
+					也可在秘银砧或山铜砧消耗 1 枚{$Mods.ProjectZenith.Items.HeroGel.DisplayName}换色
+					'''
+			}
+
+			RemnantTerraRelic: {
+				DisplayName: 天顶残魂圣物 · 泰拉
+				Tooltip:
+					'''
+					龙仍记得守剑的誓约。
+					投入微光可在纯金与幻彩之间互换
+					也可在秘银砧或山铜砧消耗 1 枚{$Mods.ProjectZenith.Items.TerraGel.DisplayName}换色
+					'''
+			}
+
+			RemnantZenithRelic: {
+				DisplayName: 天顶残魂圣物 · 天顶
+				Tooltip:
+					'''
+					六剑归位，胸前的星光仍未熄灭。
+					投入微光可在纯金与幻彩之间互换
+					也可在远古操纵机消耗 1 枚{$Mods.ProjectZenith.Items.CrownGel.DisplayName}换色
+					'''
+			}
+
+			ZenithGodRelic: {
+				DisplayName: 天顶神圣物
+				Tooltip:
+					'''
+					十剑归位，第四枚晶石在脚下亮起。
+					投入微光可在纯金与幻彩之间互换
+					也可在远古操纵机消耗 1 枚{$Mods.ProjectZenith.Items.UnionGel.DisplayName}换色
+					'''
+			}
+
 			ZenithHelm: {
 				DisplayName: 天顶战盔
 				Tooltip: "[c/E3C989:「举目群星，神影应召而来。」]"
@@ -2398,7 +3195,8 @@ Mods: {
 				DisplayName: 旅途起点盔片
 				Tooltip:
 					'''
-					与 [c/E3C989:旅途终点盔片] 一起合成天顶战盔
+					[c/E3C989:旧版碎片] 已退出锻造配方
+					投入微光可取回材料，用于逐阶锻造
 					[c/83E5E5:「初见星火，便敢仰望。」]
 					'''
 			}
@@ -2407,8 +3205,8 @@ Mods: {
 				DisplayName: 旅途终点盔片
 				Tooltip:
 					'''
-					与 [c/E3C989:旅途起点盔片] 一起合成天顶战盔
-					最终锻造还需要同部位的 [c/E3C989:禁忌盔甲]
+					[c/E3C989:旧版碎片] 已退出锻造配方
+					投入微光可取回材料，用于逐阶锻造
 					[c/E3C989:「昔日仰望的群星，今为我冠。」]
 					'''
 			}
@@ -2417,7 +3215,8 @@ Mods: {
 				DisplayName: 旅途起点胸甲片
 				Tooltip:
 					'''
-					与 [c/E3C989:旅途终点胸甲片] 一起合成天顶胸甲
+					[c/E3C989:旧版碎片] 已退出锻造配方
+					投入微光可取回材料，用于逐阶锻造
 					[c/83E5E5:「以铜护心，誓守一人。」]
 					'''
 			}
@@ -2426,8 +3225,8 @@ Mods: {
 				DisplayName: 旅途终点胸甲片
 				Tooltip:
 					'''
-					与 [c/E3C989:旅途起点胸甲片] 一起合成天顶胸甲
-					最终锻造还需要同部位的 [c/E3C989:禁忌盔甲]
+					[c/E3C989:旧版碎片] 已退出锻造配方
+					投入微光可取回材料，用于逐阶锻造
 					[c/E3C989:「此心犹在，誓守众生。」]
 					'''
 			}
@@ -2436,7 +3235,8 @@ Mods: {
 				DisplayName: 旅途起点护胫片
 				Tooltip:
 					'''
-					与 [c/E3C989:旅途终点护胫片] 一起合成天顶护胫
+					[c/E3C989:旧版碎片] 已退出锻造配方
+					投入微光可取回材料，用于逐阶锻造
 					[c/83E5E5:「长夜无路，足下有痕。」]
 					'''
 			}
@@ -2445,8 +3245,8 @@ Mods: {
 				DisplayName: 旅途终点护胫片
 				Tooltip:
 					'''
-					与 [c/E3C989:旅途起点护胫片] 一起合成天顶护胫
-					最终锻造还需要同部位的 [c/E3C989:禁忌盔甲]
+					[c/E3C989:旧版碎片] 已退出锻造配方
+					投入微光可取回材料，用于逐阶锻造
 					[c/E3C989:「循我足迹，黎明将至。」]
 					'''
 			}
@@ -2455,7 +3255,8 @@ Mods: {
 				DisplayName: 旅途起点翼片
 				Tooltip:
 					'''
-					与 [c/E3C989:旅途终点翼片] 一起合成天顶之翼
+					[c/E3C989:旧版碎片] 已退出锻造配方
+					投入微光可取回材料，用于逐阶锻造剑翼
 					[c/83E5E5:「借风一缕，离地三寸。」]
 					'''
 			}
@@ -2464,34 +3265,540 @@ Mods: {
 				DisplayName: 旅途终点翼片
 				Tooltip:
 					'''
-					与 [c/E3C989:旅途起点翼片] 一起合成天顶之翼
+					[c/E3C989:旧版碎片] 已退出锻造配方
+					投入微光可取回材料，用于逐阶锻造剑翼
 					[c/E3C989:「今以六剑，分云开天。」]
+					'''
+			}
+
+			DuskbloodMirror: {
+				DisplayName: 暮血镜
+				Tooltip:
+					'''
+					投掷与盗贼伤害 +12%，仇恨降低 400
+					保留黑腰带的闪避效果
+					投掷或盗贼暴击时，吸取造成伤害的 2% 作为生命
+					每秒最多触发一次，每次最多恢复 4 点
+					[c/BE9DBF:「镜里藏着最后一抹晚霞。」]
 					'''
 			}
 
 			ZenithMirage: {
 				DisplayName: 天顶幻术
-				Tooltip: "[c/999BA8:「初矢贯穿苍穹，影仍留在弦上，为群星守夜。」]"
+				Tooltip:
+					'''
+					[c/999BA8:「箭已穿过苍穹，影子还在弦上。」]
+					[c/999BA8:「弦上尚眠一星。待神器现世，万箭齐明。」]
+					'''
 			}
 
 			ZenithRune: {
 				DisplayName: 天顶符文
-				Tooltip: "[c/999BA8:「末星以光写下真名，六道余辉至今仍在临摹。」]"
+				Tooltip:
+					'''
+					[c/999BA8:「末星写下真名，六道余晖仍在临摹。」]
+					[c/999BA8:「末笔犹眠。待神器现世，满天星文皆醒。」]
+					'''
 			}
 
 			ZenithPact: {
 				DisplayName: 天顶契约
-				Tooltip: "[c/999BA8:「神龙予长天六鳞，独留一诺，赠与唤它的凡人。」]"
+				Tooltip:
+					'''
+					[c/999BA8:「唤我一声。纵隔九天，亦当赴约。」]
+					[c/999BA8:「契上尚有一名沉睡。待神器现世，万灵皆应。」]
+					'''
 			}
 
 			ZenithScroll: {
 				DisplayName: 天顶卷轴
-				Tooltip: "[c/999BA8:「长夜窃去了封印。展卷之时，月亦忘汝名。」]"
+				Tooltip:
+					'''
+					[c/999BA8:「此卷一开，连月亮也忘了你的名字。」]
+					[c/999BA8:「卷底尚眠一线锋芒。待神器现世，可断月光。」]
+					'''
 			}
 
 			ZenithSigil: {
 				DisplayName: 天顶剑印
 				Tooltip: "[c/E3C989:「以天顶为印，唤醒万兵。」]"
+			}
+
+			AuricGreaves: {
+				DisplayName: 天顶护胫 · 金源
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			AuricHelm: {
+				DisplayName: 天顶战盔 · 金源
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			AuricPlate: {
+				DisplayName: 天顶胸甲 · 金源
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			AuricWings: {
+				DisplayName: 天顶之翼 · 金源
+				Tooltip: 月后淬炼，保留六剑与御剑飞行
+			}
+
+			BlightGel: {
+				DisplayName: 邪染凝胶
+				Tooltip:
+					'''
+					对应阶位的锻造材料，也是残魂商店的信物
+					常规锻造每个部件消耗 1 枚
+					'''
+			}
+
+			BlightGreaves: {
+				DisplayName: 邪染·腐化护胫
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			BlightHelm: {
+				DisplayName: 邪染·腐化战盔
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			BlightPlate: {
+				DisplayName: 邪染·腐化胸甲
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			BlightWings: {
+				DisplayName: 邪染·腐化之翼
+				Tooltip: 剑柄在跃起时点亮
+			}
+
+			BloodGreaves: {
+				DisplayName: 邪染·猩红护胫
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			BloodHelm: {
+				DisplayName: 邪染·猩红战盔
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			BloodPlate: {
+				DisplayName: 邪染·猩红胸甲
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			BloodWings: {
+				DisplayName: 邪染·猩红之翼
+				Tooltip: 剑柄在跃起时点亮
+			}
+
+			CosmiliteGreaves: {
+				DisplayName: 天顶护胫 · 宇宙
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			CosmiliteHelm: {
+				DisplayName: 天顶战盔 · 宇宙
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			CosmilitePlate: {
+				DisplayName: 天顶胸甲 · 宇宙
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			CosmiliteWings: {
+				DisplayName: 天顶之翼 · 宇宙
+				Tooltip: 月后淬炼，保留六剑与御剑飞行
+			}
+
+			CrownGel: {
+				DisplayName: 天顶凝胶
+				Tooltip:
+					'''
+					对应阶位的锻造材料，也是残魂商店的信物
+					常规锻造每个部件消耗 1 枚
+					'''
+			}
+
+			DawnGel: {
+				DisplayName: 雏形凝胶
+				Tooltip:
+					'''
+					对应阶位的锻造材料，也是残魂商店的信物
+					常规锻造每个部件消耗 1 枚
+					'''
+			}
+
+			DawnGreaves: {
+				DisplayName: 雏形护胫
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			DawnHelm: {
+				DisplayName: 雏形战盔
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			DawnPlate: {
+				DisplayName: 雏形胸甲
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			HallowedGreaves: {
+				DisplayName: 神圣护胫
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			HallowedHelm: {
+				DisplayName: 神圣战盔
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			HallowedPlate: {
+				DisplayName: 神圣胸甲
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			HallowedWings: {
+				DisplayName: 神圣之翼
+				Tooltip: 四剑展开，黑金断弧常驻
+			}
+
+			HeroGel: {
+				DisplayName: 英雄凝胶
+				Tooltip:
+					'''
+					对应阶位的锻造材料，也是残魂商店的信物
+					常规锻造每个部件消耗 1 枚
+					'''
+			}
+
+			HeroGreaves: {
+				DisplayName: 英雄护胫
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			HeroHelm: {
+				DisplayName: 英雄战盔
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			HeroPlate: {
+				DisplayName: 英雄胸甲
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			HeroWings: {
+				DisplayName: 英雄之翼
+				Tooltip: 白昼真断钢，入夜真永夜
+			}
+
+			LunarGreaves: {
+				DisplayName: 天顶护胫 · 雏形
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			LunarHelm: {
+				DisplayName: 天顶战盔 · 雏形
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			LunarPlate: {
+				DisplayName: 天顶胸甲 · 雏形
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			LunarWings: {
+				DisplayName: 天顶之翼 · 雏形
+				Tooltip: 月后淬炼，保留六剑与御剑飞行
+			}
+
+			NightfallGel: {
+				DisplayName: 永夜凝胶
+				Tooltip:
+					'''
+					对应阶位的锻造材料，也是残魂商店的信物
+					常规锻造每个部件消耗 1 枚
+					'''
+			}
+
+			NightfallGreaves: {
+				DisplayName: 永夜护胫
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			NightfallHelm: {
+				DisplayName: 永夜战盔
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			NightfallPlate: {
+				DisplayName: 永夜胸甲
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			NightfallWings: {
+				DisplayName: 永夜之翼
+				Tooltip: 展翼时凝出两段弧光
+			}
+
+			RedCoat: {
+				DisplayName: 邪染·猩红胸甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			RedCrown: {
+				DisplayName: 邪染·猩红盔甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			RedLeg: {
+				DisplayName: 邪染·猩红胫甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			SanctumGel: {
+				DisplayName: 神圣凝胶
+				Tooltip:
+					'''
+					对应阶位的锻造材料，也是残魂商店的信物
+					常规锻造每个部件消耗 1 枚
+					'''
+			}
+
+			Scale1Coat: {
+				DisplayName: 雏形胸甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			Scale1Crown: {
+				DisplayName: 雏形盔甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			Scale1Leg: {
+				DisplayName: 雏形胫甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			Scale2Coat: {
+				DisplayName: 邪染·腐化胸甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			Scale2Crown: {
+				DisplayName: 邪染·腐化盔甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			Scale2Leg: {
+				DisplayName: 邪染·腐化胫甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			Scale2Pinion: {
+				DisplayName: 邪染翼片
+				Tooltip: 用于锻造对应剑翼或直合天顶之翼，靴材按路线结算。
+			}
+
+			Scale3Coat: {
+				DisplayName: 永夜胸甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			Scale3Crown: {
+				DisplayName: 永夜盔甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			Scale3Leg: {
+				DisplayName: 永夜胫甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			Scale3Pinion: {
+				DisplayName: 永夜翼片
+				Tooltip: 用于锻造对应剑翼或直合天顶之翼，靴材按路线结算。
+			}
+
+			Scale4Coat: {
+				DisplayName: 神圣胸甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			Scale4Crown: {
+				DisplayName: 神圣盔甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			Scale4Leg: {
+				DisplayName: 神圣胫甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			Scale4Pinion: {
+				DisplayName: 神圣翼片
+				Tooltip: 用于锻造对应剑翼或直合天顶之翼，靴材按路线结算。
+			}
+
+			Scale5Coat: {
+				DisplayName: 英雄胸甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			HeroPlateSet: {
+				DisplayName: 英雄甲片匣
+				Tooltip:
+					'''
+					右键取出英雄战盔片、胸甲片和胫甲片
+					可分部位升级，翼片需单独锻造
+					'''
+			}
+
+			Scale5Crown: {
+				DisplayName: 英雄盔甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			Scale5Leg: {
+				DisplayName: 英雄胫甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			Scale5Pinion: {
+				DisplayName: 英雄翼片
+				Tooltip: 用于锻造对应剑翼或直合天顶之翼，靴材按路线结算。
+			}
+
+			Scale6Coat: {
+				DisplayName: 泰拉胸甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			Scale6Crown: {
+				DisplayName: 泰拉盔甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			Scale6Leg: {
+				DisplayName: 泰拉胫甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			Scale6Pinion: {
+				DisplayName: 泰拉翼片
+				Tooltip:
+					'''
+					用于直铸天顶之翼，已含一双泰拉闪耀靴
+					逐阶升级时改用甲虫翅膀和黑曜石玫瑰
+					'''
+			}
+
+			Scale7Coat: {
+				DisplayName: 天顶胸甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			Scale7Crown: {
+				DisplayName: 天顶盔甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			Scale7Leg: {
+				DisplayName: 天顶胫甲片
+				Tooltip: 与前阶对应部件一同锻造，也可留作毕业直铸。
+			}
+
+			Scale7Pinion: {
+				DisplayName: 天顶翼片
+				Tooltip: 用于锻造对应剑翼或直合天顶之翼，靴材按路线结算。
+			}
+
+			TarragonGreaves: {
+				DisplayName: 天顶护胫 · 龙蒿
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			TarragonHelm: {
+				DisplayName: 天顶战盔 · 龙蒿
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			TarragonPlate: {
+				DisplayName: 天顶胸甲 · 龙蒿
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			TarragonWings: {
+				DisplayName: 天顶之翼 · 龙蒿
+				Tooltip: 月后淬炼，保留六剑与御剑飞行
+			}
+
+			TerraGel: {
+				DisplayName: 泰拉凝胶
+				Tooltip:
+					'''
+					对应阶位的锻造材料，也是残魂商店的信物
+					常规锻造每个部件消耗 1 枚
+					'''
+			}
+
+			TerraGreaves: {
+				DisplayName: 泰拉护胫
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			TerraHelm: {
+				DisplayName: 泰拉战盔
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			TerraPlate: {
+				DisplayName: 泰拉胸甲
+				Tooltip: 按住 Shift 查看本阶套装能力，混穿取最低阶
+			}
+
+			TerraWings: {
+				DisplayName: 泰拉之翼
+				Tooltip: 泰拉刃六翼，继承泰拉闪耀靴的能力
+			}
+
+			Psyche: {
+				DisplayName: 天顶神魄
+				Tooltip:
+					'''
+					靠近时自动收存，可交给天顶残魂
+					「别急着走。我好像记起了什么。」
+					'''
+			}
+
+			SoulDark: {
+				DisplayName: 神魂 · 暗
+				Tooltip:
+					'''
+					靠近时自动收存，可在终章交付
+					「嘘。深渊也在听。」
+					'''
+			}
+
+			SoulLight: {
+				DisplayName: 神魂 · 光
+				Tooltip:
+					'''
+					靠近时自动收存，可在终章交付
+					「白昼也有重量。接稳了。」
+					'''
+			}
+
+			UnionGel: {
+				DisplayName: 天人合一凝胶
+				Tooltip:
+					'''
+					用于锻造天顶剑印与四件职业饰品
+					本世界个人首胜共得 5 枚，再胜每次 1 枚
+					'''
 			}
 		}
 
@@ -2518,6 +3825,16 @@ Mods: {
 				持续引导时须命中敌怪，基础间隔 {1} 秒
 				回响命中施加 [c/83E5E5:天顶威压] 4 秒，每秒造成 {2} 伤害{3}
 				敌怪造成的伤害降低 5%，防御逐渐降低，软上限为 12 点
+				'''
+			Throws: 皇天 · 投掷
+			ThrowInfo:
+				'''
+				手持投掷武器时切换皇天，保留武器原有的伤害类型
+				[c/FF8398:锁敌距离]  {0}。可用皇天按键切换目标或关闭锁敌
+				普通直射投掷会校正出手方向，特殊弹幕保留自身轨迹
+				投掷可触发回响，命中敌人时展开普通黑洞，持续 {3} 秒
+				每秒造成 {1}% 伤害，坍缩时造成 {2}% 伤害
+				潜伏攻击与强化黑洞仅限灾厄盗贼
 				'''
 			Thorium: 瑟银 · 职业对应
 			ThoriumInfo:
@@ -2578,7 +3895,8 @@ Mods: {
 				'''
 				跑速提高 {0}%，穿齐天顶套后跑步加速度额外提高 {1}%
 				按住跳跃键可连跳，可在设置中开关自动跃障
-				能在液面行走，提高冰上机动性
+				继承气球束的三次空中跳跃和飞毯滑行，飞行时可加速升空与急停
+				继承泰拉闪耀靴的火箭助推、水面和熔岩行走、冰上机动能力
 				免疫摔落、熔岩、燃烧和伤害性物块
 				'''
 			VolleyInfo:
@@ -2593,7 +3911,7 @@ Mods: {
 			GloveInfo:
 				'''
 				穿齐天顶套后，其他武器的适用属性提升至原来的 {0}%
-				手持天顶剑时，套装充能和冷却恢复速度提高 {1}%
+				手持天顶剑时，六项属性再提高 {2}%，充能和冷却恢复加快 {1}%
 				'''
 			UnboundInfo:
 				'''
@@ -2608,9 +3926,24 @@ Mods: {
 		}
 
 		Buffs: {
+			GodPressure: {
+				DisplayName: 天顶威压 · 归一
+				Description:
+					'''
+					命中或格挡刷新 4 秒，闪避与无敌帧不计
+					移动与飞行逐渐降至 75%，每秒损失 16 点生命
+					持续满 6 秒，天顶神的攻击与威压无视防御和减伤
+					禁飞另计 2 至 2.5 秒，终式恢复飞行，威压仍会持续
+					'''
+			}
+
 			ZenithPressure: {
 				DisplayName: 天顶威压
-				Description: 持续损失生命，造成的伤害降低，防御随时间削弱
+				Description:
+					'''
+					防御逐渐降低
+					高阶威压还会降低伤害并持续削减生命
+					'''
 			}
 
 			RiftCooldown: {
@@ -2625,7 +3958,7 @@ Mods: {
 
 			ZenithDodge: {
 				DisplayName: 天顶闪避
-				Description: 闪避下一次可闪避的攻击，保留三层护盾
+				Description: "闪避下一次可躲避的攻击，保留三层护盾"
 			}
 
 			ZenithApparition: {
@@ -2644,6 +3977,81 @@ Mods: {
 		}
 
 		ClassicWorld: 仅限经典模式世界
+		RelicFlower: 任意魔力花或其升级饰品
+		RelicSentry: 任意撒旦军队哨兵饰品
+		RelicKit: 已领取天顶幻术、符文、契约、卷轴和暮血镜。
+		RelicSource: 饰品传承
+		RelicBasis: 继承 [c/83E5E5:{0}]，主要数值再提高 [c/E3C989:{1}%]
+		RelicVortex: 远程
+		RelicNebula: 魔法
+		RelicStardust: 召唤
+		RelicEmpyrean: 投掷与盗贼
+		RelicSummary: 穿齐天顶套后，{0}武器全解放至 [c/E3C989:{1}%]
+		RelicRelease:
+			'''
+			穿齐天顶套，手持{0}武器时生效
+			适用属性提升至原来的 {1}%
+			包括伤害、攻速、暴击率、击退、尺寸和初始弹速
+			附近有敌怪时唤出一道回响，引导武器须命中
+			基础间隔 {2} 秒，攻速最多可缩短 {3}%
+			与剑印共用回响间隔，增幅只计算一次
+			'''
+		RelicPressure:
+			'''
+			{0}攻击命中时施加全解放 · 天顶威压
+			穿齐天顶套后，对应回响也会施加威压
+			持续 6 秒，每秒造成 {1} 点伤害
+			敌怪伤害降低 10%，防御削减的软上限为 24 点
+			'''
+		ScopeStats:
+			'''
+			远程伤害 +{0}%，远程暴击率 +{1}%
+			保留瞄准镜，仇恨降低 400
+			'''
+		AmmoEquip: 切换弹药 · 装备后由灾厄分配饰品键
+		AmmoSlots: 切换弹药 · 暂无可用的灾厄饰品键
+		AmmoKey: 切换弹药 · {0}  [c/83E5E5:{1}]
+		AmmoUnbound: 未绑定，请在控制设置中指定
+		AmmoUnavailable: 当前灾厄版本未提供弹药切换键
+		PouchStats:
+			'''
+			远程伤害 +{0}%，远程暴击率 +{1}%
+			保留箭袋效果，弹药消耗降低 {2}%
+			'''
+		TalismanStats:
+			'''
+			魔法伤害 +{0}%，魔法暴击率 +{1}%
+			魔力消耗降低 {2}%，魔力上限 +{3}
+			'''
+		FlowerStats: 魔法伤害 +{0}%，魔力消耗降低 {1}%
+		FlowerCalm: 仇恨降低 400
+		FlowerMagnet: 扩大魔力星拾取范围
+		FlowerCloak: "受伤时落下星星，拾取后恢复魔力"
+		FlowerToggle:
+			'''
+			自动喝魔力药水 · [c/83E5E5:{0}]
+			在背包中按 Shift + 右键切换
+			'''
+		PactStats:
+			'''
+			召唤伤害 +{0}%，召唤击退 +{1}
+			仆从栏位 +{2}，哨兵栏位共 +{3}（含哨兵饰品）
+			'''
+		FlowerPair: "视为第五种魔力花，可与其余四种同戴\n相同效果只生效一次，其他魔力花仍可自动喝药"
+		RelicPair: "与{0}互斥，并沿用其佩戴限制"
+		PactCal: 保留爆炸和免疫，核子之源附加的减益换为天顶威压
+		NanoStats:
+			'''
+			投掷与盗贼伤害、初始弹速 +{0}%
+			保留纳米技术的潜伏攻击、纳米弹和吸血效果
+			'''
+		MirrorStats:
+			'''
+			投掷与盗贼伤害 +{0}%，仇恨降低 400
+			保留黑腰带闪避，暴击时吸取造成伤害的 {2}% 作为生命
+			每秒最多触发一次，每次最多恢复 {1} 点
+			'''
+
 		Groups: {
 			EvilHead: 暗影或猩红头部装备
 			EvilChest: 暗影或猩红胸甲
@@ -2670,8 +4078,23 @@ Mods: {
 			ZenithDragon.DisplayName: 天顶星尘龙
 			FractalEcho.DisplayName: 第一分形回响
 			MirrorBolt.DisplayName: 星璇镜射弹
+			GodStrike.DisplayName: 天顶神 · 归一
+			TrialBlade.DisplayName: 残魂剑光
 		}
 
+		Cinema: {
+			Scene0: I   雏形 · 初火
+			Scene1: II   邪染 · 暗蚀
+			Scene2: II   邪染 · 血契
+			Scene3: III   永夜 · 月蚀
+			Scene4: IV   神圣 · 破晓
+			Scene5: V   英雄 · 昼夜合璧
+			Scene6: V   英雄 · 星月交辉
+			Scene7: VI   泰拉 · 三刃归一
+			Scene8: VII   天顶 · 群星加冕
+		}
+
+		ThrowStatus: "[c/FF8398:皇天 · 投掷] · 黑洞成长 {1} · 已吞噬 {2} · 剩余 {3} 秒 · 冷却 {4} 秒 · 半径 {5} 格"
 		GravityStatus:
 			'''
 			[c/FF8398:皇天] · 潜伏 {0}% · 黑洞成长 {1}/10 · 已吞噬 {2} 发弹幕
@@ -2712,7 +4135,7 @@ Mods: {
 		EarthPower:
 			'''
 			[c/E3C989:天顶剑全解放] · 攻速、暴击率、击退、尺寸和弹速提高 {0}%
-			双方均不计回响时，天顶剑的理论秒伤约为无限大地的 [c/E3C989:{1} 倍]
+			不计剑印和回响时，天顶剑的理论秒伤目标为无限大地的 [c/E3C989:{1} 倍]
 			'''
 		HelmStats:
 			'''
@@ -2748,18 +4171,20 @@ Mods: {
 		SigilRule:
 			'''
 			佩戴剑印并穿齐天顶套，解放手中的其他武器
-			适用属性提升至原来的 [c/E3C989:{0}%]，附近有敌怪时触发单道回响
-			基础间隔 {1} 秒，持续引导时须命中敌怪
-			攻速最多可将间隔缩短 {2}%
+			适用属性提升至原来的 [c/E3C989:{0}%]
+			附近有敌怪时唤出一道回响，引导武器须命中
+			基础间隔 {1} 秒，攻速最多可缩短 {2}%
 			'''
 		SwordLink:
 			'''
-			佩戴剑印并手持天顶剑时，套装充能和冷却恢复加快 [c/E3C989:{0}%]
-			天顶之翼的六剑同样加快蓄能
+			佩戴剑印并手持天顶剑时，套装充能与冷却恢复加快 [c/E3C989:{0}%]
+			天顶之翼的六剑也会加快蓄能
+			穿齐天顶套后，天顶剑的以下属性再提高 [c/E3C989:{1}%]
+			伤害、攻速、暴击率、击退、尺寸和初始弹速
 			'''
 		SigilActive:
 			'''
-			[c/E3C989:剑印全解放] · 伤害、攻速、暴击率、击退、尺寸和初始弹速
+			[c/E3C989:{2} · 全解放] · 伤害、攻速、暴击率、击退、尺寸和初始弹速
 			适用属性提升至原来的 {0}%
 			附近有敌怪时，每 {1} 秒最多一道回响。持续引导时须命中敌怪
 			'''
@@ -2822,6 +4247,11 @@ Mods: {
 		SwordEarth: 全解放 · 天顶剑（灾厄）
 		SwordStats: "[c/E3C989:{0}] · 伤害 {1} · 暴击率 {2}% · 击退 {3} · 武器尺寸 {4} 倍"
 		LocalOnly: 只能在单人模式下使用存活的角色领取装备。
+		AllyIn: "参战"
+		TrialTarget: "当前目标 · {0}"
+		AllyReturn: "等待归队"
+		AllyOut: "观战"
+		AllyStatus: "{0} · {1} | 生命 {2}/{3} · 防御 {4} · 充能 {5}/4 · 受击免疫 {6} 刻"
 		DebugDisabled: 调试指令已关闭。可在「本地设置」底部的「调试模式」中开启。
 		Help: 查看状态、调整神影外观或领取单人测试装备
 		BodyOpacity: 神影本体不透明度 {0}%。输入 /pz opacity 切换，或指定 0 至 100
@@ -2845,7 +4275,8 @@ Mods: {
 		RogueOff: 皇天锁敌已关闭，自由瞄准
 		RogueNone: 射程内没有其他可锁定目标
 		Breath: 可在水下呼吸
-		SeedBreath: 此世界禁用套装的水下呼吸
+		SeedBreath: 可在水下呼吸，已适配鳃反转
+		BreathUnavailable: 鳃反转适配未加载
 		StrideOff: "[c/AAAAAA:疾行已关闭] · 保留全部战斗加成"
 		HoverHelp:
 			'''
@@ -2879,6 +4310,125 @@ Mods: {
 			'''
 		Enabled: 开启
 		Disabled: 关闭
-		LegacyFragment: "[c/E3C989:旧版碎片] 仍可合成。投入微光会按旧配方返还材料"
+		LegacyFragment: "这枚碎片来自更早的旅途，微光会按当时的配方返还材料"
+		Tiles.RemnantPlinth.MapEntry: 天顶圣物
+
+		NPCs: {
+			AscentKeeper: {
+				DisplayName: 天顶残魂
+
+				TownNPCMood: {
+					Content: 窗边能看见星星。夜里要是有人敲门，我会先听一听脚步声。
+					NoHome: 我能在夜风里守一宿。只是清晨醒来时，想有扇自己的门。
+					FarFromHome: 我放在窗台上的那枚晶片，该落满灰了吧。
+					LoveSpace: 这里正好够我练剑。上一次，我险些削断了屋檐。
+					DislikeCrowded: 这里的脚步声太多了，我总会听错。
+					HateCrowded: 这么多声音挤在一起，我快听不见自己的心跳了。
+					LikeNPC_Princess: "{NPCName} 说我忘了名字也没关系，她会替我记住。"
+					Princess_LovesNPC: "{NPCName} 记得每个回家的人。我想替他留一盏灯。"
+				}
+			}
+
+			CrownWyrm.DisplayName: 天顶龙
+			ZenithGod.DisplayName: 天顶神
+			TrialAvatar.DisplayName: 天顶残魂 · I 雏形
+			TrialBlight.DisplayName: 天顶残魂 · II 邪染
+			TrialNight.DisplayName: 天顶残魂 · III 永夜
+			TrialHoly.DisplayName: 天顶残魂 · IV 神圣
+			TrialHero.DisplayName: 天顶残魂 · V 英雄
+			TrialTerra.DisplayName: 天顶残魂 · VI 泰拉
+			TrialDragon.DisplayName: 天顶龙 · 残魂
+			TrialZenith.DisplayName: 天顶残魂 · VII 天顶
+		}
+
+		Journey: {
+			Archive: 旧版碎片，仅用于微光回收
+			Keeper: 他忘了自己的名字，却依然记得怎样替你挡下一击。
+			Gate1: 从旅途开始
+			Gate2: 击败世界吞噬者或克苏鲁之脑
+			Gate3: 击败血肉墙
+			Gate4: 击败全部三位机械首领
+			Gate5: 击败世纪之花
+			Gate6: 击败石巨人
+			Gate7: 击败月亮领主
+			Gate11: 击败月亮领主、星流巨械和至尊女巫
+			SplitOnly: 请右键打开英雄甲片匣获得。此配方仅供微光回收。
+			Line1: 你走得太快了。我还没学会，怎么跟上你。
+			Line2: 别回头。刚才那一下，我替你接住了。
+			Line3: 这一次，我想比你先拔剑。
+			Line4: 你看见的三点光，是我来得及护住你的三次机会。
+			Line5: 你刚才没有看错。那颗星，真的眨了一下。
+			Line6: 我已经能跟上你了。下一次，换你追我。
+			Line7: 一路上，你总在等我出手。这一次，先拔剑的人是我。
+			Line8: 还差最后一步。先让我看看，你能走多远。
+		}
+
+		Remnant: {
+			FirstTrialWin: "本世界首次通过该阶时，每位在线玩家各得一份"
+			CorruptStock: 腐化或双邪恶世界
+			CrimsonStock: 猩红或双邪恶世界
+			MechStock: 在天顶世界击败机械美杜莎
+			Trial1:
+				'''
+				击败克苏鲁之眼，收存神魄，给天顶残魂留一间空房。
+				在「神魄与试炼」第 I 页交齐必需神魄，选择「发起挑战」。
+				雏形凝胶 ×3。经典向残魂领取，专家及以上开宝藏袋。
+				胜利后可在残魂商店购买试炼印。
+				'''
+			Trial2:
+				'''
+				击败本世界的邪恶首领。通过前一阶试炼。
+				在「神魄与试炼」第 II 页交齐必需神魄，选择「发起挑战」。
+				邪染凝胶 ×4。经典向残魂领取，专家及以上开宝藏袋。
+				胜利后可在残魂商店购买试炼印。
+				'''
+			Trial3:
+				'''
+				击败血肉墙，进入困难模式。通过前一阶试炼。
+				在「神魄与试炼」第 III 页交齐必需神魄，选择「发起挑战」。
+				永夜凝胶 ×4。经典向残魂领取，专家及以上开宝藏袋。
+				胜利后可在残魂商店购买试炼印。
+				'''
+			Trial4:
+				'''
+				击败三位机械首领。通过前一阶试炼。
+				在「神魄与试炼」第 IV 页交齐必需神魄，选择「发起挑战」。
+				神圣凝胶 ×4。经典向残魂领取，专家及以上开宝藏袋。
+				胜利后可在残魂商店购买试炼印。
+				'''
+			Trial5:
+				'''
+				击败世纪之花。通过前一阶试炼。
+				在「神魄与试炼」第 V 页交齐必需神魄，选择「发起挑战」。
+				英雄凝胶 ×4。经典向残魂领取，专家及以上开宝藏袋。
+				胜利后可在残魂商店购买试炼印。
+				'''
+			Trial6:
+				'''
+				击败石巨人。通过前一阶试炼。
+				在「神魄与试炼」第 VI 页交齐必需神魄，选择「发起挑战」。
+				泰拉凝胶 ×4。经典向残魂领取，专家及以上开宝藏袋。
+				胜利后可在残魂商店购买试炼印。
+				'''
+			Trial8:
+				'''
+				通过前七阶，交齐必需神魄与光暗双魂。
+				曾制作或拾取天顶战盔、胸甲、护胫、天顶之翼与天顶剑即可。
+				启用灾厄锻造时，还需击败星流巨械和至尊女巫。
+				在残魂的终章发起挑战。首次获胜后可购买试炼印。
+				本世界个人首胜共得 5 枚天人合一凝胶，再胜每次 1 枚。
+				专家及以上每袋 1 枚，首胜另向残魂领取 4 枚。
+				'''
+			Trial7:
+				'''
+				击败月亮领主。通过前一阶试炼。
+				在「神魄与试炼」第 VII 页交齐必需神魄，选择「发起挑战」。
+				天顶凝胶 ×4。经典向残魂领取，专家及以上开宝藏袋。
+				胜利后可在残魂商店购买试炼印。
+				灾厄下按发起人在本世界的头、胸、腿共同淬炼档开战，金源封顶。
+				'''
+			Vendor: 已开启凝胶商店
+			Union: 完成终阶世界进度
+		}
 	}
 }

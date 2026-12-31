@@ -179,19 +179,22 @@ public sealed partial class CelestialRig
         }
     }
 
-    private static WingBlade OpenRift(WingBlade original,Vector2 center,float mix)
+    private static WingBlade OpenRift(WingBlade original,Vector2 center,float mix,int pairs)
     {
         // Rotate by half a sector to leave the beam axis free of pinions.
         // From bottom to top, right bank at 90, 30, -30 degrees and
         // left at 150, 210, 270. Each blade occupies its own sector.
-        int rank=original.Index%3;
-        float yaw=MathHelper.PiOver2+(original.Index<3?-rank:1+rank)*MathHelper.Pi/3f;
+        // A four-blade booster occupies the four diagonal sockets.
+        // Keep the middle of the beam free and the opposing rows level.
+        int seat = pairs==2 && original.Index<3 ? original.Index+1 : original.Index;
+        int rank=seat%3;
+        float yaw=MathHelper.PiOver2+(seat<3?-rank:1+rank)*MathHelper.Pi/3f;
         // Stop carrying the wing bob through the final trigonometric
         // interpolation. Tiny rounding errors can move an integer Y by
         // a full pixel when the sprite batch snaps to the pixel grid.
         if(mix>=1f){
             float x=9f*MathF.Sqrt(3f);
-            var point=original.Index switch {
+            var point=seat switch {
                 0=>new Vector2(0,18), 1=>new Vector2(x,9), 2=>new Vector2(x,-9),
                 3=>new Vector2(-x,9), 4=>new Vector2(-x,-9), _=>new Vector2(0,-18)
             };

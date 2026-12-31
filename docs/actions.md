@@ -1,8 +1,22 @@
 # Project Zenith / 天顶计划
 
+[The Third Knock / 第三下](screenshots/v2.md) - [Eight trials / 八阶试炼](trials.md)
+
 [Home / 首页](../README.md) / [Player guide / 玩家指南](guide.md) / [Concept gallery / 宣传画廊](showcase.md)
 
 [Screenshots / 实机截图](screenshots/README.md) / [Series guide / 系列指南](collection.md)
+
+## v2.0.1 / From one beam to eight / 从一道光到八道光
+
+| [Parry and flight / 格挡与御剑](assets/project_zenith/v2/02_guard.webp) | [Twin singularities / 皇天双黑洞](assets/project_zenith/v2/09_wells.webp) |
+| :---: | :---: |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/v2/02_guard.webp"><source type="image/webp" srcset="assets/project_zenith/v2/02_guard_play.webp"><img src="assets/project_zenith/v2/02_guard.gif" width="420" alt="Parry and flight / 格挡与御剑"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/v2/09_wells.webp"><source type="image/webp" srcset="assets/project_zenith/v2/09_wells_play.webp"><img src="assets/project_zenith/v2/09_wells.gif" width="420" alt="Twin singularities / 皇天双黑洞"></picture> |
+
+| [Twin prisms / 双束回光](assets/project_zenith/v2/11_twin.webp) | [Eight prisms / 八束棱镜](assets/project_zenith/v2/08_prism.webp) |
+| :---: | :---: |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/v2/11_twin.webp"><source type="image/webp" srcset="assets/project_zenith/v2/11_twin_play.webp"><img src="assets/project_zenith/v2/11_twin.gif" width="420" alt="Twin prisms / 双束回光"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/v2/08_prism.webp"><source type="image/webp" srcset="assets/project_zenith/v2/08_prism_play.webp"><img src="assets/project_zenith/v2/08_prism.gif" width="420" alt="Eight prisms / 八束棱镜"></picture> |
+
+[See all 16 replays / 查看全部十六段实录](screenshots/v2.md)
 
 ## v1.2.1 / Starlight in the Scales / 星落鳞间
 

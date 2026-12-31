@@ -20,7 +20,7 @@ public sealed class GravityWell
     // Base power is captured once, including the equipped item's prefix.
     // Both damage curves start from this snapshot, so +50% for the pull
     // never compounds with the separate x2 collapse.
-    int power, sweepIn;
+    int power, sweepIn, capacity=Limit, lifetimeCap=1800;
     internal DamageClass Origin { get; private set; }
     // Damage stays tied to field age. Only the first full-stack sweep
     // starts the separate cooldown. Renewals and upgrades preserve both.
@@ -63,11 +63,14 @@ public sealed class GravityWell
     public bool Open(Vector2 center,int amount,bool stealth) => OpenFrom(center,amount,stealth,null);
     internal bool OpenFrom(Vector2 center,int amount,bool stealth,DamageClass origin)
     {
+        if (Ascent.Well(Ascent.Rank)==0) return false;
         if (amount<1 || !float.IsFinite(center.LengthSquared())) return false;
         bool upgrade=Time>0 && !Charged && stealth;
         if (!upgrade && (Time>0 || Lock>0)) return false;
         if (upgrade && Age>=MaxLife) return false;
         if (!upgrade) { ResetField(); Lock=120; }
+        capacity=Ascent.Well(Ascent.Rank);
+        lifetimeCap=MaxLife;
         Charged=stealth;
         Center=center;
         Time=upgrade ? Math.Min(MaxLife-Age,Math.Max(Time,Lifetime-Age)) : Lifetime;
@@ -77,16 +80,16 @@ public sealed class GravityWell
     }
     public bool Grow(NPC n)
     {
-        if (Time<=0 || Age>=MaxLife || n.life>0 || n.lifeMax<=5 || n.friendly || n.townNPC || n.boss ||
+        if (Time<=0 || Age>=lifetimeCap || n.life>0 || n.lifeMax<=5 || n.friendly || n.townNPC || n.boss ||
             n.immortal || n.dontTakeDamage || n.realLife>=0 || n.aiStyle==6 || n.SpawnedFromStatue ||
             n.type<=0 || n.type==NPCID.TargetDummy || NPCID.Sets.CountsAsCritter[n.type] ||
             NPCID.Sets.ShouldBeCountedAsBoss[n.type] || !Contains(n.Center)) return false;
         // Kills refresh the grace window. A wave killed on one frame does
         // not bank half a minute. A fully grown well can still be renewed.
         int before=Time;
-        bool advances=Growth<Limit;
+        bool advances=Growth<capacity;
         if (advances) { Growth++; Pulse=12; }
-        Time=Math.Min(MaxLife-Age,Math.Max(before,GraceFor(Growth)));
+        Time=Math.Min(lifetimeCap-Age,Math.Max(before,GraceFor(Growth)));
         return advances || Time!=before;
     }
     // Only simple, disposable enemy ammunition. Contact hazards,
@@ -114,7 +117,7 @@ public sealed class GravityWell
     }
     private void Feed(Player owner, int reach)
     {
-        if (Growth!=Limit || sweepIn>0) return;
+        if (capacity<Limit || Growth!=Limit || sweepIn>0) return;
         sweepIn=SweepInterval;
         Sweep=16;
         foreach (var p in Main.ActiveProjectiles) {
@@ -153,7 +156,10 @@ public sealed class GravityWell
         if (Time<=0) return;
         // A live config change may shorten the current well. A longer
         // limit never adds free time, nor does it reset its age.
-        int ceiling=MaxLife;
+        capacity=Math.Min(capacity,Ascent.Well(owner.GetModPlayer<ZenithPlayer>().Rank));
+        Growth=Math.Min(Growth,capacity);
+        if(capacity<Limit) Sweep=0;
+        int ceiling=lifetimeCap=Math.Min(MaxLife,lifetimeCap);
         Age=Math.Min(ceiling,Age+1);
         Time=Math.Min(Time-1,ceiling-Age);
         // Freeze both reach and damage before killing anything. A kill
@@ -206,7 +212,8 @@ public sealed class GravityWell
             flash>CollapseFrames || !float.IsFinite(last.LengthSquared()) ||
             (flash>0 && (lastRadius<NormalRadius || lastRadius>StealthRadius*2))) return;
         Flash=flash; FlashCenter=last; FlashRadius=lastRadius;
-        Growth=growth; Absorbed=absorbed; Pulse=pulse;
+        capacity=Ascent.Well(Ascent.Rank);lifetimeCap=MaxLife;
+        Growth=Math.Min(capacity,growth); Absorbed=absorbed; Pulse=pulse;
         Center=center; Time=time; Charged=charged; Lock=wait; power=0; Age=age; Sweep=sweep;
     }
 }
@@ -221,6 +228,7 @@ public sealed class GravityFeed : GlobalNPC
             (uint)n.lastInteraction>=Main.maxPlayers) return;
         Player p=Main.player[n.lastInteraction];
         if (!p.active || p.dead || !p.GetModPlayer<ZenithPlayer>().Full) return;
+        using var scope=new Ascent.Scope(p);
         var host=p.GetModPlayer<EmpyreanPlayer>();
         if (host.Well.Grow(n)) host.SendWell();
     }

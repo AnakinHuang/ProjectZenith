@@ -14,11 +14,16 @@ public sealed class WeaponOrigin : GlobalProjectile
 {
     public override bool InstancePerEntity => true;
     internal int Weapon { get; private set; }
+    internal bool NativeZenith {get; private set;}
 
     public override void OnSpawn(Projectile p, IEntitySource source)
     {
         if ((uint)p.owner >= Main.maxPlayers) return;
         if (source is EntitySource_ItemUse use && use.Entity is Player who && who.whoAmI == p.owner) {
+            if (p.type==ProjectileID.FinalFractal && use.Item.type==ItemID.Zenith && use.Context!=StarCycle.Source) {
+                NativeZenith=who.GetModPlayer<ZenithPlayer>().Crowned;
+                who.GetModPlayer<SwordTrace>().Launched();
+            }
             Weapon = use.Context == StarCycle.Source || ZenithStrike.Classify(use.Item) == EchoSource.None ? -1 : use.Item.type;
         } else if (source is EntitySource_Parent parent && parent.Entity is Projectile shot && shot.owner == p.owner) {
             // Controllers can be non-damaging. Their actual children still
@@ -49,9 +54,8 @@ public sealed class WeaponOrigin : GlobalProjectile
     }
 }
 
-// Keep a short-lived record of the original strike received from the owner.
-// A mod packet by itself grants no charge or channel attack. This observer
-// never handles, cancels, advances, or rewrites the game's network stream.
+// Reject strikes on trial targets from spectators. Ordinary combat stays on
+// the vanilla path. Restore the stream even when a strike is rejected.
 public sealed class StrikeObserver : ModSystem
 {
     private const byte StrikeMessage = 28; // NetMessage.SendStrikeNPC, Terraria 1.4.4.9
@@ -60,17 +64,22 @@ public sealed class StrikeObserver : ModSystem
         if (Main.netMode != NetmodeID.Server || messageType != StrikeMessage ||
             (uint)playerNumber >= Main.maxPlayers || !reader.BaseStream.CanSeek) return false;
         Player owner = Main.player[playerNumber];
-        if (!owner.active || owner.dead) return false;
-        var state = owner.GetModPlayer<ZenithPlayer>();
-        if (!state.Full && !state.Wings && !state.Sigil) return false;
         long saved = reader.BaseStream.Position;
         try {
             int victim = reader.ReadInt16();
-            if ((uint)victim < Main.maxNPCs && reader.Read7BitEncodedInt() > 0 &&
-                CombatContact.Valid(Main.npc[victim]))
+            if ((uint)victim >= Main.maxNPCs) return false;
+            if (!DuelField.MayAttack(owner, Main.npc[victim])) return true;
+            if (!owner.active || owner.dead) return false;
+            var state = owner.GetModPlayer<ZenithPlayer>();
+            int amount = reader.Read7BitEncodedInt();
+            if (amount > 0 && Main.npc[victim].ModNPC is TrialAvatar avatar)
+                avatar.ObserveStrike(owner, amount);
+            else if (amount > 0 && Main.npc[victim].ModNPC is ZenithGod god)
+                god.ObserveStrike(owner, amount);
+            if (amount > 0 && (state.Full || state.Wings || state.Sigil || state.HasRelic) && CombatContact.Valid(Main.npc[victim]))
             {
                 if (state.Full || state.Wings) state.Contacts.Record(victim);
-                if (state.Full || state.Sigil) owner.GetModPlayer<PressureContact>().Record(Main.npc[victim]);
+                if (state.Full || state.Sigil || state.HasRelic) owner.GetModPlayer<PressureContact>().Record(Main.npc[victim]);
                 if (Empyrean.Available && state.Full)
                     owner.GetModPlayer<EmpyreanPlayer>().Receipts.Record(victim);
             }
@@ -127,7 +136,7 @@ internal sealed class CombatContact
     internal void WeaponHit(ZenithPlayer state, NPC target, Projectile shot = null)
     {
         Player owner = state.Player;
-        if (!(state.Full || state.Wings) || owner.dead || !owner.active || !Valid(target) ||
+        if (!(state.Full || state.Wings) || owner.dead || !owner.active || !Valid(target) || !DuelField.MayAttack(owner,target) ||
             Main.netMode == NetmodeID.MultiplayerClient && owner.whoAmI != Main.myPlayer) return;
         Item item = owner.HeldItem;
         bool match = WeaponOrigin.Matches(item, shot);
@@ -160,6 +169,7 @@ internal sealed class CombatContact
     {
         if (Main.netMode != NetmodeID.Server || (uint)victim >= Main.maxNPCs ||
             !state.Player.active || state.Player.dead || !(state.Full || state.Wings) ||
+            !DuelField.MayAttack(state.Player, Main.npc[victim]) ||
             weapon < 0 || weapon != 0 && weapon != state.Player.HeldItem.type ||
             projectile < 0 || projectile == 0 && weapon == 0 ||
             projectile != 0 && (!ContentSamples.ProjectilesByType.TryGetValue(projectile,out var sample) ||
@@ -185,7 +195,7 @@ internal sealed class CombatContact
         if (pending < 0) return;
         NPC target = Main.npc[pending];
         if (Main.GameUpdateCount - pendingAt > 6 || !state.Player.active || state.Player.dead ||
-            !(state.Full || state.Wings) || target.type != hitType || !Valid(target)) { pending = -1; return; }
+            !(state.Full || state.Wings) || target.type != hitType || !Valid(target) || !DuelField.MayAttack(state.Player,target)) { pending = -1; return; }
         if (!Consume(pending)) return;
         pending = -1;
         ApplyWeapon(state,target,held,0);
@@ -193,6 +203,9 @@ internal sealed class CombatContact
 
     private static void ApplyWeapon(ZenithPlayer state,NPC target,int weapon,int shotType)
     {
+        // A network receipt may be processed outside Player.Update.
+        // Resolve the well and echo against the actual wearer's stage.
+        using var scope=new Ascent.Scope(state.Player);
         Item item = state.Player.HeldItem;
         bool same = weapon > 0 && weapon == item.type && ZenithStrike.Classify(item) != EchoSource.None;
         // A receipt proves a hit, not the family of an unrelated projectile.

@@ -22,7 +22,7 @@ public sealed partial class CelestialRig
                 (d*V(Vector2.One,facing,g)).ToRotation()*facing*g,flip,tint));
         }
         Bone(17,start,elbow);Bone(12+tier,elbow,fist);
-        Parts.Add(new Piece(facing==dir?28:16,fist,Vector2.One,(fist-elbow).ToRotation()-MathHelper.PiOver2,
+        Parts.Add(new Piece(facing==dir?28:16,fist,Vector2.One,(fist-elbow).ToRotation()-(facing<0?MathHelper.Pi:0)-MathHelper.PiOver2*facing*g,
             flip^SpriteEffects.FlipHorizontally,tint));
     }
 

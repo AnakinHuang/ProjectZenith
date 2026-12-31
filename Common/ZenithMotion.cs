@@ -286,7 +286,11 @@ public static class ZenithMotion
     // shares the same spell and takeoff geometry on either carrier.
     public static float Compact(WingMotion m, float playerMount) =>
         playerMount * (1 - Aperture(m));
-    public static void Wings(Span<WingBlade> slots, WingMotion m, float time, Vector2 anchor, float playerMount = 0f)
+    public static void Wings(Span<WingBlade> slots, WingMotion m, float time, Vector2 anchor, float playerMount = 0f) =>
+        Wings(slots,m,time,anchor,playerMount,3);
+
+    internal static void Wings(Span<WingBlade> slots, WingMotion m, float time, Vector2 anchor,
+        float playerMount, int pairs)
     {
         float face = Side(m);
         float open = Aperture(m);
@@ -363,18 +367,25 @@ public static class ZenithMotion
             if (open > 0) {
                 // Feather the lower bank outward on descent. Preserve the
                 // horizontal opening and keep the top socket clear.
-                float pitch = MathHelper.ToRadians(pitches[rank] + far * 2f);
+                // Keep the two lower resting sockets. Only the target of
+                // the second pair borrows the top pair's opening arc.
+                // The physical index still drives timing, charge and hits.
+                int target = pairs==2 && rank==1 ? 2 : rank;
+                float pitch = MathHelper.ToRadians(pitches[target] + far * 2f);
                 float ray = (side == 1 ? 0 : MathHelper.Pi) + side *
-                    MathHelper.Lerp(pitch, (1 - rank) * MathHelper.Pi / 3f, cast);
+                    MathHelper.Lerp(pitch, (1 - target) * MathHelper.Pi / 3f, cast);
                 // When taking off from a sprint, the opposite bank crosses
                 // below the ring. Shortest-arc wrapping could pass overhead.
                 float theta = grip.ToRotation();
                 if (theta < -MathHelper.PiOver2) theta += MathHelper.TwoPi;
                 if (angle < -MathHelper.PiOver2) angle += MathHelper.TwoPi;
-                float length = MathHelper.Lerp(grip.Length(), 18f, open);
-                grip = MathHelper.Lerp(theta, ray, open).ToRotationVector2() * length;
-                angle = MathHelper.Lerp(angle, ray, open);
-                size = MathHelper.Lerp(size, 1f - across * .09f * (1f - cast), open);
+                // The upper pair lifts first. No phase difference at either
+                // endpoint, when the focus opens or when only one pair exists.
+                float phase=WingPhase(open,target,cast,pairs);
+                float length = MathHelper.Lerp(grip.Length(), 18f, phase);
+                grip = MathHelper.Lerp(theta, ray, phase).ToRotationVector2() * length;
+                angle = MathHelper.Lerp(angle, ray, phase);
+                size = MathHelper.Lerp(size, 1f - across * .09f * (1f - cast), phase);
             }
             float light = MathHelper.Lerp(.84f - far * .14f, .96f, open);
             if (m.Departure > 0 && cast < .05f) {
@@ -390,6 +401,8 @@ public static class ZenithMotion
             slots[j] = blade;
         }
     }
+    internal static float WingPhase(float open,int row,float cast,int pairs)=>
+        pairs<=1?open:open+.30f*(row-1)*(1-cast)*open*(1-open);
     private static Vector2 Project(Vector3 v) => new Vector2(v.X, v.Y - v.Z * .035f) * (210f / (210f + v.Z));
 
     // Only compress empty entry and exit space. Sweep() remains authoritative

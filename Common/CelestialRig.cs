@@ -9,8 +9,12 @@ namespace ProjectZenith.Common;
 // A pose contains no textures. The client draws it and the test fixture can
 // inspect the same attachment points on a dedicated server.
 public readonly record struct Piece(int Tile, Vector2 At, Vector2 Scale, float Angle, SpriteEffects Flip, Color Tint, int Shine = -1,
-    float SweepPhase = 0f, float SweepWeight = 0f, float SweepOrigin = 0f, int Gravity = 1, int Palette = 0, int FlareFrame = 0, float Growth = 0, bool Wing = false)
+    float SweepPhase = 0f, float SweepWeight = 0f, float SweepOrigin = 0f, int Gravity = 1, int Palette = 0, int FlareFrame = 0, float Growth = 0, bool Wing = false, int BraceSide = 0)
 {
+    // Physical gauntlet scale, independent of perspective and blade length.
+    internal float HandScale { get; init; }
+    // Zero selects the legacy row for pieces outside the four-wing carrier.
+    internal byte ArcRow { get; init; }
     public float Visibility(float dy=0f) => 1f-SweepWeight*(1f-
         StarSwing.Reveal(SweepPhase,(At.Y+dy-SweepOrigin)*Gravity));
 }
@@ -18,8 +22,24 @@ public readonly record struct Piece(int Tile, Vector2 At, Vector2 Scale, float A
 public sealed partial class CelestialRig
 {
     public const int Fractal = 32, Unbound = 33, Zenith = 34, Halo = 35, RadiantHalo = 43, SweepFrame = 51;
+    internal const int VortexSwirl=SolarSeal+1;
+    internal const float RestHiltY=2.25f;
     public const float ApparitionScale = 1.04f, GuardScale = .93f, EchoScale = .96f;
     public readonly List<Piece> Parts = new(64);
+
+    // A projected pointing pose and a fused booster can open the blades
+    // without changing the player's saved WingMotion. Attach the actual
+    // perspective to the halo piece, including in reduced effects mode.
+    private void SetArcPose(int pairs, WingMotion rack, float fusion)
+    {
+        if (pairs != 2) return;
+        float spread = Math.Max(ZenithMotion.Aperture(rack), fusion);
+        float cast = ZenithMotion.Ease(rack.Cast);
+        int pose = fusion > 0f ? 2 : cast <= 0f ? 3 :
+            cast >= .75f * spread ? 1 : cast > .25f * spread ? 0 : 3;
+        int step = Math.Clamp((int)MathF.Round(spread * 8), 0, 8);
+        Parts[^1] = Parts[^1] with { ArcRow = (byte)(1 + step * 4 + pose) };
+    }
     private static readonly Color[] Glints = {
         new(255, 165, 90), new(126, 255, 184), new(113, 220, 255),
         new(218, 166, 255), new(255, 132, 200)
@@ -44,7 +64,7 @@ public sealed partial class CelestialRig
 
     // Both draw passes must use the same moving origin, including during
     // the ten-tick transfer, opening animation and direction changes.
-    private static Vector2 HaloCenter(WingMotion m, float time, float carry, float aperture, bool offsetLens, float phase=0f)
+    internal static Vector2 HaloCenter(WingMotion m, float time, float carry, float aperture, bool offsetLens, float phase=0f)
     {
         var pivot = Vector2.Lerp(new Vector2(0, -22f + 3f * aperture), Torso(m, time) + new Vector2(0, -30), carry);
         pivot += ZenithMotion.HaloOffset(m.OnCarrier(carry,phase), carry);
@@ -75,6 +95,12 @@ public sealed partial class CelestialRig
         float cover=blocking ? (guardTicks>0 ? GuardCover(guardTicks) : 1) : 0;
         if (cover>0 || m.Cast>0) mirror=mirror with { Raise=m.Cast>0 ? 0 : mirror.Raise*(1-cover) };
         bool firing=mirror.Visible;
+        int shown=Ascension.DisplayRank(false),wingStage=Ascension.DisplayRank(true);
+        int visiblePairs=Ascent.PairCount(wings?wingStage:shown);
+        if(shown<Ascent.Rank && shown<5) {
+            tier=Math.Min(tier,Ascent.Shields(shown));
+            growth=0;
+        }
         bool ready = full && tier >= 4;
         tier = Math.Clamp(tier, 0, 3);
         growth = !full || ready ? 0 : Math.Clamp(growth,0,.98f);
@@ -146,9 +172,10 @@ public sealed partial class CelestialRig
             if (flight.Active) rackView.Departure = 0;
             int nearSide = rackView.Facing == m.Facing ? dir : Math.Sign(rackView.Facing);
             Span<WingBlade> rack = stackalloc WingBlade[6];
-            ZenithMotion.Wings(rack, rackView, time, ring, 1f - carry);
+            ZenithMotion.Wings(rack, rackView, time, ring, 1f - carry,visiblePairs);
             foreach (WingBlade site in rack) {
-                WingBlade sword=mix>0?OpenRift(site,ring,mix):site;
+                if(site.Index%3>=visiblePairs)continue;
+                WingBlade sword=mix>0?OpenRift(site,ring,mix,visiblePairs):site;
                 int t = flight.LocalTime(sword.Index);
                 // Begin with the exposed bank so the first charge reads on
                 // either facing. Light its opposite before the next pair.
@@ -163,7 +190,7 @@ public sealed partial class CelestialRig
                 int visibleSlot = nearSide > 0 ? (sword.Index + 3) % 6 : sword.Index;
                 bool lit = WingFlight.Order(visibleSlot) < flight.Cells;
                 DrawPinion(V(sword.Grip, 1, gravity), sword.Scale, sword.Angle * gravity,
-                    sword.Light*rush.Veil, lit ? shine : -1);
+                    sword.Light*rush.Veil, wingStage==2 && m.LiftAge is >0 and <=15 ? m.LiftAge : lit ? shine : -1);
             }
             // The centered lens sits behind the helm. Carry the charge along
             // the actual sword axes so it also reads outside the silhouette.
@@ -173,6 +200,7 @@ public sealed partial class CelestialRig
                 float strength = .86f * m.Cast * MathF.Sin(MathHelper.Pi * sweep) * returning;
                 if (strength > .01f) {
                     foreach (WingBlade sword in rack) {
+                        if(sword.Index%3>=visiblePairs)continue;
                         var axis = V(sword.Angle.ToRotationVector2(), 1, gravity);
                         Vector2 at = V(sword.Grip, 1, gravity) + axis * (sword.Scale * (38f - sweep * 36f));
                         Ray(at, new Vector2(-axis.Y, axis.X), 6f, 2f, NebulaLight.Dye(new Color(139, 255, 246),new Color(255,178,255),waveLight.Power) * strength);
@@ -200,6 +228,7 @@ public sealed partial class CelestialRig
             if (!wings && !ready) brightness=Math.Max(brightness,Math.Max(eclipse,starlight));
             brightness=Math.Max(Math.Max(brightness,mix),Math.Max(inlay,Math.Max(dust,red)))*rush.Veil;
             Add(slot, V(ring, 1, gravity), 1f - .12f * compact*(1-mix), -.095f * yaw * gravity * m.Run, brightness, face);
+            SetArcPose(visiblePairs,rackView,mix);
             ringIndex=Parts.Count-1;
             if(inlay>0)Parts[ringIndex]=Parts[ringIndex] with {Growth=inlay};
             var ringPiece=Parts[ringIndex];
@@ -249,6 +278,19 @@ public sealed partial class CelestialRig
                 Eclipse(ringPiece,guardTicks,rush,eclipse,1-.80f*detail);
             }
         }
+        // Keep a continuous path from the live Nebula reticle to the
+        // moving pommel while the hands and the wearer fold into the rift.
+        if (showEffects && magic && mix>0 && aperture>0) {
+            var a=V(classRing,1,gravity);
+            var b=V(ring,1,gravity);
+            float alpha=mix*aperture*rush.Veil;
+            if (Vector2.DistanceSquared(a,b)>400f && alpha>.025f) {
+                float q=(m.CastAge%WingMotion.LensPeriod)/(float)WingMotion.LensPeriod;
+                Thread(a,b,.48f*alpha,false,waveLight.Power);
+                Thread(Vector2.Lerp(a,b,Math.Max(0,q-.2f)),Vector2.Lerp(a,b,q),
+                    alpha*MathF.Sin(MathHelper.Pi*q),false,waveLight.Power);
+            }
+        }
         if (showEffects && mix>0)RiftSword(rush,gravity,time,mix);
         if (showEffects && magic)
             Lens(classRing, gravity, m.CastAge, aperture, waveLight);
@@ -290,7 +332,7 @@ public sealed partial class CelestialRig
             // hands trade jobs. Keep the point clear of the wearer.
             float hilt=chest==dir ? -3f : 3f;
             float tilt=chest==dir ? 0f : .09f*whip.Release;
-            var grip=new Vector2(hilt,-2.4f);
+            var grip=new Vector2(hilt,RestHiltY);
             float angle=MathHelper.PiOver2-tilt;
             if (point>0) {
                 Vector2 local=V(Mount(rogue.Aim,gravity)-V(body,1,gravity),chest,gravity).RotatedBy(-.045f*m.Run);
@@ -402,8 +444,9 @@ public sealed partial class CelestialRig
             int tone=ringIndex>=0 ? Parts[ringIndex].Palette :
                 heat>0 ? SolarTone(heat) :
                 jade>0 ? -jade : passive!=ArmorForm.Zenith ? ArmorTheme.Tone(passive) : waveLight.Ring;
-            for (int i = 0; i < 4; i++) {
-                float horizontal = (i - 1.5f) * 12f;
+            int sockets=Math.Clamp(shown-1,0,4);
+            for (int i = 0; i < sockets; i++) {
+                float horizontal = (i - (sockets-1)*.5f) * 12f;
                 Vector2 at = V(wardAnchor + new Vector2(horizontal * (1 - .10f * offset - .10f * compact), (Math.Abs(horizontal) > 10 ? -28 : -31) - 22 * offset + 3f * compact), 1, gravity);
                 bool charged = i == 3 ? ready : tier > i;
                 Color tint = charged ? Color.White
@@ -594,7 +637,7 @@ public sealed partial class CelestialRig
         float angle = MathHelper.Lerp(1.28f, -1.42f, raise) - .14f * recoil + .94f * withdraw;
         var origin = V(new Vector2(18 + 20 * raise - 5 * recoil - 13 * withdraw, -29 + 24 * raise + recoil * 2), dir, g);
         var grip = Vector2.Lerp(new Vector2(1, 3), new Vector2(17, 6), raise) - new Vector2(4 * recoil, 5 * withdraw);
-        Body(origin, dir, g, armorBeforeHit, time, GuardScale, lean, grip, angle, .95f, awakened, brightness, bladeCharge);
+        Body(origin, dir, g, armorBeforeHit, time, GuardScale, lean, grip, angle, .95f, awakened, brightness, bladeCharge,braceSide:dir);
         float heat = BlockHeat(ticksLeft);
         SolarPalette(0,Parts.Count,heat);
         SpiritLights(0,dir,g,time+.35f,new(Plume.Solar,Math.Min(heat,brightness)),1f);
@@ -701,7 +744,7 @@ public sealed partial class CelestialRig
 
     private void Body(Vector2 at, int dir, int g, int tier, float time, float size, float lean,
         Vector2 grip, float swing, float swordSize, bool awake, float opacity, int bladeCharge = -1, float headLift = 0f, StarSwing whip = default,
-        bool exchangeHands=false, MirrorPose mirror=default, float rear=0, bool pointing=false, int bladeTurn=1)
+        bool exchangeHands=false, MirrorPose mirror=default, float rear=0, bool pointing=false, int bladeTurn=1, int braceSide=0)
     {
         int z = Math.Clamp(tier, 0, 3);
         var flip = (dir < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None) |
@@ -718,14 +761,14 @@ public sealed partial class CelestialRig
         }
         Vector2 axis = swing.ToRotationVector2();
         Vector2 left = new(-11, -10), right = new(11, -12);
-        // Hands come from opposite sides. The pommel hand stays behind
-        // the crossguard hand, with a narrow line of hilt visible between.
+        // The A31 glove centres straddle a single continuous, extended wrap.
         Vector2 knuckle = new Vector2(-axis.Y, axis.X);
         Vector2 nearHand = grip - axis * 1.45f + knuckle * .95f;
-        Vector2 farHand = grip - axis * 10.15f - knuckle * .95f;
+        Vector2 farHand = grip - axis * 11.85f - knuckle * .95f;
         if (whip.Active) {
             Vector2 hand = whip.Hand(Vector2.Zero, exchangeHands ? -dir : dir, g, lean/.045f);
-            farHand = V(Mount(at+hand,g)-at,dir,g).RotatedBy(-lean)/size;
+            Vector2 contact=V(Mount(at+hand,g)-at,dir,g).RotatedBy(-lean)/size;
+            farHand=Vector2.Lerp(farHand,contact,Math.Min(1,whip.Fade*6));
         }
         var frame=mirror.Visible ? VortexArt.Fit(mirror,g) : default;
         if (mirror.Visible) {
@@ -775,13 +818,7 @@ public sealed partial class CelestialRig
             Vector2 handle = V((swing + lean).ToRotationVector2(), dir, g);
             int turn = pointing ? (handle.X < 0 ? -1 : 1) : dir * g * bladeTurn;
             Add(finish, Point(grip), swordSize, handle.ToRotation(), opacity, BladeFace(turn));
-            // A short grip sleeve extends the pommel end only. The guard
-            // remains visible below both hands. No blade or hit segment moves.
-            Vector2 shaft = Point(grip - axis * 8f);
-            Ray(shaft, handle, 17f * size, 4f * size, new Color(21, 12, 36) * opacity);
-            Ray(shaft, handle, 16f * size, 2f * size, (progress >= 3 ? new Color(47, 173, 186) : new Color(177, 59, 63)) * opacity);
-            Ray(Point(grip - axis * 15.4f), handle, 2f * size, 5f * size, new Color(245, 189, 99) * opacity);
-            Ray(Point(grip - axis * 6f), handle, 1f * size, 3f * size, new Color(254, 212, 128) * opacity);
+            Parts[^1]=Parts[^1] with {BraceSide=braceSide,HandScale=size};
         }
         opacity=oldLight;
         if (mirror.Visible) {
@@ -800,10 +837,23 @@ public sealed partial class CelestialRig
             }
             Firearm(at,mirror,frame,g,opacity);
         }
-        float wrist = swing-MathHelper.PiOver2;
-        if (whip.Active) wrist=MathHelper.Lerp(wrist,MathHelper.WrapAngle((farHand-farElbow).ToRotation()-MathHelper.PiOver2),whip.Release);
-        Put(exchangeHands?16:28, farHand, .94f, wrist, true);
-        Put(exchangeHands?28:16, nearHand, .98f,
-            MathHelper.Lerp(swing-MathHelper.PiOver2,.41f,ZenithMotion.Ease(rear*1.24f)));
+        // Fist tiles grip a vertical shaft in local space. Let the
+        // trigger and support wrists turn with the actual gun axis.
+        float nearWrist=swing-MathHelper.PiOver2;
+        float farWrist=nearWrist;
+        if(mirror.Visible){
+            var bore=V(frame.Axis,dir,g).RotatedBy(-lean);
+            float aim=bore.ToRotation();
+            nearWrist=RotateWrist(nearWrist,aim+.13f,mirror.Raise);
+            farWrist=RotateWrist(farWrist,aim-(mirror.Style==Arsenal.Bow?0:.67f),mirror.Raise);
+        }
+        if(whip.Active)
+            farWrist=RotateWrist(farWrist,(farHand-farElbow).ToRotation()-MathHelper.PiOver2,whip.Release);
+        if(rear>0)nearWrist=RotateWrist(nearWrist,.41f,ZenithMotion.Ease(rear*1.24f));
+        Put(exchangeHands?16:28,farHand,.94f,farWrist,true,.94f);
+        Put(exchangeHands?28:16,nearHand,.98f,nearWrist);
+    }
+    internal static float RotateWrist(float start,float end,float phase){
+        return start+MathHelper.WrapAngle(end-start)*phase;
     }
 }

@@ -12,15 +12,16 @@ public struct NebulaCharge
     public static int Period => Tuning.Gear.MagicTicks;
     public static int Grace => Tuning.Gear.MagicGrace;
     public static int Decay => Tuning.Gear.MagicDecay;
-    public static int Max => 6*Period;
+    private static int Ceiling => Ascent.Amp(Ascent.Rank);
+    public static int Max => (Ceiling==4?6:Math.Max(1,Ceiling))*Period;
     private int manaFraction;
     private int halfUnits, hot;
     private bool pendingHit;
     public int Energy => halfUnits / 2;
     internal void ConfirmHit() => pendingHit = true;
     public int Rest { get; private set; }
-    public int Stage => Energy >= Max ? 4 : Math.Min(3,Energy / Period);
-    public float Ink => Math.Clamp((halfUnits - Max) / (float)Max, 0f, 1f);
+    public int Stage => Ceiling==4 && Energy>=Max ? 4 : Math.Min(Math.Min(3,Ceiling),Energy/Period);
+    public float Ink => Ceiling<4 ? 0f : Math.Clamp((halfUnits - Max) / (float)Max, 0f, 1f);
     // Six segments use the old resource clock. The final three form one continuous stroke.
     private int decayRemainder;
     public float Damage => 1f+(Tuning.Gear.MagicBase + (Tuning.Gear.MagicMax-Tuning.Gear.MagicBase) *
@@ -82,7 +83,7 @@ public struct NebulaCharge
         Step(fired || UsingSpell(p), pendingHit && spell);
         int after = Stage;
         if (after > before)
-            ZenithAudio.Play(p, after == 4 ? ZenithCue.FullCharge : ZenithCue.Charge, after);
+            ZenithAudio.Play(p, after == Ceiling ? ZenithCue.FullCharge : ZenithCue.Charge, after);
     }
 
     // Count half-ticks exactly. Neither high hit rates nor extraUpdates
@@ -109,7 +110,7 @@ public struct NebulaCharge
         // Lost contact while still casting has already used its grace.
         // On release, keep the accepted 60 + 30/60/90 decay timeline.
         if (active) Rest = Math.Max(Rest, Grace - 1);
-        if (halfUnits > Max) {
+        if (Ceiling==4 && halfUnits > Max) {
             if (++Rest <= Grace) return;
             // Erase at a constant path speed, even when Period is not divisible by Decay.
             decayRemainder += 2 * Period;

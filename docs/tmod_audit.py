@@ -43,7 +43,7 @@ def unpack(path, release):
         check(0 < count < 4096, "Invalid file count")
         entries = [(string(stream), number(stream), number(stream)) for _ in range(count)]
         check(all(0 <= n <= 64 * 1024 * 1024 for _, n, _ in entries)
-              and sum(n for _, n, _ in entries) < 512 * 1024 * 1024, "Unexpected expanded size")
+              and sum(n for _, n, _ in entries) < 1400 * 1024 * 1024, "Unexpected expanded size")
         result = {}
         for name, size, packed in entries:
             check(name not in result and size >= 0, "Duplicate or invalid entry " + name)
@@ -56,7 +56,9 @@ def unpack(path, release):
                     raise ValueError("Damaged compressed entry " + name) from exc
                 check(decoder.eof and not decoder.unused_data, "Invalid compressed entry " + name)
             check(len(data) == size, "Wrong size for " + name)
-            result[name] = data
+            # Atlas data exceeds 1 GiB in total. Validate each stream and keep
+            # only the texture header and expanded size for the dimension pass.
+            result[name] = (data[:12],len(data)) if name.endswith(".rawimg") else data
         check(not stream.read(1), "Unexpected trailing package data")
     return result
 
@@ -65,14 +67,14 @@ def audit(package, release, props, verify_publish_source=False):
     packed = unpack(package, release)
     direct = {"icon.png", "icon_small.png", "description.txt", "changelog.txt", "LICENSE"}
     raw = {"icon_workshop.rawimg": ROOT / "icon_workshop.png"}
-    for folder in ("Art", "Buffs", "Common", "Items", "Localization", "Projectiles"):
+    for folder in ("Art", "Buffs", "Common", "Items", "Localization", "Projectiles", "Keepsakes", "Music", "Relics", "Remnant", "Sounds"):
         for file in (ROOT / folder).rglob("*"):
             if not file.is_file():
                 continue
             rel = file.relative_to(ROOT)
             if file.suffix == ".png":
                 raw[rel.with_suffix(".rawimg").as_posix()] = file
-            elif file.suffix in {".hjson", ".txt"}:
+            elif file.suffix in {".hjson", ".txt", ".bin", ".wav", ".ogg"}:
                 direct.add(rel.as_posix())
     expected = direct | set(raw) | {"ProjectZenith.dll", "ProjectZenith.pdb", "Info"}
     check(expected == set(packed), "Package missing %s / unexpected %s" %
@@ -83,8 +85,8 @@ def audit(package, release, props, verify_publish_source=False):
           "Missing assembly or debug symbols")
     for key, original in raw.items():
         w, h = dimensions(original)
-        check(packed[key][:12] == struct.pack("<III", 1, w, h)
-              and len(packed[key]) == 12 + w * h * 4, "Invalid raw image " + key)
+        check(packed[key][0] == struct.pack("<III", 1, w, h)
+              and packed[key][1] == 12 + w * h * 4, "Invalid raw image " + key)
     info = io.BytesIO(packed["Info"])
     values = {}
     while True:

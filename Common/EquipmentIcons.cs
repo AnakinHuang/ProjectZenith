@@ -47,6 +47,7 @@ public sealed class EquipmentIcons : ModSystem
         var player = Main.LocalPlayer;
         var state = player.GetModPlayer<ZenithPlayer>();
         if (!player.active || player.dead || !state.Full) { Restore(); return; }
+        using var scope=new Ascent.Scope(player);
         var w = state.Ward;
         ward.Show(w.Layers == 3 ? 0 : w.Layers + 1, "Ward");
         int seconds = (state.RealTicks(w.DodgeWait) + 59) / 60;

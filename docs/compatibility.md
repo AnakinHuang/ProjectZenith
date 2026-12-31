@@ -12,7 +12,7 @@ For Fargo's Souls, the suit checks the live dash method and matches dash bonuses
 
 ### Choose your adventure
 
-Start with Project Zenith alone for melee, ranged, magic and summon play. Add Calamity if you want to open a gravity well with a rogue weapon. You can wear the Empyrean colors in either world.
+All eight trials work standalone. Compatible throwing classes can call Empyrean. Rogue stealth strikes use Calamity. [Trial and finale requirements](trials.md#en)
 
 [See the five paths](showcase.md) / [Compare the four profiles](presets.md) / [Learn to hover](guide.md#english)
 
@@ -79,7 +79,7 @@ The bilingual text update was checked separately in an isolated tModLoader profi
 
 ### 选择你的旅途
 
-单独启用天顶计划即可体验近战、远程、魔法与召唤。想用盗贼武器唤出皇天黑洞，再加上灾厄。只喜欢皇天配色的话，原版环境也能穿。
+天顶计划可独立完成八阶试炼。适配的投掷武器也可唤起皇天，潜伏攻击由灾厄提供。[试炼与终章](trials.md#cn)
 
 [五职业宣传画廊](showcase.md) / [四套预设对照](presets.md) / [如何御剑悬停](guide.md#simplified-chinese)
 

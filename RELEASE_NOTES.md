@@ -1,8 +1,10 @@
-# Project Zenith v1.4.0 - At the Goblin's Anvil
+# Project Zenith v2.0.1 - The Third Knock / 第三下
 
 **Your journey. Your control.**
 
 *From a copper helm to a crown of stars.*
+
+**Film archive / 往期实录**
 
 [▶ v1.2.1 - Starlight in the Scales / 星落鳞间 (56s)](https://youtu.be/TV95Ch1i0lQ)
 
@@ -12,21 +14,19 @@
 
 ## ✨ What's new
 
-- Armor and vanity pieces can now roll accessory modifiers. Armor Reforge takes priority, followed by EVS, then Project Zenith. Class and Unbound Armor modifiers stay exclusive to functional armor.
-- Bring a pet, light pet, minecart, mount or hook to the Goblin Tinkerer. Each can roll accessory modifiers, including Unbound Accessory once unlocked. Equipment Reforge takes priority, followed by EVS, then Project Zenith. Only one mod applies the bonuses.
-- The Goblin charges extra only when the result is Unbound. Zenith armor, Zenith Wings and the Zenith Sigil have a 25% higher base price by default. Hosts can adjust prices and odds. Auto Reforge refreshes the modifier list when the host changes the rules.
-- Fast swings keep their hits and follow-up attacks. By default, timing protection looks for an attack speed bonus from Project Zenith. Earth and Gael's Greatsword now use minimums of 7 and 3 ticks. Whips, spears and fast throws also get hit checks along their path.
-- The Zenith and Stardust Dragons, falling stars and bees from taking damage now use hit cooldowns separate from your weapon. Hosts can turn this off.
-- Hear a guard catch a blow, a charge fill or a stealth lock snap into place. Ability volume starts at 50%. Vortex phase can follow EVS or OTC visibility. Auto-vault has its own switch under Zenith Wings.
+- Give the Zenith Remnant a home. Return the spirits of fallen foes, forge each piece of your kit and face eight trials alone or with friends.
+- Meet the Zenith God in a duel of two blades, ten orbiting swords and one last turn of the prisms. The opening and both endings have their own scenes.
+- Spend your first five Unity Gel on the Sigil, Mirage, Rune, Pact or Scroll. Open Expert bags and check the Remnant for unclaimed rewards.
+- Trade for seals after each victory. Collect trophies, craft missing chapters at a Bookcase and switch Master relic finishes in Shimmer.
+- Keep your old equipment and presets. Return retired fragments to Shimmer for materials. Review the Spirit Record before issuing your first challenge.
 
 ## 🇨🇳 中文更新日志
 
-- 盔甲和对应时装也能重铸饰品词缀。基础重铸依次由 Armor Reforge、EVS、天顶计划接管。职业词缀和全解放盔甲词缀只会出现在功能盔甲上。
-- 带着宠物、光照宠物、矿车、坐骑或抓钩去找哥布林工匠吧。五类杂项装备都能重铸饰品词缀，解锁后还能抽到全解放饰品词缀。依次由 Equipment Reforge、EVS、天顶计划接管基础重铸，同一件装备只结算一次。
-- 哥布林只在这次抽到全解放时加收费用。天顶三件套、天顶之翼和天顶剑印的重铸基价默认提高 25%。房主可调整价格和几率。重铸规则改变后，自动重铸会刷新可选词缀。
-- 攻速过高时，尽量保住挥击命中和后续攻击。挥击保护默认要求天顶计划提供相关攻速加成。无限大地和盖尔大剑的默认下限分别为 7 帧和 3 帧，鞭子、长矛和高速投掷武器会补查攻击轨迹。
-- 天顶星尘龙、原版星尘龙以及受击时召来的落星和蜜蜂不再抢占武器的命中间隔。房主可以单独关闭这项调整。
-- 格挡、闪避、冲刺、星璇虚化、充能、药水转换、锁敌和唤龙都有了声音反馈，技能音量默认 50%。星璇虚化可跟随 EVS 或 OTC 的隐身设置，自动跃障也可以在天顶之翼分区单独关闭。
+- 给天顶残魂留一间空房。交付神魄，逐件锻造盔甲与剑翼，独自或组队迎战八阶试炼。
+- 第八场，天顶神亲自拔剑。双刃交锋、十剑环行，八束棱镜转完最后一圈，胜败各有一幕终章。
+- 首胜的五枚天人合一凝胶，可分别用于剑印、幻术、符文、契约与卷轴。专家及以上记得开袋，再找残魂补领。
+- 首胜后可购买试炼印。收集纪念章，在书架补做传颂之物，大师圣物投入微光即可换色。
+- 旧装备与预设继续使用。旧碎片投入微光返还材料，开战前记得翻一翻「神魄与试炼」。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 

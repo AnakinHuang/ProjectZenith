@@ -11,14 +11,48 @@ namespace ProjectZenith.Common;
 public sealed class ZenithPlayer : ModPlayer
 {
     public bool Helm, Plate, Boots, Full, Wings, Stride, Sigil;
+    internal bool Duskblood, Nanotech;
+    private int relics;
+    internal Item AmmoPouch;
+    private ulong nextMirrorHeal;
+    internal static int MirrorCap => (int)MathF.Round(4f*(1f+Items.ZenithRelic.Extra));
+    internal bool HasRelic => relics!=0;
+    internal bool Wears(Affinity form)=>form is >=Affinity.Vortex and <=Affinity.Empyrean &&
+        (relics & (1 << (int)form))!=0;
+    internal bool Wear(Affinity form)
+    {
+        if (Wears(form)) return false;
+        relics |= 1 << (int)form;
+        return true;
+    }
+    internal bool Unbinds(Item item) => Crowned && SwordAspect.Eligible(item) &&
+        item.type!=ItemID.Zenith && (Sigil || Wears(RelicWeapons.Form(item)));
+    internal bool StrongEcho(Affinity form) => Crowned && (Sigil || Wears(form));
+
     // Only UpdateAccessory can grant flight. Boots alone still grant traversal.
     internal Items.ZenithWings FlightPair;
+    internal int HeadRank=11, ChestRank=11, LegRank=11, WingRank=11;
+    internal bool BloodHead, BloodWing, ShowPair;
+    private int setRank;
+    internal int Rank => setRank>0?setRank:Math.Min(HeadRank,Math.Min(ChestRank,LegRank));
+    internal void CaptureSet() {
+        // EVS projects each bag or alternate column into slots 0..2 while
+        // applying a set. A set-only callback need not have run UpdateEquip.
+        if (Player.armor[0]?.ModItem is Items.ZenithHelm head &&
+            Player.armor[1]?.ModItem is Items.ZenithPlate chest &&
+            Player.armor[2]?.ModItem is Items.ZenithGreaves legs) {
+            setRank=Math.Min(head.Rank,Math.Min(chest.Rank,legs.Rank));
+            BloodHead=head.Crimson;
+        }
+    }
+    internal bool Crowned => Full && Rank==Ascent.Final;
+    internal GearProfile FlightStats => Ascent.At(WingRank);
     internal bool HoverInput, NativeHover;
     private int flightLogDelay;
     private float incomingFallSpeed;
     // Credit fractional progress only while the sword is actually held.
     // Combat, immunity, echo, active movement and visual clocks remain real-time.
-    internal int LinkPercent => Sigil && Player.active && !Player.dead && Player.HeldItem.type==ItemID.Zenith
+    internal int LinkPercent => Crowned && Sigil && Player.active && !Player.dead && Player.HeldItem.type==ItemID.Zenith
         ? Tuning.Gear.ZenithRecovery : 0;
     private int linkFraction;
     internal int BonusTick { get; private set; }
@@ -67,8 +101,8 @@ public sealed class ZenithPlayer : ModPlayer
     internal int RemoteStage;
     internal bool Observer => Main.netMode == NetmodeID.MultiplayerClient && Player.whoAmI != Main.myPlayer;
     // Stamps 3 through 66 are positions on the outer star, all at tier III.
-    internal int LensStage => !Observer ? Nebula.Stage : RemoteStage == 67 ? 4 : Math.Min(3,RemoteStage);
-    internal float Stroke => Observer ? Math.Clamp((RemoteStage-3)/64f,0,1) : Nebula.Ink;
+    internal int LensStage => Math.Min(Ascent.Amp(Rank),!Observer ? Nebula.Stage : RemoteStage==67?4:Math.Min(3,RemoteStage));
+    internal float Stroke => Rank<7 ? 0 : Observer ? Math.Clamp((RemoteStage-3)/64f,0,1) : Nebula.Ink;
     internal int Flash, BlockSide, Glow;
     private DodgeFade dodgeFade;
     internal int Blink => dodgeFade.ActionLeft;
@@ -147,8 +181,29 @@ public sealed class ZenithPlayer : ModPlayer
             Volley.Weapon(Player, Player.HeldItem);
     }
 
+    private void RelicHit(Affinity form, NPC n, bool crit, int damage, int identity=-1)
+    {
+        if (damage<=0 || !Player.active || Player.dead || !CombatContact.Valid(n)) return;
+        if (Wears(form)) PressureContact.ClassHit(Player,n,form,identity);
+        if (form!=Affinity.Empyrean || !Duskblood || !crit || Player.whoAmI!=Main.myPlayer ||
+            Main.netMode==NetmodeID.Server || n.type==NPCID.TargetDummy || n.immortal || n.lifeMax<=5 ||
+            Player.moonLeech || Player.HasBuff(BuffID.MoonLeech) || !float.IsFinite(Player.lifeSteal) ||
+            Player.lifeSteal<1 || Main.GameUpdateCount<nextMirrorHeal) return;
+        bool scroll=Wears(Affinity.Empyrean);
+        int ratio=scroll?100+Tuning.Endgame.GauntletBonus:100;
+        int heal=Math.Min(Math.Min(scroll?MirrorCap:4,Math.Max(1,(int)((long)damage*ratio/5000))),
+            Math.Min(Player.statLifeMax2-Player.statLife,(int)Player.lifeSteal));
+        if (heal<=0) return;
+        nextMirrorHeal=Main.GameUpdateCount+60;
+        Player.lifeSteal-=heal;
+        Player.Heal(heal);
+        if (Main.netMode==NetmodeID.MultiplayerClient)
+            NetMessage.SendData(MessageID.PlayerLifeMana, number:Player.whoAmI);
+    }
+
     public override void OnHitNPCWithItem(Item item, NPC target, NPC.HitInfo hit, int damageDone)
     {
+        if (HasRelic || Duskblood) RelicHit(RelicWeapons.Form(item),target,hit.Crit,damageDone);
         if (Full && !Player.dead && damageDone > 0) Focus.Observe(Player,target);
         if (damageDone > 0 && item.type == Player.HeldItem.type) {
             SolarResponse.Hit(this,target);
@@ -158,6 +213,8 @@ public sealed class ZenithPlayer : ModPlayer
 
     public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
     {
+        if ((HasRelic || Duskblood) && proj.owner==Player.whoAmI && WeaponOrigin.Accept(proj))
+            RelicHit(RelicWeapons.Form(proj),target,hit.Crit,damageDone,proj.identity);
         if (proj.ModProjectile is Projectiles.ZenithDragon soul) {
             // A real dragon hit can call the apparition. It must not feed
             // the echo clock, wing volley or the next dragon's charge.
@@ -210,6 +267,10 @@ public sealed class ZenithPlayer : ModPlayer
 
     public override void ResetEffects()
     {
+        relics=0; AmmoPouch=null; Duskblood=Nanotech=false;
+        setRank=0;
+        HeadRank=ChestRank=LegRank=WingRank=11;
+        BloodHead=BloodWing=ShowPair=false;
         Helm = Plate = Boots = Full = Wings = Stride = Sigil = false;
         FlightPair = null;
         NativeHover = false;
@@ -245,6 +306,7 @@ public sealed class ZenithPlayer : ModPlayer
 
     private void ResetSession()
     {
+        nextMirrorHeal=0;
         ClearRelease();
         ResetOffense();
         Ward.ResetSession();
@@ -277,17 +339,17 @@ public sealed class ZenithPlayer : ModPlayer
     public override void PostUpdate()
     {
         Contacts.Resolve(this);
-        Nebula.Update(Player, Full);
+        Nebula.Update(Player, Full && Rank>=2);
         Contacts.Sync(this);
         if (!Main.dedServ)
             Motion.Stardust.Update(Player,Full);
         if (Full && Player.active && !Player.dead && !Main.dedServ && !Main.gameMenu)
             Motion.Wave.Tick(Math.Min(3,LensStage),
                 Main.LocalPlayer.GetModPlayer<ZenithPlayer>().Hidden,Stroke>=1,Motion.Charging);
-        obstacleJump.FinishStep(Player, Wings && LedgeInput.Enabled);
-        Volley.Tick(Player, Wings);
+        obstacleJump.FinishStep(Player, Wings && WingRank>=6 && LedgeInput.Enabled);
+        Volley.Tick(Player, Wings && WingRank>=3);
         Focus.Tick(Player,Full);
-        Whips.Update(Player, Full);
+        Whips.Update(Player, Full && Rank>=2);
         if (boundBlade != null && (!ReferenceEquals(boundBlade, Player.HeldItem) || !Released(boundBlade))) ClearRelease();
     }
 
@@ -296,12 +358,17 @@ public sealed class ZenithPlayer : ModPlayer
 
     public override void PostUpdateEquips()
     {
+        // Fallback for slot providers that grant UpdateAccessory without UpdateEquip.
+        if (AmmoPouch!=null && !Main.dedServ && Player.whoAmI==Main.myPlayer && !TerraBotWard.Owns(Player))
+            CalamityRelics.Reserve(AmmoPouch);
+        if(Wings && WingRank<7 && Player.equippedWings?.ModItem is Items.ZenithWings worn && worn.Rank==WingRank && Player.wingTimeMax is 360 or 390)
+            Player.wingTimeMax=FlightStats.FlightTime;
         if (Plate)
-            Player.statLifeMax2 = Full ? Resonance.Life(Player.statLifeMax2) : Player.statLifeMax2 + Tuning.Gear.Life;
+            Player.statLifeMax2 += Ascent.At(ChestRank).Life + (Full ? Player.statLifeMax2*Ascent.At(Rank).LifeRate/100 : 0);
         incomingFallSpeed = Player.velocity.Y * Player.gravDir;
         TrackRelease();
         Step(!Player.dead && Player.active);
-        if (Full && Player.itemAnimation > 0 && (Player.HeldItem.type == ItemID.Zenith || Sigil))
+        if (Crowned && Player.itemAnimation > 0 && (Player.HeldItem.type == ItemID.Zenith || Sigil || HasRelic))
             ZenithStrike.Attack(Player, Player.HeldItem, true);
     }
     public override void UpdateDead() { HoverInput = NativeHover = false; ResetOffense(); Whips.Reset(true); Focus.Reset(); obstacleJump.Reset(); ClearRelease(); Volley.Clear(Player); Step(false); }
@@ -313,6 +380,7 @@ public sealed class ZenithPlayer : ModPlayer
         linkFraction=rate>0 ? linkFraction+rate : 0;
         BonusTick=linkFraction/100;
         linkFraction%=100;
+        if (Full) Ward.Limit(Rank);
         Ward.Step(Full, alive);
         if (BonusTick!=0) Ward.Step(true,true);
         if (!Main.gameMenu && OwnsWard)
@@ -325,7 +393,7 @@ public sealed class ZenithPlayer : ModPlayer
             bool manifested = Full && !viewer.Hidden;
             Carrier = alive ? MathHelper.Clamp(Carrier + (manifested ? .1f : -.1f), 0f, 1f) : 0f;
             if (!Full || !alive) Motion.CancelCast();
-            bool cast = alive && Full && (NebulaCharge.UsingSpell(Player) ||
+            bool cast = alive && Full && Rank>=2 && (NebulaCharge.UsingSpell(Player) ||
                 Player.itemAnimation>0 && !Player.CCed && !Player.noItems && CombatAffinity.HealingCast(Player.HeldItem));
             if (alive && (Full || Wings || Player.wings > 0))
                 Motion.Update(Player.direction, Player.velocity.X, Player.velocity.Y * Player.gravDir,
@@ -340,7 +408,8 @@ public sealed class ZenithPlayer : ModPlayer
                 ZenithStrike.Classify(Player.HeldItem) != EchoSource.None;
             Vector2 aim = new(Player.direction, 0);
             if (attacking) {
-                if (Player.whoAmI == Main.myPlayer) aim = Main.MouseWorld - Player.MountedCenter;
+                if (TerraBotWard.Autonomous(Player)) aim=TerraBotWard.PoseAim(Player)-Player.MountedCenter;
+                else if (TerraBotWard.HasPointer(Player)) aim = Main.MouseWorld - Player.MountedCenter;
                 else if (Player.HeldItem.useStyle == ItemUseStyleID.Shoot)
                     aim = Player.itemRotation.ToRotationVector2() * Player.direction;
             }
@@ -379,11 +448,11 @@ public sealed class ZenithPlayer : ModPlayer
     public override void TransformDrawData(ref Terraria.DataStructures.PlayerDrawSet drawInfo)
     {
         if (drawInfo.DrawDataCache == null) return;
+        using var scope=new Ascent.Scope(Player);
+        if (Main.dedServ || !ReferenceEquals(drawInfo.drawPlayer,Player)) return;
+        int shown=CelestialArt.VisibleArmor(drawInfo.DrawDataCache);
         if (!Full || drawInfo.headOnlyRender || Main.gameMenu) {
-            // A vanity helmet or a portrait has no full-suit color pass.
-            if (!Main.dedServ && ReferenceEquals(drawInfo.drawPlayer,Player) &&
-                Player.head>0 && Player.head==ModContent.GetInstance<Items.ZenithHelm>().Item.headSlot)
-                CelestialArt.DressHelmet(drawInfo.DrawDataCache,Player);
+            if(shown!=0) CelestialArt.Dress(ref drawInfo,shown);
             return;
         }
         if (Player.invis || !Player.active || Player.dead) return;
@@ -396,7 +465,7 @@ public sealed class ZenithPlayer : ModPlayer
                 // A rift never fades the player when its replacement is hidden.
                 if (settings.DefaultForm!=ArmorForm.Zenith)
                     CelestialArt.WearTheme(drawInfo.DrawDataCache,settings.DefaultForm);
-                CelestialArt.Dress(ref drawInfo);
+                CelestialArt.Dress(ref drawInfo,shown);
                 return;
             }
             if(rush.Pose.Lean>0)CelestialArt.Launch(drawInfo.DrawDataCache,rush.Pose,Player);
@@ -424,7 +493,7 @@ public sealed class ZenithPlayer : ModPlayer
                     Motion,SolarHeat,rush.Pose,red,phase.Blend);
                 if(form!=ArmorForm.Zenith) CelestialArt.WearTheme(drawInfo.DrawDataCache,form);
             }
-            CelestialArt.Dress(ref drawInfo);
+            CelestialArt.Dress(ref drawInfo,shown);
             CelestialArt.RushWear(ref drawInfo,this,phase,rush);
         }
         if (!Main.dedServ && drawInfo.shadow == 0f && ReferenceEquals(drawInfo.drawPlayer, Player) &&
@@ -500,15 +569,24 @@ public sealed class ZenithPlayer : ModPlayer
     }
 
     // The held instance and only its own tooltip can see the bonuses.
-    internal bool Released(Item item) => Full && !Player.dead && Player.active &&
-        (item.type==ItemID.Zenith || Sigil && SwordAspect.Eligible(item)) && SwordAspect.Selected(Player,item);
-    internal static float WeaponFactor(Item item) => item.type==ItemID.Zenith ? ZenithRelease.Boost : 1f+Tuning.Gear.SigilBoost/100f;
+    internal bool Released(Item item) => Crowned && !Player.dead && Player.active &&
+        (item.type==ItemID.Zenith || Unbinds(item)) && SwordAspect.Selected(Player,item);
+    // Apply after the set's damage calibration. Do not recalculate the Earth
+    // target with the faster swing or feed the multiplier back into it.
+    internal const int SwordBonus=10;
+    private float SwordLink => Sigil ? 1f+SwordBonus/100f : 1f;
+    internal float WeaponFactor(Item item) => item.type==ItemID.Zenith
+        ? ZenithRelease.Boost*SwordLink : 1f+Tuning.Gear.SigilBoost/100f;
 
     public override float UseSpeedMultiplier(Item item) => Released(item) ? WeaponFactor(item) : 1f;
 
     public override void ModifyWeaponDamage(Item item, ref StatModifier damage)
     {
-        if (Released(item)) damage *= item.type==ItemID.Zenith ? ZenithRelease.DamageFactor : WeaponFactor(item);
+        if ((Duskblood || Nanotech) && RelicWeapons.Form(item)==Affinity.Empyrean) {
+            float strength=Wears(Affinity.Empyrean) ? 1f+Items.ZenithRelic.Extra : 1f;
+            damage += Nanotech ? .15f*(strength-RelicWeapons.ThrowingShare(item)) : .12f*strength;
+        }
+        if (Released(item)) damage *= item.type==ItemID.Zenith ? ZenithRelease.DamageFactor*SwordLink : WeaponFactor(item);
     }
 
     public override void ModifyWeaponCrit(Item item, ref float crit)
@@ -528,6 +606,8 @@ public sealed class ZenithPlayer : ModPlayer
     {
         // Scale the input stat only. Terraria reconstructs the Zenith swing
         // from cursor and target positions after this hook.
+        if (Nanotech && !Empyrean.Native(item) && RelicWeapons.Form(item)==Affinity.Empyrean)
+            velocity *= 1f+.15f*(1f+Items.ZenithRelic.Extra);
         if (Released(item) && (item.type!=ItemID.Zenith || type==item.shoot)) velocity *= WeaponFactor(item);
     }
 
@@ -552,13 +632,13 @@ public sealed class ZenithPlayer : ModPlayer
             return;
         }
         if (FlightPair?.FlightEnabled == true && !HoverInput) ZenithFlight.FastFall(Player, incomingFallSpeed);
-        if (Wings || Stride) Player.runAcceleration *= 1f + (Wings && ZenithFlight.Boosted(Player) ? Tuning.Gear.WingAcceleration/100f : 0f) + (Stride ? Tuning.Gear.Acceleration/100f : 0f);
+        if (Wings || Stride) Player.runAcceleration *= 1f + (Wings && ZenithFlight.Boosted(Player) ? FlightStats.WingAcceleration/100f : 0f) + (Stride ? Ascent.At(LegRank).Acceleration/100f : 0f);
     }
     public override void PreUpdateMovement()
     {
-        if (Wings) ZenithFlight.Level(Player);
+        if (Wings && !DuelMember.Watching(Player)) ZenithFlight.Level(Player);
         if (Main.dedServ || Main.gameMenu) return;
-        Motion.Aerial.Step(Player, Wings, Motion.FeatherTicks);
+        Motion.Aerial.Step(Player, Wings && WingRank>=4, Motion.FeatherTicks);
         if (flightLogDelay > 0) flightLogDelay--;
         if (flightLogDelay == 0 && Player.whoAmI == Main.myPlayer && (Wings || Full)
             && (HoverInput || Player.TryingToHoverDown && Player.controlJump)
@@ -590,7 +670,7 @@ public sealed class ZenithPlayer : ModPlayer
         return true;
     }
 
-    public override bool CanConsumeAmmo(Item weapon, Item ammo) => !Boots || Main.rand.Next(100) >= Tuning.Gear.AmmoSave;
+    public override bool CanConsumeAmmo(Item weapon, Item ammo) => !Boots || Main.rand.Next(100) >= Ascent.At(LegRank).AmmoSave;
 
     public override void ModifyHitByNPC(NPC npc, ref Player.HurtModifiers modifiers)
     {

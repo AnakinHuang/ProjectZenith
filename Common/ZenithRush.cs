@@ -61,7 +61,8 @@ public readonly record struct RushPose(RushKind Kind,int Side,int Tick,int End,b
     public RushPose Next() => Visible || Tick<VeilEnd ? this with { Tick=Tick+1, Transit=Math.Max(0,Transit-1) } : default;
     // Fixed durations, including the push-off and the braking steps. A
     // single multiplier affects both peak speed and integrated distance.
-    public int WallTiles => RiftPath.Allowance(ScaledBonus(Bonus,Scales));
+    internal int Stage {get;init;}
+    public int WallTiles => Stage is >0 and <7 ? Ascent.Wall(Stage) : RiftPath.Allowance(ScaledBonus(Bonus,Scales));
     public bool Amber { get; init; }
     public int Shells { get; init; }
     internal ScaleEffect Scales { get; init; }
@@ -75,7 +76,7 @@ public readonly record struct RushPose(RushKind Kind,int Side,int Tick,int End,b
     // Apply the opening impulse to the bonus only. The original dash
     // envelope remains the floor, and the tile scanner retains its bound.
     private float Impulse(int t) => Amber ? 1f+MathF.Pow(.9f,t) : 1f;
-    public float SpeedAt(int t) => t<0||t>=End ? 0 : Math.Min(48f,Impulse(t)*Factor*(Kind==RushKind.Rift ? t switch {
+    public float SpeedAt(int t) => t<0||t>=End ? 0 : Math.Min(48f,Impulse(t)*Factor*Ascent.Reach(Stage,Kind==RushKind.Rift)*(Kind==RushKind.Rift ? t switch {
         0=>4,1=>7,2=>11,3=>16,4=>21,5=>26,17=>28,18=>24,19=>18,20=>12,21=>7,_=>30
     } : t switch {0=>6,1=>10,2=>14,3=>18,4=>21,5=>23,19=>22,20=>19,21=>16,22=>12,23=>7,_=>24}));
     public float Speed=>SpeedAt(Tick);
@@ -135,7 +136,7 @@ public sealed class ZenithRush : ModPlayer
     private readonly HashSet<int> struck=new();
     internal readonly MotionPrints Prints=new();
     private bool Owner=>Main.netMode!=NetmodeID.Server && Player.whoAmI==Main.myPlayer;
-    private bool Equipped=>Player.active&&!Player.dead&&Player.GetModPlayer<ZenithPlayer>().Full;
+    private bool Equipped=>Player.active&&!Player.dead&&Player.GetModPlayer<ZenithPlayer>() is {Full:true,Rank:>=2};
     private bool Free=>!Player.CCed&&!Player.frozen&&!Player.webbed&&!Player.tongued&&!Player.stoned&&
         !Player.mount.Active&&!Player.pulley&&Player.grapCount==0&&Player.grappling[0]<0&&
         !Player.shimmering&&!Player.sleeping.isSleeping&&!Player.sitting.isSitting;
@@ -171,13 +172,14 @@ public sealed class ZenithRush : ModPlayer
     private void Begin(int side,bool rift,bool gold,ScaleEffect visual=ScaleEffect.None)
     {
         var state=Player.GetModPlayer<ZenithPlayer>();
+        if(state.Rank<2 || rift && state.Rank<4) return;
         float heat=rift ? 0 : Math.Max(Pose.Flame,state.Sun.Heat);
         state.Sun.Interrupt();
         int fargo=RushIntegration.Fargo(Player);
         activeGear=Gear.Resolve(fargo);
         int bonus=Math.Max(activeGear.Velocity,Player.dashType>0?8:0);
         Pose=new(rift?RushKind.Rift:RushKind.Solar,side,0,rift?RushPose.RiftTime:RushPose.SolarTime,rift&&gold,Bonus:bonus,StartHeat:heat) {
-            Amber=activeGear.Amber, Shells=RushIntegration.ShellCount(Player,activeGear),
+            Stage=state.Rank, Amber=activeGear.Amber, Shells=RushIntegration.ShellCount(Player,activeGear),
             Scales=Owner ? RushIntegration.Scales(Player,spend:true) : visual
         };
         impacted=false;
@@ -222,6 +224,7 @@ public sealed class ZenithRush : ModPlayer
             return;
         }
         if(!Owner) { ApplyDefense(); return; }
+        if(DuelMember.Watching(Player)){Finish();return;}
         var vortex=Player.GetModPlayer<VortexPlayer>();
         if(!Free||Player.dashDelay<0) {Finish();return;}
         if(Pose.Moving && (Pose.Kind==RushKind.Rift)!=vortex.Active)Finish();
@@ -229,7 +232,7 @@ public sealed class ZenithRush : ModPlayer
             !Main.editChest && RushIntegration.Hotkey)
             side=Player.controlLeft==Player.controlRight?Player.direction:Player.controlRight?1:-1;
         if(side!=0 && !Pose.Moving && Wait==0 && Player.dashDelay==0 && !Main.gameMenu && !Player.noItems) {
-            Begin(side,vortex.Active,Player.HeldItem.type==ItemID.Zenith);
+            Begin(side,vortex.Active,Player.GetModPlayer<ZenithPlayer>().Crowned && Player.HeldItem.type==ItemID.Zenith);
             ZenithAudio.Play(Player, vortex.Active ? ZenithCue.VortexDash : ZenithCue.SolarDash);
             Player.timeSinceLastDashStarted=0;
             Player.GetModPlayer<ZenithPlayer>().obstacleJump.Reset();
@@ -267,6 +270,7 @@ public sealed class ZenithRush : ModPlayer
     {
         if(!Owner)return;
         Unreserve();
+        if(DuelMember.Watching(Player))return;
         var a=Pose;
         // Surrender control to walking/flight on release without leaving
         // a long tail of forced horizontal speed. Preserve external impulses.
@@ -279,7 +283,7 @@ public sealed class ZenithRush : ModPlayer
         bool rift=a.Kind==RushKind.Rift;
         if(rift!=Player.GetModPlayer<VortexPlayer>().Active){Finish();return;}
         if(Player.itemAnimation==0&&!Player.channel)Player.ChangeDir(a.Side);
-        bool pass=rift && WallWait==0;
+        bool pass=rift && WallWait==0 && a.WallTiles>0;
         // Levelling starts on the first active frame, even before the
         // hilt forms. Waiting at a wall must not drift down into its base.
         if(rift)Player.velocity.Y=0;
@@ -357,7 +361,7 @@ public sealed class ZenithRush : ModPlayer
         var from=before+Player.Size*.5f;
         foreach(var npc in Main.ActiveNPCs){
             if(npc.friendly || npc.townNPC || npc.dontTakeDamage || npc.immortal || npc.CountsAsACritter ||
-                !npc.CanBeChasedBy(Player) || !Touches(Pose,from,Player.Center,(int)Player.gravDir,npc.Hitbox,high) ||
+                !DuelField.MayAttack(Player,npc) || !npc.CanBeChasedBy(Player) || !Touches(Pose,from,Player.Center,(int)Player.gravDir,npc.Hitbox,high) ||
                 !Player.CanNPCBeHitByPlayerOrPlayerProjectile(npc,null) || !(blade && Pose.Gate==Pose.Tick) && !Player.CanHit(npc))continue;
             if(!struck.Add(npc.realLife>=0?npc.realLife:npc.whoAmI))continue;
             var melee=DamageClass.Melee;
@@ -389,7 +393,7 @@ public sealed class ZenithRush : ModPlayer
     {
         nearby.Clear();
         foreach (var npc in Main.ActiveNPCs) {
-            if (!npc.CanBeChasedBy(Player) || npc.friendly || npc.townNPC || npc.CountsAsACritter ||
+            if (!DuelField.MayAttack(Player,npc) || !npc.CanBeChasedBy(Player) || npc.friendly || npc.townNPC || npc.CountsAsACritter ||
                 Vector2.DistanceSquared(npc.Hitbox.ClosestPointInRect(center),center)>70*70 ||
                 !Player.CanNPCBeHitByPlayerOrPlayerProjectile(npc,null) ||
                 !Collision.CanHitLine(center,1,1,npc.position,npc.width,npc.height) ||
@@ -402,7 +406,7 @@ public sealed class ZenithRush : ModPlayer
     {
         if(!Owner)return;
         if(stepped && Pose.Moving && Equipped) {
-            Impact();
+            if(Pose.Stage>=3) Impact();
             if(brake){Player.velocity.X=0;Finish();}
         }
         // The equipment icon is refreshed with the other three-piece
@@ -437,6 +441,7 @@ public sealed class ZenithRush : ModPlayer
             (action==0 && detail>(int)ScaleEffect.Tired) ||
             (action==1 && (detail<8||detail>248||mode==0)) ||
             (action==2 && detail!=0))return;
+        using var scope=new Ascent.Scope(Main.player[owner]);
         var actor=Main.player[owner].GetModPlayer<ZenithRush>();
         if(!actor.Equipped)return;
         if(action==0) {
@@ -447,7 +452,7 @@ public sealed class ZenithRush : ModPlayer
             if(id!=actor.serial||!actor.Pose.Moving||actor.Pose.Side!=side||
                 mode!=(actor.Pose.Kind==RushKind.Solar?0:actor.Pose.Gilded?2:1))return;
             if(action==1){
-                if(actor.Pose.Kind!=RushKind.Rift||actor.WallWait>0)return;
+                if(actor.Pose.Kind!=RushKind.Rift||actor.WallWait>0||actor.Pose.WallTiles==0 || detail*2>actor.Pose.WallTiles*16+48)return;
                 actor.Pose=actor.Pose.Cross(detail*2f,0,RiftFrames);
                 actor.WallWait=RiftDelay;
                 actor.Prints.Clear();

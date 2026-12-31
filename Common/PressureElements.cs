@@ -67,7 +67,7 @@ public sealed class PressureElements : ModSystem
     private static void Apply(NPC npc,int type,ref int index,ref int damage)
     {
         var mark=npc.GetGlobalNPC<PressureState>();
-        if (!mark.CanDrain(npc)) return;
+        if (mark.Rank!=11 || !mark.CanDrain(npc)) return;
         int before=Math.Min(0,npc.lifeRegen);
         (mark.Unbound ? unbound : regular)(npc,type,ref index,ref damage);
         mark.ElementalLoss=before-npc.lifeRegen;

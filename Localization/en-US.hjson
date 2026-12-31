@@ -2,9 +2,141 @@ Mods: {
 	ProjectZenith: {
 		DisplayName: "[c/83E5E5:Project] [c/E3C989:Zenith] [c/83E5E5:天顶][c/E3C989:计划]"
 
+		Voices: {
+			DuelThought1: "“Let’s see if the grass remembers my footsteps this time.”"
+			DuelThought2: "“Strange. When it rains, even the blade echoes.”"
+			DuelThought3: "“I counted. After dark, we cast one shadow between us.”"
+			DuelThought4: "“Third crack in the shield. It’ll hold.”"
+			DuelThought5: "“The sun went down. My half is still burning.”"
+			DuelThought6: "“There I go again, leaving room for you on my right.”"
+			DuelThought7: "“One, two… ten blades. Where did that eleventh note come from?”"
+			DuelThought8: "“So this is what it’s like to feel the hilt slip in my palm.”"
+			DuelPass1: "“But I had you lined up! Again!”"
+			DuelPass2: "“Good footwork. All I cut was rain.”"
+			DuelPass3: "“Right through my shadow. Nicely done.”"
+			DuelPass4: "“You slipped past the rim of my shield? Bold.”"
+			DuelPass5: "“A hair’s breadth. You left exactly that much, didn’t you?”"
+			DuelPass6: "“I know that step. I used to take it for you.”"
+			DuelPass7: "“You fooled all ten blades.”"
+			DuelPass8: "“What a sidestep! My own blade cleared your path.”"
+			DuelBruise1: "“Did that hurt? Try not to parry with your forehead.”"
+			DuelBruise2: "“Even a slime would jump the second time.”"
+			DuelBruise3: "“Dodge with your eyes shut? You actually tried it?”"
+			DuelBruise4: "“A helmet and a shield do have their differences.”"
+			DuelBruise5: "“Are you trying to collect the whole set of hits?”"
+			DuelBruise6: "“Mind your footing. Both my hands are full.”"
+			DuelBruise7: "“Fine armor. We needn’t test it on every swing.”"
+			DuelBruise8: "“Two knocks already. Waiting for the third?”"
+			DuelPotion1: "“Easy. I heard your teeth hit the glass.”"
+			DuelPotion2: "“At last. Watching that bottle swing on your belt made me nervous.”"
+			DuelPotion3: "“Still warm? Good. Don’t let the night take you yet.”"
+			DuelPotion4: "“Perfect timing. The brewmaster would approve.”"
+			DuelPotion5: "“Good. You’ll see another sunrise.”"
+			DuelPotion6: "“Drink up. I’ll cover the right… Old habits.”"
+			DuelPotion7: "“Bottle empty, grip steady. Good.”"
+			DuelPotion8: "“Keep that life a little longer. You owe me a stroke.”"
+			DuelClear1: "“A whole turn and not a singed hem. How?”"
+			DuelClear2: "“I split the raindrops. You came through untouched.”"
+			DuelClear3: "“Night itself split open, and there you stand, grinning.”"
+			DuelClear4: "“The light bent around you… No. You went around the light.”"
+			DuelClear5: "“I saw you walk between the flares.”"
+			DuelClear6: "“Both sides are yours this time. I’ve nothing left to teach.”"
+			DuelClear7: "“Well walked. Even I saw that path for only an instant.”"
+			DuelClear8: "“Eight shafts of starlight. Not one touched you. Magnificent!”"
+			DuelAnswer1: "“Yes! Just as my grip eased.”"
+			DuelAnswer2: "“That stroke beat the rain to the ground.”"
+			DuelAnswer3: "“Your blade arrived before the dawn.”"
+			DuelAnswer4: "“The instant my guard dropped. You learn fast.”"
+			DuelAnswer5: "“Well timed. Day yields to night in a blink.”"
+			DuelAnswer6: "“Fast. I almost blocked it for you out of habit.”"
+			DuelAnswer7: "“You beat all ten swords back to me.”"
+			DuelAnswer8: "“Between one breath and the next. Beautiful!”"
+			DuelMusing1: "“When we’re done, show me how to put this thing away.”"
+			DuelMusing2: "“The stain won’t wash out. At least the rust is gone.”"
+			DuelMusing3: "“Now I see why you carry so many torches.”"
+			DuelMusing4: "“I’ll need the Goblin Tinkerer after this. Does he take gel?”"
+			DuelMusing5: "“If all I have left is half a moon, I’ll light your way home with it.”"
+			DuelMusing6: "“The land has a long memory. It still knows us both.”"
+			DuelMusing7: "“That little blade at your belt is rattling again. Wants a turn?”"
+			DuelMusing8: "“A shadow of my own at last. Why do I still want to stand behind you?”"
+			SealBack: "“Where’s the seal? Put it back in your inventory. I can wait.”"
+			BotJoined: "“You’re in, {0}. That means you get to take a few hits, too.”"
+			BotOut: "“{0} is watching this round. Follow a challenger and stay close to the party next time.”"
+			BotSite: "“No safe footing for {0}. You’ll be watching this round.”"
+			Challenge0: "“I only remember which side to guard when you reach out.”"
+			Won0: "“You hear me? Good. Did that last blow hurt?”"
+			Challenge1: "“Remember this shortsword? Try to catch my first strike.”"
+			Won1: "“Steady hands. Three gel, three pieces of armor. Try the anvil.”"
+			Challenge2: "“My other self had the same dream. Only the rain was red.”"
+			Won2: "“Violet or crimson, the rain feels just as cold.”"
+			Challenge3: "“I thought I held the night at bay. I was trapped inside its moon.”"
+			Won3: "“You split the moon in two. At last I could walk free.”"
+			Challenge4: "“See these three cracks in my shield? You stood behind each one.”"
+			Won4: "“Three blocks. For the fourth strike, I shall learn to dodge.”"
+			Challenge5: "“I saw only half a sun that day. You were holding the other half.”"
+			Won5: "“The circle is closed. For once I can see the whole sun.”"
+			Challenge6: "“You take the left. I’ll take the right. Just like the first time… I remember.”"
+			Won6: "“Your Terra Blade is faster than mine. Next time, chase the stars.”"
+			Challenge7: "“Raise your Terra Blade. Remember how heavy that copper shortsword felt?”"
+			Won7: "“Once you’ve held Zenith, the armor and the wings, bring me light and dark.”"
+			Challenge8: "“Light and dark. Body and soul. Two knocks from within. The third is mine.”"
+			Won8: "“Ten blades at rest. Why does that copper shortsword of yours sound so smug?”"
+			Ready: "“I always stood behind you. Today, let me see you draw your blade.”"
+			Again: "“Another round? Same as always. You take the left. I’ll take the right.”"
+			Copper: "“That copper shortsword used to take you both hands to lift.”"
+			Claim: "Your trial rewards are waiting with the Zenith Remnant."
+			ClaimBag: "Your gel is in the treasure bag. See the Remnant for bonus gear or missed rewards."
+			Union: "The Third Tap · Claim your Unity Gel from the Remnant."
+			UnionBag: "The Third Tap · One Unity Gel in the bag. First win here? Claim four more from the Remnant."
+			MovedIn: "The Zenith Remnant has moved in.   “Did you leave that light on for me?”"
+			Sale: "“There you go. Try not to break it.” Your purchase is at your feet."
+			Money: "Check your coins, matching gel and room for change."
+			Collected: "Collected · {0}"
+			Awoke: "A soul appears · {0}"
+			Missing: "{0} · Your next victory guarantees a Psyche."
+			Already: "{0} has already appeared or been collected in this world."
+			Offered: "Spirits returned ×{0}"
+			Gained: "The host has reached {0}. Start a new invitation to confirm the tier."
+			Locked: "Trial tier · {0} (locked to the host)"
+			WallNear: "“Mind the walls. They’re closing in.”"
+			LastCircle: "“The last circle is ours.”"
+			WallHeld: "“The seal holds. Stay inside the ring.”"
+			Level0: "Lunar"
+			Level1: "Tarragon"
+			Level2: "Cosmilite"
+			Level3: "Auric"
+			Fight: "A fight is already underway or this trial is still locked."
+			Sky: "No safe landing in the sky. Move a little or start in the wild."
+			Ground: "Move away from towns, world edges and obstacles, or try the sky."
+			Gate: "The site or requirements changed. Trial canceled."
+			Step: "Find safe ground, then try again."
+			Site: "Landing blocked. Trial canceled."
+			Fail: "Summon failed. Trial canceled. No seal was spent."
+			Talk: "Nothing to offer here. Collect the final gear and Zenith before returning both souls."
+			Check: "Offer the required spirits, meet the world requirements and clear the previous trial."
+			Empty: "No rewards waiting."
+			Paid: "Your rewards are at your feet."
+			Sunlit: "Zenith · Empress of Light has awoken!"
+			Daybreak: "The Remnant now sells Daybreak Seals. Lacewings summon the ordinary Empress again."
+			NotReady: "No soul yet. Craft or pick up all four final pieces and Zenith, then survive the fight."
+			Lace: "A player with all five items recorded must kill a lacewing in the daytime Hallow."
+			Sun: "For the Soul of Light, deal all damage in daylight. Damage over time counts too."
+			Rest: "“Catch your breath. I’ll be here when you’re ready.”"
+			Home: "“You can hear me? Good. Did that last blow hurt?” The Zenith Remnant needs a vacant house."
+		}
+
+		Rush: {
+			First: "The brimstone dies down. Two knocks sound behind the door."
+			Mutant: The Mutant falls silent. Two knocks break the stillness.
+			Home: "Ten blades slide home. The copper shortsword at your hip gives a soft reply."
+			Second: Who stands at the door, carrying your first blade?
+			Third: "A third knock. This time, it’s your turn to answer."
+			Last: "Boss Rush  ·  Fight {0}  ·  Zenith God, Fully Manifest"
+		}
+
 		Welcome: {
 			Title: "[c/83E5E5:［PZ］Project] [c/E3C989:Zenith]"
-			Greeting: Welcome! May the stars crown you.
+			Greeting: "The stars saw your first swing. I’ll be here for the rest."
 			Guide: Hover over Zenith gear and tap [c/E3C989:Shift] to turn the page.
 			Hide: Open [c/E3C989:Local Settings / Appearance] to hide the Apparition or adjust its opacity.
 			Toggle: Press [c/E3C989:{0}] to show or hide the Apparition.
@@ -25,6 +157,15 @@ Mods: {
 					Diagnostics: "[i:3123] Debug Mode"
 				}
 
+				TrialRemarks: {
+					Label: Trial banter
+					Tooltip:
+						'''
+						The Remnant or Zenith God occasionally comments in your chat during a trial. Only you see it.
+						On by default. Story, attack warnings and rewards stay visible when turned off.
+						'''
+				}
+
 				ShowWelcomeMessage: {
 					Label: Show welcome message
 					Tooltip:
@@ -40,7 +181,8 @@ Mods: {
 						'''
 						Defaults to [c/E3C989:50%] of the game sound level. Set to 0 to mute your ability cues.
 						Hear your own blocks, dodges, dashes, phasing, wall crossings, Nebula charge,
-						potion conversions, target locks and dragon summons. Weapon and whip sounds are separate.
+						potion conversions, target locks and dragon summons.
+						Weapon and whip sounds are separate.
 						'''
 				}
 
@@ -49,7 +191,8 @@ Mods: {
 					Tooltip:
 						'''
 						On by default. A soft click marks a new target. A higher chime signals a stealth lock.
-						Switch off to mute these cues without affecting guidance, the reticle or other abilities.
+						Switch off to mute these cues without affecting guidance,
+						the reticle or other abilities.
 						'''
 				}
 
@@ -59,7 +202,8 @@ Mods: {
 						'''
 						Try this first if frames drop during travel or combat.
 						Keep the six blades, halo, shield gems and Stardust dial.
-						[c/AAAAAA:Hide the Apparition, doubles, trails, flashes and complex transitions.]
+						[c/AAAAAA:Hide the Apparition, doubles, trails and flashes.]
+						[c/AAAAAA:Ascension keeps its own playback setting.]
 						[c/AAAAAA:Local only. Off by default.]
 						'''
 				}
@@ -110,7 +254,8 @@ Mods: {
 					Label: Hide the Apparition
 					Tooltip:
 						'''
-						Off by default. Hides the Apparition behind you. Solar blocks and dashes keep their doubles.
+						Off by default. Hides the Apparition behind you.
+						Solar blocks and dashes keep their doubles.
 						You can also bind a key in Controls to toggle it for this character.
 						'''
 				}
@@ -120,7 +265,8 @@ Mods: {
 					Tooltip:
 						'''
 						Range 0% to 100%, default [c/E3C989:75%], step 1%.
-						Adjust the Apparition’s body outside Vortex phase. The halo, blades and weapons stay visible.
+						Adjust the Apparition’s body outside Vortex phase.
+						The halo, blades and weapons stay visible.
 						With Debug mode off, this slider takes priority over any saved command value.
 						'''
 				}
@@ -130,14 +276,22 @@ Mods: {
 					Tooltip:
 						'''
 						Range 0% to 100%, default [c/E3C989:75%], step 1%.
-						Adjust your armor glow and the glow of the Apparition and its doubles. Set to 0% to hide it.
+						Adjust your armor glow and the glow of the
+						Apparition and its doubles. Set to 0% to hide it.
 						[c/AAAAAA:Armor, Empyrean smoke, the halo, visor and weapons stay visible.]
 						'''
 				}
 
 				ShowEquipmentRarity: {
 					Label: Show equipment rarity
-					Tooltip: On by default. Shows the current rarity under the name of weapons, armor, accessories and tools from Terraria and other mods. Turning this off hides the line and keeps names and prefixes intact. Standard colors show ranks from Gray (-1) to Purple (11), plus Calamity Turquoise (12) and Pure Green (13). Special rarities keep their names.
+					Tooltip:
+						'''
+						On by default. Shows the current rarity under the name of weapons, armor,
+						accessories and tools from Terraria and other mods. Turning this off hides the line and
+						keeps names and prefixes intact. Standard colors show ranks from Gray (-1)
+						to Purple (11), plus Calamity Turquoise (12)
+						and Pure Green (13). Special rarities keep their names.
+						'''
 				}
 
 				RarityShimmer: {
@@ -164,7 +318,8 @@ Mods: {
 					Label: Show Empyrean target
 					Tooltip:
 						'''
-						Mark the current Rogue target. Gold signals a ready stealth strike.
+						Mark the target for throwers and rogues.
+						Gold is reserved for a ready Calamity stealth strike.
 						Hiding the marker keeps guidance enabled. Bind the toggle in Controls.
 						'''
 				}
@@ -258,9 +413,32 @@ Mods: {
 					Label: Enable debug mode
 					Tooltip:
 						'''
-						Off by default. Enable [c/E3C989:/pz] for status and Apparition controls.
-						[c/E3C989:/pz kit] grants the armor, wings and Sigil in single player only.
-						Leave five inventory slots free. Bring your own Zenith.
+						Off by default. Use [c/E3C989:/pz] to check your status or adjust the Apparition.
+						[c/E3C989:/pz sword] Count blades and hits over 10 seconds with Zenith.
+						Single-player kits need five free slots. Bring your own Zenith.
+						[c/E3C989:/pz kit] Get the armor, wings and Sigil.
+						[c/E3C989:/pz relics] Get the four class accessories and Duskblood Mirror.
+						'''
+				}
+
+				FullscreenAscension: {
+					Label: Fullscreen armor transformation
+					Tooltip:
+						'''
+						Turn on for a full-screen scene or off for a short transformation around you.
+						Both versions share the same first-view record.
+						'''
+				}
+
+				StageAnimation: {
+					Label: Ascension playback
+					Tooltip:
+						'''
+						Play once per stage, every time you equip a set, or never.
+						Evil paths and refinements have separate records.
+						Close your inventory to begin. Taking damage interrupts playback.
+						Reduced effects keep the scene. Disabling effects skips it.
+						In debug mode, use [c/E3C989:/pz replay] to watch again.
 						'''
 				}
 			}
@@ -294,8 +472,10 @@ Mods: {
 					Tooltip:
 						'''
 						[c/E3C989:On by default]. Armor and matching vanity pieces can roll accessory modifiers.
-						Turning off reforging preserves existing modifiers and bonuses. Misc. equipment has its own settings.
-						With Project Zenith alone, this switch controls basic rolls, class modifiers and Unbound Armor.
+						Turning off reforging preserves existing modifiers and bonuses.
+						Misc. equipment has its own settings.
+						With Project Zenith alone, this switch controls basic rolls,
+						class modifiers and Unbound Armor.
 						With Armor Reforge or EVS, it controls only Project Zenith's armor modifiers.
 						Armor Reforge takes priority over EVS for basic rolls.
 						'''
@@ -306,7 +486,8 @@ Mods: {
 					Tooltip:
 						'''
 						On by default. Turn off to roll only vanilla accessory modifiers on armor.
-						Existing modded modifiers stay on the item. Their bonuses resume when you turn this back on.
+						Existing modded modifiers stay on the item.
+						Their bonuses resume when you turn this back on.
 						This option and the two below apply only when Project Zenith handles basic rolls.
 						'''
 				}
@@ -316,7 +497,8 @@ Mods: {
 					Tooltip:
 						'''
 						Default 100%, from 0% to 300% in steps of 10%. Set to 0 for free armor reforges.
-						Shopping discounts and NPC happiness still apply. Zenith and Unbound multipliers are separate.
+						Shopping discounts and NPC happiness still apply.
+						Zenith and Unbound multipliers are separate.
 						'''
 				}
 
@@ -324,7 +506,8 @@ Mods: {
 					Label: Use legacy armor pricing
 					Tooltip:
 						'''
-						Off by default. Prices depend on the item, materials and similar armor of the same rarity.
+						Off by default. Prices depend on the item,
+						materials and similar armor of the same rarity.
 						Legacy pricing uses defense and rarity to estimate the price of very low-value armor.
 						'''
 				}
@@ -334,9 +517,11 @@ Mods: {
 					Tooltip:
 						'''
 						[c/E3C989:On by default]. The Goblin can reforge pets, light pets, minecarts, mounts and hooks.
-						Accessory modifiers apply in their matching slots. Turning off reforging keeps existing modifiers.
+						Accessory modifiers apply in their matching slots.
+						Turning off reforging keeps existing modifiers.
 						With Project Zenith alone this controls basic rolls and Unbound Accessory on misc. gear.
-						With EVS or Equipment Reforge this controls only new Unbound Accessory rolls on that gear.
+						With EVS or Equipment Reforge this controls
+						only new Unbound Accessory rolls on that gear.
 						Equipment Reforge takes priority over EVS. Regular accessories are unaffected.
 						'''
 				}
@@ -346,7 +531,8 @@ Mods: {
 					Tooltip:
 						'''
 						On by default. Turn off to roll only vanilla accessory modifiers on misc. gear.
-						Existing modded modifiers are saved, but their bonuses pause until you turn this back on.
+						Existing modded modifiers are saved,
+						but their bonuses pause until you turn this back on.
 						This option and the two below it apply only when Project Zenith handles basic reforging.
 						'''
 				}
@@ -364,8 +550,10 @@ Mods: {
 					Label: Use classic misc. prices
 					Tooltip:
 						'''
-						Off by default. Normal prices consider item and material values, with similar gear as a fallback.
-						Enable for the older rarity estimate. Both methods include a surcharge for mounts and minecarts.
+						Off by default. Normal prices consider item and
+						material values, with similar gear as a fallback.
+						Enable for the older rarity estimate.
+						Both methods include a surcharge for mounts and minecarts.
 						'''
 				}
 
@@ -395,7 +583,8 @@ Mods: {
 					Tooltip:
 						'''
 						Range 0% to 100%, default [c/E3C989:5%], step 1%.
-						Collect the Zenith sword, the full Zenith armor set and Zenith Wings to unlock this roll.
+						Collect the Zenith sword, the full Zenith armor
+						set and Zenith Wings to unlock this roll.
 						Eligible modifiers share this chance. Set to 0 to stop random rolls.
 						'''
 				}
@@ -405,7 +594,8 @@ Mods: {
 					Tooltip:
 						'''
 						Range 0% to 100%, default [c/E3C989:8%], step 1%.
-						Collect the Zenith sword, the full Zenith armor set and Zenith Wings to unlock this roll.
+						Collect the Zenith sword, the full Zenith armor
+						set and Zenith Wings to unlock this roll.
 						Eligible misc. equipment shares this chance when its reforge option is on.
 						Set to 0 to stop random rolls.
 						'''
@@ -415,7 +605,8 @@ Mods: {
 					Label: Zenith gear base reforge cost (%)
 					Tooltip:
 						'''
-						Applies to the three Zenith armor pieces, Zenith Wings and Zenith Sigil. Default [c/E3C989:125%], range 100% to 300%.
+						Applies to the three Zenith armor pieces, Zenith Wings and all
+						five Zenith accessories. Default [c/E3C989:125%], range 100% to 300%.
 						Discounts still apply. An Unbound result multiplies the discounted quote.
 						Set to 100% to restore regular prices. A prefix or color change never adds this cost.
 						'''
@@ -427,7 +618,8 @@ Mods: {
 						'''
 						Range 100% to 2000%, default [c/E3C989:500%], step 1%.
 						Applies to the discounted price only when you roll an Unbound armor modifier.
-						Standard and class modifiers keep their usual price. Set to 100% to remove the surcharge.
+						Standard and class modifiers keep their usual price.
+						Set to 100% to remove the surcharge.
 						'''
 				}
 
@@ -437,7 +629,8 @@ Mods: {
 						'''
 						Range 100% to 2000%, default [c/E3C989:300%], step 1%.
 						Applies to the discounted price only when you roll an Unbound weapon modifier.
-						Standard and class modifiers keep their usual price. Set to 100% to remove the surcharge.
+						Standard and class modifiers keep their usual price.
+						Set to 100% to remove the surcharge.
 						'''
 				}
 
@@ -447,7 +640,8 @@ Mods: {
 						'''
 						Range 100% to 2000%, default [c/E3C989:300%], step 1%.
 						Applies to the discounted price only when you roll an Unbound accessory modifier.
-						Standard and class modifiers keep their usual price. Set to 100% to remove the surcharge.
+						Standard and class modifiers keep their usual price.
+						Set to 100% to remove the surcharge.
 						'''
 				}
 
@@ -458,7 +652,8 @@ Mods: {
 						[c/83E5E5:Zenith] by default. All Unbound modifiers grant Zenith rarity.
 						Relative adds one tier for class armor modifiers and two for Unbound Armor.
 						Weapons gain one tier over Legendary and accessories one over Menacing.
-						Above purple or on a custom tier, use Zenith. Takes effect when the prefix is applied again.
+						Above purple or on a custom tier, use Zenith.
+						Takes effect when the prefix is applied again.
 						'''
 				}
 
@@ -466,9 +661,12 @@ Mods: {
 					Label: Protect melee and whip hits
 					Tooltip:
 						'''
-						On by default. Your held weapon must gain speed from Project Zenith gear, a set or a modifier.
-						Checks for a speed bonus above +300% or a short animation. Swings with enough time keep their speed.
-						Turning this off also disables path checks. The separate Unbound speed limit still applies.
+						On by default. Your held weapon must gain speed
+						from Project Zenith gear, a set or a modifier.
+						Checks for a speed bonus above +300% or a short animation.
+						Swings with enough time keep their speed.
+						Turning this off also disables path checks.
+						The separate Unbound speed limit still applies.
 						'''
 				}
 
@@ -476,39 +674,59 @@ Mods: {
 					Label: Include other speed sources
 					Tooltip:
 						'''
-						Off by default. Check eligible weapons even if another mod or a potion provides all the speed.
+						Off by default. Check eligible weapons even if
+						another mod or a potion provides all the speed.
 						Requires Protect melee and whip hits.
 						'''
 				}
 
 				HoldoutTicks: {
 					Label: Held swing minimum (ticks)
-					Tooltip: "For swings driven by a held projectile, such as Earth. Defaults to 7 ticks. Shorter swings may miss the meteor hit window. There are 60 ticks in a second."
+					Tooltip:
+						'''
+						For swings driven by a held projectile, such as Earth. Defaults to 7 ticks.
+						Shorter swings may miss the meteor hit window. There are 60 ticks in a second.
+						'''
 				}
 
 				SwingTicks: {
 					Label: Direct swing minimum (ticks)
-					Tooltip: "For single swings that hit with the blade, such as Gael's Greatsword. Defaults to 3 ticks. Shorter swings may skip a combo hit. Excludes tools and burst attacks."
+					Tooltip:
+						'''
+						For single swings that hit with the blade, such as Gael's Greatsword.
+						Defaults to 3 ticks. Shorter swings may skip a combo hit.
+						Excludes tools and burst attacks.
+						'''
 				}
 
 				ProtectWeaponPaths: {
 					Label: Protect fast projectiles and whips
 					Tooltip:
 						'''
-						On by default. Check gaps between whip segments and along fast spear, flail and returning weapon paths.
+						On by default. Check gaps between whip segments and
+						along fast spear, flail and returning weapon paths.
 						Keeps projectile speed intact. Leaves yoyos and the Stardust apparition’s whips alone.
-						Turning this off also disables the two minimums below. The two swing minimums above still apply.
+						Turning this off also disables the two minimums below.
+						The two swing minimums above still apply.
 						'''
 				}
 
 				WhipTicks: {
 					Label: Whip minimum (ticks)
-					Tooltip: "Applies to the whip in your hand. Defaults to 4 ticks. Shorter swings may end before the lash extends."
+					Tooltip:
+						'''
+						Applies to the whip in your hand. Defaults to 4 ticks.
+						Shorter swings may end before the lash extends.
+						'''
 				}
 
 				SpearTicks: {
 					Label: Spear thrust minimum (ticks)
-					Tooltip: "For weapons using the vanilla spear motion. Defaults to 3 ticks. Shorter thrusts can end before the tip extends."
+					Tooltip:
+						'''
+						For weapons using the vanilla spear motion. Defaults to 3 ticks.
+						Shorter thrusts can end before the tip extends.
+						'''
 				}
 
 				Early: {
@@ -609,7 +827,8 @@ Mods: {
 						'''
 						Range 0% to 50%, default [c/E3C989:5%], step 1%.
 						Speeds up attacks with melee weapons.
-						Unbound armor and accessories share diminishing returns above +60% melee speed, up to +100%.
+						Unbound armor and accessories share diminishing
+						returns above +60% melee speed, up to +100%.
 						'''
 				}
 
@@ -836,7 +1055,8 @@ Mods: {
 						'''
 						Range 0% to 30%, default [c/E3C989:4%], step 1%.
 						Matches Violent by default. Each accessory adds its bonus at every stage.
-						Unbound armor and accessories share diminishing returns above +60% melee speed, up to +100%.
+						Unbound armor and accessories share diminishing
+						returns above +60% melee speed, up to +100%.
 						'''
 				}
 
@@ -1181,27 +1401,31 @@ Mods: {
 				DisplayName: Server Settings
 
 				Headers: {
-					ServerSettings: "[i:327] Server settings"
+					ServerSettings: "[i:327] Crafting and progression"
+					TrialRules: "[i:4956] Trials and finale"
+					HitRules: "[i:156] Equipment hit rules"
 					Loadouts: "[i:149] Equipment presets"
 					General: "[i:509] General stats"
 					Guard: "[i:938] Ward and dodge"
 					Echo: "[i:4956] First Fractal echoes and Zenith"
-					Seal: "[i:1343] Zenith Sigil and attack speed"
+					Seal: "[i:1343] Zenith accessories and speed"
 					Solar: "[i:2763] Solar · Melee and dash"
 					Vortex: "[i:2757] Vortex · Ranged and rifts"
 					Nebula: "[i:2760] Nebula · Magic and resonance"
 					Stardust: "[i:3381] Stardust · Summons and whips"
-					Empyrean: "[i:963] Empyrean · Rogue and gravity wells"
+					Empyrean: "[i:963] Empyrean · Throws, rogues and gravity wells"
 					Wings: "[i:493] Zenith Wings · Flight and volley"
 				}
 
 				IndependentHits: {
-					Label: Separate hit cooldowns for dragons and retaliation
+					Label: "Separate hit timers for Zenith, dragons and retaliation"
 					Tooltip:
 						'''
 						The Zenith Dragon, Stardust Dragon, cloak stars and bees released when hurt
 						no longer compete with weapon hits. Dragon segments and swarms keep their own cooldowns.
-						Bee weapons and direct thorns damage are unchanged. Enabled by default, even without Zenith armor.
+						Unbound Zenith and its golden echoes keep their own hit timers.
+						Dragons and retaliation need no armor set.
+						Enabled by default. Bee weapons and direct thorns damage are unchanged.
 						'''
 				}
 
@@ -1209,8 +1433,10 @@ Mods: {
 					Label: Use Calamity recipes
 					Tooltip:
 						'''
-						On by default. With Calamity, finish your gear at Draedon’s Forge using Calamity materials.
-						Turn off for vanilla recipes. Both paths use the same fragments.
+						On by default. With Calamity, finish your gear
+						at Draedon’s Forge using Calamity materials.
+						After the Moon Lord, refine each piece from Prototype through Tarragon, Cosmilite and
+						Auric to Zenith. Without Calamity or with this setting off, forge Zenith directly.
 						[c/E3C989:Reload mods after changing this setting.]
 						'''
 				}
@@ -1219,7 +1445,8 @@ Mods: {
 					Label: Active equipment preset
 					Tooltip:
 						'''
-						Edit the selected preset below. Each saves separately and only affects Project Zenith gear.
+						Edit the selected preset below.
+						Each saves separately and only affects Project Zenith gear.
 						The first available preset is used initially, from Fargo's Souls to Calamity to Vanilla.
 						Custom starts with Calamity values. [c/E3C989:Resetting this page resets all four presets.]
 						'''
@@ -1399,7 +1626,8 @@ Mods: {
 					Tooltip:
 						'''
 						Range 5s to 120s, default [c/E3C989:30s], step 1s.
-						Base cooldown after a dodge. The fourth gem must also recharge before you can dodge again.
+						Base cooldown after a dodge. The fourth gem
+						must also recharge before you can dodge again.
 						'''
 				}
 
@@ -1409,7 +1637,8 @@ Mods: {
 						'''
 						Range 1% to 400%, step 1%.
 						[c/E3C989:Defaults · Vanilla 150% / Calamity 225% / Fargo's Souls 281%]
-						Damage of the first melee slash relative to the triggering hit. Zenith has its own setting.
+						Damage of the first melee slash relative to the
+						triggering hit. Zenith has its own setting.
 						'''
 				}
 
@@ -1499,7 +1728,8 @@ Mods: {
 					Tooltip:
 						'''
 						Range 0% to 100%, default [c/E3C989:25%], step 1%.
-						Boosts Zenith’s combat stats with the full set. Calamity uses Earth as its damage reference.
+						Boosts Zenith’s combat stats with the full set.
+						Calamity uses Earth as its damage reference.
 						'''
 				}
 
@@ -1534,11 +1764,12 @@ Mods: {
 				}
 
 				GauntletBonus: {
-					Label: Glove bonus increase (%)
+					Label: Inherited accessory bonus (%)
 					Tooltip:
 						'''
 						Range 0% to 100%, default [c/E3C989:25%], step 1%.
-						Scales the glove bonuses inherited by the Sigil. A 25% increase turns a 12% bonus into 15%.
+						Scales primary inherited bonuses on all five accessories.
+						A 25% increase turns 12% into 15%. Slot counts stay fixed.
 						'''
 				}
 
@@ -1547,12 +1778,13 @@ Mods: {
 					Tooltip:
 						'''
 						Range 0% to 100%, default [c/E3C989:25%], step 1%.
-						Unbound bonus for other weapons with the Sigil and full set. Zenith keeps its own multiplier.
+						With the full set, the Sigil unbinds other weapons and class accessories
+						unbind matching weapons. Applies once. Zenith keeps its own multiplier.
 						'''
 				}
 
 				SigilInterval: {
-					Label: Sigil echo delay (ms)
+					Label: Unbound weapon echo delay (ms)
 					Tooltip:
 						'''
 						Range 67 to 750 ms, default [c/E3C989:167 ms].
@@ -1562,7 +1794,7 @@ Mods: {
 				}
 
 				CalSigilInterval: {
-					Label: Calamity Sigil echo delay (ms)
+					Label: Calamity Unbound weapon echo delay (ms)
 					Tooltip:
 						'''
 						Range 67 to 750 ms, default [c/E3C989:133 ms].
@@ -1576,7 +1808,7 @@ Mods: {
 					Tooltip:
 						'''
 						Range 0% to 45%, default [c/E3C989:25%], step 1%.
-						Attack speed shortens ordinary and Sigil echo delays up to this limit.
+						Attack speed shortens ordinary and Unbound weapon echo delays up to this limit.
 						Zenith, minion and sentry echoes keep their own timing.
 						'''
 				}
@@ -1816,7 +2048,11 @@ Mods: {
 
 				CrimsonDelay: {
 					Label: Life to mana cooldown (s)
-					Tooltip: 0-120s, default 0s. Store at most one use during cooldown. Trigger on the next valid drink.
+					Tooltip:
+						'''
+						0-120s, default 0s. Store at most one use during cooldown.
+						Trigger on the next valid drink.
+						'''
 				}
 
 				AzureBottles: {
@@ -1831,7 +2067,11 @@ Mods: {
 
 				AzureDelay: {
 					Label: Mana to life cooldown (s)
-					Tooltip: 0-120s, default 15s. Store at most one use during cooldown. Trigger on the next valid drink.
+					Tooltip:
+						'''
+						0-120s, default 15s. Store at most one use during cooldown.
+						Trigger on the next valid drink.
+						'''
 				}
 
 				MagicTicks: {
@@ -1992,7 +2232,8 @@ Mods: {
 						'''
 						Range 0 to 4000 pixels in steps of 1.
 						[c/E3C989:Default · 1600 pixels (100 tiles) in all four profiles]
-						Set to 0 to disable lock-on for normal throws only. Manual hits can still open a gravity well.
+						Set to 0 to disable lock-on for normal throws only.
+						Manual hits can still open a gravity well.
 						'''
 				}
 
@@ -2194,6 +2435,80 @@ Mods: {
 						Total life restored per volley. The cap is 25% lower without the full set.
 						'''
 				}
+
+				TrialScale: {
+					Label: "Trials I–VII · Remnant size (%)"
+					Tooltip:
+						'''
+						Default 175%. Adjust from 150% to 240% in steps of 5%.
+						Changes the Remnant, contact hitbox and regular attacks immediately.
+						Wells, final sweeps and expanding slashes keep their range and speed.
+						'''
+				}
+
+				FargoFinal: {
+					Label: "Finale · Fargo difficulty"
+					Tooltip:
+						'''
+						With Fargo’s Souls alone, the finale follows Eternity or Masochist Mode.
+						The DLC has separate stats for Legendary Masochist-Death.
+						Switch off to use standalone or Calamity stats next fight.
+						Gear and trials I–VII stay the same.
+						'''
+				}
+
+				ScaleFinalMechanics: {
+					Label: "Finale · High boss health scaling"
+					Tooltip:
+						'''
+						On by default. The burst threshold scales with the
+						square root of Calamity’s boss life multiplier. Turn off for linear scaling.
+						Applies next fight. The dragon always gets the full health boost, excluding the suit bonus.
+						'''
+				}
+
+				TrialLifeFloor: {
+					Label: "Minimum damage for finales and collapse"
+					Tooltip:
+						'''
+						On by default for all trials. Uses the target’s maximum life.
+						Final sweeps deal at least 75% and collapsing black holes at least 80%.
+						Turn off for fixed true damage. Dodges and death protection still work.
+						'''
+				}
+
+				TrialMounts: {
+					Label: "Allow mounts inside the arena"
+					Tooltip:
+						'''
+						Off by default. Turn this on to let every fighter ride inside the walls.
+						Cinematics and the grounding effect of Zenith Pressure still dismount you.
+						Open fields allow mounts either way. Applies to the next invitation.
+						'''
+				}
+
+				TrialWalls: {
+					Label: "Arena walls"
+					Tooltip:
+						'''
+						Always on by default. Choose Legendary only or Always off if you prefer.
+						The walls close in during trials I–VII. The finale stays at 192 × 120 tiles.
+						Open fields keep site selection and party invites.
+						Waves and final attacks travel farther.
+						The rules lock when the invitation opens.
+						'''
+				}
+
+				RemnantRoute: {
+					Label: "Gel and forging"
+					Tooltip:
+						'''
+						Win a trial to earn its gel.
+						Shop adds a gel counter that stocks up as your world progresses.
+						Gel-free forging still charges for trades and evil gear swaps.
+						[c/E3C989:Reload mods after changing this setting.]
+						'''
+				}
 			}
 
 			RarityPolicy: {
@@ -2206,7 +2521,11 @@ Mods: {
 
 				Relative: {
 					Label: Relative
-					Tooltip: Class armor +1, Unbound Armor +2. Weapons and accessories gain 1 tier over Legendary and Menacing.
+					Tooltip:
+						'''
+						Class armor +1, Unbound Armor +2. Weapons and
+						accessories gain 1 tier over Legendary and Menacing.
+						'''
 				}
 
 				Zenith: {
@@ -2301,6 +2620,63 @@ Mods: {
 					Tooltip: Changes are saved separately. Equipment descriptions follow the active preset.
 				}
 			}
+
+			AscensionPlayback: {
+				Tooltip: "Choose when to play the armor transformation."
+
+				First: {
+					Label: First time per stage
+					Tooltip: "Play the first time you equip each full set."
+				}
+
+				Every: {
+					Label: Every equip
+					Tooltip: "Play whenever you equip a full set."
+				}
+
+				Off: {
+					Label: Off
+					Tooltip: "Skip armor transformations."
+				}
+			}
+
+			TrialBoundary: {
+				Tooltip: "Choose when arena walls appear."
+
+				LegendaryOnly: {
+					Label: Legendary only
+					Tooltip: "Only Legendary worlds have walls."
+				}
+
+				Always: {
+					Label: Always on
+					Tooltip: "Use arena walls on every difficulty."
+				}
+
+				Never: {
+					Label: Always off
+					Tooltip: "Keep invites and site selection in an open field."
+				}
+			}
+
+			RemnantMode: {
+				Tooltip: "Choose how to earn and spend gel."
+
+				Trials: {
+					Label: Trials
+					Tooltip: "Win each trial to earn its gel."
+				}
+
+				Shop: {
+					Label: Shop
+					Tooltip: "Also buy gel from the Remnant."
+				}
+
+				NoGel: {
+					Label: Gel-free forging
+					Tooltip: "Forge without gel. Trades still cost gel."
+				}
+			}
 		}
 
 		Prefixes: {
@@ -2322,7 +2698,7 @@ Mods: {
 
 		Reforging: {
 			Ranks: {
-				Numbered: "Rank {0} · {1}"
+				Numbered: Rank {0} · {1}
 				BurnishedAuric: Burnished Auric
 				CalamityRed: Calamity Red
 				CosmicPurple: Cosmic Purple
@@ -2390,16 +2766,508 @@ Mods: {
 		}
 
 		Items: {
+			DawnSeal: {
+				DisplayName: Prototype Trial Seal
+				Tooltip:
+					'''
+					Opens trial I. Consumes one seal only when battle begins
+					Cancel for free. Challenges at the Remnant cost nothing
+					'''
+			}
+
+			DawnBag: {
+				DisplayName: Treasure Bag (Zenith Remnant · Prototype)
+				Tooltip:
+					'''
+					{$CommonItemTooltip.RightClickToOpen}
+					Prototype Gel ×3  ·  1 gold
+					'''
+			}
+
+			BlightSeal: {
+				DisplayName: Blight Trial Seal
+				Tooltip:
+					'''
+					Opens trial II. Consumes one seal only when battle begins
+					Cancel for free. Challenges at the Remnant cost nothing
+					'''
+			}
+
+			BlightBag: {
+				DisplayName: Treasure Bag (Zenith Remnant · Blight)
+				Tooltip:
+					'''
+					{$CommonItemTooltip.RightClickToOpen}
+					Blight Gel ×4  ·  2 gold
+					'''
+			}
+
+			NightfallSeal: {
+				DisplayName: Nightfall Trial Seal
+				Tooltip:
+					'''
+					Opens trial III. Consumes one seal only when battle begins
+					Cancel for free. Challenges at the Remnant cost nothing
+					'''
+			}
+
+			NightfallBag: {
+				DisplayName: Treasure Bag (Zenith Remnant · Nightfall)
+				Tooltip:
+					'''
+					{$CommonItemTooltip.RightClickToOpen}
+					Nightfall Gel ×4  ·  3 gold
+					'''
+			}
+
+			HallowedSeal: {
+				DisplayName: Hallowed Trial Seal
+				Tooltip:
+					'''
+					Opens trial IV. Consumes one seal only when battle begins
+					Cancel for free. Challenges at the Remnant cost nothing
+					'''
+			}
+
+			HallowedBag: {
+				DisplayName: Treasure Bag (Zenith Remnant · Hallowed)
+				Tooltip:
+					'''
+					{$CommonItemTooltip.RightClickToOpen}
+					Hallowed Gel ×4  ·  5 gold
+					'''
+			}
+
+			HeroSeal: {
+				DisplayName: Hero Trial Seal
+				Tooltip:
+					'''
+					Opens trial V. Consumes one seal only when battle begins
+					Cancel for free. Challenges at the Remnant cost nothing
+					'''
+			}
+
+			HeroBag: {
+				DisplayName: Treasure Bag (Zenith Remnant · Hero)
+				Tooltip:
+					'''
+					{$CommonItemTooltip.RightClickToOpen}
+					Hero Gel ×4  ·  6 gold
+					'''
+			}
+
+			TerraSeal: {
+				DisplayName: Terra Trial Seal
+				Tooltip:
+					'''
+					Opens trial VI. Consumes one seal only when battle begins
+					Cancel for free. Challenges at the Remnant cost nothing
+					'''
+			}
+
+			TerraBag: {
+				DisplayName: Treasure Bag (Zenith Remnant · Terra)
+				Tooltip:
+					'''
+					{$CommonItemTooltip.RightClickToOpen}
+					Terra Gel ×4  ·  8 gold
+					'''
+			}
+
+			CrownSeal: {
+				DisplayName: Zenith Trial Seal
+				Tooltip:
+					'''
+					Opens trial VII. Consumes one seal only when battle begins
+					Cancel for free. Challenges at the Remnant cost nothing
+					'''
+			}
+
+			CrownBag: {
+				DisplayName: Treasure Bag (Zenith Remnant · Zenith)
+				Tooltip:
+					'''
+					{$CommonItemTooltip.RightClickToOpen}
+					Zenith Gel ×4  ·  12 gold
+					'''
+			}
+
+			UnionSeal: {
+				DisplayName: Union Trial Seal
+				Tooltip:
+					'''
+					Opens trial VIII. Consumes one seal only when battle begins
+					Cancel for free. Challenges at the Remnant cost nothing
+					'''
+			}
+
+			UnionBag: {
+				DisplayName: Treasure Bag (Zenith God)
+				Tooltip:
+					'''
+					{$CommonItemTooltip.RightClickToOpen}
+					Unity Gel ×1  ·  25 gold
+					First win in this world? Claim 4 more gel from the Remnant
+					'''
+			}
+
+			DaybreakSeal: {
+				DisplayName: Daybreak Seal
+				Tooltip:
+					'''
+					Summons Zenith · Empress of Light in the daytime Hallow
+					Consumes one seal on a successful summon
+					“At high noon? Your funeral.”
+					'''
+			}
+
+			RemnantPrototypeRelicPrismatic: {
+				DisplayName: Prismatic Zenith Remnant Relic · Prototype
+				Tooltip: "{$Mods.ProjectZenith.Items.RemnantPrototypeRelic.Tooltip}"
+			}
+
+			RemnantBlightRelicPrismatic: {
+				DisplayName: Prismatic Zenith Remnant Relic · Blight
+				Tooltip: "{$Mods.ProjectZenith.Items.RemnantBlightRelic.Tooltip}"
+			}
+
+			RemnantNightfallRelicPrismatic: {
+				DisplayName: Prismatic Zenith Remnant Relic · Nightfall
+				Tooltip: "{$Mods.ProjectZenith.Items.RemnantNightfallRelic.Tooltip}"
+			}
+
+			RemnantHallowedRelicPrismatic: {
+				DisplayName: Prismatic Zenith Remnant Relic · Hallowed
+				Tooltip: "{$Mods.ProjectZenith.Items.RemnantHallowedRelic.Tooltip}"
+			}
+
+			RemnantHeroRelicPrismatic: {
+				DisplayName: Prismatic Zenith Remnant Relic · Hero
+				Tooltip: "{$Mods.ProjectZenith.Items.RemnantHeroRelic.Tooltip}"
+			}
+
+			RemnantTerraRelicPrismatic: {
+				DisplayName: Prismatic Zenith Remnant Relic · Terra
+				Tooltip: "{$Mods.ProjectZenith.Items.RemnantTerraRelic.Tooltip}"
+			}
+
+			RemnantZenithRelicPrismatic: {
+				DisplayName: Prismatic Zenith Remnant Relic · Zenith
+				Tooltip: "{$Mods.ProjectZenith.Items.RemnantZenithRelic.Tooltip}"
+			}
+
+			ZenithGodRelicPrismatic: {
+				DisplayName: Prismatic Zenith God Relic
+				Tooltip: "{$Mods.ProjectZenith.Items.ZenithGodRelic.Tooltip}"
+			}
+
+			RemnantPrototypeTrophy: {
+				DisplayName: Zenith Remnant Trophy · Prototype
+				Tooltip:
+					'''
+					You tied the knot on this copper hilt.
+					Craft “The Nick in the Blade” at a Bookcase
+					'''
+			}
+
+			RemnantPrototypeLore: {
+				DisplayName: Lore · The Nick in the Blade
+				Tooltip:
+					'''
+					[c/F0AF77:Zenith Remnant · Prototype]
+					The copper blade was short.
+					[c/98DCD9:Hold Shift to read the Remnant’s memory]
+					'''
+				Memory:
+					'''
+					[c/F0AF77:The copper blade was short.]
+					On your first swing, you missed the slime at your feet.
+					I nudged the tip half an inch farther.
+					You asked me once how the blade got that nick.
+					I was a little slow to pull my hand away.
+					'''
+			}
+
+			RemnantBlightTrophy: {
+				DisplayName: Zenith Remnant Trophy · Blight
+				Tooltip:
+					'''
+					Two colors of rain run down a single visor.
+					Craft “Two Kinds of Rain” at a Bookcase
+					'''
+			}
+
+			RemnantBlightLore: {
+				DisplayName: Lore · Two Kinds of Rain
+				Tooltip:
+					'''
+					[c/E295C9:Zenith Remnant · Blight]
+					It rained twice last night.
+					[c/98DCD9:Hold Shift to read the Remnant’s memory]
+					'''
+				Memory:
+					'''
+					[c/E295C9:It rained twice last night.]
+					Violet rain fell on my left shoulder, red on my right.
+					Beyond the downpour, someone held a cloak over you, too.
+					He let go to wipe the rain from his visor.
+					Only then did I feel the water inside my glove.
+					'''
+			}
+
+			RemnantNightfallTrophy: {
+				DisplayName: Zenith Remnant Trophy · Nightfall
+				Tooltip:
+					'''
+					A sliver of moon still hangs from the broken blade.
+					Craft “The Far Side” at a Bookcase
+					'''
+			}
+
+			RemnantNightfallLore: {
+				DisplayName: Lore · The Far Side
+				Tooltip:
+					'''
+					[c/C499F8:Zenith Remnant · Nightfall]
+					Even the moon has an echo.
+					[c/98DCD9:Hold Shift to read the Remnant’s memory]
+					'''
+				Memory:
+					'''
+					[c/C499F8:Even the moon has an echo.]
+					Each night I knocked three times. At last, two taps came back.
+					I knew the signal. You used to fear the dark.
+					You waited for my third tap through the wall before you slept.
+					This time, you broke through the wall first.
+					'''
+			}
+
+			RemnantHallowedTrophy: {
+				DisplayName: Zenith Remnant Trophy · Hallowed
+				Tooltip:
+					'''
+					Three cracks. Two sets of fingerprints on the back.
+					Craft “The Fourth Sound” at a Bookcase
+					'''
+			}
+
+			RemnantHallowedLore: {
+				DisplayName: Lore · The Fourth Sound
+				Tooltip:
+					'''
+					[c/BBD7FE:Zenith Remnant · Hallowed]
+					There are only three cracks in the shield.
+					[c/98DCD9:Hold Shift to read the Remnant’s memory]
+					'''
+				Memory:
+					'''
+					[c/BBD7FE:There are only three cracks in the shield.]
+					The first blow numbed my hand. The second broke the strap.
+					After the third, you braced the shield from behind.
+					I held my breath for the fourth.
+					Then you laughed. “We could take one step to the side.”
+					'''
+			}
+
+			RemnantHeroTrophy: {
+				DisplayName: Zenith Remnant Trophy · Hero
+				Tooltip:
+					'''
+					Where the two blades meet, the sun is whole.
+					Craft “Before Sundown” at a Bookcase
+					'''
+			}
+
+			RemnantHeroLore: {
+				DisplayName: Lore · Before Sundown
+				Tooltip:
+					'''
+					[c/FFDE91:Zenith Remnant · Hero]
+					We agreed to meet before sundown.
+					[c/98DCD9:Hold Shift to read the Remnant’s memory]
+					'''
+				Memory:
+					'''
+					[c/FFDE91:We agreed to meet before sundown.]
+					I kept watch by day. You walked into the long night.
+					I hid half the sun in my scabbard to buy you time.
+					When we met, our blades crossed.
+					You had kept the other half for me.
+					'''
+			}
+
+			RemnantTerraTrophy: {
+				DisplayName: Zenith Remnant Trophy · Terra
+				Tooltip:
+					'''
+					The first horn scale shed by the guardian of the blade.
+					Craft “Room on the Right” at a Bookcase
+					'''
+			}
+
+			RemnantTerraLore: {
+				DisplayName: Lore · Room on the Right
+				Tooltip:
+					'''
+					[c/83E5AC:Zenith Remnant · Terra]
+					The dragon remembers where we trained.
+					[c/98DCD9:Hold Shift to read the Remnant’s memory]
+					'''
+				Memory:
+					'''
+					[c/83E5AC:The dragon remembers where we trained.]
+					The grass had grown tall. Its tail swept two arcs through it.
+					You took the left, as always, and left the right open.
+					I tried a step into that empty space.
+					This time, the grass bent beneath my foot.
+					'''
+			}
+
+			RemnantZenithTrophy: {
+				DisplayName: Zenith Remnant Trophy · Zenith
+				Tooltip:
+					'''
+					One star lingered in the visor after the helm went dark.
+					Craft “The Seventh Place” at a Bookcase
+					'''
+			}
+
+			RemnantZenithLore: {
+				DisplayName: Lore · The Seventh Place
+				Tooltip:
+					'''
+					[c/84EAEF:Zenith Remnant · Zenith]
+					Six blades took their places at your back.
+					[c/98DCD9:Hold Shift to read the Remnant’s memory]
+					'''
+				Memory:
+					'''
+					[c/84EAEF:Six blades took their places at your back.]
+					I found a place for every sword but one.
+					I searched the case. There it was, tucked into your belt.
+					The tassel on that copper shortsword had faded.
+					“Just right for cutting a path home,” you said.
+					'''
+			}
+
+			ZenithGodTrophy: {
+				DisplayName: Zenith God Trophy
+				Tooltip:
+					'''
+					Ten blades return. One last knock sounds outside.
+					Craft “The Third Tap” at a Bookcase
+					'''
+			}
+
+			ZenithGodLore: {
+				DisplayName: Lore · The Third Tap
+				Tooltip:
+					'''
+					[c/FFEAB1:Zenith God]
+					This time I stand outside the door.
+					[c/98DCD9:Hold Shift to read the Remnant’s memory]
+					'''
+				Memory:
+					'''
+					[c/FFEAB1:This time I stand outside the door.]
+					Light and dark are home. I remember my name at last.
+					Two soft taps come from the other side of the door.
+					Every word of the speech I prepared for you slips away.
+					I raise my hand and answer with the third.
+					'''
+			}
+
+			RemnantPrototypeRelic: {
+				DisplayName: Zenith Remnant Relic · Prototype
+				Tooltip:
+					'''
+					Before the blade was drawn, he took the first blow for you.
+					Shimmer swaps the gold and prismatic finishes
+					Or use 1 {$Mods.ProjectZenith.Items.DawnGel.DisplayName} at an Iron or Lead Anvil
+					'''
+			}
+
+			RemnantBlightRelic: {
+				DisplayName: Zenith Remnant Relic · Blight
+				Tooltip:
+					'''
+					Two paths forged a single mask.
+					Shimmer swaps the gold and prismatic finishes
+					Or use 1 {$Mods.ProjectZenith.Items.BlightGel.DisplayName} at an Iron or Lead Anvil
+					'''
+			}
+
+			RemnantNightfallRelic: {
+				DisplayName: Zenith Remnant Relic · Nightfall
+				Tooltip:
+					'''
+					A broken blade cradles the last crescent.
+					Shimmer swaps the gold and prismatic finishes
+					Or use 1 {$Mods.ProjectZenith.Items.NightfallGel.DisplayName} at an Iron or Lead Anvil
+					'''
+			}
+
+			RemnantHallowedRelic: {
+				DisplayName: Zenith Remnant Relic · Hallowed
+				Tooltip:
+					'''
+					The first light of dawn rests upon his wings.
+					Shimmer swaps the gold and prismatic finishes
+					Or use 1 {$Mods.ProjectZenith.Items.SanctumGel.DisplayName} at a Mythril or Orichalcum Anvil
+					'''
+			}
+
+			RemnantHeroRelic: {
+				DisplayName: Zenith Remnant Relic · Hero
+				Tooltip:
+					'''
+					Day and night cross blades at his shoulders.
+					Shimmer swaps the gold and prismatic finishes
+					Or use 1 {$Mods.ProjectZenith.Items.HeroGel.DisplayName} at a Mythril or Orichalcum Anvil
+					'''
+			}
+
+			RemnantTerraRelic: {
+				DisplayName: Zenith Remnant Relic · Terra
+				Tooltip:
+					'''
+					The dragon remembers its oath to guard the blade.
+					Shimmer swaps the gold and prismatic finishes
+					Or use 1 {$Mods.ProjectZenith.Items.TerraGel.DisplayName} at a Mythril or Orichalcum Anvil
+					'''
+			}
+
+			RemnantZenithRelic: {
+				DisplayName: Zenith Remnant Relic · Zenith
+				Tooltip:
+					'''
+					Six blades return. The star upon his breast still burns.
+					Shimmer swaps the gold and prismatic finishes
+					Or use 1 {$Mods.ProjectZenith.Items.CrownGel.DisplayName} at an Ancient Manipulator
+					'''
+			}
+
+			ZenithGodRelic: {
+				DisplayName: Zenith God Relic
+				Tooltip:
+					'''
+					Ten swords return. A fourth crystal lights beneath his feet.
+					Shimmer swaps the gold and prismatic finishes
+					Or use 1 {$Mods.ProjectZenith.Items.UnionGel.DisplayName} at an Ancient Manipulator
+					'''
+			}
+
 			ZenithHelm: {
 				DisplayName: Zenith Helm
 				Tooltip: "[c/E3C989:“Raise your eyes to the stars, and the Apparition answers.”]"
 			}
 
 			ZenithPlate: {
-				DisplayName: Zenith Plate
+				DisplayName: Zenith Breastplate
 				Tooltip:
 					'''
-					The set’s life bonus uses your maximum life before the breastplate bonus
+					The set’s life bonus uses your maximum
+					life before the breastplate bonus
 					[c/E3C989:“While the stars burn, this heart beats.”]
 					'''
 			}
@@ -2417,7 +3285,8 @@ Mods: {
 				DisplayName: Zenith Wings
 				Tooltip:
 					'''
-					[c/E3C989:Shift + right-click] in your inventory to switch between wings and boots
+					[c/E3C989:Shift + right-click] in your inventory
+					to switch between wings and boots
 					[c/E3C989:“Six blades bear you beyond the clouds.”]
 					'''
 			}
@@ -2426,7 +3295,8 @@ Mods: {
 				DisplayName: Journey’s Beginning · Helm Fragment
 				Tooltip:
 					'''
-					Pair with [c/E3C989:Journey’s End · Helm Fragment] to craft Zenith Helm
+					[c/E3C989:Legacy fragment] Retired from crafting
+					Use Shimmer to reclaim materials for the new armor path
 					[c/83E5E5:“A single spark taught me to look up.”]
 					'''
 			}
@@ -2435,8 +3305,8 @@ Mods: {
 				DisplayName: Journey’s End · Helm Fragment
 				Tooltip:
 					'''
-					Pair with [c/E3C989:Journey’s Beginning · Helm Fragment] to craft Zenith Helm
-					Final crafting also requires the matching [c/E3C989:Forbidden armor] piece
+					[c/E3C989:Legacy fragment] Retired from crafting
+					Use Shimmer to reclaim materials for the new armor path
 					[c/E3C989:“The stars I once looked up to are my crown.”]
 					'''
 			}
@@ -2445,7 +3315,8 @@ Mods: {
 				DisplayName: Journey’s Beginning · Chest Fragment
 				Tooltip:
 					'''
-					Pair with [c/E3C989:Journey’s End · Chest Fragment] to craft Zenith Plate
+					[c/E3C989:Legacy fragment] Retired from crafting
+					Use Shimmer to reclaim materials for the new armor path
 					[c/83E5E5:“A copper plate. One heart to guard.”]
 					'''
 			}
@@ -2454,8 +3325,8 @@ Mods: {
 				DisplayName: Journey’s End · Chest Fragment
 				Tooltip:
 					'''
-					Pair with [c/E3C989:Journey’s Beginning · Chest Fragment] to craft Zenith Plate
-					Final crafting also requires the matching [c/E3C989:Forbidden armor] piece
+					[c/E3C989:Legacy fragment] Retired from crafting
+					Use Shimmer to reclaim materials for the new armor path
 					[c/E3C989:“One heart still beats, sworn to guard them all.”]
 					'''
 			}
@@ -2464,7 +3335,8 @@ Mods: {
 				DisplayName: Journey’s Beginning · Greaves Fragment
 				Tooltip:
 					'''
-					Pair with [c/E3C989:Journey’s End · Greaves Fragment] to craft Zenith Greaves
+					[c/E3C989:Legacy fragment] Retired from crafting
+					Use Shimmer to reclaim materials for the new armor path
 					[c/83E5E5:“My footprints were the first road through the dark.”]
 					'''
 			}
@@ -2473,8 +3345,8 @@ Mods: {
 				DisplayName: Journey’s End · Greaves Fragment
 				Tooltip:
 					'''
-					Pair with [c/E3C989:Journey’s Beginning · Greaves Fragment] to craft Zenith Greaves
-					Final crafting also requires the matching [c/E3C989:Forbidden armor] piece
+					[c/E3C989:Legacy fragment] Retired from crafting
+					Use Shimmer to reclaim materials for the new armor path
 					[c/E3C989:“Dawn follows in my footsteps.”]
 					'''
 			}
@@ -2483,7 +3355,8 @@ Mods: {
 				DisplayName: Journey’s Beginning · Wing Fragment
 				Tooltip:
 					'''
-					Pair with [c/E3C989:Journey’s End · Wing Fragment] to craft Zenith Wings
+					[c/E3C989:Legacy fragment] Retired from crafting
+					Use Shimmer to reclaim materials for your new wings
 					[c/83E5E5:“A borrowed breeze lifted me from the earth.”]
 					'''
 			}
@@ -2492,34 +3365,560 @@ Mods: {
 				DisplayName: Journey’s End · Wing Fragment
 				Tooltip:
 					'''
-					Pair with [c/E3C989:Journey’s Beginning · Wing Fragment] to craft Zenith Wings
+					[c/E3C989:Legacy fragment] Retired from crafting
+					Use Shimmer to reclaim materials for your new wings
 					[c/E3C989:“Now six blades part the heavens.”]
+					'''
+			}
+
+			DuskbloodMirror: {
+				DisplayName: Duskblood Mirror
+				Tooltip:
+					'''
+					+12% throwing and rogue damage, −400 aggro
+					Retains the Black Belt’s dodge
+					Throwing and rogue critical hits steal 2% of damage as life
+					Triggers once per second and restores up to 4 life
+					[c/BE9DBF:The mirror holds the last light of dusk.]
 					'''
 			}
 
 			ZenithMirage: {
 				DisplayName: Zenith Mirage
-				Tooltip: "[c/999BA8:When the first arrow pierced the sky, its shadow stayed behind to guard the stars.]"
+				Tooltip:
+					'''
+					[c/999BA8:The arrow pierced the sky. Its shadow still rests on the string.]
+					[c/999BA8:One star sleeps on the string. When the relic returns, a thousand arrows will shine.]
+					'''
 			}
 
 			ZenithRune: {
 				DisplayName: Zenith Rune
-				Tooltip: "[c/999BA8:The last star wrote its name in light. Six rays still trace the letters.]"
+				Tooltip:
+					'''
+					[c/999BA8:Six rays still trace the last star’s true name.]
+					[c/999BA8:The last rune slumbers. When the relic returns, the stars will spell its name.]
+					'''
 			}
 
 			ZenithPact: {
 				DisplayName: Zenith Pact
-				Tooltip: "[c/999BA8:The dragon gave the heavens six scales and kept one promise for the mortal who called.]"
+				Tooltip:
+					'''
+					[c/999BA8:Call once. I’ll cross nine heavens to keep my word.]
+					[c/999BA8:One name sleeps in the pact. When the relic returns, all spirits will answer.]
+					'''
 			}
 
 			ZenithScroll: {
 				DisplayName: Zenith Scroll
-				Tooltip: "[c/999BA8:Night took the seal. When the scroll opens, even the moon will forget your name.]"
+				Tooltip:
+					'''
+					[c/999BA8:Unroll the scroll and even the moon forgets your name.]
+					[c/999BA8:An edge sleeps in the last fold. When the relic returns, it will cleave the moonlight.]
+					'''
 			}
 
 			ZenithSigil: {
 				DisplayName: Zenith Sigil
 				Tooltip: "[c/E3C989:“The seal of Zenith awakens every blade.”]"
+			}
+
+			AuricGreaves: {
+				DisplayName: Zenith Greaves · Auric
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			AuricHelm: {
+				DisplayName: Zenith Helm · Auric
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			AuricPlate: {
+				DisplayName: Zenith Breastplate · Auric
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			AuricWings: {
+				DisplayName: Zenith Wings · Auric
+				Tooltip: Post-Moon refinement with all six blades and hover flight
+			}
+
+			BlightGel: {
+				DisplayName: Blight Gel
+				Tooltip:
+					'''
+					A forging material accepted at the Remnant’s shop
+					Standard forging costs 1 gel per piece
+					'''
+			}
+
+			BlightGreaves: {
+				DisplayName: Blight Greaves
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			BlightHelm: {
+				DisplayName: Blight Helm
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			BlightPlate: {
+				DisplayName: Blight Breastplate
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			BlightWings: {
+				DisplayName: Blight Wings
+				Tooltip: A flash of light at the hilt as you rise
+			}
+
+			BloodGreaves: {
+				DisplayName: Crimson Greaves
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			BloodHelm: {
+				DisplayName: Crimson Helm
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			BloodPlate: {
+				DisplayName: Crimson Breastplate
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			BloodWings: {
+				DisplayName: Crimson Wings
+				Tooltip: A flash of light at the hilt as you rise
+			}
+
+			CosmiliteGreaves: {
+				DisplayName: Zenith Greaves · Cosmilite
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			CosmiliteHelm: {
+				DisplayName: Zenith Helm · Cosmilite
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			CosmilitePlate: {
+				DisplayName: Zenith Breastplate · Cosmilite
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			CosmiliteWings: {
+				DisplayName: Zenith Wings · Cosmilite
+				Tooltip: Post-Moon refinement with all six blades and hover flight
+			}
+
+			CrownGel: {
+				DisplayName: Zenith Gel
+				Tooltip:
+					'''
+					A forging material accepted at the Remnant’s shop
+					Standard forging costs 1 gel per piece
+					'''
+			}
+
+			DawnGel: {
+				DisplayName: Prototype Gel
+				Tooltip:
+					'''
+					A forging material accepted at the Remnant’s shop
+					Standard forging costs 1 gel per piece
+					'''
+			}
+
+			DawnGreaves: {
+				DisplayName: Dawn Greaves
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			DawnHelm: {
+				DisplayName: Dawn Helm
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			DawnPlate: {
+				DisplayName: Dawn Breastplate
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			HallowedGreaves: {
+				DisplayName: Hallowed Greaves
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			HallowedHelm: {
+				DisplayName: Hallowed Helm
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			HallowedPlate: {
+				DisplayName: Hallowed Breastplate
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			HallowedWings: {
+				DisplayName: Hallowed Wings
+				Tooltip: Four blades surround an open halo
+			}
+
+			HeroGel: {
+				DisplayName: Hero Gel
+				Tooltip:
+					'''
+					A forging material accepted at the Remnant’s shop
+					Standard forging costs 1 gel per piece
+					'''
+			}
+
+			HeroGreaves: {
+				DisplayName: Hero Greaves
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			HeroHelm: {
+				DisplayName: Hero Helm
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			HeroPlate: {
+				DisplayName: Hero Breastplate
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			HeroWings: {
+				DisplayName: Hero Wings
+				Tooltip: True Excalibur by day, True Night’s Edge by night
+			}
+
+			LunarGreaves: {
+				DisplayName: Zenith Greaves · Prototype
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			LunarHelm: {
+				DisplayName: Zenith Helm · Prototype
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			LunarPlate: {
+				DisplayName: Zenith Breastplate · Prototype
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			LunarWings: {
+				DisplayName: Zenith Wings · Prototype
+				Tooltip: Post-Moon refinement with all six blades and hover flight
+			}
+
+			NightfallGel: {
+				DisplayName: Nightfall Gel
+				Tooltip:
+					'''
+					A forging material accepted at the Remnant’s shop
+					Standard forging costs 1 gel per piece
+					'''
+			}
+
+			NightfallGreaves: {
+				DisplayName: Nightfall Greaves
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			NightfallHelm: {
+				DisplayName: Nightfall Helm
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			NightfallPlate: {
+				DisplayName: Nightfall Breastplate
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			NightfallWings: {
+				DisplayName: Nightfall Wings
+				Tooltip: Twin arcs appear on takeoff
+			}
+
+			RedCoat: {
+				DisplayName: Crimson Breastplate Panel
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			RedCrown: {
+				DisplayName: Crimson Helm Plate
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			RedLeg: {
+				DisplayName: Crimson Greave Plate
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			SanctumGel: {
+				DisplayName: Hallowed Gel
+				Tooltip:
+					'''
+					A forging material accepted at the Remnant’s shop
+					Standard forging costs 1 gel per piece
+					'''
+			}
+
+			Scale1Coat: {
+				DisplayName: Prototype Breastplate Panel
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			Scale1Crown: {
+				DisplayName: Prototype Helm Plate
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			Scale1Leg: {
+				DisplayName: Prototype Greave Plate
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			Scale2Coat: {
+				DisplayName: Corrupt Breastplate Panel
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			Scale2Crown: {
+				DisplayName: Corrupt Helm Plate
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			Scale2Leg: {
+				DisplayName: Corrupt Greave Plate
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			Scale2Pinion: {
+				DisplayName: Blight Pinion
+				Tooltip:
+					'''
+					Used for wing upgrades or direct forging.
+					Boot parts depend on the route.
+					'''
+			}
+
+			Scale3Coat: {
+				DisplayName: Nightfall Breastplate Panel
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			Scale3Crown: {
+				DisplayName: Nightfall Helm Plate
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			Scale3Leg: {
+				DisplayName: Nightfall Greave Plate
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			Scale3Pinion: {
+				DisplayName: Nightfall Pinion
+				Tooltip:
+					'''
+					Used for wing upgrades or direct forging.
+					Boot parts depend on the route.
+					'''
+			}
+
+			Scale4Coat: {
+				DisplayName: Hallowed Breastplate Panel
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			Scale4Crown: {
+				DisplayName: Hallowed Helm Plate
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			Scale4Leg: {
+				DisplayName: Hallowed Greave Plate
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			Scale4Pinion: {
+				DisplayName: Hallowed Pinion
+				Tooltip:
+					'''
+					Used for wing upgrades or direct forging.
+					Boot parts depend on the route.
+					'''
+			}
+
+			Scale5Coat: {
+				DisplayName: Hero Breastplate Panel
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			HeroPlateSet: {
+				DisplayName: Hero Plate Case
+				Tooltip:
+					'''
+					Right-click to unpack the helm, chest and leg plates
+					Upgrade each separately. Forge the wings on their own
+					'''
+			}
+
+			Scale5Crown: {
+				DisplayName: Hero Helm Plate
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			Scale5Leg: {
+				DisplayName: Hero Greave Plate
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			Scale5Pinion: {
+				DisplayName: Hero Pinion
+				Tooltip:
+					'''
+					Used for wing upgrades or direct forging.
+					Boot parts depend on the route.
+					'''
+			}
+
+			Scale6Coat: {
+				DisplayName: Terra Breastplate Panel
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			Scale6Crown: {
+				DisplayName: Terra Helm Plate
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			Scale6Leg: {
+				DisplayName: Terra Greave Plate
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			Scale6Pinion: {
+				DisplayName: Terra Pinion
+				Tooltip:
+					'''
+					For direct forging of Zenith Wings. Includes Terraspark Boots
+					Step-by-step upgrades use Beetle Wings and an Obsidian Rose
+					'''
+			}
+
+			Scale7Coat: {
+				DisplayName: Zenith Breastplate Panel
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			Scale7Crown: {
+				DisplayName: Zenith Helm Plate
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			Scale7Leg: {
+				DisplayName: Zenith Greave Plate
+				Tooltip: Upgrade the matching piece or save for direct forging.
+			}
+
+			Scale7Pinion: {
+				DisplayName: Zenith Pinion
+				Tooltip:
+					'''
+					Used for wing upgrades or direct forging.
+					Boot parts depend on the route.
+					'''
+			}
+
+			TarragonGreaves: {
+				DisplayName: Zenith Greaves · Tarragon
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			TarragonHelm: {
+				DisplayName: Zenith Helm · Tarragon
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			TarragonPlate: {
+				DisplayName: Zenith Breastplate · Tarragon
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			TarragonWings: {
+				DisplayName: Zenith Wings · Tarragon
+				Tooltip: Post-Moon refinement with all six blades and hover flight
+			}
+
+			TerraGel: {
+				DisplayName: Terra Gel
+				Tooltip:
+					'''
+					A forging material accepted at the Remnant’s shop
+					Standard forging costs 1 gel per piece
+					'''
+			}
+
+			TerraGreaves: {
+				DisplayName: Terra Greaves
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			TerraHelm: {
+				DisplayName: Terra Helm
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			TerraPlate: {
+				DisplayName: Terra Breastplate
+				Tooltip: Hold Shift for set details. Mixed pieces use the lowest stage.
+			}
+
+			TerraWings: {
+				DisplayName: Terra Wings
+				Tooltip: Six Terra Blades and the powers of Terraspark Boots
+			}
+
+			Psyche: {
+				DisplayName: Zenith Psyche
+				Tooltip:
+					'''
+					Walk close to collect it, then offer it to the Zenith Remnant
+					“Wait. I think I remember something.”
+					'''
+			}
+
+			SoulDark: {
+				DisplayName: Divine Soul · Dark
+				Tooltip:
+					'''
+					Walk close to collect it. Offer it in the final chapter
+					“Quiet. The abyss is listening.”
+					'''
+			}
+
+			SoulLight: {
+				DisplayName: Divine Soul · Light
+				Tooltip:
+					'''
+					Walk close to collect it. Offer it in the final chapter
+					“Even daylight has weight. Steady now.”
+					'''
+			}
+
+			UnionGel: {
+				DisplayName: Unity Gel
+				Tooltip:
+					'''
+					Forges the Zenith Sigil and four class accessories
+					Earn 5 on your first win in this world and 1 on each rematch
+					'''
 			}
 		}
 
@@ -2547,6 +3946,18 @@ Mods: {
 				Echoes inflict [c/83E5E5:Zenith Pressure] for 4s, dealing {2} damage per second{3}
 				Enemy damage falls by 5%. Defense loss builds toward 12
 				'''
+			Throws: Empyrean · Throwing
+			ThrowInfo:
+				'''
+				Holding a throwing weapon invokes Empyrean
+				and keeps the original damage class
+				[c/FF8398:Lock range]  {0}. Use Empyrean hotkeys to cycle targets or aim freely
+				Simple throws receive launch assistance.
+				Special projectiles retain their own flight
+				Throws can trigger echoes and open a normal gravity well on hit for {3}s
+				Deals {1}% damage every second and {2}% on collapse
+				Stealth strikes and enhanced wells require a Calamity rogue weapon
+				'''
 			Thorium: Thorium · Classes
 			ThoriumInfo:
 				'''
@@ -2558,7 +3969,8 @@ Mods: {
 				'''
 				Double-tap left or right to [c/FFAD63:Solar Dash]
 				Deals [c/E3C989:{0}] base damage. Immunity {1}s, dash cooldown {2}s
-				Speed and bash bonuses each use their highest tier. Only the suit leaves a trail
+				Speed and bash bonuses each use their highest tier.
+				Only the suit leaves a trail
 				Melee and true melee swings trigger a cross slash. Base delay {3}s
 				Channeled weapons must hit. Base delay {4}s
 				Zenith releases a golden echo every [c/E3C989:{5}s] while swinging
@@ -2577,37 +3989,46 @@ Mods: {
 				'''
 			NebulaInfo:
 				'''
-				Land hits for [c/E2A2FF:{4}s] per stack, then another {10}s after three to close the star
+				Land hits for [c/E2A2FF:{4}s] per stack,
+				then another {10}s after three to close the star
 				Without hits, prime one stack in {5}s. Stopping grants {6}s of grace
 				The outer star unwinds over {11}s, then one stack fades every {7}s
-				First three stacks grant {0}% to {1}% extra magic damage and {2}% to {3}% normal bolt size
+				First three stacks grant {0}% to {1}% extra
+				magic damage and {2}% to {3}% normal bolt size
 				[c/E2A2FF:Fourth stack] +{12}% normal bolt and prism width, +{13} points of magic crit
 				Hold a magic weapon to gain {8} life and {9} mana per stack each second
 				Only the stronger Nebula recovery applies
 				[c/E2A2FF:Twin Streams] Hold a magic weapon at 1-2 / 3 / 4 stacks
-				Healing potions restore 75% / 100% / 125% as mana every {14} drinks, {15}s cooldown
+				Healing potions restore 75% / 100% / 125%
+				as mana every {14} drinks, {15}s cooldown
 				Mana potions restore 25% / 40% / 50% as life every {16} drinks, {17}s cooldown
 				Each can bank one use for the next valid drink after cooldown
 				'''
 			StardustInfo:
 				'''
-				Holding a summon weapon lights [c/89C9FF:Stardust] armor and halo with a minion, sentry or Zenith Dragon
+				Holding a summon weapon lights [c/89C9FF:Stardust] armor
+				and halo with a minion, sentry or Zenith Dragon
 				Their hits prompt the Apparition to cycle whips in reach
 				[c/89C9FF:Dark Harvest], [c/89C9FF:Kaleidoscope] and [c/89C9FF:Morning Star] keep their on-hit effects
 				Use a different whip to add another tag. Whip reach increases by {3}%
 				Holding a summon weapon gives the Apparition {0}% whip damage and {4}% delay
 				Holding another weapon gives it {1}% whip damage and {5}% delay
-				A lone Zenith Dragon uses the other weapon delay. Damage still follows your held weapon
+				A lone Zenith Dragon uses the other weapon delay.
+				Damage still follows your held weapon
 				While idle, every two minion or sentry hits can trigger an echo
 				Minimum time between these echoes [c/E3C989:{2}s]
-				Hold a whip or summon weapon and sustain hits for 6s to call the [c/89C9FF:Zenith Stardust Dragon]
-				Seven body segments, {6} base damage, no slot cost. Leaves after 10s off class or 12s without nearby enemies
+				Hold a whip or summon weapon and sustain hits
+				for 6s to call the [c/89C9FF:Zenith Stardust Dragon]
+				Seven body segments, {6} base damage, no slot cost.
+				Leaves after 10s off class or 12s without nearby enemies
 				'''
 			TravelInfo:
 				'''
 				Gain {0}% movement speed. The full set also adds {1}% running acceleration
 				Hold Jump to keep jumping. Toggle auto-vault in settings
-				Walk on liquids and move more easily on ice
+				Three balloon jumps, carpet glide, rapid ascent and airborne braking
+				Terraspark rocket boosts, water and lava walking,
+				and improved mobility on ice
 				Grants immunity to falls, lava, burning and damaging blocks
 				'''
 			VolleyInfo:
@@ -2621,8 +4042,10 @@ Mods: {
 				'''
 			GloveInfo:
 				'''
-				With the set, eligible stats of other weapons rise to {0}% of their base values
-				Holding Zenith speeds up recharge and cooldown recovery by {1}%
+				With the set, eligible stats of other
+				weapons rise to {0}% of their base values
+				Holding Zenith grants {2}% more to six stats
+				and {1}% faster recharge and recovery
 				'''
 			UnboundInfo:
 				'''
@@ -2637,9 +4060,24 @@ Mods: {
 		}
 
 		Buffs: {
+			GodPressure: {
+				DisplayName: Zenith Pressure · Convergence
+				Description:
+					'''
+					Hits and blocks renew 4s of pressure. Dodges and immune frames do not.
+					Movement and flight slow to 75%. Lose 16 life per second.
+					After 6s, the Zenith God’s attacks and pressure ignore defense and damage reduction.
+					Grounding lasts 2–2.5s. The finale restores flight while pressure can persist.
+					'''
+			}
+
 			ZenithPressure: {
 				DisplayName: Zenith Pressure
-				Description: Losing life and dealing less damage as defense erodes
+				Description:
+					'''
+					Defense falls over time
+					Stronger pressure also reduces damage and drains life
+					'''
 			}
 
 			RiftCooldown: {
@@ -2654,7 +4092,7 @@ Mods: {
 
 			ZenithDodge: {
 				DisplayName: Zenith Dodge
-				Description: Dodge the next avoidable hit and keep all three wards
+				Description: "Dodge the next avoidable hit and keep all three wards"
 			}
 
 			ZenithApparition: {
@@ -2673,6 +4111,91 @@ Mods: {
 		}
 
 		ClassicWorld: In a Classic world
+		RelicFlower: Any Mana Flower or upgrade
+		RelicSentry: Any Ogre sentry accessory
+		RelicKit: Received the Mirage, Rune, Pact, Scroll and Duskblood Mirror.
+		RelicSource: Inherited effects
+		RelicBasis: Inherits [c/83E5E5:{0}] with [c/E3C989:{1}%] stronger primary bonuses
+		RelicVortex: Ranged
+		RelicNebula: Magic
+		RelicStardust: Summon
+		RelicEmpyrean: Throwing and rogue
+		RelicSummary: With the full set, {0} weapons reach [c/E3C989:{1}%] of normal stats
+		RelicRelease:
+			'''
+			Equip the full set and wield a matching weapon · {0}
+			Applicable stats rise to {1}% of normal
+			Affects damage, speed, crit chance, knockback, size and shot speed
+			Attacks near enemies call forth one echo. Channeled attacks must hit
+			Base delay {2}s. Attack speed can shorten it by up to {3}%
+			Shares the Sigil’s echo timer. The boost applies once
+			'''
+		RelicPressure:
+			'''
+			{0} hits inflict Unbound Zenith Pressure
+			With the full set, matching echoes inflict it too
+			Deals {1} damage per second for 6 seconds
+			Reduces enemy damage by 10% and defense by up to a soft cap of 24
+			'''
+		ScopeStats:
+			'''
+			+{0}% ranged damage and +{1}% ranged crit chance
+			Retains scope zoom and reduces aggro by 400
+			'''
+		AmmoEquip: Cycle ammo · Equip to receive a Calamity accessory key
+		AmmoSlots: Cycle ammo · No free Calamity accessory key
+		AmmoKey: Cycle ammo · {0}  [c/83E5E5:{1}]
+		AmmoUnbound: Unbound · Assign in Controls
+		AmmoUnavailable: Ammo cycling is unavailable in this Calamity version
+		PouchStats:
+			'''
+			+{0}% ranged damage and +{1}% ranged crit chance
+			Retains quiver effects with {2}% reduced ammo use
+			'''
+		TalismanStats:
+			'''
+			+{0}% magic damage and +{1}% magic crit chance
+			Reduces mana use by {2}% and adds {3} mana
+			'''
+		FlowerStats: +{0}% magic damage and {1}% reduced mana use
+		FlowerCalm: Reduces aggro by 400
+		FlowerMagnet: Extends mana star pickup range
+		FlowerCloak: "Taking damage calls down stars that restore mana on pickup"
+		FlowerToggle:
+			'''
+			Auto-use mana potions · [c/83E5E5:{0}]
+			Shift + right-click in your inventory to toggle
+			'''
+		PactStats:
+			'''
+			+{0}% summon damage and +{1} summon knockback
+			+{2} minion slots and +{3} sentry slots in total
+			Includes the Ogre accessory’s sentry slot
+			'''
+		FlowerPair: "Counts as a fifth flower. Can be worn with all four varieties\nShared effects apply once. Other flowers still auto-use potions"
+		RelicPair:
+			'''
+			Cannot be worn with {0}
+			Follows its other equip restrictions
+			'''
+		PactCal:
+			'''
+			Keeps the explosion and immunities.
+			Zenith Pressure replaces inherited debuffs
+			'''
+		NanoStats:
+			'''
+			+{0}% throwing and rogue damage and velocity
+			Retains Nanotech stealth effects, nanites and life steal
+			'''
+		MirrorStats:
+			'''
+			+{0}% throwing and rogue damage, −400 aggro
+			Retains the Black Belt’s dodge
+			Critical hits steal {2}% of damage as life
+			Triggers once per second and restores up to {1} life
+			'''
+
 		Groups: {
 			EvilHead: Shadow or Crimson headpiece
 			EvilChest: Shadow or Crimson chest armor
@@ -2699,8 +4222,23 @@ Mods: {
 			ZenithDragon.DisplayName: Zenith Stardust Dragon
 			FractalEcho.DisplayName: Fractal Echo
 			MirrorBolt.DisplayName: Mirror Bolt
+			GodStrike.DisplayName: Zenith Convergence
+			TrialBlade.DisplayName: Remnant Blade
 		}
 
+		Cinema: {
+			Scene0: I   First Ember
+			Scene1: II   Corrupting Shadow
+			Scene2: II   Blood Oath
+			Scene3: III   Nightfall
+			Scene4: IV   Hallowed Dawn
+			Scene5: V   Hero · Daybreak
+			Scene6: V   Hero · Moonrise
+			Scene7: VI   Terra · Reforged
+			Scene8: VII   Zenith · Coronation
+		}
+
+		ThrowStatus: "[c/FF8398:Empyrean · Throwing] · Growth {1} · Absorbed {2} · Remaining {3}s · Cooldown {4}s · Radius {5} tiles"
 		GravityStatus:
 			'''
 			[c/FF8398:Empyrean] · Stealth {0}% · Well {1}/10 · Projectiles absorbed {2}
@@ -2741,7 +4279,8 @@ Mods: {
 		EarthPower:
 			'''
 			[c/E3C989:Unbound · Zenith] · +{0}% speed, crit chance, knockback, size and shot speed
-			Excluding echoes, Zenith targets [c/E3C989:{1} times] Earth’s damage per second
+			Without the Sigil or echoes,
+			Zenith targets [c/E3C989:{1} times] Earth’s damage per second
 			'''
 		HelmStats:
 			'''
@@ -2778,18 +4317,20 @@ Mods: {
 		SigilRule:
 			'''
 			Wear the Sigil with the full set to unbind other weapons
-			Affected stats rise to [c/E3C989:{0}%] of normal. Attacks near enemies release a single echo
-			Base delay {1}s. Channeled weapons must hit
-			Attack speed can shorten this delay by up to {2}%
+			Applicable stats rise to [c/E3C989:{0}%] of normal
+			Attacks near enemies call forth one echo. Channeled attacks must hit
+			Base delay {1}s. Attack speed can shorten it by up to {2}%
 			'''
 		SwordLink:
 			'''
-			Hold Zenith with the Sigil to speed up set recharge and cooldowns by [c/E3C989:{0}%]
+			Wield Zenith with the Sigil to speed up set recharge and cooldowns by [c/E3C989:{0}%]
 			The six wing blades charge faster too
+			With the full set, Zenith gains an additional [c/E3C989:{1}%] to the following stats
+			Damage, speed, crit chance, knockback, size and shot speed
 			'''
 		SigilActive:
 			'''
-			[c/E3C989:Sigil Unbound] · Damage, speed, crit chance, knockback, size and shot speed
+			[c/E3C989:{2} · Unbound] · Damage, speed, crit chance, knockback, size and shot speed
 			Affected stats rise to {0}% of normal
 			Up to one echo every {1}s near enemies. Channeled weapons must hit
 			'''
@@ -2852,6 +4393,11 @@ Mods: {
 		SwordEarth: Unbound · Zenith (Calamity)
 		SwordStats: "[c/E3C989:{0}] · Damage {1} · Critical chance {2}% · Knockback {3} · Weapon size x{4}"
 		LocalOnly: Claim gear with a living character in single player only.
+		AllyIn: "Fighting"
+		TrialTarget: "Current target · {0}"
+		AllyReturn: "Returning"
+		AllyOut: "Watching"
+		AllyStatus: "{0} · {1} | Life {2}/{3} · Defense {4} · Ward {5}/4 · Immunity {6} ticks"
 		DebugDisabled: Debug commands are off. Enable debug mode at the bottom of Local Settings.
 		Help: Check status, adjust the Apparition or claim a single-player test kit
 		BodyOpacity: Apparition body opacity {0}%. Use /pz opacity to cycle or specify 0 to 100
@@ -2875,7 +4421,8 @@ Mods: {
 		RogueOff: Empyrean lock-on off. Aim freely.
 		RogueNone: No other visible targets in range.
 		Breath: Breathe underwater
-		SeedBreath: Set breathing disabled in this world
+		SeedBreath: Breathe underwater even with inverted Gills
+		BreathUnavailable: Inverted Gills support is unavailable
 		StrideOff: "[c/AAAAAA:Stride off] · Keeps all combat bonuses"
 		HoverHelp:
 			'''
@@ -2909,6 +4456,125 @@ Mods: {
 			'''
 		Enabled: On
 		Disabled: Off
-		LegacyFragment: "[c/E3C989:Legacy fragment] Still usable. Shimmer returns the original ingredients"
+		LegacyFragment: "Shimmer recognizes the older recipe used for this fragment"
+		Tiles.RemnantPlinth.MapEntry: Zenith Relic
+
+		NPCs: {
+			AscentKeeper: {
+				DisplayName: Zenith Remnant
+
+				TownNPCMood: {
+					Content: I can see the stars from this window. I know your footsteps by now.
+					NoHome: I can keep watch all night. At dawn I wish I had a door of my own.
+					FarFromHome: The crystal I left on my windowsill must be covered in dust.
+					LoveSpace: Room to practice! Last time my sword nearly took the roof off.
+					DislikeCrowded: Too many footsteps. I keep mistaking them for yours.
+					HateCrowded: So many voices here. I can barely hear my own heartbeat.
+					LikeNPC_Princess: "{NPCName} promised to remember my name until I can."
+					Princess_LovesNPC: "{NPCName} remembers everyone coming home. I’ll leave a light on for him."
+				}
+			}
+
+			CrownWyrm.DisplayName: Zenith Dragon
+			ZenithGod.DisplayName: Zenith God
+			TrialAvatar.DisplayName: Zenith Remnant · I Prototype
+			TrialBlight.DisplayName: Zenith Remnant · II Blight
+			TrialNight.DisplayName: Zenith Remnant · III Nightfall
+			TrialHoly.DisplayName: Zenith Remnant · IV Hallowed
+			TrialHero.DisplayName: Zenith Remnant · V Hero
+			TrialTerra.DisplayName: Zenith Remnant · VI Terra
+			TrialDragon.DisplayName: Zenith Dragon · Remnant
+			TrialZenith.DisplayName: Zenith Remnant · VII Zenith
+		}
+
+		Journey: {
+			Archive: Archived fragments can be recycled in shimmer
+			Keeper: He has forgotten his name, yet remembers how to guard you.
+			Gate1: Available from the start
+			Gate2: Defeat the Eater of Worlds or Brain of Cthulhu
+			Gate3: Defeat the Wall of Flesh
+			Gate4: Defeat all three mechanical bosses
+			Gate5: Defeat Plantera
+			Gate6: Defeat Golem
+			Gate7: Defeat the Moon Lord
+			Gate11: Defeat the Moon Lord, the Exo Mechs and Supreme Calamitas
+			SplitOnly: Obtained by opening a Hero Plate Case. This recipe is only used for Shimmer recovery.
+			Line1: Slow down a little. I am still learning how to follow you.
+			Line2: Keep your eyes ahead. I caught that last blow.
+			Line3: This time, let me draw first.
+			Line4: Those three lights are three chances to keep you safe.
+			Line5: You saw it too, then. That star really did blink.
+			Line6: I can match your stride now. Next time, you chase me.
+			Line7: All this way you waited for me to draw. This time I go first.
+			Line8: One step remains. Show me how far you can go.
+		}
+
+		Remnant: {
+			FirstTrialWin: "Each online player receives one on the first clear of this trial in a world"
+			CorruptStock: Corruption or dual-evil world
+			CrimsonStock: Crimson or dual-evil world
+			MechStock: Defeat Mechdusa in a Get fixed boi world
+			Trial1:
+				'''
+				Defeat the Eye of Cthulhu, collect a Psyche and leave a house for the Remnant.
+				Offer the required spirits on page I of the Remnant’s record. Choose Challenge.
+				Prototype Gel ×3. Claim at the Remnant in Classic or open your bag in Expert or higher.
+				Victory unlocks the seal at the Remnant’s shop.
+				'''
+			Trial2:
+				'''
+				Defeat your world’s evil boss. Clear the previous trial.
+				Offer the required spirits on page II of the Remnant’s record. Choose Challenge.
+				Blight Gel ×4. Claim at the Remnant in Classic or open your bag in Expert or higher.
+				Victory unlocks the seal at the Remnant’s shop.
+				'''
+			Trial3:
+				'''
+				Defeat the Wall of Flesh to enter Hardmode. Clear the previous trial.
+				Offer the required spirits on page III of the Remnant’s record. Choose Challenge.
+				Nightfall Gel ×4. Claim at the Remnant in Classic or open your bag in Expert or higher.
+				Victory unlocks the seal at the Remnant’s shop.
+				'''
+			Trial4:
+				'''
+				Defeat all three mechanical bosses. Clear the previous trial.
+				Offer the required spirits on page IV of the Remnant’s record. Choose Challenge.
+				Hallowed Gel ×4. Claim at the Remnant in Classic or open your bag in Expert or higher.
+				Victory unlocks the seal at the Remnant’s shop.
+				'''
+			Trial5:
+				'''
+				Defeat Plantera. Clear the previous trial.
+				Offer the required spirits on page V of the Remnant’s record. Choose Challenge.
+				Hero Gel ×4. Claim at the Remnant in Classic or open your bag in Expert or higher.
+				Victory unlocks the seal at the Remnant’s shop.
+				'''
+			Trial6:
+				'''
+				Defeat Golem. Clear the previous trial.
+				Offer the required spirits on page VI of the Remnant’s record. Choose Challenge.
+				Terra Gel ×4. Claim at the Remnant in Classic or open your bag in Expert or higher.
+				Victory unlocks the seal at the Remnant’s shop.
+				'''
+			Trial8:
+				'''
+				Win all seven trials. Offer the required spirits, Light and Dark.
+				Craft or pick up the final helm, plate, greaves, wings and Zenith.
+				With Calamity forging enabled, defeat the Exo Mechs and Supreme Calamitas too.
+				Challenge the Zenith God in the last chapter. Victory unlocks the seal.
+				Earn 5 Unity Gel on your first win in this world, then 1 per rematch.
+				Expert and above grant 1 per bag. Claim 4 more at the Remnant on your first win.
+				'''
+			Trial7:
+				'''
+				Defeat Moon Lord. Clear the previous trial.
+				Offer the required spirits on page VII of the Remnant’s record. Choose Challenge.
+				Zenith Gel ×4. Claim at the Remnant in Classic or open your bag in Expert or higher.
+				Victory unlocks the seal at the Remnant’s shop.
+				With Calamity, the host’s helm, chest and leg records in this world set the tier, up to Auric.
+				'''
+			Vendor: Gel vendor enabled
+			Union: Final world gate cleared
+		}
 	}
 }

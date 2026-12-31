@@ -27,6 +27,7 @@ public sealed class ZenithStrike : GlobalItem
     public override void UseAnimation(Item item, Player player)
     {
         var state = player.GetModPlayer<ZenithPlayer>();
+        if (item.type==ItemID.Zenith) player.GetModPlayer<SwordTrace>().Swing();
         if (!Main.dedServ && Eligible(player) && player.HeldItem.type==item.type)
             state.Motion.Stardust.Request(player,item);
         if (Eligible(player) && player.HeldItem.type==item.type && NebulaCharge.IsSpell(item)) {
@@ -52,15 +53,22 @@ public sealed class ZenithStrike : GlobalItem
             item.type != owner.HeldItem.type || owner.altFunctionUse == 2 && item.shoot > 0 && item.shoot < ProjectileID.Sets.MinionTargettingFeature.Length &&
             (item.sentry || ProjectileID.Sets.MinionTargettingFeature[item.shoot])) return;
         EchoSource kind = Classify(item);
+        if(kind==EchoSource.Zenith && !owner.GetModPlayer<ZenithPlayer>().Crowned)kind=EchoSource.Blade;
         if (kind == EchoSource.None) return;
         bool zenith = kind == EchoSource.Zenith;
         var p = owner.GetModPlayer<ZenithPlayer>();
-        bool seal = !zenith && p.Sigil && SwordAspect.Eligible(item);
+        bool seal = p.Unbinds(item);
         if (zenith ? !held || owner.itemAnimation <= 0 :
             item.channel || held && (!seal || owner.itemAnimation<=0)) return;
+        bool rogue=Empyrean.Weapon(item);
+        NPC locked=null;
+        if (TerraBotWard.Autonomous(owner)) {
+            locked=TerraBotWard.Opponent(owner,rogue?Empyrean.LockRange(false):Range,rogue);
+            if (locked==null) return;
+        }
         if (!p.Ward.Begin(kind,Main.GameUpdateCount,item.type,seal:seal,speed:owner.GetWeaponAttackSpeed(item))) return;
-        Vector2 aim = Main.netMode == NetmodeID.SinglePlayer ? Main.MouseWorld : p.AimPoint;
-        Spawn(owner,aim,kind,owner.GetWeaponDamage(item),rogue:Empyrean.Weapon(item),single:seal);
+        Vector2 aim = locked?.Center ?? (Main.netMode == NetmodeID.SinglePlayer ? Main.MouseWorld : p.AimPoint);
+        Spawn(owner,aim,kind,owner.GetWeaponDamage(item),locked?.whoAmI ?? -1,rogue:rogue,single:seal);
     }
 
     internal static void ChannelHit(Player owner, NPC target)
@@ -70,7 +78,7 @@ public sealed class ZenithStrike : GlobalItem
             !InCompanionRange(owner,target)) return;
         EchoSource kind = Classify(item);
         var state=owner.GetModPlayer<ZenithPlayer>();
-        bool seal=state.Sigil && SwordAspect.Eligible(item);
+        bool seal=state.Unbinds(item);
         if (!seal && Empyrean.Launched(item) && owner.GetModPlayer<EmpyreanPlayer>().StealthChannel) return;
         if (kind is EchoSource.Zenith or EchoSource.None ||
             !state.Ward.Begin(kind,Main.GameUpdateCount,item.type,true,seal,owner.GetWeaponAttackSpeed(item))) return;
@@ -92,7 +100,7 @@ public sealed class ZenithStrike : GlobalItem
         var state = owner.GetModPlayer<ZenithPlayer>();
         if (!state.Full && !state.Wings) return;
         NPC npc = Main.npc[victim];
-        if (!CombatContact.Valid(npc) || npc.DistanceSQ(owner.Center) > DetectionRange * DetectionRange) return;
+        if (!CombatContact.Valid(npc) || !DuelField.MayAttack(owner,npc) || npc.DistanceSQ(owner.Center) > DetectionRange * DetectionRange) return;
         Projectile source = local;
         if (Main.netMode == NetmodeID.Server && local == null) {
             source = null;
@@ -117,7 +125,7 @@ public sealed class ZenithStrike : GlobalItem
 
     public const float Range = 1040f, DetectionRange = Range * 1.35f;
     internal static bool InCompanionRange(Player owner, NPC npc) =>
-        Target(npc) && npc.DistanceSQ(owner.Center) <= DetectionRange * DetectionRange;
+        Target(npc) && DuelField.MayAttack(owner,npc) && npc.DistanceSQ(owner.Center) <= DetectionRange * DetectionRange;
     private static bool Target(NPC n) => n.active && !n.friendly && !n.dontTakeDamage &&
         (n.CanBeChasedBy() || n.type == NPCID.TargetDummy);
 
@@ -125,7 +133,7 @@ public sealed class ZenithStrike : GlobalItem
     {
         if (!Eligible(p) || !Empyrean.Available || damage<=0) return;
         var state=p.GetModPlayer<ZenithPlayer>();
-        bool seal=state.Sigil && p.HeldItem.type==weapon && SwordAspect.Eligible(p.HeldItem);
+        bool seal=p.HeldItem.type==weapon && state.Unbinds(p.HeldItem);
         if ((seal || !charged) && (channel || !state.Ward.Begin(EchoSource.Other,Main.GameUpdateCount,
             weapon,seal:seal,speed:p.GetWeaponAttackSpeed(p.HeldItem)))) return;
         if (!Empyrean.Valid(p,target,Empyrean.LockRange(charged))) target=-1;
@@ -143,6 +151,7 @@ public sealed class ZenithStrike : GlobalItem
         bool charged=false,bool rogue=false,bool single=false,bool channelHit=false,DamageClass nativeType=null)
     {
         var p = owner.GetModPlayer<ZenithPlayer>();
+        if(p.Rank<3 || p.Rank<4 && kind!=EchoSource.Blade)return;
         Vector2 reach = point - owner.Center;
         if (!float.IsFinite(reach.LengthSquared()))
             reach = new Vector2(owner.direction * 200f, 0);
@@ -156,6 +165,10 @@ public sealed class ZenithStrike : GlobalItem
             if (manual && !channelHit) target=-1;
             if (!manual && rogue && target<0) target=guide.Selected(charged);
         }
+        // Channel hits, companion hits and committed throws already carry
+        // their own victim. Bots have no manual outer-ring animation.
+        if (target>=0 && ((uint)target>=Main.maxNPCs || !DuelField.MayAttack(owner,Main.npc[target]))) target=-1;
+        if (target<0 && TerraBotWard.Autonomous(owner)) return;
         var cursor=point.ToPoint();
         float detection = Math.Max(DetectionRange, lockRange);
         float cursorRange = lockRange > 0 ? lockRange : Range;
@@ -170,7 +183,7 @@ public sealed class ZenithStrike : GlobalItem
             int candidates = 0;
             bool detected = false;
             foreach (var npc in Main.ActiveNPCs) {
-                if (!Target(npc) || rogue && !ApparitionFocus.Hostile(owner,npc)) continue;
+                if (!Target(npc) || !DuelField.MayAttack(owner,npc) || rogue && !ApparitionFocus.Hostile(owner,npc)) continue;
                 float distance = npc.DistanceSQ(owner.Center);
                 if (distance > detection * detection) continue;
                 detected = true;
@@ -200,9 +213,11 @@ public sealed class ZenithStrike : GlobalItem
         }
 
         int style = p.NextCut;
-        bool pair = !single && (kind == EchoSource.Blade || charged);
+        bool pair = p.Rank>=5 && !single && (kind == EchoSource.Blade || charged);
         int side = point.X >= owner.Center.X ? -1 : 1;
         if (!pair && (style & 1) != 0) side *= -1;
+        // Keep the launch family even when the owner changes weapons before impact.
+        var form=kind==EchoSource.Summon ? Affinity.Stardust : rogue ? Affinity.Empyrean : RelicWeapons.Form(owner.HeldItem);
         void Release(int dir, int pattern, EchoSource source) {
             if (!RoomForShot()) return;
             // Keep the actual class for optional damage types such as Rogue.
@@ -212,14 +227,19 @@ public sealed class ZenithStrike : GlobalItem
             int index = Projectile.NewProjectile(owner.GetSource_Misc("ProjectZenith.FractalEcho"),
                 point, Vector2.Zero, ModContent.ProjectileType<FractalEcho>(),
                 Resonance.EchoDamage(damage, source), 0f, owner.whoAmI, target + 1, dir, pose);
-            if ((uint)index >= Main.maxProjectiles || Main.netMode != NetmodeID.Server) return;
-            var echo = Main.projectile[index];
-            if (!echo.active || echo.type != ModContent.ProjectileType<FractalEcho>() || echo.owner != owner.whoAmI) return;
-            owner.GetModPlayer<PressureContact>().Launched(target);
-            echo.ai[0] = target + 1;
-            echo.ai[1] = dir;
-            echo.ai[2] = pose;
-            NetMessage.SendData(MessageID.SyncProjectile, number: index);
+            if ((uint)index >= Main.maxProjectiles)return;
+            var echo=Main.projectile[index];
+            if (!echo.active || echo.owner!=owner.whoAmI || echo.ModProjectile is not FractalEcho visual) return;
+            visual.Family=form;
+            visual.Look=(byte)(p.Rank==6 ? ((style%3) switch {0=>6,1=>13,_=>5}) : CelestialArt.Look(p.Rank));
+            // tML can leave ai[] zeroed for a non-local owner, including a
+            // companion in single player. Initialize before the first AI tick.
+            echo.ai[0]=target+1;
+            echo.ai[1]=dir;
+            echo.ai[2]=pose;
+            if(Main.netMode!=NetmodeID.Server) return;
+            owner.GetModPlayer<PressureContact>().Launched(target,form);
+            NetMessage.SendData(MessageID.SyncProjectile, number:index);
         }
         Release(side, style, kind);
         if (pair) Release(-side, ZenithMotion.Crossing(style), EchoSource.Return);

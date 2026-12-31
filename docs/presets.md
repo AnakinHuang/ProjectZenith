@@ -1,10 +1,10 @@
-# Project Zenith v1.3.2 presets / 天顶计划 v1.3.2 四套预设
+# Project Zenith v2.0.1 presets / 天顶计划 v2.0.1 四套预设
 
 [Project Zenith](../README.md) / [Player guide / 玩家指南](guide.md) / [Reforging / 天顶重铸](reforging.md)
 
-The server keeps 99 values for each profile. On first use, the game looks for Fargo's Souls, then Calamity, then falls back to Vanilla. Custom starts with Calamity values. Reforging settings are shared. Local appearance choices never change damage.
+The server keeps a separate set of values for each profile. On first use, the game looks for Fargo's Souls, then Calamity, then falls back to Vanilla. Custom starts with Calamity values. Reforging settings are shared. Local appearance choices never change damage.
 
-每套预设独立保存 99 个参数。首次配置时，服务端依次检查 Fargo 魂灵和灾厄，均未启用时选择原版。自定义以灾厄数值为起点。四套预设共用重铸设置。客户端外观选项不影响伤害。
+每套预设独立保存一组参数。首次配置时，服务端依次检查 Fargo 魂灵和灾厄，均未启用时选择原版。自定义以灾厄数值为起点。四套预设共用重铸设置。客户端外观选项不影响伤害。
 
 | Reading the tables / 读表提示 | English | 简体中文 |
 | --- | --- | --- |

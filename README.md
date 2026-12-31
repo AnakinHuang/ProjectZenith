@@ -9,7 +9,7 @@
 **你的旅途，由你掌控。**<br>
 *From a copper helm to a crown of stars.*
 
-![Source version v1.4.0](docs/badges/version.svg) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
+![Source version v2.0.1](docs/badges/version.svg) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="icon_workshop.png"><img src="docs/assets/project_zenith/icon/workshop.gif" width="360" alt="Project Zenith / 天顶计划 - 六剑升空"></picture>
 
@@ -19,47 +19,65 @@
 
 </div>
 
+![The Third Knock / 第三下](docs/third_knock/The_Third_Knock.png)
+
 <a id="english"></a>
 
 ## 🌐 English
 
-### Remember your first chest?
+**You know the figure that steps in front of a killing blow. Now it steps into the arena.**
 
-Is that copper helmet still in there? The bee armor you wore in the jungle? The four sets you forged from the pillars?
+Leave a room for the Zenith Remnant. Each spirit you bring home fills another line in the record. Take your first challenge with a copper blade still on your belt, then forge your way through seven trials. For the eighth, the Remnant draws two swords.
 
-The Zenith remembers the swords you carried. **Let the armor that took the blows fight beside you one last time.**
-
-Show the Guide a copper helmet. Forge the **Zenith Helm, Plate and Greaves** in stages or all at once. A figure of starlight takes up the First Fractal behind you. Three crystals guard you. When the fourth lights up, you can dodge a hit and keep all three.
-
-Hold the Last Prism on target and watch the Apparition draw a star. Keep fighting with a whip and the stardust gathers around its staff. Your Stardust Dragon is about to get company.
-
-The Goblin Tinkerer can roll accessory modifiers on armor, vanity pieces, pets, light pets, minecarts, mounts and hooks. Collect the Zenith, all three armor pieces and Zenith Wings to unlock Unbound. Only a successful Unbound roll carries the extra fee.
-
-Too much light in a boss fight? In **Local Settings / Appearance**, turn on **Follow OTC opacity** to fade the Apparition and keep the sword wings bright. With OTC v5.1, the game skips drawing fully hidden effects. Hits and cooldowns still count.
+- **New here?** One suit answers five kinds of weapons. Swing a sword, trade it for a bow or let the Apparition take the whip. Six blades carry you into the sky.
+- **Back from v1.4?** Keep your character, equipment and presets. Shimmer returns the materials in your old fragments. Visit the Spirit Record for the next hand-in.
+- **Playing together?** Invite your party before the fight. After the duel, speak to the Remnant about outstanding rewards.
 
 <a id="simplified-chinese"></a>
 
 ## 🇨🇳 简体中文
 
-### 还记得第一只箱子放在哪儿吗？
+**你见过他替你挡下最后一击。这一次，他站到了你对面。**
 
-那顶陪你下过矿洞的铜盔，沾着蜂蜜的蜜蜂盔甲，还有在四座天界柱倒下后才凑齐的四套战甲，或许都还躺在里面。
+给天顶残魂留一间空房。每带回一枚神魄，册子上就多出一行旧事。腰间那把铜短剑先别急着卖。走过七阶试炼，第八场，他会亲自拔剑。
 
-天顶剑记得你挥过的每一把剑。**这一次，轮到那些替你挡过伤害的盔甲了。**
+- **第一次来？** 换把武器试试。神影会随你挥剑、替你补上一箭，也会接过长鞭。起跳，脚下六剑就是你的翅膀。
+- **从 v1.4 回来？** 角色、装备和预设都能沿用。旧碎片投入微光，找残魂打开「神魄与试炼」，看看还缺哪一笔。
+- **和朋友一起？** 开战前先入阵。散场后少拿了首胜奖励，记得回去找残魂。
 
-带一顶铜盔去问向导。沿途分段锻造，或备齐材料一次合成。穿齐 **天顶战盔、天顶胸甲与天顶护胫**，神影便在你身后握起第一分形。三枚结晶为格挡蓄力。第四枚亮起时，你可以先闪过一击，把三层护盾都留下来。
-
-让终极棱镜持续命中，看神影在你身后一笔成星。换上鞭子，待星尘回到光环，神影便会举起法杖。你的星尘龙有伴了。
-
-找哥布林工匠给盔甲和时装重铸饰品词缀时，也别忘了带上宠物、光照宠物、矿车、坐骑和抓钩。集齐天顶剑、三件天顶盔甲和天顶之翼，还能解锁全解放。只有这次抽到全解放，才会加收词缀费用。
-
-打 Boss 时想看清弹幕？装好 OTC v5.1，在 **本地设置 / 外观** 里开启 **跟随 OTC 透明度**，就能淡化神影，保留六剑的光。完全隐藏的特效会跳过绘制，命中和冷却照常计算。
+**[Eight trials, migration and rewards / 八阶试炼、旧档与奖励](docs/trials.md)**
 
 <a id="screenshots"></a>
 
 ## 📸 Screenshots / 游戏截图
 
-[v1.3 replays / 新版八段实录](docs/actions.md) &nbsp; | &nbsp; [Full-size stills / 高清静帧](docs/screenshots/README.md) &nbsp; | &nbsp; [Concept gallery / 宣传画廊](docs/showcase.md#paths)
+### v2.0.1 - The Third Knock / 第三下
+
+[16 gameplay clips / 十六段实录](docs/screenshots/v2.md)
+
+From the first parry to the last turn of the prisms. Select a title for the still frame.  
+从替你挡刀的神影，到八束棱镜交汇的那一刻。点击标题查看高清静帧。
+
+| [Crossed blades / 天顶神 - 交叉斩](docs/assets/project_zenith/v2/01_duel.webp) | [Parry and flight / 格挡与御剑](docs/assets/project_zenith/v2/02_guard.webp) |
+| :---: | :---: |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v2/01_duel.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v2/01_duel_play.webp"><img src="docs/assets/project_zenith/v2/01_duel.gif" width="420" alt="Crossed blades / 天顶神 - 交叉斩"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v2/02_guard.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v2/02_guard_play.webp"><img src="docs/assets/project_zenith/v2/02_guard.gif" width="420" alt="Parry and flight / 格挡与御剑"></picture> |
+
+| [Six forms / 天顶六形态](docs/assets/project_zenith/v2/03_forms.webp) | [Home and Spirit Record / 残魂与神魄](docs/assets/project_zenith/v2/04_keeper.webp) |
+| :---: | :---: |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v2/03_forms.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v2/03_forms_play.webp"><img src="docs/assets/project_zenith/v2/03_forms.gif" width="420" alt="Six forms / 天顶六形态"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v2/04_keeper.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v2/04_keeper_play.webp"><img src="docs/assets/project_zenith/v2/04_keeper.gif" width="420" alt="Home and Spirit Record / 残魂与神魄"></picture> |
+
+| [Night slash / 永夜拔刀](docs/assets/project_zenith/v2/05_night.webp) | [Terra and the dragon / 泰拉追击](docs/assets/project_zenith/v2/06_wyrm.webp) |
+| :---: | :---: |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v2/05_night.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v2/05_night_play.webp"><img src="docs/assets/project_zenith/v2/05_night.gif" width="420" alt="Night slash / 永夜拔刀"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v2/06_wyrm.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v2/06_wyrm_play.webp"><img src="docs/assets/project_zenith/v2/06_wyrm.gif" width="420" alt="Terra and the dragon / 泰拉追击"></picture> |
+
+| [Trophies and relics / 纪念章与圣物](docs/assets/project_zenith/v2/07_relics.webp) | [Eight prisms / 八束棱镜](docs/assets/project_zenith/v2/08_prism.webp) |
+| :---: | :---: |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v2/07_relics.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v2/07_relics_play.webp"><img src="docs/assets/project_zenith/v2/07_relics.gif" width="420" alt="Trophies and relics / 纪念章与圣物"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v2/08_prism.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v2/08_prism_play.webp"><img src="docs/assets/project_zenith/v2/08_prism.gif" width="420" alt="Eight prisms / 八束棱镜"></picture> |
+
+<details>
+<summary>Earlier footage - Thorium, class abilities and flight / 往期实录 - 瑟银、职业招式与飞行</summary>
+
+[v1.3 replays / 往期八段实录](docs/actions.md) &nbsp; | &nbsp; [Full-size stills / 高清静帧](docs/screenshots/README.md) &nbsp; | &nbsp; [Concept gallery / 宣传画廊](docs/showcase.md#paths)
 
 ### [v1.3.0 - Thorium / 瑟银三职业](docs/actions.md#clip-01)
 
@@ -85,6 +103,8 @@ Too much light in a boss fight? In **Local Settings / Appearance**, turn on **Fo
 | :---: | :---: |
 | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/v1_2/07_stardust_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/v1_2/07_stardust.webp"><img src="docs/assets/project_zenith/gameplay/v1_2/07_stardust.gif" width="420" alt="07 Stardust / 双龙与三鞭"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/gameplay/v1_2/08_empyrean_still.webp"><source type="image/webp" srcset="docs/assets/project_zenith/gameplay/v1_2/08_empyrean.webp"><img src="docs/assets/project_zenith/gameplay/v1_2/08_empyrean.gif" width="420" alt="08 Empyrean / 皇天锁敌与黑洞"></picture> |
 
+</details>
+
 <a id="installation"></a>
 
 ## 📦 Installation / 安装
@@ -93,9 +113,9 @@ Too much light in a boss fight? In **Local Settings / Appearance**, turn on **Fo
 - 📦 [Manual install / 手动安装](https://github.com/AnakinHuang/ProjectZenith/releases/latest) - Place `ProjectZenith.tmod` in `Mods`. / 将 `ProjectZenith.tmod` 放入 `Mods` 文件夹。
 - 🛠️ [Build from source / 从源码构建](docs/build.md) - Use `ModSources/ProjectZenith` and choose Build + Reload. / 源码放到 `ModSources/ProjectZenith`，选择构建并重载。
 
-**tModLoader 1.4.4 Stable.** Existing characters and worlds work. Install the same version on the server and every client. The four base classes work with Project Zenith alone. Rogue combat requires Calamity.
+**tModLoader 1.4.4 Stable.** Existing characters and worlds work. Install the same version on the server and every client. The four base classes work with Project Zenith alone. Compatible throwing weapons can use Empyrean. Calamity supplies rogue stealth strikes.
 
-**适用于 tModLoader 1.4.4 稳定版。** 已有角色和世界可以继续使用。联机时，服务端与所有玩家安装相同版本。原版四职业无需其他模组，盗贼战斗能力需要灾厄。
+**适用于 tModLoader 1.4.4 稳定版。** 已有角色和世界可以继续使用。联机时，服务端与所有玩家安装相同版本。原版四职业无需其他模组，皇天支持适配的投掷武器，潜伏攻击由灾厄提供。
 
 **Show equipment rarity** under **Local Settings / Status display** adds the current rarity below the name of vanilla and modded gear. Standard colors include their rank, such as Rank 11 for Purple. Special rarities keep their names. Turning it off leaves the name and its colors intact.
 

@@ -16,9 +16,8 @@ public static class ZenithFlight
     // callback. Check the three functional slots on that very tick.
     public static bool Boosted(Player p) =>
         p.GetModPlayer<ZenithPlayer>().Full ||
-        (p.armor[0]?.type == ModContent.ItemType<ZenithHelm>() &&
-         p.armor[1]?.type == ModContent.ItemType<ZenithPlate>() &&
-         p.armor[2]?.type == ModContent.ItemType<ZenithGreaves>());
+        (p.armor[0]?.ModItem is ZenithHelm && p.armor[1]?.ModItem is ZenithPlate &&
+         p.armor[2]?.ModItem is ZenithGreaves);
 
     // CheckDrowning runs AFTER WingMovement. For the worthy inverts Gills:
     // a Neptune/Celestial Shell can set merman in dry air at that point.
@@ -44,7 +43,7 @@ public static class ZenithFlight
         p.TryGetModPlayer<ZenithPlayer>(out var state) && state.NativeHover && FreeToFly(p, afterDrowning: true);
 
     public static bool Flying(Player player) => player.controlJump && player.wingTime > 0 && Available(player);
-    public static bool Hover(Player player) => player.TryingToHoverDown && Flying(player);
+    public static bool Hover(Player player) => player.GetModPlayer<ZenithPlayer>().WingRank>=4 && player.TryingToHoverDown && Flying(player);
 
     // Both entry points run inside native wing movement. A reserve wing keeps
     // its ordinary handling unless the wearer requests a Zenith maneuver.
@@ -55,6 +54,7 @@ public static class ZenithFlight
         // wingsLogic independently of equippedWings during this same update.
         if (!p.controlJump || !(p.wingTime > 0) || !FreeToFly(p) ||
             !p.TryGetModPlayer<ZenithPlayer>(out var state)) return false;
+        if(state.WingRank<4) return false;
         if (state.FlightPair?.FlightEnabled != true &&
             !(primary && p.equippedWings?.ModItem is ZenithWings { FlightEnabled: true })) return false;
         bool down = p.TryingToHoverDown || (state.HoverInput && !p.TryingToHoverUp);
@@ -66,10 +66,10 @@ public static class ZenithFlight
             fall = rise = thrust = 0;
             canAscend = 1f;
             maximum = 4.5f;
-            if (primary) HoverTime(p);
+            if (primary && state.WingRank>=7) HoverTime(p);
             return true;
         }
-        if (!p.TryingToHoverUp || !Boosted(p)) return false;
+        if (state.WingRank<6 || !p.TryingToHoverUp || (state.WingRank==6&&!Boosted(p))) return false;
         fall = 2.05f;
         rise = .42f;
         canAscend = 1.25f;
@@ -83,7 +83,7 @@ public static class ZenithFlight
     // after equipment effects so other dives do not double the cap again.
     internal static void FastFall(Player p, float incomingFallSpeed)
     {
-        if (!p.controlDown || p.controlUp || p.controlJump || p.velocity.Y == 0f ||
+        if (p.GetModPlayer<ZenithPlayer>().WingRank<6 || !p.controlDown || p.controlUp || p.controlJump || p.velocity.Y == 0f ||
             p.wet || p.tongued || !FreeToFly(p)) return;
 
         // Accelerate into the dive. Never reduce stronger accessory bonuses
@@ -142,23 +142,11 @@ internal static class ModePip
 {
     internal static void Draw(SpriteBatch spriteBatch, Vector2 position, bool enabled)
     {
-        float s = Main.inventoryScale;
-        var center = (position + new Vector2(16f) * s).Floor();
-        var pixel = TextureAssets.MagicPixel.Value;
-        Color border = new(14, 12, 30);
-        Color dark = enabled ? new Color(14, 105, 70) : new Color(59, 54, 78);
-        Color light = enabled ? new Color(77, 253, 125) : new Color(144, 137, 164);
-        void Bar(int x, int y, int w, int h, Color tint)
-        {
-            int l = (int)(center.X + MathF.Round(x*s)), t = (int)(center.Y + MathF.Round(y*s));
-            int r = (int)(center.X + MathF.Round((x+w)*s)), b = (int)(center.Y + MathF.Round((y+h)*s));
-            spriteBatch.Draw(pixel, new Rectangle(l, t, Math.Max(r-l, 1), Math.Max(b-t, 1)), tint);
-        }
-        Bar(-4,-2,8,4,border); Bar(-2,-4,4,8,border); Bar(-3,-3,6,6,border);
-        Bar(-3,-1,6,3,dark); Bar(-2,-2,4,5,dark);
-        if (enabled) {
-            Bar(-2,-2,4,3,light);
-            Bar(-2,-2,2,1,new Color(221,255,218));
-        } else Bar(-2,-1,4,1,light);
+        // Use the same vanilla indicator and inventory scaling as Auric Tesla Cuisses.
+        var dot = TextureAssets.Extra[20].Value;
+        var cell = dot.Frame(1, 4, 0, enabled ? 1 : 2);
+        float size = Main.inventoryScale;
+        spriteBatch.Draw(dot, position + new Vector2(16f) * size, cell, Color.White,
+            0f, cell.Size() * 0.5f, size, SpriteEffects.None, 0f);
     }
 }

@@ -27,7 +27,28 @@ public struct AerialPose
     // Shared across modes, so switching Down to Up while aloft never
     // plays the jumping arm animation between the two poses.
     private int settle;
-    public int Frame => settle < 4 ? 4 : settle < 7 ? 5 : ClimbTicks >= 8 ? 3 : ClimbTicks >= 5 ? 2 : ClimbTicks >= 2 ? 1 : 0;
+    // 4 and 5 fold the jump, then 0..3 extend the legs. The former
+    // seven-tick latch skipped both 0 and 1 on a climb from rest.
+    internal float Phase=>Math.Min(Math.Clamp((settle-2)*5f/7f,0,5),2+3*Climb);
+    private int Key=>(int)MathF.Round(Phase);
+    public int Frame=>(Key+4)%6;
+    private static float ArmPitch(int i)=>i switch{0=>1.86f,1=>1.10f,2=>.48f,3=>.30f,4=>.15f,_=>0f};
+    internal float ArmDelta {
+        get {
+            int i=(int)Phase;
+            return MathHelper.Lerp(ArmPitch(i),ArmPitch(i+1),Phase-i)-ArmPitch(Key);
+        }
+    }
+    // The rise plates have 22, 24, 26 and 29 texels below the belt.
+    // Fit the chosen row to the continuous length at the hips. One opaque
+    // silhouette at all times, no doubled toes or change to standing height.
+    internal float BootScale {
+        get {
+            float q=Math.Max(0,Phase-2);
+            float length=22+2*q+Math.Max(0,q-2);
+            return length/(Frame switch{1=>24f,2=>26f,3=>29f,_=>22f});
+        }
+    }
     public bool Plant => (RideTicks > 0 || ClimbTicks > 0) && settle >= 2;
 
     public void Step(Player p, bool worn, int descentTicks = 0)
@@ -40,11 +61,14 @@ public struct AerialPose
         bool flying = p.controlJump && p.wingTime > 0;
         bool hover = accepted || (flying && p.TryingToHoverDown);
         bool rise = flying && !hover && p.TryingToHoverUp;
-        settle = Math.Clamp(settle + (hover || rise ? 1 : -2), 0, 9);
+        Advance(hover,rise,descentTicks,Math.Clamp(p.velocity.X*p.direction/20f,-1,1));
+    }
+    internal void Advance(bool hover,bool rise,int descentTicks,float speed)
+    {
+        settle = Math.Clamp(settle + (hover || rise ? 1 : -1), 0, 9);
         RideTicks = Math.Clamp(RideTicks + (hover ? 1 : -2), 0, RideLength);
-        ClimbTicks = Math.Clamp(ClimbTicks + (rise ? 1 : -2), 0, ClimbLength);
+        ClimbTicks = Math.Clamp(ClimbTicks + (rise ? 1 : -1), 0, ClimbLength);
         Feather = ZenithMotion.Ease(descentTicks / 10f) * (1f - Math.Max(Ride, Climb));
-        float speed = Math.Clamp(p.velocity.X * p.direction / 20f, -1, 1);
         Bank = MathHelper.Lerp(Bank, hover ? speed : 0f, .25f);
     }
     public bool RestArms(Player p) => Plant && p.itemAnimation == 0 && !p.channel &&
@@ -53,8 +77,8 @@ public struct AerialPose
 
 public sealed partial class CelestialRig
 {
-    // Horizontal, independently pixel-fitted projections. No shared ID with
-    // an attacking First Fractal, a wing pinion or the moving blade overlay.
+    // Pose IDs for the native Fractal and fitted Zenith. Keep these
+    // independent of attack, wing and charging poses.
     public const int SkyFractal = SweepFrame + ZenithMotion.BladeTicks - 1, SkyZenith = SkyFractal + 1;
     public const int SkyWidth = 80, SkyHeight = 28;
 
@@ -65,7 +89,7 @@ public sealed partial class CelestialRig
         float r = pose.Ride;
         // Materialise at the second grip, swing clear of the hip, then seat
         // the flats just below both soles. A hidden carrier uses the belt.
-        Vector2 from = Vector2.Lerp(new Vector2(-6 * dir, 1), torso + new Vector2(-3 * dir, -2.4f), carry);
+        Vector2 from = Vector2.Lerp(new Vector2(-6 * dir, 1), torso + new Vector2(-3 * dir, RestHiltY), carry);
         Vector2 seat = new(-2 * dir, 28f);
         float arc = 4 * r * (1 - r);
         // Lerp(a,b,1) can be just below b. The render queue floors at the
@@ -134,6 +158,8 @@ public static class FlightArmor
             if (d.texture == null || d.sourceRect is not Rectangle src || src.Width != 40) continue;
             // DrawPlayer_21_Head crops four rows off the ordinary body
             // frame. Other render paths can retain the entire 56 rows.
+            float sx=(d.effect&SpriteEffects.FlipHorizontally)==0?1:-1;
+            float sy=(d.effect&SpriteEffects.FlipVertically)==0?1:-1;
             if (d.texture == helm && up != 0 && src.Height is 52 or 56) {
                 float fx = (d.effect & SpriteEffects.FlipHorizontally) == 0 ? 1 : -1;
                 float fy = (d.effect & SpriteEffects.FlipVertically) == 0 ? 1 : -1;
@@ -152,10 +178,21 @@ public static class FlightArmor
                 if ((d.effect & SpriteEffects.FlipVertically) != 0) d.origin.Y += height - src.Height;
                 d.texture = board;
                 d.sourceRect = new Rectangle(0, row, 40, height);
+                float hip=sy>0?36.5f:height-36.5f;
+                float scale=pose.BootScale;
+                var correction=new Vector2(0,(hip-d.origin.Y)*d.scale.Y*(1-scale));
+                d.position+=correction.RotatedBy(d.rotation);
+                d.scale.Y*=scale;
             }
             else if (idle && pose.Plant && d.texture == chest && src.Height == 56 && src.X >= 80) {
                 d.texture = board;
-                d.sourceRect = new Rectangle(src.Y < 112 ? 40 : 80, row, 40, 56);
+                bool rear=Regalia.RearSleeve(src);
+                d.sourceRect = new Rectangle(rear?80:40,row,40,56);
+                float angle=(rear?-1:1)*sx*sy*pose.ArmDelta;
+                Vector2 joint=new(20+(rear?9:-9)*sx,28+sy);
+                var off=(joint-d.origin)*d.scale;
+                d.position+=(off-off.RotatedBy(angle)).RotatedBy(d.rotation);
+                d.rotation+=angle;
             }
             else continue;
             cache[i] = d;

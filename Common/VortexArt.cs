@@ -104,24 +104,18 @@ public sealed partial class CelestialRig
         Parts.Add(new Piece(Hologram,center,Vector2.One,beam.Angle,flip,Color.White*strength,band*10+frame));
     }
 
+    // One turn of a three-fold pattern repeats after 120 degrees. Bake
+    // rotation before yaw so the projected oval stays fixed to the halo.
+    internal const int SwirlFrames=120;
+    internal const float SwirlPitch=.85f, SwirlRate=2.12f;
+    internal static Rectangle SwirlFrame(int frame)=>new(frame%11*40,frame/11*40,40,40);
     private void VortexRing(Vector2 center,float yaw,float scale,int g,float time,float power)
     {
-        var ink=new Color(34,248,185);
-        var mint=new Color(172,255,232);
+        int cell=(int)MathF.Round(time*(SwirlRate*SwirlFrames*3/MathHelper.TwoPi))%SwirlFrames;
+        if(cell<0)cell+=SwirlFrames;
         float squash=1-.30f*MathF.Abs(yaw);
-        for(int j=0;j<3;j++){
-            float a=j*MathHelper.TwoPi/3+time*2.12f;
-            Vector2 Corn(float phi,float radius)=>center+new Vector2(MathF.Cos(phi)*radius*squash,MathF.Sin(phi)*radius*g)*scale;
-            var last=Corn(a,14);
-            for(int step=1;step<=8;step++){
-                float t=(step-1)/7f;
-                var point=Corn(a+.235f*step,14f-.94f*step);
-                var dim=Color.Lerp(mint,ink,.25f+.75f*t)*((.88f-.4f*t)*power);
-                Ray((point+last)*.5f,point-last,Vector2.Distance(point,last)+.48f,
-                    scale*(2.52f-1.32f*t),dim);
-                last=point;
-            }
-        }
+        Parts.Add(new Piece(VortexSwirl,center,new Vector2(squash,1)*(SwirlPitch*scale),0,
+            g<0?SpriteEffects.FlipVertically:SpriteEffects.None,Color.White*power,cell));
     }
 
     private void Firearm(Vector2 body,MirrorPose pose,MirrorGrip frame,int g,float amount)

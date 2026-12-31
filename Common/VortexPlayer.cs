@@ -11,6 +11,7 @@ using ProjectZenith.Projectiles;
 
 namespace ProjectZenith.Common;
 
+public enum AscensionPlayback { First, Every, Off }
 internal enum EffectDetail { Full, Reduced, Off }
 
 [BackgroundColor(27, 52, 70, 216)]
@@ -24,6 +25,9 @@ public sealed class VortexDisplay : ModConfig
     [Header("General")]
     [DefaultValue(true), BackgroundColor(43, 80, 94, 224)]
     public bool ShowWelcomeMessage = true;
+
+    [DefaultValue(true), BackgroundColor(43, 80, 94, 224)]
+    public bool TrialRemarks = true;
 
     [Header("Sound")]
     [DefaultValue(50), Range(0,100), Increment(1)]
@@ -45,6 +49,12 @@ public sealed class VortexDisplay : ModConfig
 
     [DefaultValue(ArmorForm.Zenith), BackgroundColor(43, 80, 94, 224)]
     public ArmorForm DefaultForm=ArmorForm.Zenith;
+
+    [DefaultValue(false), BackgroundColor(43,80,94,224)]
+    public bool FullscreenAscension=false;
+
+    [DefaultValue(AscensionPlayback.Every), BackgroundColor(43,80,94,224)]
+    public AscensionPlayback StageAnimation=AscensionPlayback.Every;
 
     [DefaultValue(DefaultHelmetVisor), BackgroundColor(43, 80, 94, 224)]
     public VisorStyle HelmetVisor=DefaultHelmetVisor;
@@ -118,6 +128,7 @@ public sealed class VortexDisplay : ModConfig
     public override void OnChanged()
     {
         if (!Enum.IsDefined(DefaultForm)) DefaultForm=ArmorForm.Zenith;
+        if (!Enum.IsDefined(StageAnimation)) StageAnimation=AscensionPlayback.Every;
         if (!Enum.IsDefined(HelmetVisor)) HelmetVisor=DefaultHelmetVisor;
         AbilityVolume = Math.Clamp(AbilityVolume, 0, 100);
         BodyVisibility = Math.Clamp(BodyVisibility, 0, 100);
@@ -154,7 +165,15 @@ public sealed class VortexPlayer : ModPlayer
     public bool Authority => Main.netMode == NetmodeID.SinglePlayer ||
         (Main.netMode == NetmodeID.MultiplayerClient && Player.whoAmI == Main.myPlayer) ||
         (Main.netMode == NetmodeID.Server && TerraBotWard.Owns(Player));
-    private bool Equipped => Player.active && !Player.dead && Player.GetModPlayer<ZenithPlayer>().Full;
+    private int Rank => Player.GetModPlayer<ZenithPlayer>().Rank;
+    private bool Equipped => Player.active && !Player.dead && Rank>=3 && Player.GetModPlayer<ZenithPlayer>().Full;
+    private int remaining,recovery;
+    private void Switch(bool on) {
+        if(on==Active) return;
+        Active=on;
+        remaining=on?Ascent.Veil(Rank):0;
+        if(!on) recovery=Rank switch {4=>600,5=>480,6=>360,_=>0};
+    }
     internal static bool Ranged(Item item) => ZenithStrike.Classify(item) == EchoSource.Ranged;
 
     public override void ArmorSetBonusActivated()
@@ -166,10 +185,11 @@ public sealed class VortexPlayer : ModPlayer
 
     internal void Advance(bool equipped, bool toggle)
     {
+        if(recovery>0) recovery--;
         if (!equipped) {
             Sight = default;
             fade = 0;
-            Active = false;
+            Switch(false);
             Hands.Reset();
             Shots.Clear();
             Optic=default;
@@ -178,8 +198,13 @@ public sealed class VortexPlayer : ModPlayer
             return;
         }
         Optic.Step(Ranged(Player.HeldItem));
-        if (toggle) {
-            Active = !Active;
+        if(Active && Rank<7)remaining=Math.Min(remaining,Ascent.Veil(Rank));
+        if(Active && Rank<7 && (Rank<4 || --remaining<=0)) {
+            Switch(false);
+            ZenithAudio.Play(Player,ZenithCue.PhaseOut);
+        }
+        if (toggle && Rank>=4 && (Active || recovery==0)) {
+            Switch(!Active);
             ZenithAudio.Play(Player, Active ? ZenithCue.PhaseIn : ZenithCue.PhaseOut);
         }
         fade = Math.Clamp(fade + (Active ? 1 : -1),0,Transition);
@@ -254,9 +279,9 @@ public sealed class VortexPlayer : ModPlayer
         if (!pose) {
             int request = reader.ReadByte();
             if (request>1) return;
-            bool next = request == 1 && (!server || state.Equipped);
+            bool next = request == 1 && (!server || state.Equipped && state.Rank>=4 && state.recovery==0);
             if (state.Active != next || server && request == 1 && !next) {
-                state.Active = next;
+                state.Switch(next);
                 if (server) state.SendPhase();
             }
             return;
@@ -285,7 +310,7 @@ public sealed class VortexPlayer : ModPlayer
         ulong now = Main.GameUpdateCount;
         Vector2 aim = travel;
         Vector2? target = null;
-        if (Player.whoAmI == Main.myPlayer && !Main.dedServ && !Main.gameMenu) {
+        if (TerraBotWard.HasPointer(Player) && !Main.dedServ && !Main.gameMenu) {
             Vector2 mouse = Main.MouseWorld-Player.MountedCenter;
             if (mouse.LengthSquared()>4 && (travel.LengthSquared()<.01f ||
                 Vector2.Dot(Vector2.Normalize(mouse),Vector2.Normalize(travel))>.55f)) {

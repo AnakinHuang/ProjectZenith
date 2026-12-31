@@ -103,7 +103,7 @@ public sealed class StarRite : ModPlayer
     }
     internal void Hit(NPC target)
     {
-        if (Main.netMode==NetmodeID.MultiplayerClient || Spirit!=null || !StarCycle.Specialist(Player.HeldItem) || !CombatContact.Valid(target)) return;
+        if (Player.GetModPlayer<ZenithPlayer>().Rank<5 || Main.netMode==NetmodeID.MultiplayerClient || Spirit!=null || !StarCycle.Specialist(Player.HeldItem) || !CombatContact.Valid(target)) return;
         last=target.Center;
         // Sparse impact sparks, independent of the three long return paths.
         if(!collecting && Scatter==0 && Clock.Ticks%StardustClock.Interval<89) { Source=last; Scatter=22; }
@@ -120,7 +120,7 @@ public sealed class StarRite : ModPlayer
     public override void PostUpdate()
     {
         var z=Player.GetModPlayer<ZenithPlayer>();
-        if (!Player.active || Player.dead || !z.Full) { Clear(); Sync(); return; }
+        if (!Player.active || Player.dead || !z.Full || z.Rank<5) { Clear(); Sync(); return; }
         if (Scatter>0) Scatter--;
         if (recovery>0) recovery--;
         // Only scan the projectile pool when first locating an existing head.
@@ -137,13 +137,13 @@ public sealed class StarRite : ModPlayer
         }
         // Neither a whip swing nor changing items counts as combat. The
         // independent quiet clock starts once the head can acquire enemies.
-        bool enemy=Age<ZenithDragon.Emergence || Spirit.HasEnemy(Player,Clock.Quiet+1>=StardustClock.Peace);
+        bool enemy=Spirit==null || Age<Spirit.FullyOut || Spirit.HasEnemy(Player,Clock.Quiet+1>=StardustClock.Peace);
         bool advance=Clock.Step(StarCycle.Specialist(Player.HeldItem),Spirit!=null,enemy);
         int phase=Clock.Ticks%StardustClock.Interval;
         bool flight=Clock.Rising && (phase>=StardustClock.Interval-StardustClock.Flight || phase==0);
         if(flight && !collecting){ Source=last; Scatter=0; }
         collecting=flight;
-        if (advance && Spirit!=null) Spirit.Retire();
+        if (Spirit!=null && (advance || z.Rank<7 && Age>=Spirit.FullyOut+(z.Rank==5?360:720))) Spirit.Retire();
         else if (advance && ZenithStrike.RoomForShot()) {
             int damage=BaseDamage(Player);
             int index=Projectile.NewProjectile(Player.GetSource_Misc("ProjectZenith.StarRite"),

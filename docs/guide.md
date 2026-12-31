@@ -4,35 +4,21 @@
 
 [Reforging / 天顶重铸](reforging.md) / [Combat and flight / 战斗与飞行实录](actions.md) / [Compatibility / 模组兼容](compatibility.md)
 
-![Armor, wings, fragments and Sigil / 护甲、翅膀、碎片与剑印](assets/project_zenith/gallery/04_forge.png)
+![Eight stages / 八阶试炼](third_knock/Trials.png)
 
 <a id="english"></a>
 
 ## English
 
-### Keep a second Zenith
+### First stop, the Remnant
 
-The armor and wings never consume your sword. The Sigil does. In vanilla, combine a Fire Gauntlet and a Zenith. With Calamity recipes enabled, use an Elemental Gauntlet, a Zenith, 3 Auric Bars and 4 Shadowspec Bars. The Sigil occupies an accessory slot and can be worn with other gloves.
-
-### Two ways to forge the same gear
-
-| Step | Where | What to keep |
-| --- | --- | --- |
-| Journey's Beginning | Iron or Lead Anvil | Early pieces for each slot. A copper helmet starts the helm fragment. |
-| Journey's End | Mythril or Orichalcum Anvil | Later armor for the same slot, or the second set of wing materials. |
-| Final piece | Ancient Manipulator, or Draedon's Forge with Calamity recipes | Two matching fragments plus final materials. Armor needs the matching Forbidden piece and all four pillar pieces for that slot. |
-
-You can also bring every ingredient to the final station together. The Guide shows all alternatives. With Calamity recipes, armor also uses the matching Empyrean piece and endgame bars. The preset and recipe switch are independent. Reload after changing the recipe switch.
-
-**Classic worlds** have a second option for Zenith Wings. Replace the Celestial Starboard with **one extra Hoverboard and 8 Luminite Bars**. Bring two Hoverboards for a direct craft. With fragments, one is already in Journey's End. Expert, Master and Journey worlds keep the original recipe. Calamity materials and the final station still follow the host's recipe setting.
-
-Shimmer returns the materials recorded when you crafted the gear, including the alternatives you chose. A staged item breaks down to its ingredients. Reforges are lost. If a required mod is missing, restore it before dismantling. Legacy items may lack a complete material record.
+Open the Spirit Record. Hand in spirits and upgrade your helm, plate, greaves and wings as you go. Set an extra Zenith aside for the finale accessories. [Trial route and migration](trials.md#en)
 
 ### At the Goblin Tinkerer
 
 Project Zenith lets you [reforge armor](reforging.md) from the start, including gear from other mods. The host can turn this off in **Zenith Reforging / Armor reforging / Enable armor reforging**. Pick up or craft the Zenith sword, Helm, Plate, Greaves and Wings on one character to unlock Unbound rolls. Hover over the item in the Goblin's reforge slot to see which pieces you still need. The Sigil is optional.
 
-With the full set, hold the Zenith to unlock golden First Fractal echoes and reveal its Unbound name. Wear the Zenith Sigil with the set to give other eligible weapons echoes too. An Unbound modifier adds **One with the Blade** and grants the exclusive Unbound Zenith rarity. With the Zenith Sigil, other weapons follow the same naming pattern, such as **Unbound · Unreal S.D.M.G.** Turn off **Animate rarity text** in **Local Settings / Status display** to see the Unbound Zenith rarity fade from violet to gold. The sword name ends in a gold **One with the Blade**.
+With the full set, hold the Zenith to unlock golden First Fractal echoes and reveal its Unbound name. Match your accessory to the weapon class for its Unbound bonuses. An Unbound modifier adds **One with the Blade** and grants the exclusive Unbound Zenith rarity. Other eligible weapons follow the same naming pattern, such as **Unbound · Unreal S.D.M.G.** Turn off **Animate rarity text** in **Local Settings / Status display** to see the Unbound Zenith rarity fade from violet to gold. The sword name ends in a gold **One with the Blade**.
 
 **Unbound Accessory** adds 4% critical strike chance and 4% melee speed per accessory by default. Adjust Lucky and Violent separately in [Zenith Reforging](reforging.md). Set either one to 0% to remove just that bonus.
 
@@ -153,29 +139,15 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 
 ## 简体中文
 
-### 给自己留第二把天顶剑
+### 先去找残魂
 
-三件盔甲和天顶之翼都不消耗天顶剑。制作剑印才需要一把。如果还想同时挥舞天顶剑，请备好第二把。原版用烈火手套与天顶剑合成。开启灾厄配方后，使用元素之握、天顶剑、3 个金源锭和 4 个魔影锭。剑印占用饰品栏，可与其他手套同时佩戴。
-
-### 一次合成或分阶段锻造
-
-| 阶段 | 制作站 | 要准备什么 |
-| --- | --- | --- |
-| 旅途起点 | 铁砧或铅砧 | 按部位收集早期装备。可以从铜头盔开始做起点盔片。 |
-| 旅途终点 | 秘银砧或山铜砧 | 收集该部位的后期装备，或者第二组翅膀材料。 |
-| 成品 | 远古操纵机，开启灾厄配方后使用嘉登熔炉 | 同一部位的起点和终点碎片，加上最终材料。每件盔甲都需要对应部位的禁忌盔甲和四柱套部件。 |
-
-也可以攒齐所有材料，在最终制作站一次合成。替代材料可询问向导。开启灾厄配方后，盔甲还会用到相应部位的皇天套及毕业锭。配方开关与数值预设独立，切换配方后需要重载。
-
-**经典模式世界** 可以用 **额外一块悬浮板和 8 块夜明锭** 替代天顶之翼配方里的天界星盘。直接合成一共要两块悬浮板，分段锻造时旅途终点已经用掉一块，最终只需再带一块。专家、大师、旅途世界沿用原配方。灾厄材料与锻造台仍由房主的配方设置决定。
-
-投入微光会按制作记录返还实际使用的材料，包括自己选的替代部件。分段制作的装备会直接拆回原料。重铸词缀不会保留。缺少材料所属模组时，恢复该模组后再分解。早期版本的装备可能缺少完整记录。
+打开「神魄与试炼」，交付神魄并逐阶锻造。三件盔甲与剑翼分别升级。制作终章饰品前，记得给自己留一把天顶剑。[八阶路线与旧档说明](trials.md#cn)
 
 ### 哥布林工匠的铁砧
 
 只安装天顶计划，开局就能找哥布林工匠[重铸盔甲](reforging.md)。房主可在 **天顶重铸 / 盔甲重铸 / 开启盔甲重铸** 中关闭这项功能。用同一角色拾取或制作天顶剑、天顶战盔、天顶胸甲、天顶护胫和天顶之翼，即可解锁全解放词缀。把鼠标移到哥布林重铸槽里的装备上，就能看到还缺哪几件。无需天顶剑印。
 
-穿齐三件盔甲，天顶剑会唤出金色的第一分形回响，稀有度升至天顶级，剑名前加上「全解放」。如果这把剑还带有全解放词缀，剑名末尾会出现「人剑合一」，稀有度升至专属的「全解放 · 天顶」。再佩戴天顶剑印，其他适用武器也能触发回响，名称采用相同格式，例如 **全解放 · 虚幻 太空海豚机枪**。在 **本地设置 / 状态显示** 中关闭 **稀有度文字流光**，「全解放 · 天顶」从浅紫渐变至金色，剑名以金色的「人剑合一」收尾。
+穿齐三件盔甲，天顶剑会唤出金色的第一分形回响，稀有度升至天顶级，剑名前加上「全解放」。如果这把剑还带有全解放词缀，剑名末尾会出现「人剑合一」，稀有度升至专属的「全解放 · 天顶」。其他武器可搭配对应职业的终章饰品，适用武器的名称采用相同格式，例如 **全解放 · 虚幻 太空海豚机枪**。在 **本地设置 / 状态显示** 中关闭 **稀有度文字流光**，「全解放 · 天顶」从浅紫渐变至金色，剑名以金色的「人剑合一」收尾。
 
 **全解放 · 饰** 每件默认增加 4% 暴击率和 4% 近战攻速。在[天顶重铸](reforging.md)里可以分别调整幸运和暴力，设为 0% 只会关闭对应加成。
 
@@ -292,11 +264,11 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 - 若不想在步行遇到障碍时自动起跳，可在 **本地设置 / 天顶之翼** 关闭 **天顶之翼自动跃障**。两种模式下均可按住跳跃键连跳。
 - 调试模式在最下方，默认关闭。
 
-## Dormant relics / 沉睡的饰品
+## Five paths / 五件终章饰品
 
-You may spot Zenith Mirage, Zenith Rune, Zenith Pact and Zenith Scroll in an item browser. These four relics have lore but no abilities, recipes or drops in v1.3.2.
+The Sigil, Mirage, Rune, Pact and Scroll are all craftable. Check [the ingredient table](trials.md) before spending your Unity Gel.
 
-在物品浏览器里，你或许已经见过天顶幻术、天顶符文、天顶契约和天顶卷轴。四件饰品的传说已经写下，力量还在沉睡。v1.3.2 中它们没有实际效果，也无法通过合成或掉落获得。
+剑印、幻术、符文、契约和卷轴均已开放。消耗凝胶前先看[职业配方表](trials.md)。
 
 ## Optional debugging / 可选调试
 

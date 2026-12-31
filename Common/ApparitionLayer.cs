@@ -30,9 +30,9 @@ public sealed partial class CelestialArt : ModSystem
     }
 
     internal static CelestialRig Rig;
-    private static Asset<Texture2D> atlas, fractal, awake, pinion, halo, charge, sigils, armorLights, solarSeal;
+    private static Asset<Texture2D> steelSheet,swirlSheet,atlas, fractal, pinion, halo, sigils, armorLights, solarSeal;
     private static Asset<Texture2D> gold, folded, helmet, plate, greaves, ready, compactReady;
-    private static Asset<Texture2D> sky, flightArmor, solarStride, riftEcho, astralStaff;
+    private static Asset<Texture2D> sky, skyGilded, flightArmor, solarStride, riftEcho, astralStaff;
     internal static void Flight(List<DrawData> entries, AerialPose pose, bool idle) =>
         FlightArmor.Apply(entries, pose, idle, helmet.Value, plate.Value, greaves.Value, flightArmor.Value);
     internal static Texture2D Gilding => gold.Value;
@@ -40,6 +40,7 @@ public sealed partial class CelestialArt : ModSystem
     {
         if (Main.dedServ) return;
         Rig = new CelestialRig { WorldView=true };
+        collaredVisors=ModContent.Request<Texture2D>("ProjectZenith/Art/CollaredVisors");
         panoply=ModContent.Request<Texture2D>("ProjectZenith/Art/Panoply");
         visorStyles=ModContent.Request<Texture2D>("ProjectZenith/Art/VisorStyles");
         LoadVortex();
@@ -59,6 +60,7 @@ public sealed partial class CelestialArt : ModSystem
         regalia = ModContent.Request<Texture2D>("ProjectZenith/Art/NebulaArmor");
         seal = ModContent.Request<Texture2D>("ProjectZenith/Art/NebulaSeal");
         sky = ModContent.Request<Texture2D>("ProjectZenith/Art/SkyBlades");
+        skyGilded = ModContent.Request<Texture2D>("ProjectZenith/Art/SkyGilded");
         flightArmor = ModContent.Request<Texture2D>("ProjectZenith/Art/FlightPose");
         helmet = ModContent.Request<Texture2D>("ProjectZenith/Items/ZenithHelm_Head");
         plate = ModContent.Request<Texture2D>("ProjectZenith/Items/ZenithPlate_Body");
@@ -68,26 +70,27 @@ public sealed partial class CelestialArt : ModSystem
         ready = ModContent.Request<Texture2D>("ProjectZenith/Art/PinionReady");
         compactReady = ModContent.Request<Texture2D>("ProjectZenith/Art/PinionFoldedReady");
         folded = ModContent.Request<Texture2D>("ProjectZenith/Art/PinionFolded");
-        charge = ModContent.Request<Texture2D>("ProjectZenith/Art/FractalCharge");
+        steelSheet = ModContent.Request<Texture2D>("ProjectZenith/Art/SpiritSteel");
         halo = ModContent.Request<Texture2D>("ProjectZenith/Art/Aureole");
         pinion = ModContent.Request<Texture2D>("ProjectZenith/Art/Pinion");
         atlas = ModContent.Request<Texture2D>("ProjectZenith/Art/Celestial");
+        swirlSheet = ModContent.Request<Texture2D>("ProjectZenith/Art/TitleDetails");
         fractal = ModContent.Request<Texture2D>("ProjectZenith/Art/Fractal");
-        awake = ModContent.Request<Texture2D>("ProjectZenith/Art/Unbound");
     }
     public override void Unload()
     {
         if (zenithEdge != null && ReferenceEquals(TextureAssets.Item[ItemID.Zenith], zenithEdge))
             TextureAssets.Item[ItemID.Zenith] = originalItem;
         originalItem = zenithEdge = heldAtlas = null;
-        panoply=visorStyles=null;
+        panoply=visorStyles=collaredVisors=null;
+        materials.Clear();
         Rig = null;
         bloodBody=bloodSuit=bloodWing=bloodSight=bloodMist=bloodWell=bloodCorona=null;
         stellarBody=stellarSuit=stellarWing=stellarSeal=null;
         verdant=veil=optic=sunSpirit=sunArmor=sunHalfSpirit=sunHalfArmor=solarStride=riftEcho=astralStaff=null;
         spectrum = regalia = seal = null;
-        sky = flightArmor = null;
-        ready = compactReady = helmet = plate = greaves = gold = folded = atlas = fractal = awake = pinion = halo = charge = sigils = armorLights = solarSeal = null;
+        sky = skyGilded = flightArmor = null;
+        ready = compactReady = helmet = plate = greaves = gold = folded = steelSheet = swirlSheet = atlas = fractal = pinion = halo = sigils = armorLights = solarSeal = null;
     }
     // Full diagonal sprites keep their pixel grid. Rotate about the grip and
     // normalize only once, in the final SpriteBatch transform. Pose coordinates
@@ -205,7 +208,19 @@ public sealed partial class CelestialArt : ModSystem
         int stride=tall?74:64, shift=side==32?42:side==28?36:0;
         float ratio = side / 56f;
         var area = new Rectangle(Math.Max(0, part.Shine) * side, 0, side, side);
-        if(part.Palette>CelestialRig.BloodBank){
+        int skin=WingLook;
+        if(skin!=0 && skin!=1) {
+            bool compact=side==32;
+            sprite=Material(skin,part.Shine<0?(compact?"Folded":"Pinion"):(compact?"FoldedReady":"Ready"));
+            int span=sprite.Height;
+            area=new Rectangle(Math.Max(0,part.Shine)*span,0,span,span);
+            var mount=EdgePose.Pinion(skin,span,compact,part.Angle,part.Scale.X*preview);
+            grip=mount.pivot/ratio;
+            rotation=mount.angle;
+            scale=new Vector2(mount.zoom*ratio);
+            part=part with {Flip=mount.flip};
+        }
+        else if(part.Palette>CelestialRig.BloodBank){
             area.X=part.Shine<0?0:(part.Shine+1)*side;
             area.Y=(part.Palette-CelestialRig.BloodBank-1)*stride+shift;
             sprite=bloodWing.Value;
@@ -257,14 +272,16 @@ public sealed partial class CelestialArt : ModSystem
     }
 
     internal static void Emit(Vector2 offset, List<DrawData> player = null, float previewScale = 1f, float compact = 0f,
-        float opacity = 1f, float wingOpacity = 1f)
+        float opacity = 1f, float wingOpacity = 1f,int echoLook=0,float rackWeight=-1)
     {
         // Resolve the local viewer's setting only for passes with actual
         // armor lights. Keep the rig, timers, and all other materials intact.
         int lightPercent = -1;
         float blend = ZenithMotion.Ease((compact - .15f) / .70f);
         foreach (Piece part in Rig.Parts) {
-            float weight = part.Wing ? wingOpacity : opacity;
+            bool socket=part.Wing||part.Tile>=CelestialRig.Halo&&part.Tile<CelestialRig.SweepFrame;
+            float weight=part.Wing?wingOpacity:opacity;
+            if(socket&&rackWeight>=0)weight*=rackWeight;
             if(weight<=0)continue;
             var tint = weight==1 ? part.Tint : part.Tint*weight;
             if (tint.A == 0) continue;
@@ -274,6 +291,24 @@ public sealed partial class CelestialArt : ModSystem
             Vector2 origin;
             Rectangle? area = null;
             int i = part.Tile;
+            bool haloTile=i>=CelestialRig.Halo && i<CelestialRig.SweepFrame;
+            if(haloTile && (RingRank<=2 || RingRank==3 && (Ascent.State?.Wings!=true || MathF.Round(8*ZenithMotion.Aperture(Ascent.State.Motion))==0)))continue;
+            if(SpiritSteel.IsSword(i)){
+                int look=echoLook>0?echoLook:BodyLook;
+                var weapon=new DrawData(steelSheet.Value,(offset+part.At*previewScale).Floor(),
+                    SpiritSteel.Cell(look,i),tint,part.Angle,SpiritSteel.Grip,
+                    Vector2.One*(SpiritSteel.Scale(part)*previewScale),
+                    SpiritSteel.Facing(look,part.Angle,part.Flip,part.BraceSide),0);
+                Submit(player,weapon,part,previewScale,weight:weight);
+                continue;
+            }
+            if(i==CelestialRig.VortexSwirl){
+                var mark=new DrawData(swirlSheet.Value,(offset+part.At*previewScale).Floor(),
+                    CelestialRig.SwirlFrame(part.Shine),tint,0f,new Vector2(20),
+                    scale,part.Flip,0);
+                Submit(player,mark,part,previewScale,weight:weight);
+                continue;
+            }
             if(i==CelestialRig.MirrorWeapon) {
                 DrawGun(part with { Tint=tint },offset,player,previewScale);
                 continue;
@@ -348,7 +383,9 @@ public sealed partial class CelestialArt : ModSystem
                 // Exactly the same texture and cell as the carried item.
                 bool gilded=i==CelestialRig.RiftGold;
                 sprite=gilded?heldAtlas.Value:zenithEdge.Value;
-                area=new Rectangle(gilded?(12+(part.Shine&15))*56:0,0,56,56);
+                int age=Ascent.State?.GoldAge ?? 0;
+                area=gilded && age>0 ? SwordAspect.Frame(age)
+                    : new Rectangle(gilded?(12+(part.Shine&15))*56:0,0,56,56);
                 origin=new Vector2(28);
             }
             else if(i==CelestialRig.StardustSeal){
@@ -367,25 +404,23 @@ public sealed partial class CelestialArt : ModSystem
                 origin = new Vector2(16.5f);
             }
             else if (i == CelestialRig.SkyFractal || i == CelestialRig.SkyZenith) {
-                sprite = sky.Value;
-                area = new Rectangle(0, (i - CelestialRig.SkyFractal) * CelestialRig.SkyHeight,
+                // Lower ranks and the First Fractal resolve to their native
+                // texture in Weapon below. Only the Zenith uses a fitted flat.
+                int age = i == CelestialRig.SkyZenith ? Ascent.State?.GoldAge ?? 0 : 0;
+                sprite = age > 0 ? skyGilded.Value : sky.Value;
+                int cell = age > 0 ? SwordAspect.Frame(age).X / 56 : 14;
+                area = new Rectangle(cell % 14 * CelestialRig.SkyWidth, cell / 14 * CelestialRig.SkyHeight,
                     CelestialRig.SkyWidth, CelestialRig.SkyHeight);
+                // Keep the boot contact unchanged as the inlay travels.
                 origin = new Vector2(CelestialRig.SkyWidth, CelestialRig.SkyHeight) * .5f;
+                origin.X += (part.Flip & SpriteEffects.FlipHorizontally) != 0 ? -4 : 4;
+                origin.Y += (part.Flip & SpriteEffects.FlipVertically) != 0 ? 2 : -2;
             }
-            else if (i >= CelestialRig.SweepFrame) {
-                sprite = charge.Value;
-                area = new Rectangle((i - CelestialRig.SweepFrame) * 58, 0, 58, 64);
-                origin = AlignBlade(CelestialRig.Fractal, ref scale, ref rotation, part.Flip);
-            }
-            else if (i >= CelestialRig.Halo) {
+            else if (haloTile) {
                 sprite = halo.Value;
                 int frame = i - CelestialRig.Halo;
                 area = new Rectangle((frame % 8) * 44, (frame / 8) * 48, 44, 48);
                 origin = new Vector2(22, 24);
-            }
-            else if (i >= CelestialRig.Fractal) {
-                sprite = i == CelestialRig.Fractal ? fractal.Value : awake.Value;
-                origin = AlignBlade(i, ref scale, ref rotation, part.Flip);
             }
             else {
                 sprite = atlas.Value;
@@ -417,7 +452,21 @@ public sealed partial class CelestialArt : ModSystem
             }
             var draw = new DrawData(sprite, (offset + part.At * previewScale).Floor(), area, tint,
                 rotation, origin, scale, part.Flip, 0);
+            draw.texture=SpiritTexture(sprite,i);
             Register(ref draw,i);
+            if(haloTile && RingRank is 3 or 4)PartialHalo(ref draw,i,part.ArcRow);
+            if(i==CelestialRig.SkyFractal || i==CelestialRig.SkyZenith && WingLook>0)
+                Weapon(WingLook,ref draw,part.Angle,part.Scale*previewScale,true,part.BraceSide);
+            if ((i==CelestialRig.RiftEcho || i==CelestialRig.RiftSteel || i==CelestialRig.RiftGold)
+                && BodyLook is 3 or 4 or 5 or 6 or 13) {
+                int steel=BodyLook;
+                draw.texture=Material(steel,i==CelestialRig.RiftEcho?"RiftEcho":"Rift");
+                draw.sourceRect=new Rectangle(0,0,56,56);
+                if(EdgePose.Curved(steel)){
+                    draw.effect&=SpriteEffects.FlipHorizontally;
+                    draw.rotation=draw.effect==SpriteEffects.None?MathHelper.PiOver4:-MathHelper.PiOver4;
+                }
+            }
             Submit(player,draw,part,previewScale,weight:weight);
             if (i == 27 && part.Shine >= 0) {
                 // Preserve the same jewel and class coloring as the other
@@ -438,7 +487,7 @@ public sealed class ApparitionLayer : PlayerDrawLayer
     public override Position GetDefaultPosition() => PlayerDrawLayers.BeforeFirstVanillaLayer;
     internal static bool AllowPose(PlayerDrawSet d) => !Main.gameMenu && !d.drawPlayer.dead &&
         d.drawPlayer.active && !d.drawPlayer.invis && d.shadow == 0f;
-    private static bool HasWings(Player p) => p.wings>0 && p.wings==ZenithWings.RegisteredSlot;
+    internal static bool HasWings(Player p) => p.wings>0 && p.wings==ZenithWings.RegisteredSlot || p.TryGetModPlayer<ZenithPlayer>(out var state) && state.ShowPair;
     public override bool GetDefaultVisibility(PlayerDrawSet d)
     {
         if (d.headOnlyRender || d.shadow != 0f || d.drawPlayer == null) return false;
@@ -458,6 +507,7 @@ public sealed class ApparitionLayer : PlayerDrawLayer
     protected override void Draw(ref PlayerDrawSet drawInfo)
     {
         var player = drawInfo.drawPlayer;
+        using var scope=new Ascent.Scope(player);
         var opacity=OpacityLink.Back;
         if (opacity.Effects<=0 && opacity.Wings<=0) return;
         Vector2 anchor = drawInfo.Position + player.Size * .5f - Main.screenPosition;
@@ -498,7 +548,7 @@ public sealed class ApparitionLayer : PlayerDrawLayer
         if(opacity.Effects>0)dash.Prints.Paint(drawInfo.DrawDataCache,Main.GameUpdateCount,anchor,player.Center,ink);
         bool sight=view.Phase>0 && (settings?.SightLine ?? true) && vortex.Optic.Opacity>0;
         Vector2? sightPoint = state.Focus.Point - player.Center;
-        if (sight && !view.Visible && player.whoAmI==Main.myPlayer)
+        if (sight && !view.Visible && TerraBotWard.HasPointer(player))
             sightPoint = Main.MouseWorld - player.Center;
         CelestialArt.Rig.Back(state.Motion, player.direction, (int)player.gravDir, Main.GlobalTimeWrappedHourly,
             state.VisibleLayers, state.Full, HasWings(player), state.Carrier, state.Glow > 0, state.BladeCharge,
@@ -508,8 +558,15 @@ public sealed class ApparitionLayer : PlayerDrawLayer
             Main.LocalPlayer.GetModPlayer<ZenithPlayer>().RearPoint,state.WardGrowth,state.SolarFrame,settings?.DefaultForm ?? ArmorForm.Zenith,
             player,Regalia.Local(ParryLayer.CastingHand(player),(int)player.gravDir),opacity.Effects>0,opacity.Wings>0);
         vortex.Sight=CelestialArt.Rig.Visor;
+        var ascent=player.GetModPlayer<Ascension>();
+        float visibility=1;
+        if(ascent.LocalScene && player.itemAnimation==0 && !flight.Active && state.Flash<=0 &&
+           state.Blink<=0 && state.Glow<=0 && rush.Fusion<=0 && player.velocity.Y==0){
+            visibility=Ceremony.RestVisibility(ascent.Time);
+        }
         CelestialArt.EmitPlayer(anchor, drawInfo.DrawDataCache, (int)player.gravDir,
-            ZenithMotion.Compact(state.Motion, 1f - ZenithMotion.Ease(state.Carrier))*(1-rush.Fusion),opacity.Effects,opacity.Wings);
+            ZenithMotion.Compact(state.Motion, 1f - ZenithMotion.Ease(state.Carrier))*(1-rush.Fusion),opacity.Effects*visibility,opacity.Wings*visibility,
+            FieldProjection.DisplayRack(player,ascent)?FieldProjection.RackOpacity(ascent.Time):-1);
         vortex.ArmorBegin=drawInfo.DrawDataCache.Count;
     }
 }
@@ -540,6 +597,7 @@ public sealed class ParryLayer : PlayerDrawLayer
     protected override void Draw(ref PlayerDrawSet drawInfo)
     {
         var player = drawInfo.drawPlayer;
+        using var scope=new Ascent.Scope(player);
         var state = player.GetModPlayer<ZenithPlayer>();
         float opacity=OpacityLink.Foreground;
         if (!state.Full || state.Blink > 0 || opacity<=0) return;

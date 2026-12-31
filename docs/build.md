@@ -4,6 +4,12 @@
 
 [Reforging / 天顶重铸](reforging.md) / [Developer notes / 开发规范](development_standard.md)
 
+## v2.0.1
+
+Run `python -B docs/check_release.py --tmod ProjectZenith.tmod` from the source root with the frozen package. A new build can differ in binary identity. Keep the recording mod out of the game package.
+
+将冻结的正式包放到项目根目录，运行 `python -B docs/check_release.py --tmod ProjectZenith.tmod`。本地重编的文件哈希可能不同。拍摄辅助模组仅用于独立拍摄环境。
+
 ## English
 
 1. Use tModLoader 1.4.4 Stable and its mod development setup. Put the source in a folder named `ProjectZenith` directly inside `ModSources`. The file `build.txt` belongs at the root of that folder.

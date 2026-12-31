@@ -21,7 +21,7 @@ public sealed class LedgeInput : ModSystem
             orig(p); return;
         }
         var help=state.obstacleJump;
-        help.BeforeMovement(p,state.Wings && Enabled && !p.GetModPlayer<ZenithRush>().Pose.Moving);
+        help.BeforeMovement(p,state.Wings && state.WingRank>=6 && Enabled && !p.GetModPlayer<ZenithRush>().Pose.Moving);
         try { orig(p); }
         finally { help.AfterJump(p); }
     }

@@ -11,6 +11,7 @@ using Terraria.ModLoader.Config;
 
 namespace ProjectZenith.Common;
 
+public enum TrialBoundary { LegendaryOnly, Always, Never }
 public enum ArmoryProfile { Vanilla=1, Calamity, Fargo, Custom }
 
 // The editable page is a view. Only the selected preset and its four
@@ -24,7 +25,32 @@ public sealed partial class ZenithBalance : ModConfig
     [DefaultValue(true), ReloadRequired, DataMember, BackgroundColor(43, 80, 94, 224)]
     public bool CalamityForge = true;
 
+    [DefaultValue(RemnantMode.Trials), ReloadRequired, DataMember, BackgroundColor(43,80,94,224)]
+    public RemnantMode RemnantRoute = RemnantMode.Trials;
+
+    [Header("TrialRules")]
+    [DefaultValue(TrialBoundary.Always), DataMember, BackgroundColor(43,80,94,224)]
+    public TrialBoundary TrialWalls = TrialBoundary.Always;
+
+    [DefaultValue(false), DataMember, BackgroundColor(43,80,94,224)]
+    public bool TrialMounts = false;
+
+    [DefaultValue(true), DataMember, BackgroundColor(43,80,94,224)]
+    public bool TrialLifeFloor = true;
+
+    [DefaultValue(true), DataMember, BackgroundColor(43,80,94,224)]
+    public bool FargoFinal = true;
+
+    [DefaultValue(true), DataMember, BackgroundColor(43,80,94,224)]
+    public bool ScaleFinalMechanics = true;
+
+    [DefaultValue(TrialSize.Default), DataMember, BackgroundColor(43,80,94,224)]
+    [Range(TrialSize.Minimum,TrialSize.Maximum), Increment(5), SliderColor(131,229,229)]
+    public int TrialScale = TrialSize.Default;
+
+
     [DefaultValue(true), DataMember, BackgroundColor(43, 80, 94, 224)]
+    [Header("HitRules")]
     public bool IndependentHits = true;
 
     [Header("Loadouts")]
@@ -574,6 +600,8 @@ public sealed partial class ZenithBalance : ModConfig
     public override void OnChanged()
     {
         if(!Enum.IsDefined(Profile)) Profile=ArmoryProfile.Vanilla;
+        if(!Enum.IsDefined(TrialWalls))TrialWalls=TrialBoundary.Always;
+        TrialScale=TrialSize.Normalize(TrialScale);
         (Vanilla??=GearProfile.Create(ArmoryProfile.Vanilla)).Clamp();
         (Calamity??=new()).Clamp();
         (Fargo??=GearProfile.Create(ArmoryProfile.Fargo)).Clamp();
@@ -587,12 +615,13 @@ public sealed partial class ZenithBalance : ModConfig
 
 internal static class Tuning
 {
-    internal static GearProfile Gear { get; private set; } = new();
+    internal static GearProfile Endgame { get; private set; } = new();
+    internal static GearProfile Gear => Ascent.At(Ascent.Rank);
     internal static ArmoryProfile Active { get; private set; }
     internal static void Apply(ArmoryProfile mode,GearProfile profile)
     {
         Active=mode;
-        Gear=profile.Copy();
+        Endgame=profile.Copy();
         ZenithRelease.RefreshIfReady();
     }
 }
@@ -973,3 +1002,4 @@ public sealed class GearProfile
         WardHigh=Math.Max(WardLow,WardHigh);
     }
 }
+

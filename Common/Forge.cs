@@ -61,13 +61,15 @@ public sealed class Forge : ModSystem
         bool complete = Elemental!=null && auric>0 && shadow>0 && rogue.All(i=>i>0) &&
             ModContent.TryFind<ModTile>("CalamityMod/DraedonsForge",out _);
         if (present && !complete) Mod.Logger.Warn("Calamity forge material missing. Using the vanilla route.");
-        Extended=complete && ModContent.GetInstance<ZenithBalance>().CalamityForge;
+        Extended=complete && (Find("UelibloomBar")>0 || Find("TarragonBar")>0) && Find("CosmiliteBar")>0 && ModContent.GetInstance<ZenithBalance>().CalamityForge;
         forge=Extended ? cal.Find<ModTile>("DraedonsForge").Type : TileID.LunarCraftingStation;
 
         Part[] baseSigil=[One(FireGauntlet),One(Zenith)];
         Part[] calSigil=complete?[One(Elemental.Type),One(Zenith),One(auric,3),One(shadow,4)]:null;
         Paths.Add(ModContent.ItemType<ZenithSigil>(),new(baseSigil,calSigil,Stage.Whole,[],[],[0,1]));
 
+        JourneyForge.Groups();
+        RelicForge.Groups();
         // A final, fixed ingredient, outside the 20 legacy receipt slots.
         // Keep all existing world-alternative and Calamity indices stable.
         int[] forbidden=[AncientBattleArmorHat, AncientBattleArmorShirt, AncientBattleArmorPants];
@@ -81,7 +83,7 @@ public sealed class Forge : ModSystem
         int[] MushroomArmor=[ShroomiteMask,ShroomiteBreastplate,ShroomiteLeggings];
         int[] MythrilArmor=[MythrilHood,MythrilChainmail,MythrilGreaves];
         int[] AdamantArmor=[AdamantiteHelmet,AdamantiteBreastplate,AdamantiteLeggings];
-        int[] HolyArmor=[HallowedMask,HallowedPlateMail,HallowedGreaves];
+        int[] HolyArmor=[HallowedMask,HallowedPlateMail,ItemID.HallowedGreaves];
         int[] GhostArmor=[SpectreMask,SpectreRobe,SpectrePants];
         int[] TavernArmor=[SquireAltHead,SquireAltShirt,SquireAltPants];
         int[] SolarArmor=[SolarFlareHelmet,SolarFlareBreastplate,SolarFlareLeggings];
@@ -151,8 +153,9 @@ public sealed class Forge : ModSystem
     {
         var seal=Recipe.Create(ModContent.ItemType<ZenithSigil>());
         foreach(var part in Paths[ModContent.ItemType<ZenithSigil>()].Materials(Extended))part.Add(seal);
-        seal.AddTile(forge);
-        seal.Register();
+        TrialForge.Seal(seal,forge,Paths[ModContent.ItemType<ZenithSigil>()].Materials(Extended));
+        RelicForge.Make(forge);
+        JourneyForge.Make(forge);
         Assemble<ZenithHelm,OriginCrown,JourneyCrown>();
         Assemble<ZenithPlate,OriginPlate,JourneyPlate>();
         Assemble<ZenithGreaves,OriginLegs,JourneyLegs>();
@@ -162,33 +165,16 @@ public sealed class Forge : ModSystem
     {
         var path=Paths[ModContent.ItemType<T>()];
         var parts=path.Materials(Extended);
-        void Add<R>(IEnumerable<int> keys,int tile,bool staged=false,bool classic=false) where R:ModItem {
+        void Add<R>(IEnumerable<int> keys,int tile) where R:ModItem {
             var r=Recipe.Create(ModContent.ItemType<R>());
-            if(staged) r.AddIngredient<A>().AddIngredient<B>();
-            foreach(int j in keys) {
-                var part=parts[j];
-                // Journey Pinion already paid for the first board. Direct
-                // recipes need one combined stack for Terraria's item counter.
-                if(classic && part.Types[0]==Hoverboard) r.AddIngredient(Hoverboard,2);
-                else if(classic && part.Types[0]==LongRainbowTrailWings) {
-                    if(staged) r.AddIngredient(Hoverboard);
-                    r.AddIngredient(LunarBar,ClassicBars);
-                }else part.Add(r);
-            }
-            if(classic) r.AddCondition(new Condition(Mod.GetLocalization("ClassicWorld"),
-                static () => Main.GameMode==GameModeID.Normal));
-            if(typeof(R)==typeof(T) && path.HaloSource!=0)r.AddIngredient(path.HaloSource);
-            r.AddTile(tile);
-            r.Register();
+            foreach(int k in keys)parts[k].Add(r);
+            r.AddCondition(new Condition(Mod.GetLocalization("Journey.Archive"),static ()=>false));
+            r.AddTile(tile).Register();
         }
-        Add<T>(path.Opening.Concat(path.Arrival).Concat(path.Closing(Extended)),forge);
+        // Existing fragments retain decraft recipes. Their real paid
+        // materials can be reclaimed, then folded into the new plates.
         Add<A>(path.Opening,TileID.Anvils);
         Add<B>(path.Arrival,TileID.MythrilAnvil);
-        Add<T>(path.Closing(Extended),forge,true);
-        if(typeof(T)==typeof(ZenithWings)) {
-            Add<T>(path.Opening.Concat(path.Arrival).Concat(path.Closing(Extended)),forge,classic:true);
-            Add<T>(path.Closing(Extended),forge,staged:true,classic:true);
-        }
     }
-    public override void Unload(){ Paths.Clear(); groups.Clear(); Extended=false; Elemental=null; TrueMelee=null; }
+    public override void Unload(){ JourneyForge.Clear(); RelicForge.Clear(); Paths.Clear(); groups.Clear(); Extended=false; Elemental=null; TrueMelee=null; }
 }
