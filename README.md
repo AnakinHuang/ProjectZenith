@@ -20,7 +20,7 @@
 
 [English](#english) / [简体中文](#simplified-chinese) / [v2 Huge Update](#huge-update) / [v2 重大更新](#v2-cn)
 
-v2.0.1 (2:42) / [▶ YouTube (EN)](https://youtu.be/2eu3fKDvU5I) / [▶ 哔哩哔哩（中文）](https://www.bilibili.com/video/BV1fq2tzCEPR/) / [📸 Screenshots / 游戏截图](#screenshots) / [📦 Installation / 安装](#installation)
+v2.0.1 (2:42) / [▶ Watch / 双语预告](#trailer) / [📸 Screenshots / 游戏截图](#screenshots) / [📦 Installation / 安装](#installation)
 
 </div>
 
@@ -132,13 +132,24 @@ The first time you met, the Remnant nudged your copper shortsword half an inch f
 
 ## 📸 Screenshots / 游戏截图
 
+<a id="trailer"></a>
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/v2/update/dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/v2/update/light.svg">
+    <img src="docs/screenshots/v2/update/light.svg" width="756" alt="HUGE UPDATE! / 重大更新！ v2.0.1">
+  </picture>
+</div>
+
 ### v2.0.1 - The Third Knock / 第三下
 
-<a href="docs/screenshots/v2.md"><img src="docs/third_knock/The_Third_Knock.png" alt="The Third Knock - 16 gameplay clips / 第三下 - 十六段实录"></a>
+| ▶ YouTube (EN) | ▶ 哔哩哔哩（中文） |
+| :---: | :---: |
+| <a href="https://youtu.be/2eu3fKDvU5I"><img src="docs/screenshots/v2/youtube_en.png" width="420" alt="Project Zenith v2.0.1 - The Third Knock, English trailer"></a> | <a href="https://www.bilibili.com/video/BV1fq2tzCEPR/"><img src="docs/screenshots/v2/bilibili_cn.png" width="420" alt="天顶计划 v2.0.1 - 第三下，中文预告"></a> |
 
 <div align="center">
 
-[Bilingual trailer / 双语预告](docs/screenshots/v2.md) &nbsp; | &nbsp; [All 16 clips / 十六段实机回放](docs/screenshots/v2.md#replays)
+[Trailer chapters / 预告分段](docs/screenshots/v2.md) &nbsp; | &nbsp; [All 16 clips / 十六段实机回放](docs/screenshots/v2.md#replays)
 
 </div>
 

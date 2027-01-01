@@ -6,7 +6,11 @@
 
 ## 📸 [v2.0.1 / The Third Knock / 第三下](v2.md)
 
-[▶ YouTube (EN)](https://youtu.be/2eu3fKDvU5I) / [▶ 哔哩哔哩（中文）](https://www.bilibili.com/video/BV1fq2tzCEPR/) / [16 gameplay clips / 十六段实录](v2.md)
+| ▶ YouTube (EN) | ▶ 哔哩哔哩（中文） |
+| :---: | :---: |
+| <a href="https://youtu.be/2eu3fKDvU5I"><img src="v2/youtube_en.png" width="420" alt="Project Zenith v2.0.1 - The Third Knock, English trailer"></a> | <a href="https://www.bilibili.com/video/BV1fq2tzCEPR/"><img src="v2/bilibili_cn.png" width="420" alt="天顶计划 v2.0.1 - 第三下，中文预告"></a> |
+
+[16 gameplay clips / 十六段实录](v2.md#replays)
 
 | [Home and Spirit Record / 残魂与神魄](../assets/project_zenith/v2/04_keeper.webp) | [The third knock / 第三下](../assets/project_zenith/v2/12_arrival.webp) |
 | :---: | :---: |
