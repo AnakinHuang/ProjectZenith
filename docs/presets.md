@@ -1,6 +1,8 @@
-# Project Zenith v2.0.1 presets / 天顶计划 v2.0.1 四套预设
+# Project Zenith v2.1.0 presets / 天顶计划 v2.1.0 四套预设
 
 [Project Zenith](../README.md) / [Player guide / 玩家指南](guide.md) / [Reforging / 天顶重铸](reforging.md)
+
+[Returning from v1.4 / 旧档升级](guide.md#upgrade) / [Boss shields and dodge / Boss 护盾与闪避](trials.md)
 
 The server keeps a separate set of values for each profile. On first use, the game looks for Fargo's Souls, then Calamity, then falls back to Vanilla. Custom starts with Calamity values. Reforging settings are shared. Local appearance choices never change damage.
 
@@ -73,16 +75,16 @@ The server keeps a separate set of values for each profile. On first use, the ga
 
 ## Melee timing and hit detection / 近战挥击与轨迹保护
 
-**Zenith Reforging / Melee timing and hit detection** checks for speed from your Project Zenith gear, set or modifiers. Enable **Include other speed sources** to extend it to other builds. A held weapon above +300% attack speed (over 4× base) can need protection, and a potion can cut its animation short at a lower speed. Only short use times and animations are raised. The host can set each minimum from 1 to 30 ticks at 60 ticks per second.
+**Zenith Reforging / Melee timing and hit detection** checks for speed from your Project Zenith gear, set or modifiers. Enable **Include other speed sources** to extend it to other builds. A held weapon above +300% attack speed (over 4× base) can need protection, and a potion can cut its animation short at a lower speed. Only short use times and animations are raised. The host can set each minimum from 1 to 30 game updates (about 17 to 500 ms).
 
-**天顶重铸 / 近战挥击与轨迹保护** 默认检查天顶计划装备、套装或词缀实际提供的加速。开启 **全局保护近战与鞭子** 可覆盖其他来源。面板攻速加成超过 300%（总攻速超过 4 倍）或实际帧数过低时检查挥击。药水也可能让面板未到 4 倍的武器提前收招。仅补足过短的动作和使用间隔。房主可以分别调节下限，范围 1 至 30 帧，每秒 60 帧。
+**天顶重铸 / 近战挥击与轨迹保护** 默认检查天顶计划装备、套装或词缀实际提供的加速。开启 **全局保护近战与鞭子** 可覆盖其他来源。面板攻速加成超过 300%（总攻速超过 4 倍）或实际帧数过低时检查挥击。药水也可能让面板未到 4 倍的武器提前收招。仅补足过短的动作和使用间隔。房主可以分别调节下限，范围 1 至 30 帧，约 17 至 500 毫秒。
 
-| Attack / 动作 | Default ticks / 默认帧数 | Example / 示例 |
+| Attack / 动作 | Frames (approx. time) / 帧数（约合时间） | Example / 示例 |
 | --- | ---: | --- |
-| Held swing / 持有型挥击 | 7 | Earth / 无限大地 |
-| Direct swing / 普通挥击 | 3 | Gael's Greatsword / 盖尔大剑 |
-| Whip / 挥鞭 | 4 | Kaleidoscope / 万花筒 |
-| Spear thrust / 长矛突刺 | 3 | Gungnir / 永恒之枪 |
+| Held swing / 持有型挥击 | 7 (117 ms) | Earth / 无限大地 |
+| Direct swing / 普通挥击 | 3 (50 ms) | Gael's Greatsword / 盖尔大剑 |
+| Whip / 挥鞭 | 4 (67 ms) | Kaleidoscope / 万花筒 |
+| Spear thrust / 长矛突刺 | 3 (50 ms) | Gungnir / 永恒之枪 |
 
 **Protect fast projectiles and whips** checks for missed contact between adjacent whip segments and along supported thrusts, flail launches, boomerangs, axes and hammers. It also covers the Terra Blade beam and Daybreak. Fast shots keep their launch speed. A vanilla spear that would outrun its own hit check stays inside that distance for the affected step. Yoyos and apparition whips keep their own behavior.
 

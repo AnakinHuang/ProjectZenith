@@ -10,6 +10,8 @@
 
 </div>
 
+[v2.1.0 - Before the Draw / 拔剑之前](releases/v2.1.0.md) / [Trial guide / 试炼指南](trials.md)
+
 ## Five QoL tools / 五款实用工具
 
 Pick just the tools you want. In multiplayer, install LMC and OTC on your client. Match MSL, SBM and EVS with the server if you use them.
@@ -34,7 +36,7 @@ Forge armor from the sets you wore along the way. Block a hit with your guardian
 
 把一路穿过的盔甲锻成天顶套。让神影替你格挡，踏剑悬停，再将六剑一齐掷向敌阵。战士、射手、法师和召唤师的能力只需本模组，适配的投掷武器可使用皇天，灾厄盗贼还能发动潜伏攻击。找天顶残魂，即可踏上八阶试炼之路。联机双方安装相同版本即可，五款工具都可自由选装。
 
-[🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726) / [Crafting and controls / 合成与操作](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/guide.md) / [▶ The Third Knock / 第三下](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/screenshots/v2.md) / [▶ v1.2.1](https://youtu.be/TV95Ch1i0lQ) / [Combat and flight / 战斗与飞行](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/actions.md)
+[🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726) / [Crafting and controls / 合成与操作](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/guide.md) / [▶ The Third Knock · Before the Draw / 第三下 · 拔剑之前 (2:50)](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/screenshots/v2.md) / [YouTube](https://youtu.be/875opDON9_g) / [哔哩哔哩](https://www.bilibili.com/video/BV1fq2tzCEPR/) / [▶ v1.2.1](https://youtu.be/TV95Ch1i0lQ) / [Combat and flight / 战斗与飞行](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/actions.md)
 
 ## Playing together / 搭配使用
 

@@ -74,7 +74,6 @@ internal static class PrismGuard {
         float strength=ready?.56f:.9f;
         for(int k=0;k<8;k++){
             Vector2 outward=(a.Time<45?(MathHelper.PiOver4*k).ToRotationVector2():a.Axis(k)).RotatedBy(ZenithGod.Pi8);
-            Vector2 side=new(-outward.Y,outward.X);
             Vector2 last=center+outward.RotatedBy(-ZenithGod.Pi8)*Radius;
             for(int s=1;s<=12;s++){
                 var next=center+outward.RotatedBy((s-6)*ZenithGod.Pi8/6)*Radius;
@@ -85,11 +84,9 @@ internal static class PrismGuard {
             var mark=center+outward*(Radius+(ready?4:12));
             if(!ready&&!quiet){
                 var arrow=mark-outward*(12+((ZenithGod.Gather-a.Time)%24));
-                GodArt.Bar(b,arrow-outward*8+side*6,arrow,2,lane*.6f);
-                GodArt.Bar(b,arrow-outward*8-side*6,arrow,2,lane*.6f);
+                TrialGuide.Head(b,arrow,outward,lane*.6f,0);
             }
-            for(int j=-1;j<=1;j+=2)
-                GodArt.Bar(b,mark-outward*(ready?6:12)+side*j*(ready?6:10),mark,4,lane*strength);
+            TrialGuide.Head(b,mark,outward,lane*strength,ready?0:1);
         }
     }
 }

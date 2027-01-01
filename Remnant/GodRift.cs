@@ -13,9 +13,14 @@ public sealed partial class ZenithGod {
     private Vector2 riftStart;
     private float riftLength;
     internal int StrokeTicks=>Rift?Math.Max(1,(int)MathF.Ceiling(riftLength/ChargeSpeed-.0001f)):26;
-    internal float RunLength=>Rift?RayLength(riftLength+Nose):RayLength(ChargeSpeed*26);
+    internal float ChargeTravel=>Rift?riftLength:RayLength(ChargeSpeed*26);
+    internal float RunLength=>Rift?DuelField.Limit(NPC.Center,Direction,riftLength+Nose):ChargeTravel;
     internal int ContactPower=>Rift?(Impact+1)/2:Impact;
-    internal const float RiftScale=4f;
+    // The source has 56 texels across. Preserve its diagonal pivot and
+    // fusion curve while moving the whole weapon from 150% to 200%.
+    internal const float RiftGrowth=2f/1.5f;
+    internal const float RiftScale=4f*RiftGrowth;
+    internal const float GuardHalf=10.8f,EdgeHalf=6.2f,GripHalf=3.7f,TipHalf=3.5f;
     internal const float Tail=36*RiftScale,Nose=38.8f*RiftScale;
     internal float RiftMix{
         get {
@@ -59,7 +64,7 @@ public sealed partial class ZenithGod {
                 Math.Abs(offset.X-midpoint*u.X)<=half.X+a*x+h*y&&
                 Math.Abs(offset.Y-midpoint*u.Y)<=half.Y+a*y+h*x;
         }
-        return Band(36,38.8f,3.5f)||Band(0,36,6.2f)||Band(-23,0,10.8f)||Band(-36,-23,3.7f);
+        return Band(36,38.8f,TipHalf)||Band(0,36,EdgeHalf)||Band(-23,0,GuardHalf)||Band(-36,-23,GripHalf);
     }
     private bool RiftContact(Rectangle victim,ref Rectangle box){
         box=Dashing&&NPC.damage>0&&MeetsSword(victim,NPC.Center,Direction,RiftScale,NPC.velocity.Length())?
@@ -77,11 +82,17 @@ internal static class RiftArt {
             new Rectangle(frame<0?0:(12+(frame&15))*56,0,56,56),tint,
             angle+MathHelper.PiOver4,new Vector2(28),size,SpriteEffects.None,0);
     }
+    internal static void EchoPoint(SpriteBatch b,Vector2 at,float angle,float size,Color tint){
+        // Same pivot as Blade after cropping the point out of the 56 x 56 cell.
+        b.Draw(Art("RiftEcho"),GodArt.Snap(at),new Rectangle(45,0,11,11),tint,
+            angle+MathHelper.PiOver4,new Vector2(-17,28),size,SpriteEffects.None,0);
+    }
     internal static void Draw(SpriteBatch b,ZenithGod a,Vector2 screen,bool quiet){
         var p=GodArt.Snap(a.NPC.Center-screen);
         Vector2 u=a.Direction,v=new(-u.Y,u.X);
         float angle=u.ToRotation(),mix=a.RiftMix,scale=ZenithGod.RiftScale*CelestialRig.SwordExtent(mix);
         float carry=a.Sheltered?.88f:1f;
+        const float growth=ZenithGod.RiftGrowth;
         var cyan=new Color(85,243,238);
         var anchor=p-u*ZenithGod.Tail;
         var center=anchor+u*(36*scale);
@@ -89,7 +100,7 @@ internal static class RiftArt {
         if(!quiet&&a.Dashing){
             float tail=Math.Min(300,(a.ShadowAge+1)*a.ChargeSpeed);
             for(int j=-1;j<=1;j++)
-                GodArt.Bar(b,anchor-u*tail+v*(j*26),anchor+v*(j*5),j==0?6:4,cyan*(.51f*mix));
+                GodArt.Bar(b,anchor-u*tail+v*(j*26*growth),anchor+v*(j*5*growth),(j==0?6:4)*growth,cyan*(.51f*mix));
         }
         // The atlas is pivoted at the torso. Offset it by the original
         // neck-to-ring distance in local space before rotating about the hilt.
@@ -100,11 +111,11 @@ internal static class RiftArt {
         Blade(b,center,angle,scale,Color.White*(carry*mix),a.Clock*2/5);
         float pulse=.5f+.5f*MathF.Sin(a.Clock*.6f);
         var light=Color.White*(.94f*mix);
-        GodArt.Bar(b,tip-u*8,tip+u*(12+pulse*8),4,light);
+        GodArt.Bar(b,tip-u*(8*growth),tip+u*((12+pulse*8)*growth),4,light);
         for(int sign=-1;sign<=1;sign+=2){
-            var bend=tip-u*10+v*sign*(15+pulse*3);
-            GodArt.Bar(b,tip+u*6,bend,4,light);
-            GodArt.Bar(b,bend,tip-u*61+v*sign*32,4,cyan*(.86f*mix));
+            var bend=tip-u*(10*growth)+v*sign*((15+pulse*3)*growth);
+            GodArt.Bar(b,tip+u*(6*growth),bend,4,light);
+            GodArt.Bar(b,bend,tip-u*(61*growth)+v*sign*(32*growth),4,cyan*(.86f*mix));
         }
     }
 }

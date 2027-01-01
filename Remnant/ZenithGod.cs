@@ -27,6 +27,7 @@ public sealed partial class ZenithGod:ModNPC {
     internal Vector2 Direction,AxisOrigin,BlinkFrom;
     internal int Plates=4,Flash,Evade,Mode,Tier,Touch;
     internal bool Dodge=true;
+    private GuardWindow protection;
     internal float Reduction;
     internal uint Battle;
     private static uint sequence;
@@ -115,7 +116,7 @@ public sealed partial class ZenithGod:ModNPC {
         w.Write(Battle);w.Write(NPC.lifeMax);w.Write(NPC.life);w.Write((byte)Tier);w.Write((byte)Mode);w.Write(Touch);w.Write(Reduction);
         w.Write((byte)Route);w.Write(FullSword);w.Write(supportFactor);w.Write(fastWells);
         w.Write((byte)Plates);w.Write(Dodge);w.Write((byte)Evade);w.Write((byte)Flash);w.Write((sbyte)Face);
-        w.Write(Direction.X);w.Write(Direction.Y);w.Write(AxisOrigin.X);w.Write(AxisOrigin.Y);w.Write(BlinkFrom.X);w.Write(BlinkFrom.Y);w.Write(NPC.dontTakeDamage);
+        w.Write(Direction.X);w.Write(Direction.Y);w.Write(AxisOrigin.X);w.Write(AxisOrigin.Y);w.Write(BlinkFrom.X);w.Write(BlinkFrom.Y);protection.Write(w,NPC);
     }
     public override void ReceiveExtraAI(BinaryReader r){
         Rush=r.ReadBoolean();Curtain=r.ReadBoolean();veilEnd=r.ReadInt32();resumeTick=r.ReadUInt16();resumeMove=(GodMove)r.ReadByte();veil=(VeilKind)r.ReadByte();
@@ -125,15 +126,15 @@ public sealed partial class ZenithGod:ModNPC {
         NPC.lifeMax=r.ReadInt32();NPC.life=r.ReadInt32();Tier=r.ReadByte();Mode=r.ReadByte();Touch=r.ReadInt32();Reduction=r.ReadSingle();
         Route=(FinalRoute)r.ReadByte();FullSword=r.ReadBoolean();supportFactor=r.ReadDouble();fastWells=r.ReadBoolean();
         Plates=r.ReadByte();Dodge=r.ReadBoolean();Evade=r.ReadByte();Flash=r.ReadByte();NPC.spriteDirection=r.ReadSByte();
-        Direction=new(r.ReadSingle(),r.ReadSingle());AxisOrigin=new(r.ReadSingle(),r.ReadSingle());BlinkFrom=new(r.ReadSingle(),r.ReadSingle());NPC.dontTakeDamage=r.ReadBoolean();
+        Direction=new(r.ReadSingle(),r.ReadSingle());AxisOrigin=new(r.ReadSingle(),r.ReadSingle());BlinkFrom=new(r.ReadSingle(),r.ReadSingle());protection.Read(r,NPC);
         if(fresh){TrialArmour.EnableBar(NPC);TrialFracture.Contact(NPC,8);}
         if(!Main.dedServ&&fresh)foreach(var p in Main.ActivePlayers)if(DuelField.Member(p.whoAmI))
             p.GetModPlayer<FarewellMemory>().Watch(id);
     }
     public override bool CheckActive()=>false;
     public override bool CanHitNPC(NPC n)=>false;
-    public override bool? CanBeHitByItem(Player p,Item item)=>Live&&DuelField.InReach(p.whoAmI,NPC.Center)?null:false;
-    public override bool? CanBeHitByProjectile(Projectile q)=>Live&&DuelField.InReach(q.owner,NPC.Center)&&DuelField.Inside(q.Center)?null:false;
+    public override bool? CanBeHitByItem(Player p,Item item)=>!protection.Active&&Live&&DuelField.InReach(p.whoAmI,NPC.Center)?null:false;
+    public override bool? CanBeHitByProjectile(Projectile q)=>!protection.Active&&Live&&DuelField.InReach(q.owner,NPC.Center)&&DuelField.Inside(q.Center)?null:false;
     public override bool CanHitPlayer(Player p,ref int cooldownSlot){
         if(!Live||!(Dashing||Wake)||!DuelField.Member(p.whoAmI))return false;
         cooldownSlot=ImmunityCooldownID.Bosses;
@@ -144,27 +145,39 @@ public sealed partial class ZenithGod:ModNPC {
         p.GetModPlayer<GodMotion>().Touch(this);
         Report(p,info.Damage,-1);
     }
+    private int GuardDelay(bool dodge){
+        if(!dodge)return GuardWindow.Recharge(8,Tier);
+        // Seven's fastest refinement sets the dodge reference on the Calamity
+        // route. Keep the 15 s cooldown unless a preset would catch up with it.
+        int reference=60*Ascent.At(TrialAvatar.RankOf(7,Mode,3)).DodgeSeconds;
+        return reference>900?900:reference*(27-Tier)/30;
+    }
     private bool ReadyDodge=>Dodge&&!Phased&&Move==GodMove.Approach&&Phase<3;
     public override void ModifyIncomingHit(ref NPC.HitModifiers h){
         h.FinalDamage*=1-Reduction;
         if(ReadyDodge){h.SetMaxDamage(1);h.HideCombatText();return;}
-        if(Plates>0&&!Terminal)h.FinalDamage*=Plates>=3?.50f:.68f;
+        // Apply the remaining plate count once, separately from base resistance.
+        if(Plates>0&&!Terminal)h.FinalDamage*=Plates switch{
+            1=>.50f,2=>.40f,3=>.30f,_=>.20f
+        };
         if(Phase<3)h.SetMaxDamage(Math.Max(1,NPC.life-Threshold));
     }
     public override void HitEffect(NPC.HitInfo hit){
+        if(protection.Active)return;
         if(receipt.Take(hit) is Player sender&&!(ReadyDodge&&hit.Damage==1))Credit(sender,hit.Damage);
         if(Battle==0||hit.Damage<=0||NPC.immortal||Terminal||Move==GodMove.Arrival)return;
         if(ReadyDodge&&hit.Damage==1){
             NPC.life=Math.Min(NPC.life+1,NPC.lifeMax);
             if(SoulWorld.Host){
-                Evade=24;Dodge=false;dodgeWait=900;NPC.dontTakeDamage=true;
+                Evade=24;Dodge=false;dodgeWait=GuardDelay(true);NPC.dontTakeDamage=true;
+                protection.Start(NPC,GuardWindow.Dodge);
                 NPC.velocity=new Vector2(-Face*5,-6);NPC.netUpdate=true;
             }
             return;
         }
         if(!SoulWorld.Host||Phased)return;
         if(!burstQueued&&NPC.life>0)MeasureHit(hit.Damage,hit.HitDirection);
-        if(Plates>0&&Flash==0){Plates--;Flash=12;NPC.netUpdate=true;}
+        if(Plates>0){Plates--;Flash=TrialAvatar.ParryLength;protection.Start(NPC,GuardWindow.Block);}
         if(NPC.life<=Threshold){NPC.life=Threshold;NPC.dontTakeDamage=true;NPC.netUpdate=true;}
     }
     public override bool CheckDead(){

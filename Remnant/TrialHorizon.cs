@@ -21,6 +21,7 @@ public sealed class TrialHorizon : ModSystem {
             if(q.ModProjectile is not TrialBlade||TrialShot.Kind(q)!=TrialShot.DrawCut)continue;
             int id=(int)q.ai[0];
             if((uint)id>=Main.maxNPCs||Main.npc[id] is not {active:true,ModNPC:TrialAvatar a})continue;
+            if(RiteCanvas.SampledCut(q,a))continue;
             if(!begun){
                 b.Begin(SpriteSortMode.Deferred,BlendState.AlphaBlend,SamplerState.PointClamp,
                     DepthStencilState.None,RasterizerState.CullNone,null,Main.GameViewMatrix.TransformationMatrix);
@@ -40,7 +41,7 @@ internal static partial class RiteArt {
             for(int j=0;j<8;j++){
                 float t=j*PI/4+sign*beat;
                 var q=p+Polar(t,66);
-                Stamp(b,Chevron,q,t+PI, .58f,Color.LightGoldenrodYellow*(1-beat));
+                TrialGuide.Head(b,StagePoint(q),-t.ToRotationVector2(),Color.LightGoldenrodYellow*(1-beat),0);
             }
             return;
         }
@@ -75,7 +76,7 @@ internal static partial class RiteArt {
                     for(int k=0;k<3;k++){
                         var pt=start+new Vector2(j*(19+21*k+gather*16),0);
                         if(!DuelField.Inside(pt+Main.screenPosition))break;
-                        Stamp(b,Chevron,pt,j==1?0:PI,.52f-.05f*k,hue*(gain*(1-.21f*k)));
+                        TrialGuide.Head(b,pt,Vector2.UnitX*j,hue*(gain*(1-.21f*k)),k==0?1:0);
                     }
                 }
                 Stamp(b,Spark,at+hand*Vector2.UnitX*radius,0,.64f+gather*.35f,Color.Ivory*gain);
@@ -122,8 +123,10 @@ internal static partial class RiteArt {
             if(!casting){
                 if(i%23>4&&i%23<19&&distance<.8f){
                     var inward=new Vector2(-delta.Y,delta.X)*(hand/length);
-                    var inside=inward*(width*.64f);
-                    Beam(b,x+inside,z+inside,hue*(opacity*.66f),1.65f);
+                    // Feather each short strand into the original cloth gradient.
+                    float plume=S(Min(i%23-4,19-i%23)/5f);
+                    var inside=inward*(width*(.48f+.16f*plume));
+                    Beam(b,x+inside,z+inside,hue*(opacity*.66f*plume*tail),2);
                 }
                 if((i+age/2)%21==0&&distance<.85f){
                     Stamp(b,Spark,mid,delta.ToRotation(),.19f+.19f*tip,Color.Ivory*opacity);

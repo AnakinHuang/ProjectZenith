@@ -28,9 +28,17 @@ internal static class TrialShot {
     internal static bool Seed(int type,int rank)=>(type is Left or Right)&&Ascent.Well(rank)>0;
     internal static int WithFace(int kind,int stage,int face)=>stage==5&&face==6?kind|NightFlag:kind;
     internal const int WeaponShift=7;
+    // Weapon IDs 11 and 12 belong to the Zenith pair. VI uses the next
+    // three values in order, independently of its current attack pattern.
+    internal const int Terra=13,TrueNight=14,TrueLight=15;
     internal static int Kind(Projectile p)=>(int)p.ai[2]&31;
     internal static int Weapon(Projectile p)=>(int)p.ai[2]>>WeaponShift;
-    internal static bool Sampled(Projectile p,TrialAvatar a)=>Kind(p)==Whip||IsSpell(Kind(p))||a.Stage==7&&(IsEcho(Kind(p))||Kind(p) is 0 or 3 or 5);
+    // Signature blades, Solar pairs and Vortex trios share the actor's
+    // two-pixel grid. The damage rectangle and launch flags are independent.
+    internal static bool Sampled(Projectile p,TrialAvatar a){
+        int s=Kind(p);
+        return s is >=0 and <=5 or Whip or Reflection or Left or Right or Flare or Rift||IsSpell(s)||IsEcho(s);
+    }
     internal static bool Counter(Projectile p)=>((int)p.ai[2]&CounterFlag)!=0;
     internal static int SourceFace(Projectile p,TrialAvatar a)=>
         a.Stage==5?(((int)p.ai[2]&NightFlag)!=0?6:5):a.Face;
@@ -186,7 +194,7 @@ public partial class TrialAvatar {
         ritual=1;NPC.dontTakeDamage=true;NPC.damage=0;NPC.velocity*=.14f;
         NPC.life=Math.Max(1,NPC.life);
         entryAngle=(focus-NPC.Center).SafeNormalize(Vector2.UnitX).ToRotation()+PI*.32f;
-        veil=flash=0;ResetStep();ClearAttacks();Dispel();NPC.netUpdate=true;
+        protection=default;carry=veil=flash=0;ResetStep();ClearAttacks();Dispel();NPC.netUpdate=true;
     }
     // Direct lethal hits and DoT also pass this guard. CheckDead can run on
     // several peers during a single hit. The host sends the canonical clock.

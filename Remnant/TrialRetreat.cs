@@ -169,6 +169,8 @@ internal static partial class RiteArt {
             float wings=1-S((age-51)/23f);
             if(wings>0)Regalia(b,face,p,Figure,Color.White*wings,t+last.Clock,rack,
                 false,1-gather,last.Form);
+            bool cooling=FurySheet.Ending(face,0,age,out var embers);
+            if(cooling)TrialSeal(b,embers,face,rack,p,t+last.Clock);
             var rig=new RigPose(face,age<6?last.Bones.LegPose:0,
                 last.Bones.TorsoLean*(1-settle)+d*(.115f*nod-.055f*rise),
                 last.Bones.HelmPitch*(1-settle)+d*(.32f*nod-.24f*gather),
@@ -182,7 +184,8 @@ internal static partial class RiteArt {
             float metal=(last.Armed?1:S(age/12f))*(1-S((age-47)/19f));
             if(metal>0)DrawSteel(b,face,hand,d,angle,metal,0,.19f+.72f*nod);
             if(metal<1)Grip(b,hand,face,d,fade*(1-metal));
-            FlightImage(b,rig,suit,p,tint,d<0,.065f*nod-.24f*rise,true);
+            FlightImage(b,rig,suit,p,tint,d<0,.065f*nod-.24f*rise,true,goldExit:cooling?embers.GoldExit:0);
+            if(cooling)TrialLights(b,embers,rig,Snap(p),rig.Socket(Snap(p),0,23),d);
             if(age is >=28 and <=64){
                 var point=hand+Polar(angle,(Hilt(face)+WeaponScale*Tip(face))*(1-S((age-41)/23f)));
                 Shimmer(b,point,1.16f,glint,Sin((age-28)*PI/36));

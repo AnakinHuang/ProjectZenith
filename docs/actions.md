@@ -1,24 +1,30 @@
 # Project Zenith / 天顶计划
 
-[The Third Knock / 第三下](screenshots/v2.md) - [Eight trials / 八阶试炼](trials.md)
-
 [Home / 首页](../README.md) / [Player guide / 玩家指南](guide.md) / [Concept gallery / 宣传画廊](showcase.md)
 
-[Screenshots / 实机截图](screenshots/README.md) / [Series guide / 系列指南](collection.md)
+[Gameplay gallery / 实机截图](screenshots/README.md#capture-210) / [Series guide / 系列指南](collection.md) / [Eight trials / 八阶试炼](trials.md)
 
-## v2.0.1 / From one beam to eight / 从一道光到八道光
+## v2.1.0 / The Third Knock · Before the Draw / 第三下 · 拔剑之前
 
-**The Third Knock / 第三下 (2:42)**　[▶ YouTube (EN)](https://youtu.be/2eu3fKDvU5I) / [▶ 哔哩哔哩（中文）](https://www.bilibili.com/video/BV1fq2tzCEPR/)
+**2:50**　[▶ YouTube (EN)](https://youtu.be/875opDON9_g) / [▶ 哔哩哔哩（中文）](https://www.bilibili.com/video/BV1fq2tzCEPR/)
 
-| [Parry and flight / 格挡与御剑](assets/project_zenith/v2/02_guard.webp) | [Twin singularities / 皇天双黑洞](assets/project_zenith/v2/09_wells.webp) |
+Watch the sword tip trace the dash. For the cross, look where the cyan and gold arcs meet. The two waves leave an opening behind the boss.
+
+跟着剑尖看穿梭方向。十字斩出手时，留意青金两道刃波交汇的位置，身后会留下缺口。
+
+| [Solar and Vortex dashes / 日耀与星璇冲刺](assets/project_zenith/v210/04_crossing.webp) | [The rift dash / 星璇穿梭](assets/project_zenith/v210/12_pass.webp) |
 | :---: | :---: |
-| <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/v2/02_guard.webp"><source type="image/webp" srcset="assets/project_zenith/v2/02_guard_play.webp"><img src="assets/project_zenith/v2/02_guard.gif" width="420" alt="Parry and flight / 格挡与御剑"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/v2/09_wells.webp"><source type="image/webp" srcset="assets/project_zenith/v2/09_wells_play.webp"><img src="assets/project_zenith/v2/09_wells.gif" width="420" alt="Twin singularities / 皇天双黑洞"></picture> |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/v210/04_crossing.webp"><source type="image/webp" srcset="assets/project_zenith/v210/04_crossing_play.webp"><img src="assets/project_zenith/v210/04_crossing.gif" width="420" alt="Solar and Vortex dashes / 日耀与星璇冲刺"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/v210/12_pass.webp"><source type="image/webp" srcset="assets/project_zenith/v210/12_pass_play.webp"><img src="assets/project_zenith/v210/12_pass.gif" width="420" alt="The rift dash / 星璇穿梭"></picture> |
 
-| [Twin prisms / 双束回光](assets/project_zenith/v2/11_twin.webp) | [Eight prisms / 八束棱镜](assets/project_zenith/v2/08_prism.webp) |
+| [Cross wave / 十字扩散斩](assets/project_zenith/v210/01_plus.webp) | [X wave / X 字扩散斩](assets/project_zenith/v210/10_fork.webp) |
 | :---: | :---: |
-| <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/v2/11_twin.webp"><source type="image/webp" srcset="assets/project_zenith/v2/11_twin_play.webp"><img src="assets/project_zenith/v2/11_twin.gif" width="420" alt="Twin prisms / 双束回光"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/v2/08_prism.webp"><source type="image/webp" srcset="assets/project_zenith/v2/08_prism_play.webp"><img src="assets/project_zenith/v2/08_prism.gif" width="420" alt="Eight prisms / 八束棱镜"></picture> |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/v210/01_plus.webp"><source type="image/webp" srcset="assets/project_zenith/v210/01_plus_play.webp"><img src="assets/project_zenith/v210/01_plus.gif" width="420" alt="Cross wave / 十字扩散斩"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/v210/10_fork.webp"><source type="image/webp" srcset="assets/project_zenith/v210/10_fork_play.webp"><img src="assets/project_zenith/v210/10_fork.gif" width="420" alt="X wave / X 字扩散斩"></picture> |
 
-[See all 16 replays / 查看全部十六段实录](screenshots/v2.md)
+| [Counter wave / 反击扩散斩](assets/project_zenith/v210/11_counter.webp) | [When the prism breaks / 破棱镜与金焰](assets/project_zenith/v210/14_gold.webp) |
+| :---: | :---: |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/v210/11_counter.webp"><source type="image/webp" srcset="assets/project_zenith/v210/11_counter_play.webp"><img src="assets/project_zenith/v210/11_counter.gif" width="420" alt="Counter wave / 反击扩散斩"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/v210/14_gold.webp"><source type="image/webp" srcset="assets/project_zenith/v210/14_gold_play.webp"><img src="assets/project_zenith/v210/14_gold.gif" width="420" alt="When the prism breaks / 破棱镜与金焰"></picture> |
+
+[All 16 replays / 十六段实录](screenshots/v2.md#replays) / [The Third Knock / 第三下](screenshots/third_knock.md)
 
 ## v1.2.1 / Starlight in the Scales / 星落鳞间
 

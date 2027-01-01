@@ -129,9 +129,9 @@ Unbound armor and accessories share one melee speed bonus. The first 60 percenta
 
 全解放盔甲和饰品共用一条近战攻速曲线。前 60% 全额生效，面板上各件合计 +100% 时实际获得 +80%，再往上逐渐接近 +100%。单件提示显示叠加前的数值。
 
-Above 5× speed, only the extra speed from Unbound gear and weapon modifiers is trimmed. [Melee timing](presets.md#melee-timing) separately protects short swings. Default minimums are 7 ticks for Earth, 3 for Gael's Greatsword, 4 for whips and 3 for spear thrusts. Path checks cover gaps between whip segments and skipped contacts on fast throws. Unbound discounts can make spells free without restoring mana on cast.
+Above 5× speed, only the extra speed from Unbound gear and weapon modifiers is trimmed. [Melee timing](presets.md#melee-timing) separately protects short swings. Default minimums are about 117 ms for Earth, 50 ms for Gael's Greatsword, 67 ms for whips and 50 ms for spear thrusts. Path checks cover gaps between whip segments and skipped contacts on fast throws. Unbound discounts can make spells free without restoring mana on cast.
 
-近战挥舞超过 5 倍速时，只收回全解放装备和武器词缀多给的加速。[近战挥击保护](presets.md#melee-timing) 单独生效。触发保护时，无限大地默认至少保留 7 帧，盖尔大剑 3 帧，挥鞭 4 帧，长矛突刺 3 帧。轨迹保护会补上鞭节之间和高速投掷时漏掉的碰撞。全解放词缀可以把魔耗降至零，施法不会因此倒加魔力。
+近战挥舞超过 5 倍速时，只收回全解放装备和武器词缀多给的加速。[近战挥击保护](presets.md#melee-timing) 单独生效。触发保护时，默认下限为无限大地约 117 毫秒、盖尔大剑 50 毫秒、挥鞭约 67 毫秒、长矛突刺 50 毫秒。轨迹保护会补上鞭节之间和高速投掷时漏掉的碰撞。全解放词缀可以把魔耗降至零，施法不会因此倒加魔力。
 
 ## Rarity / 稀有度
 

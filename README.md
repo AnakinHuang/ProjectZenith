@@ -9,8 +9,9 @@
 **你的旅途，由你掌控。**<br>
 *From a copper helm to a crown of stars.*
 
-> **v2.1.0 dev** / [Performance testing / 性能验证](docs/performance.md)
-> The live version and trailer are v2.0.1. 工坊正式版和实录均为 v2.0.1。
+> **v2.1.0 - Before the Draw / 拔剑之前**<br>
+> [New to Zenith?](#english) / [Back from v1.4?](#huge-update) / [What's changed in v2.1?](docs/releases/v2.1.0.md)<br>
+> [第一次玩](#simplified-chinese) / [从 v1.4 回来](#v2-cn) / [已玩过 v2，看看这次改了什么](docs/releases/v2.1.0.md#cn)
 
 ![Source version v2.1.0](docs/badges/version.svg) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
@@ -21,9 +22,9 @@
 
 [🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/ProjectZenith/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/ProjectZenith/issues) / [🧩 Collection / 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-[English](#english) / [简体中文](#simplified-chinese) / [v2 Huge Update](#huge-update) / [v2 重大更新](#v2-cn)
+[English](#english) / [简体中文](#simplified-chinese) / [Trial guide / 试炼指南](docs/trials.md) / [Performance / 性能说明](docs/performance.md)
 
-v2.0.1 (2:42) / [▶ Watch / 双语预告](#trailer) / [📸 Screenshots / 游戏截图](#screenshots) / [📦 Installation / 安装](#installation)
+Footage / 实录 v2.1.0 (2:50) / [▶ Watch / 双语预告](#trailer) / [📸 Screenshots / 游戏截图](#screenshots) / [📦 Installation / 安装](#installation)
 
 </div>
 
@@ -67,6 +68,8 @@ The Goblin Tinkerer can roll accessory modifiers on armor and vanity pieces, pet
 
 ### 🌙 v2 Huge Update - The Third Knock
 
+**Coming straight from v1.4?** Back up your player and world, then keep playing with the same gear and presets. Give the Zenith Remnant a room. Check the Spirit Record for familiar foes. Bring him their spirits and take the trials yourself. You can recycle retired fragments in Shimmer.
+
 > I always stood behind you. Today, let me see you draw your blade.
 
 The first time you met, the Remnant nudged your copper shortsword half an inch forward. Seven trials later, there's a knock at the door. Then another. The third comes from your side.
@@ -76,7 +79,9 @@ The first time you met, the Remnant nudged your copper shortsword half an inch f
 - **A duel with the Zenith God.** The figure behind you takes solid form. He brings the Unbound Zenith and the First Fractal. Ten more swords circle overhead. Read the cross and X slashes, slip past the dragon and find a gap between eight turning beams.
 - **The spoils.** Your first victory over the Zenith God in each world earns five Unity Gel. On Expert or higher, one is in the bag and four await you at the Remnant. Rematches award one. Save a spare Zenith. The Sigil, Mirage, Rune, Pact and Scroll each take a sword and bring Unbound bonuses to weapons of their class. Hang a trophy, change a Master relic's finish in Shimmer or hold **Shift** to read a chapter of his story.
 
-**Back from v1.4?** Keep your gear and presets. Drop retired fragments in Shimmer for their materials. The Spirit Record recognizes some past victories. Spirit offerings and trial wins have their own entries.
+**Already playing v2?** Watch the visor. Cyan marks a phase change. Gold signals fury. A brief trail shows the width of a charge. In multiplayer, each fighter returns to their own starting point after an arena duel.
+
+[Read the attacks and plan your return](docs/trials.md#en) / [Craft the five accessories](docs/guide.md#keepsakes)
 
 <a id="simplified-chinese"></a>
 
@@ -118,6 +123,8 @@ The first time you met, the Remnant nudged your copper shortsword half an inch f
 
 ### 🌙 v2 重大更新 - 第三下
 
+**从 v1.4 直接升级？** 先备份角色和世界，原来的装备和预设都能沿用。给天顶残魂留间房，打开「神魄与试炼」。他能记起一部分旧敌，神魄要亲手交付，试炼也要亲自上场。旅途起点、终点的旧碎片可以投入微光回收。
+
 > 「以前我总站在你身后。今天，让我看看你拔剑的样子。」
 
 初见时，他只替你把铜短剑往前送了半寸。七场试炼过后，门里传来两声轻响。第三下，响在你这一边。
@@ -127,9 +134,9 @@ The first time you met, the Remnant nudged your copper shortsword half an inch f
 - **天顶神，完全显现。** 那个替你挡刀的家伙有了实体，站到了你对面。他带了两把剑，全解放天顶剑和第一分形。哦，头顶那十把也算他带的。看清十字斩与 X 字斩的起手，避开龙首，再从八道旋转的光束之间找条生路。
 - **带回战利品。** 角色在本世界首胜天顶神可得五枚天人合一凝胶，专家及以上袋中一枚，另找残魂领四枚，复战每胜一枚。剑印、幻术、符文、契约与卷轴能让对应职业的武器获得全解放加成。每件都要用一把天顶剑，别把备用那把卖了。纪念章挂上墙，大师圣物投入微光可换色。捡到传颂之物，按住 **Shift** 读一读他没说出口的话。
 
-**从 v1.4 回来？** 装备和预设都能沿用。旅途起点、终点的旧碎片投入微光即可返还材料。残魂记得一部分旧敌，神魄交付和试炼胜场另记。
+**已经玩过 v2？** 看镜片，青焰提示转阶段，金焰代表狂化。冲刺前的淡轨会短暂标出宽度。组队传进试炼场，退场时各自回到出发的位置。
 
-**[Eight trials, migration and rewards / 八阶试炼、旧档与奖励](docs/trials.md)**
+[八阶试炼与联机回位](docs/trials.md#cn) / [终章五饰配方](docs/trials.md#keepsakes)
 
 <a id="screenshots"></a>
 
@@ -138,42 +145,47 @@ The first time you met, the Remnant nudged your copper shortsword half an inch f
 <a id="trailer"></a>
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/v2/update/dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/v2/update/light.svg">
-    <img src="docs/screenshots/v2/update/light.svg" width="756" alt="HUGE UPDATE! / 重大更新！ v2.0.1">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/v210/update/dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/v210/update/light.svg">
+    <img src="docs/screenshots/v210/update/light.svg" width="756" alt="HUGE UPDATE! / 重大更新！ v2.1.0">
   </picture>
 </div>
 
-### v2.0.1 - The Third Knock / 第三下
+### The Third Knock · Before the Draw / 第三下 · 拔剑之前
+
+**v2.1.0 / 2:50 / 1080p60**
 
 | ▶ YouTube (EN) | ▶ 哔哩哔哩（中文） |
 | :---: | :---: |
-| <a href="https://youtu.be/2eu3fKDvU5I"><img src="docs/screenshots/v2/youtube_en.png" width="420" alt="Project Zenith v2.0.1 - The Third Knock, English trailer"></a> | <a href="https://www.bilibili.com/video/BV1fq2tzCEPR/"><img src="docs/screenshots/v2/bilibili_cn.png" width="420" alt="天顶计划 v2.0.1 - 第三下，中文预告"></a> |
+| <a href="https://youtu.be/875opDON9_g"><img src="docs/screenshots/v210/youtube_en.png" width="420" alt="Project Zenith v2.1.0 - The Third Knock / Before the Draw, English trailer"></a> | <a href="https://www.bilibili.com/video/BV1fq2tzCEPR/"><img src="docs/screenshots/v210/bilibili_cn.png" width="420" alt="天顶计划 v2.1.0 - 第三下 / 拔剑之前，中文预告"></a> |
 
 <div align="center">
 
-[Trailer chapters / 预告分段](docs/screenshots/v2.md) &nbsp; | &nbsp; [All 16 clips / 十六段实机回放](docs/screenshots/v2.md#replays)
+[Chapters / 预告分段](docs/screenshots/v2.md) &nbsp; | &nbsp; [16 replays / 十六段实录](docs/screenshots/v2.md#replays) &nbsp; | &nbsp; [Eight stills / 八张截图](docs/screenshots/README.md#capture-210)
 
 </div>
 
-From the first parry to the last turn of the prisms. Select a title for the still frame.  
-从替你挡刀的神影，到八束棱镜交汇的那一刻。点击标题查看高清静帧。
+At 01:50 the Zenith God raises his blade. Follow the cyan edge until it meets the gold. Select a clip title for the still frame.
 
-| [Crossed blades / 天顶神 - 交叉斩](docs/assets/project_zenith/v2/01_duel.webp) | [Parry and flight / 格挡与御剑](docs/assets/project_zenith/v2/02_guard.webp) |
-| :---: | :---: |
-| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v2/01_duel.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v2/01_duel_play.webp"><img src="docs/assets/project_zenith/v2/01_duel.gif" width="420" alt="Crossed blades / 天顶神 - 交叉斩"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v2/02_guard.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v2/02_guard_play.webp"><img src="docs/assets/project_zenith/v2/02_guard.gif" width="420" alt="Parry and flight / 格挡与御剑"></picture> |
+01:50，天顶神举剑。沿着青色竖刃往下看，等那道金光与它交汇。点击各段标题可查看高清静帧。
 
-| [Six forms / 天顶六形态](docs/assets/project_zenith/v2/03_forms.webp) | [Home and Spirit Record / 残魂与神魄](docs/assets/project_zenith/v2/04_keeper.webp) |
+| [Cross wave / 十字扩散斩](docs/assets/project_zenith/v210/01_plus.webp) | [Parry and flight / 格挡与悬停](docs/assets/project_zenith/v210/02_guard.webp) |
 | :---: | :---: |
-| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v2/03_forms.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v2/03_forms_play.webp"><img src="docs/assets/project_zenith/v2/03_forms.gif" width="420" alt="Six forms / 天顶六形态"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v2/04_keeper.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v2/04_keeper_play.webp"><img src="docs/assets/project_zenith/v2/04_keeper.gif" width="420" alt="Home and Spirit Record / 残魂与神魄"></picture> |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v210/01_plus.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v210/01_plus_play.webp"><img src="docs/assets/project_zenith/v210/01_plus.gif" width="420" alt="Cross wave / 十字扩散斩"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v210/02_guard.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v210/02_guard_play.webp"><img src="docs/assets/project_zenith/v210/02_guard.gif" width="420" alt="Parry and flight / 格挡与悬停"></picture> |
 
-| [Night slash / 永夜拔刀](docs/assets/project_zenith/v2/05_night.webp) | [Terra and the dragon / 泰拉追击](docs/assets/project_zenith/v2/06_wyrm.webp) |
+| [The guardian and five forms / 神影与五种形态](docs/assets/project_zenith/v210/03_forms.webp) | [Solar and Vortex dashes / 日耀与星璇冲刺](docs/assets/project_zenith/v210/04_crossing.webp) |
 | :---: | :---: |
-| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v2/05_night.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v2/05_night_play.webp"><img src="docs/assets/project_zenith/v2/05_night.gif" width="420" alt="Night slash / 永夜拔刀"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v2/06_wyrm.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v2/06_wyrm_play.webp"><img src="docs/assets/project_zenith/v2/06_wyrm.gif" width="420" alt="Terra and the dragon / 泰拉追击"></picture> |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v210/03_forms.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v210/03_forms_play.webp"><img src="docs/assets/project_zenith/v210/03_forms.gif" width="420" alt="The guardian and five forms / 神影与五种形态"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v210/04_crossing.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v210/04_crossing_play.webp"><img src="docs/assets/project_zenith/v210/04_crossing.gif" width="420" alt="Solar and Vortex dashes / 日耀与星璇冲刺"></picture> |
 
-| [Trophies and relics / 纪念章与圣物](docs/assets/project_zenith/v2/07_relics.webp) | [Eight prisms / 八束棱镜](docs/assets/project_zenith/v2/08_prism.webp) |
+| [Calling the Stardust Dragon / 星尘龙出环](docs/assets/project_zenith/v210/05_dragon.webp) | [The hero after dark / 入夜换剑](docs/assets/project_zenith/v210/06_hero.webp) |
 | :---: | :---: |
-| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v2/07_relics.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v2/07_relics_play.webp"><img src="docs/assets/project_zenith/v2/07_relics.gif" width="420" alt="Trophies and relics / 纪念章与圣物"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v2/08_prism.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v2/08_prism_play.webp"><img src="docs/assets/project_zenith/v2/08_prism.gif" width="420" alt="Eight prisms / 八束棱镜"></picture> |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v210/05_dragon.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v210/05_dragon_play.webp"><img src="docs/assets/project_zenith/v210/05_dragon.gif" width="420" alt="Calling the Stardust Dragon / 星尘龙出环"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v210/06_hero.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v210/06_hero_play.webp"><img src="docs/assets/project_zenith/v210/06_hero.gif" width="420" alt="The hero after dark / 入夜换剑"></picture> |
+
+| [Terra in pursuit / 泰拉追击](docs/assets/project_zenith/v210/07_terra.webp) | [Eight beams / 八束棱镜](docs/assets/project_zenith/v210/08_prism.webp) |
+| :---: | :---: |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v210/07_terra.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v210/07_terra_play.webp"><img src="docs/assets/project_zenith/v210/07_terra.gif" width="420" alt="Terra in pursuit / 泰拉追击"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/project_zenith/v210/08_prism.webp"><source type="image/webp" srcset="docs/assets/project_zenith/v210/08_prism_play.webp"><img src="docs/assets/project_zenith/v210/08_prism.gif" width="420" alt="Eight beams / 八束棱镜"></picture> |
+
+[The Third Knock / 第三下 (v2.0.1)](docs/screenshots/third_knock.md)
 
 <details>
 <summary>Earlier footage - Thorium, class abilities and flight / 往期实录 - 瑟银、职业招式与飞行</summary>
@@ -216,9 +228,9 @@ From the first parry to the last turn of the prisms. Select a title for the stil
 - 📦 [Manual install / 手动安装](https://github.com/AnakinHuang/ProjectZenith/releases/latest) - Place `ProjectZenith.tmod` in `Mods`. / 将 `ProjectZenith.tmod` 放入 `Mods` 文件夹。
 - 🛠️ [Build from source / 从源码构建](docs/build.md) - Use `ModSources/ProjectZenith` and choose Build + Reload. / 源码放到 `ModSources/ProjectZenith`，选择构建并重载。
 
-**tModLoader 1.4.4 Stable.** Existing characters and worlds work. Install the same version on the server and every client. The four base classes work with Project Zenith alone. Compatible throwing weapons can use Empyrean. Calamity supplies rogue stealth strikes.
+**tModLoader 1.4.4 Stable.** Keep one copy enabled. Check the loaded version in the Mods menu after reloading. Existing characters and worlds work. Install the same version on the server and every client. The four base classes work with Project Zenith alone. Compatible throwing weapons can use Empyrean. Calamity supplies rogue stealth strikes.
 
-**适用于 tModLoader 1.4.4 稳定版。** 已有角色和世界可以继续使用。联机时，服务端与所有玩家安装相同版本。原版四职业无需其他模组，皇天支持适配的投掷武器，潜伏攻击由灾厄提供。
+**适用于 tModLoader 1.4.4 稳定版。** 已有角色和世界可以继续使用。只启用一份，重载后在模组列表核对实际版本号。联机时，服务端与所有玩家安装相同版本。原版四职业无需其他模组，皇天支持适配的投掷武器，潜伏攻击由灾厄提供。
 
 <a id="art-in-motion"></a>
 

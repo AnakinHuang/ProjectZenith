@@ -34,9 +34,11 @@ internal static partial class RiteArt {
                 Stamp(b,209,core+u,angle+PI/2,.59f,(i%2==0?gold:cool)*shine);
             }
         }
+        bool cooling=FurySheet.Ending(face,0,age,out var embers);
         if(fold<1){
             var rack=new WingMotion{Facing=d,Air=1,LiftAge=16,LiftSign=-1};
             Regalia(b,face,p,Figure,Color.White*(1-fold),t,rack,true,1-fold);
+            if(cooling)TrialSeal(b,embers,face,rack,p,t);
         }
         if(lift<1){
             // The raised sword tips back to the same vertical pose as the
@@ -53,6 +55,17 @@ internal static partial class RiteArt {
             if(steel>0)DrawSteel(b,face,hand,d,angle,steel,0,.45f+lower*.55f);
             b.Draw(Atlas,Snap(StagePoint(p)),frame,Color.Lerp(Color.White,Color.LightCyan,lift)*(1-lift*.43f),
                 tilt,new Vector2(64),Zoom,flip,0);
+            if(cooling){
+                if(embers.GoldExit>0){
+                    var goldFrame=Frame(Plate(96+face));
+                    goldFrame.Height=height;
+                    b.Draw(Atlas,Snap(StagePoint(p)),goldFrame,Color.White*embers.GoldExit,
+                        tilt,new Vector2(64),Zoom,flip,0);
+                }
+                var rig=new RigPose(face,0,tilt,tilt,tilt);
+                var center=Local(Snap(StagePoint(p)));
+                TrialLights(b,embers,rig,center,rig.Socket(center,0,23),d);
+            }
             float edge=Sin(PI*lift);
             if(edge>.01f){
                 var cut=p+new Vector2(0,height-64).RotatedBy(tilt);

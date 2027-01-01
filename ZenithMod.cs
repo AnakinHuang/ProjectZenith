@@ -106,12 +106,13 @@ public sealed class ZenithMod : Mod
                     break;
                 case 1:
                     int owner = reader.ReadByte(), layers = reader.ReadByte(), side = reader.ReadSByte();
+                    // Join sync also sends our own ward. Consume its optional tail even when the preview is ignored.
+                    int bloom = reader.BaseStream.Position < reader.BaseStream.Length ? reader.ReadByte() : 0;
                     bool server = Main.netMode == NetmodeID.Server;
                     if (owner >= Main.maxPlayers || layers > 4 || side < -1 || side > 2 || (side == 2 && layers != 3) ||
                         (server && whoAmI != owner) || !Main.player[owner].active || owner == Main.myPlayer) return;
                     var p = Main.player[owner].GetModPlayer<ZenithPlayer>();
                     p.PreviewLayers = layers;
-                    int bloom=reader.BaseStream.Position<reader.BaseStream.Length ? reader.ReadByte() : 0;
                     p.PreviewBloom=layers<4 && bloom<=Resonance.BloomWindow ? bloom : 0;
                     if (side == 2) p.BeginBlink();
                     else if (side != 0) p.BeginParry(side);

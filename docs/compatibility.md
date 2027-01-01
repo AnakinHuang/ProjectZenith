@@ -8,6 +8,8 @@
 
 ## English
 
+**v2.1.0** / [Boss Rush and arena travel](trials.md#en). Check the version shown in tModLoader on the server and every client. [Upgrading from v1.4](guide.md#upgrade). The host chooses the boundaries. Each client chooses its visual detail. Resource packs use the engine texture loader. When comparing looks after a reload, check the same vanity slots and dyes.
+
 For Fargo's Souls, the suit checks the live dash method and matches dash bonuses by name. An unrecognized dash keeps the suit's base movement. If the manager cannot be matched, the original Fargo handler stays in place.
 
 ### Choose your adventure
@@ -74,6 +76,8 @@ The bilingual text update was checked separately in an isolated tModLoader profi
 <a id="simplified-chinese"></a>
 
 ## 简体中文
+
+**v2.1.0** / [Boss Rush 与联机回位](trials.md#cn)。以服务端和每位玩家在 tModLoader 中实际加载的版本为准，保持一致。[从 v1.4 升级](guide.md#upgrade)。界壁规则由房主决定，特效精简程度各端独立设置。启用资源包时由游戏引擎管理贴图。重载后对照外观时，保持时装栏与染料一致。
 
 与 Fargo 魂灵联动时，天顶套按实际冲刺方法接管输入，按冲刺名称识别加成。未识别的冲刺沿用天顶套基础移动。若找不到兼容的冲刺管理方法，保留法狗原有处理。
 

@@ -145,8 +145,7 @@ internal static class RiteBoundary {
             GodArt.Bar(b,c+u*r,c+v*r,2,tint*(live?.57f:.86f));
             if((i&7)!=0)continue;
             var q=c+u*(r+4);
-            for(int s=-1;s<=1;s+=2)
-                GodArt.Bar(b,q,q-u*7+new Vector2(-u.Y,u.X)*s*6,3,tint*.94f);
+            TrialGuide.Head(b,q,u,tint*.94f,0);
         }
     }
 }

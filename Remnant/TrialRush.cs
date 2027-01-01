@@ -43,26 +43,17 @@ public partial class TrialAvatar {
 internal static partial class RiteArt {
     private static void RushLine(SpriteBatch b,TrialAvatar a,Vector2 screen){
         Vector2 path=a.Turning?a.LockedPath:a.Run();
-        float span=path.Length()/Zoom;
+        float span=path.Length();
         if(span<10)return;
-        Vector2 dir=path.SafeNormalize(Vector2.UnitX),normal=new(-dir.Y,dir.X);
-        Vector2 p=Local(a.NPC.Center-screen);
-        Vector2 tip=p+dir*span;
-        float f=a.Turning?S(.45f+.55f*a.TurnAge/RushSeries.Pause(a.Stage,a.Tier)):S((a.Tick-a.Warn+TrialAvatar.LockTicks+1)/7f);
-        float power=.29f+.64f*f;
-        Color hot=Color.Lerp(new Color(247,95,118),new Color(255,185,91),f);
-        Color ivory=new Color(255,241,201)*power;
-        Beam(b,p,tip,hot*(.23f*power),9);
-        Beam(b,p,tip,hot*(.88f*power),2);
-        for(int i=0;i<4;i++){
-            float q=((i+(a.Turning?a.TurnAge:a.Tick)%12/12f)*.25f);
-            Vector2 mark=p+dir*(span*q);
-            for(int side=-1;side<=1;side+=2)
-                Beam(b,mark-dir*9+normal*side*6,mark,ivory*.8f,2);
-        }
-        for(int sign=-1;sign<=1;sign+=2)
-            Beam(b,tip-dir*16+normal*(sign*10),tip,ivory,3);
-        Stamp(b,24,tip,dir.ToRotation(),.28f+.12f*f,ivory);
+        Vector2 dir=path/span;
+        int pause=RushSeries.Pause(a.Stage,a.Tier);
+        int left=a.Turning?pause-a.TurnAge+1:a.Warn-a.Tick;
+        float f=a.Turning?S(.45f+.55f*a.TurnAge/pause):S((a.Tick-a.Warn+TrialAvatar.LockTicks+1)/7f);
+        // All headings are in world space here. NPC.Size already includes
+        // the server's scale. Applying ActorSpace twice shifts both rails.
+        if(a.Stage>=4&&(a.Turning||a.Committed))
+            TrialGuide.Lanes(b,a.NPC.Center,screen,dir,span,left,a.NPC.Size*.5f);
+        TrialGuide.Route(b,a.NPC.Center-screen,dir,span,f,a.Turning?a.TurnAge:a.Tick);
     }
     private static void RushWake(SpriteBatch b,TrialAvatar a,Vector2 p){
         Vector2 u=a.NPC.velocity.SafeNormalize(Vector2.Zero);

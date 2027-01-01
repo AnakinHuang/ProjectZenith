@@ -35,6 +35,7 @@ public sealed partial class GodStrike {
                     Color.White*(.40f+.46f*Math.Clamp((warning-i)/7f,0,1)));
             }
             Put(24,11,tip,r,2,2,Color.White*.86f);
+            TrialGuide.Head(b,tip,r.ToRotationVector2(),Gold*.96f,0);
             return;
         }
         int last=-1;
@@ -68,8 +69,7 @@ public sealed partial class GodStrike {
             float open=Math.Clamp(-After,0,30);
             for(int sign=-1;sign<=1;sign+=2){
                 var point=p+aim*sign*(65+open);
-                for(int j=-1;j<=1;j+=2)
-                    GodArt.Bar(b,point,point+aim*sign*15+side*j*9,3,Violet*.91f);
+                TrialGuide.Head(b,point,-aim*sign,Violet*.91f);
             }
             GodArt.Ring(b,p,8+open*1.2f,2,Violet*.72f,0,8);
             return;

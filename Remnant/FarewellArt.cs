@@ -203,6 +203,8 @@ public sealed partial class ZenithFarewell {
                 painter.Draw(sheets[reg.Page],rect,reg.Area,Color.White*alpha,0,Vector2.Zero,
                     mirror?SpriteEffects.FlipHorizontally:SpriteEffects.None,0);
             }
+            if(!demo&&!quiet&&FurySheet.Ending(-1,cue.Encounter,tick,out var embers))
+                embers.LastPose(painter,new Vector2(ox,oy),direction,tick,(int)cut);
             painter.End();ready=true;
         }finally{
             g.SetRenderTargets(old);g.Viewport=port;g.ScissorRectangle=scissor;

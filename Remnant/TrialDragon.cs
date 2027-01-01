@@ -56,6 +56,7 @@ public partial class TrialAvatar {
 // One damageable head. The following spectral links never deal contact
 // damage or soak additional hits from a piercing weapon.
 public sealed class TrialDragon:ModNPC {
+    internal const int JawWidth=94,JawHeight=80;
     internal const int Aim=78,Launch=Aim+45,Brake=Launch+30,Period=Brake+27;
     internal int Owner=>(int)NPC.ai[0]-1;
     internal int Age=>(int)NPC.ai[1];
@@ -73,7 +74,7 @@ public sealed class TrialDragon:ModNPC {
     }
     public override void SetDefaults(){
         links=null;
-        NPC.width=94;NPC.height=80;NPC.aiStyle=-1;
+        NPC.width=JawWidth;NPC.height=JawHeight;NPC.aiStyle=-1;
         NPC.lifeMax=80000;NPC.damage=0;NPC.defense=0;
         NPC.noTileCollide=NPC.noGravity=NPC.netAlways=NPC.lavaImmune=true;
         NPC.knockBackResist=0;NPC.value=0;NPC.npcSlots=0;
@@ -183,19 +184,19 @@ public sealed class TrialDragon:ModNPC {
 }
 
 internal static partial class RiteArt {
-    internal static void Drake(SpriteBatch b,Vector2 jaw,Vector2 screen,Vector2[] links,float angle,int age,float reach,float size=1f){
+    internal static void Drake(SpriteBatch b,Vector2 jaw,Vector2 screen,Vector2[] links,float angle,int age,float reach,float size=1f,bool spectral=false){
         Vector2 p=jaw-screen,u=angle.ToRotationVector2();
         bool locked=age>=TrialDragon.Aim&&age<TrialDragon.Launch;
         bool strike=age>=TrialDragon.Launch&&age<TrialDragon.Brake;
         Color flame=new(255,122,93),edge=new(255,223,146);
         float charge=S((age-TrialDragon.Aim)/45f);
         if(locked&&reach>34){
-            Beam(b,p+u*34,p+u*reach,flame*.55f);
-            for(int j=44;j<reach-12;j+=40){
-                var t=p+u*j;
-                var side=new Vector2(-u.Y,u.X)*4;
-                for(int d=-1;d<=1;d+=2)Beam(b,t+side*d,t+u*9,edge*(.36f+.6f*charge));
-            }
+            // Keep the jaw, articulated trail, lock ring and 40 px cadence.
+            // A spectral jaw slides at the border, so omit straight rails there.
+            if(!spectral)
+                TrialGuide.Lanes(b,jaw,screen,u,reach,TrialDragon.Launch-age,
+                    new Vector2(TrialDragon.JawWidth,TrialDragon.JawHeight)*.5f);
+            TrialGuide.Route(b,p+u*34,u,reach-34,charge,age,true);
         }
         for(int j=links.Length-1;j>=0;j--){
             Vector2 v=(j==0?jaw:links[j-1])-links[j];

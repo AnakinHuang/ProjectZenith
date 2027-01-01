@@ -55,7 +55,7 @@ public sealed partial class ZenithGod {
         }else if(next==GodMove.Prism){
             AxisOrigin=DuelField.Bounded?Hub:NPC.Center;
             if(p.Distance(AxisOrigin)<210)AxisOrigin=Trim(AxisOrigin+new Vector2(p.Center.X<AxisOrigin.X?260:-260,-86),120);
-            Direction=Vector2.UnitX;Dodge=false;Plates=Flash=Evade=0;
+            Direction=Vector2.UnitX;Dodge=false;Plates=Flash=Evade=0;protection=default;
         }
     }
     private void Transition(Player p){
@@ -230,6 +230,23 @@ public sealed partial class ZenithGod {
         var aim=(Intercept(p,12,160)-NPC.Center).SafeNormalize(Vector2.UnitX*Face);
         for(int k=-n;k<=n;k++)Spawn(GodShot.Star,NPC.Center+aim*52,aim.RotatedBy(k*.245f)*(10+Tier+.6f*Phase)*Anger,p.whoAmI);
     }
+    // Two pairs frame the rain at tick 70. Even rows leave the centre
+    // open. No steering once fired, so a visible lane stays a lane.
+    internal static (int count,float step) VortexRow(int time,int phase){
+        if(time is not (28 or 52 or 88 or 112))return (0,0);
+        int count=(phase>=2?11:9)-(time is 52 or 112?1:0);
+        return(count,MathHelper.ToRadians(phase>=2?150:120)/(count-1));
+    }
+    private void Volley(Player p){
+        var (count,step)=VortexRow(Time,Phase);
+        if(count==0)return;
+        var aim=(Intercept(p,12,160)-NPC.Center).SafeNormalize(Vector2.UnitX*Face);
+        float speed=(10+Tier+.6f*Phase)*Anger;
+        for(int j=0;j<count;j++){
+            var ray=aim.RotatedBy((j-(count-1)*.5f)*step);
+            Spawn(GodShot.Star,NPC.Center+ray*72,ray*speed,p.whoAmI);
+        }
+    }
     private OrbitDeck orbit;
     private bool[] fractalLead;
     private int rainNumber,blinkNumber;
@@ -268,6 +285,7 @@ public sealed partial class ZenithGod {
         Spawn(GodShot.Well,center,Vector2.Zero,NPC.target);
     }
     public override void AI(){
+        protection.BeforeAI(NPC);
         if(Rush&&Curtain){
             NPC.life=1;NPC.velocity=Vector2.Zero;NPC.damage=0;NPC.dontTakeDamage=true;NPC.timeLeft=600;
             return;
@@ -326,7 +344,7 @@ public sealed partial class ZenithGod {
         NPC.ai[1]++;
         if(host&&!Phased&&!Terminal&&Phase<3){
             if(dodgeWait>0&&--dodgeWait==0){Dodge=true;NPC.netUpdate=true;}
-            if(Plates<4&&++recharge>=300-Tier*18){Plates++;recharge=0;NPC.netUpdate=true;}
+            if(Plates<4&&++recharge>=GuardDelay(false)){Plates++;recharge=0;NPC.netUpdate=true;}
         }
         switch(Move){
             case GodMove.Approach:
@@ -353,7 +371,7 @@ public sealed partial class ZenithGod {
                 break;
             case GodMove.Vortex:
                 Circle(p);
-                if(host&&Time is 28 or 112)Spread(p,Phase==2?4:3);
+                if(host)Volley(p);
                 if(host&&Time==70)Rain(p);
                 if(host&&Time>=(Furious?142:185))Enter(GodMove.Approach,p);
                 break;

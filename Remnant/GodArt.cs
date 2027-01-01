@@ -88,6 +88,63 @@ public sealed class GodArt:ModSystem {
         }
         Bar(b,at-Vector2.UnitY*32*gain,at+Vector2.UnitY*32*gain,10,Color.White*(gain*.86f));
     }
+    // One consumed plate. The visual clock may outlive the hit gate.
+    // Source-space cracks and shards share the frame origin (46,79).
+    private static void Shatter(SpriteBatch b,Vector2 p,int d,int left,bool quiet,bool reduced){
+        int age=Math.Clamp(TrialAvatar.ParryLength-left,0,TrialAvatar.ParryLength);
+        float rise=.22f+.78f*MathHelper.SmoothStep(0,1,(age+1)/7f);
+        float power=rise*MathHelper.SmoothStep(1,.64f,(age-8)/18f);
+        float u=Math.Clamp((age-40)/20f,0,1);
+        if(quiet||age<40){
+            float alpha=power*(1-MathHelper.SmoothStep(0,1,u));
+            Paste(b,1294+Math.Min(age,31),p,d,Color.White*(alpha*.84f));
+            Paste(b,1264+Math.Min(age,29),p,d,Color.White*alpha);
+            if(quiet||age<29)return;
+        }
+        var sheet=FurySheet.Guards.Value;
+        var flip=d<0?SpriteEffects.FlipHorizontally:SpriteEffects.None;
+        var pivot=new Vector2(46,79);
+        if(age<40){
+            // The short central branches light up before the crack reaches the rim.
+            float glow=(reduced?.42f:.70f)*MathHelper.SmoothStep(1,.34f,(age-36)/4f);
+            for(int i=0;i<2;i++){
+                float k=MathHelper.SmoothStep(0,1,(age-28-i*4)/4f);
+                if(k>0)b.Draw(sheet,p,new Rectangle(288,i*144,92,141),Color.White*(glow*k),0,pivot,2,flip,0);
+            }
+            return;
+        }
+        // Each tile contains only its own wedge. At u=0 they reconstruct the
+        // last intact pose exactly. Separation, rotation and gravity are local.
+        float fade=power*(1-MathHelper.SmoothStep(0,1,u));
+        if(fade<1f/255)return;
+        float drift=reduced?.48f:1;
+        for(int i=0;i<8;i++){
+            float angle=(i+.5f)*MathHelper.PiOver4-.27f;
+            float reach=(42+12*(i%3))*u*(2-u)*drift;
+            var push=new Vector2(d*Cos(angle)*reach,Sin(angle)*reach+52*u*u*drift);
+            float spin=(i%2==0?.32f:-.28f)*u*d*drift;
+            b.Draw(sheet,Snap(p+push),new Rectangle(i%4*96,288+i/4*144,92,141),
+                Color.White*fade,spin,pivot,2,flip,0);
+        }
+    }
+    // In the recovery frames the baked cyan tail stops moving before
+    // the tip does. Bridge only that last gap, behind the original steel.
+    private static void FollowTip(SpriteBatch b,Vector2 p,BladePose pose){
+        int frame=pose.Frame;
+        if(frame is <61 or >66)return;
+        float fade=(67-frame)/6f;
+        var flip=new Vector2(pose.Face*2,2);
+        var start=p+Get(pose.Atlas).Tip*flip;
+        for(int n=frame;n>=61;n--){
+            var end=p+Get(pose.Atlas-frame+n-1).Tip*flip;
+            float taper=(frame-n+1f)/(frame-60);
+            float opacity=fade*(.55f+.45f*taper);
+            Bar(b,start,end,6+14*taper,new Color(56,191,208)*(.48f*opacity));
+            Bar(b,start,end,2+6*taper,new Color(162,255,255)*(.93f*opacity));
+            Bar(b,start,end,2,Color.White*opacity);
+            start=end;
+        }
+    }
     internal static void Draw(SpriteBatch b,ZenithGod a,Vector2 screen){
         Vector2 p=Snap(a.NPC.Center-screen);int d=a.Face,t=a.Clock;
         bool quiet=ModContent.GetInstance<VortexDisplay>().DisableEffects;
@@ -103,11 +160,9 @@ public sealed class GodArt:ModSystem {
         }
         if(a.Rushing&&a.Time<a.Warn){
             float length=a.RunLength;
-            Bar(b,p,p+a.Direction*length,4,new Color(255,148,96)*.86f);
-            for(int i=86;i<length-24;i+=76){
-                var mid=p+a.Direction*i;
-                for(int side=-1;side<=1;side+=2)Bar(b,mid,mid-a.Direction.RotatedBy(side*.6f)*14,4,Color.White);
-            }
+            int remaining=a.Warn-a.Time;
+            TrialGuide.Lanes(b,a.NPC.Center,screen,a.Direction,a.ChargeTravel,remaining,a.NPC.Size*.5f,a.Rift);
+            TrialGuide.Route(b,p,a.Direction,length,Math.Clamp(a.Time/(float)a.Warn,0,1),a.Time);
             Ring(b,p,96-40*a.Time/(float)a.Warn,4,new(248,204,124),0,12);
         }
         var color=a.Phased?new Color(117,216,255)*.44f:Color.Lerp(Color.White,new Color(191,207,235),sag);
@@ -128,14 +183,23 @@ public sealed class GodArt:ModSystem {
             Paste(b,Pose(a),p-a.NPC.velocity*1.5f*i,d,new Color(87,237,247)*(.24f-.05f*i));
         Paste(b,(72+t/2)%720,p,d,color*(a.Blade?.64f:1));
         Paste(b,a.Blade||a.Phased?721:720,p,d,color);
-        Paste(b,Pose(a),p,d,color);
+        int pose=Pose(a);
+        if(!quiet&&a.Move==GodMove.Plus)FollowTip(b,p,a.Steel);
+        if(a.Phase>0&&!a.Curtain&&color.A>0){
+            var light=new FuryLight(t,a.Furious,color.A/255f,a.furyMark.Heat,a.Phase==2||a.Terminal?1.20f:1);
+            // Both halo pages share a hub. Mirror the open arch above the visor.
+            light.Seal(b,p+new Vector2(-4*d,-60),p+new Vector2(11*d-1,-84),new Vector2(2.55f),0,d,2);
+            Paste(b,pose,p,d,color);
+            light.God(b,p,pose,d);
+        }else Paste(b,pose,p,d,color);
         if(fusion>0)RiftArt.Draw(b,a,screen,quiet);
         if(blink)BlinkGate(b,p,a.Time/14f,true,quiet);
-        if(a.Flash>0&&fusion==0||a.Move==GodMove.Prism){
-            int at=a.Move==GodMove.Prism?t/3%32:12-a.Flash;
-            Paste(b,1294+at,p,d,Color.White*.84f);
+        if(a.Move==GodMove.Prism){
+            // The prism is a persistent spell. Its shield never cracks on a timer.
+            Paste(b,1294+t/3%32,p,d,Color.White*.84f);
             Paste(b,1264+t/2%30,p,d,Color.White);
-        }
+        }else if(a.Flash>0&&fusion==0&&!a.Curtain&&!a.Terminal)
+            Shatter(b,p,d,a.Flash,quiet,ModContent.GetInstance<VortexDisplay>().ReduceEffects);
         if(a.Move==GodMove.Prism){
             float rise=Math.Clamp(a.Time/44f,0,1);
             for(int i=0;i<8;i++){
@@ -148,11 +212,10 @@ public sealed class GodArt:ModSystem {
                 Lens(b,hand+axis*19,axis,light,t,i);
             }
             Ring(b,p,118,2,new Color(165,241,255)*.6f,t*.01f,32);
-        }else if(!a.Terminal&&!a.Curtain){
+        }else if(!a.Terminal&&!a.Curtain&&!a.Furious){
             int y=a.Blade&&a.Time<a.ClipEnd?(a.Move==GodMove.Counter?110:140):78;
             var row=p+new Vector2(0,y*2);
-            if(a.Furious)a.furyMark.Draw(b,row,t,30,true,true);
-            else Paste(b,1254+a.Plates+(a.Dodge?5:0),row,1,Color.White*(1-fusion));
+            Paste(b,1254+a.Plates+(a.Dodge?5:0),row,1,Color.White*(1-fusion));
         }else if(a.Move==GodMove.Spent){
             // Six ten-tick facets, emptied from the outside in. Purely visual.
             int tick=Math.Clamp(a.Time,0,59);
@@ -206,6 +269,35 @@ public sealed partial class GodStrike {
         if(!GodCanvas.Presented)Paint(Main.spriteBatch,Main.screenPosition,a);
         return false;
     }
+    private void VortexPinwheel(SpriteBatch b,Vector2 p,bool live,bool quiet){
+        var axis=flight.SafeNormalize(Vector2.UnitX);
+        bool trail=!quiet&&!ModContent.GetInstance<VortexDisplay>().ReduceEffects;
+        float rise=Math.Clamp(Age/12f,0,1);
+        float spin=Age*.145f;
+        float radius=StarCore*.5f;
+        Color shade=new(20,46,89);
+        Color light=live?Color.White:Cyan;
+        if(trail&&live){
+            GodArt.Bar(b,p-axis*14,p-axis*30,6,Cyan*.58f);
+            GodArt.Bar(b,p-axis*30,p-axis*44,4,Violet*.33f);
+        }
+        // Three curved vanes frame the lit centre. The tips and wake do
+        // not extend the contact area. Keep a dark lip on bright skies.
+        for(int j=0;j<3;j++){
+            float angle=spin+j*MathHelper.TwoPi/3;
+            var tip=p+angle.ToRotationVector2()*(14+8*rise);
+            var knee=p+(angle-.78f).ToRotationVector2()*radius;
+            var root=p+(angle-1.22f).ToRotationVector2()*6;
+            GodArt.Bar(b,root,knee,10,shade);
+            GodArt.Bar(b,knee,tip,8,shade);
+            GodArt.Bar(b,root,knee,6,Violet);
+            GodArt.Bar(b,knee,tip,4,Cyan);
+        }
+        GodArt.Ring(b,p,radius-4,8,shade,-spin,6);
+        GodArt.Ring(b,p,radius-4,4,Cyan,-spin,6);
+        GodArt.Bar(b,p-axis*5,p+axis*5,8,light);
+        if(!live)TrialGuide.Head(b,p+axis*26,axis,Cyan*.86f,0);
+    }
     internal bool Paint(SpriteBatch b,Vector2 screen,ZenithGod a){
         Vector2 p=Projectile.Center-screen;
         bool quiet=ModContent.GetInstance<VortexDisplay>().DisableEffects;
@@ -214,23 +306,18 @@ public sealed partial class GodStrike {
         if(Style==GodShot.Well){Void(b,p,quiet);return false;}
         if(Style==GodShot.Dragon){
             if(links!=null)RiteArt.Drake(b,Projectile.Center,screen,links,Projectile.rotation,Age,
-                DuelField.Limit(Projectile.Center,Projectile.rotation.ToRotationVector2(),780,50),1.75f);
+                DuelField.Limit(Projectile.Center,Projectile.rotation.ToRotationVector2(),780*a.Anger,50),1.75f,true);
             return false;
         }
         if(Style==GodShot.Sword){
             Vector2 axis=flight.SafeNormalize(Vector2.UnitY);
             if(!live){
                 float reach=DuelField.Limit(Projectile.Center,axis,520);
-                GodArt.Bar(b,p,p+axis*reach,2,Cyan*.62f);
+                TrialGuide.Sight(b,p,p+axis*reach,Cyan,.62f,!FanBlade);
                 if(FanBlade){
                     // Show the committed rays without stacking five hilts on the caster.
-                    Vector2 across=new(-axis.Y,axis.X);
                     Vector2 tip=p+axis*Min(reach,51+2*(20+Age));
-                    if(reach>18){
-                        GodArt.Bar(b,tip,tip-axis*14+across*7,4,Cyan);
-                        GodArt.Bar(b,tip,tip-axis*14-across*7,4,Cyan);
-                        GodArt.Bar(b,tip,tip-axis*6,2,Color.White);
-                    }
+                    if(reach>18)TrialGuide.Head(b,tip,axis,Cyan);
                     return false;
                 }
                 GodArt.Ring(b,p,10+Math.Min(16,-Age)*.52f,2,Cyan*.85f,Age*.05f,8);
@@ -248,6 +335,7 @@ public sealed partial class GodStrike {
             RiteArt.EchoShade(b,EchoWeapon,p,EchoAxis,After,quiet);
             DrawEchoCut(b,p,live,quiet);return false;
         }
+        if(VortexStar){VortexPinwheel(b,p,live,quiet);return false;}
         if(Style==GodShot.Star){
             var dir=flight.SafeNormalize(Vector2.UnitX);
             for(int j=0;j<3;j++){
@@ -257,6 +345,7 @@ public sealed partial class GodStrike {
                 GodArt.Bar(b,p+(theta-.97f).ToRotationVector2()*9,p,4,Violet);
             }
             GodArt.Bar(b,p,p-dir*24,4,Cyan*.55f);
+            if(!live)TrialGuide.Head(b,p+dir*24,dir,Cyan*.78f,0);
             GodArt.Ring(b,p,6,6,live?Color.White:Cyan,Age*.05f,4);
             return false;
         }
@@ -274,6 +363,13 @@ public sealed partial class GodStrike {
                     GodArt.BlinkGate(b,GodArt.Snap(p),pose.Time/10f,false,false);
             }
         }
+        if(b==Main.spriteBatch&&Priming(a)){
+            foreach(var e in PrimeCross(a,out var opacity)){
+                bool gold=e.Tint==2;
+                DirectWave(b,e.A-screen,e.B-screen,e.Width,gold?Gold:Cyan,false,quiet,gold?opacity.X:opacity.Y);
+            }
+            return false;
+        }
         if(Style==GodShot.Edge&&(!HasWave(a)||b!=Main.spriteBatch))return false;
         if(Style is not (GodShot.Edge or GodShot.Rays))return false;
         for(int i=Style==GodShot.Edge?arcStart:0;i<shape.Count;i++){
@@ -281,40 +377,33 @@ public sealed partial class GodStrike {
             Vector2 u=e.A-screen,v=e.B-screen;
             Color tone=Style==GodShot.Rays?Main.hslToRgb((Age*.005f+e.Tint*.125f)%1,.82f,.67f):
                 e.Tint==2?Gold:Cyan;
+            if(Style==GodShot.Edge){
+                float f=live?1:Math.Clamp((WaveEnd-Steel(a).Wave)/14f,0,1)*.39f;
+                DirectWave(b,u,v,e.Width,tone,live,quiet,f);
+                continue;
+            }
             if(!live){
-                if(Style==GodShot.Edge){
-                    float f=Math.Clamp((WaveEnd-Steel(a).Wave)/14f,0,1);
-                    GodArt.Bar(b,u,v,e.Width,tone*(f*.34f));
-                    GodArt.Bar(b,u,v,e.Width*.64f,Color.Lerp(tone,Color.White,.32f)*(f*.18f));
-                }else{
-                    GodArt.Bar(b,u,v,4,tone*.9f);
-                    if(Style==GodShot.Rays)GodArt.Bar(b,u,v,e.Width,tone*.16f);
-                }
+                TrialGuide.Sight(b,u,v,tone,.9f,false);
+                GodArt.Bar(b,u,v,e.Width,tone*.16f);
             }else{
-                if(Style==GodShot.Rays){
-                    var d=(v-u).SafeNormalize(Vector2.UnitX);Vector2 side=new(-d.Y,d.X);
-                    float len=Vector2.Distance(u,v);
-                    var color=Color.Lerp(tone,Color.White,.48f);
-                    GodArt.Bar(b,u,v,78,tone*.57f);
-                    GodArt.Bar(b,u,v,60,tone*.82f);
-                    GodArt.Bar(b,u,v,38,color);
-                    GodArt.Bar(b,u,v,20,Color.White);
-                    if(!quiet){
-                        for(int j=-1;j<=1;j+=2){
-                            GodArt.Bar(b,u+side*j*34,v+side*j*34,2,color*.92f);
-                            for(float f=(Age*12+e.Tint*41+53*j+160)%160;f<len;f+=160){
-                                Vector2 mark=u+d*f+side*(j*26);
-                                GodArt.Bar(b,mark,mark+d*Min(49,len-f),4,Color.White*.8f);
-                                GodArt.Bar(b,mark-side*j*6,mark+d*Min(12,len-f),3,Color.White*.83f);
-                            }
+                var d=(v-u).SafeNormalize(Vector2.UnitX);Vector2 side=new(-d.Y,d.X);
+                float len=Vector2.Distance(u,v);
+                var color=Color.Lerp(tone,Color.White,.48f);
+                GodArt.Bar(b,u,v,78,tone*.57f);
+                GodArt.Bar(b,u,v,60,tone*.82f);
+                GodArt.Bar(b,u,v,38,color);
+                GodArt.Bar(b,u,v,20,Color.White);
+                if(!quiet){
+                    for(int j=-1;j<=1;j+=2){
+                        GodArt.Bar(b,u+side*j*34,v+side*j*34,2,color*.92f);
+                        for(float f=(Age*12+e.Tint*41+53*j+160)%160;f<len;f+=160){
+                            Vector2 mark=u+d*f+side*(j*26);
+                            GodArt.Bar(b,mark,mark+d*Min(49,len-f),4,Color.White*.8f);
+                            if(len-f>=14)TrialGuide.Head(b,mark+d*12,d,color*.83f,0);
                         }
                     }
-                    GodArt.Ring(b,u+d*8,14,6,Color.White,Age*.11f,4);
-                    continue;
                 }
-                if(!quiet)GodArt.Bar(b,u,v,e.Width*1.38f,tone*.28f);
-                GodArt.Bar(b,u,v,e.Width,tone*.84f);
-                GodArt.Bar(b,u,v,e.Width*.38f,Color.White*.96f);
+                GodArt.Ring(b,u+d*8,14,6,Color.White,Age*.11f,4);
             }
         }
         return false;

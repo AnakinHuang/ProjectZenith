@@ -14,6 +14,14 @@ The default gold-trimmed visor shines from its pointed crest to the chin. The sm
 
 默认的十字镜片由金纹包边，光芒从眉间尖角延伸至下颌，甲片间透出同色微光。神影上方，四枚结晶让你在移动中也能看清护盾的状态。
 
+## Before the Draw / 拔剑之前
+
+[Eight captures / 八张实机截图](screenshots/README.md#capture-210) / [Cross, X and counter / 十字、X 字与反击](screenshots/v2.md#replays) / [Icon sizes / 三档图标](assets/README.md)
+
+The slash fades from its trailing edge. The three casts retain their timing and use a common two-pixel sampling grid. The nearest exposed rift echo ends in a sword tip. The five gems under the Zenith God use deeper shadows to separate their facets. Cyan and gold reach the visor and the gems together.
+
+斩波从尾缘淡出，三式保留原有时序，沿用 2 x 2 像素采样。星璇穿梭靠近本体的一道残影以剑尖收尾。天顶神下方的五枚宝石用深色阴影分出切面。镜片与宝石一同变换焰色。
+
 ## A crown of stars / 群星加冕
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/campaign/01_zenith.webp"><img src="assets/project_zenith/campaign/01_zenith.gif" width="1080" alt="A Crown of Stars / 群星加冕"></picture>

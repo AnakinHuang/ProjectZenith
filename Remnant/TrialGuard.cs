@@ -8,6 +8,50 @@ using Terraria.ModLoader;
 
 namespace ProjectZenith.Common;
 
+// Incoming-hit protection only. The AI still advances attacks, movement and
+// cooldowns. Save scripted invulnerability separately so the end of a block
+// cannot make an entrance, a veil, the last sweep or the prism vulnerable.
+internal struct GuardWindow {
+    internal const byte Block=48,Dodge=96;
+    // Boss-only shield clocks at 60 Hz. World difficulty subtracts ten
+    // ticks per step. The first trial has no shield and never enters refill.
+    internal static int Recharge(int stage,int tier){
+        int baseline=stage switch{
+            2=>525,3=>405,4=>345,5=>285,6=>255,7=>195,8=>150,_=>0
+        };
+        return baseline==0?0:baseline-10*Math.Clamp(tier,0,3);
+    }
+    private byte left;
+    private bool applied;
+    internal readonly bool Active=>left>0;
+
+    internal void Start(NPC n,byte ticks){
+        left=Math.Max(left,ticks);
+        Apply(n);
+        n.netUpdate=true;
+    }
+    internal void BeforeAI(NPC n){
+        if(applied){n.dontTakeDamage=false;applied=false;}
+        if(left>0&&--left==0&&SoulWorld.Host)n.netUpdate=true;
+    }
+    internal void Apply(NPC n){
+        if(left>0&&!n.dontTakeDamage){
+            n.dontTakeDamage=true;
+            applied=true;
+        }
+    }
+    internal readonly void Write(BinaryWriter w,NPC n){
+        w.Write(left);
+        w.Write(n.dontTakeDamage&&!applied);
+    }
+    internal void Read(BinaryReader r,NPC n){
+        left=r.ReadByte();
+        n.dontTakeDamage=r.ReadBoolean();
+        applied=false;
+        Apply(n);
+    }
+}
+
 public partial class TrialAvatar {
     internal int SuitRank=>RankOf(Stage,mode,refinement);
     internal int Capacity=>Ascent.Shields(SuitRank);
@@ -15,7 +59,11 @@ public partial class TrialAvatar {
     internal bool Evading=>veil>0;
     internal int Blocks=>plates;
     internal bool Fourth=>fourth;
+    internal const int ParryLength=60;
     internal int Deflect=>flash;
+    internal int ParryCarry=>carry;
+    private GuardWindow protection;
+    private byte carry;
     internal int ShieldPct=>plates==0?0:plates>=3?Ascent.At(SuitRank).WardHigh:Ascent.At(SuitRank).WardLow;
     private byte plates,flash,veil;
     private short fill;
@@ -25,15 +73,17 @@ public partial class TrialAvatar {
     private Vector2 sidestep;
     private void Arm(Player p){
         founder=p.whoAmI;plates=(byte)Capacity;fourth=CanEvade;
-        flash=veil=0;fill=0;rest=0;
+        protection=default;carry=flash=veil=0;fill=0;rest=0;
     }
     private void WriteGuard(BinaryWriter writer){
         writer.Write(plates);writer.Write(fourth);writer.Write(flash);writer.Write(veil);
         writer.Write(fill);writer.Write(rest);writer.Write(sidestep.X);writer.Write(sidestep.Y);
+        writer.Write(carry);protection.Write(writer,NPC);
     }
     private void ReadGuard(BinaryReader reader){
         plates=reader.ReadByte();fourth=reader.ReadBoolean();flash=reader.ReadByte();veil=reader.ReadByte();
         fill=reader.ReadInt16();rest=reader.ReadInt32();sidestep=new(reader.ReadSingle(),reader.ReadSingle());
+        carry=reader.ReadByte();protection.Read(reader,NPC);
         if(Evading){NPC.dontTakeDamage=true;NPC.damage=0;}
     }
     private void Protect(ref NPC.HitModifiers hit){
@@ -46,6 +96,7 @@ public partial class TrialAvatar {
         if(plates>0)hit.FinalDamage*=(100-ShieldPct)*.01f;
     }
     public override void HitEffect(NPC.HitInfo hit){
+        if(protection.Active)return;
         ConfirmStrike(hit);
         if(Clock<78||hit.Damage<=0||hit.InstantKill||InRite||Recovering||NPC.immortal)return;
         if(fourth||Evading){
@@ -54,17 +105,20 @@ public partial class TrialAvatar {
             ResetStep();
             fourth=false;fill=0;rest=60*Ascent.At(SuitRank).DodgeSeconds;
             veil=30;NPC.damage=0;NPC.dontTakeDamage=true;
+            protection.Start(NPC,GuardWindow.Dodge);
             var forward=(focus-NPC.Center).SafeNormalize(Vector2.UnitX);
             sidestep=forward.RotatedBy((Cycle%2==0?1:-1)*MathHelper.PiOver2);
             NPC.velocity=Vector2.Zero;NPC.netUpdate=true;
             return;
         }
-        if(!SoulWorld.Host||flash>0||plates==0)return;
+        if(!SoulWorld.Host||plates==0)return;
         if(plates==3)fill=0;
-        plates--;flash=12;NPC.netUpdate=true;
+        plates--;
+        // If the next hit lands during withdrawal, lift from that pose.
+        carry=flash;flash=ParryLength;
+        protection.Start(NPC,GuardWindow.Block);
     }
     internal bool GuardClock(){
-        if(flash>0)flash--;
         if(rest>0)rest--;
         if(veil>0){
             veil--;
@@ -81,7 +135,7 @@ public partial class TrialAvatar {
             return true;
         }
         if(Clock<78||fourth||plates==Capacity&&!CanEvade)return false;
-        int period=Ascent.At(SuitRank).WardTicks;
+        int period=GuardWindow.Recharge(Stage,Tier);
         if(fill<period)fill++;
         if(fill<period||!SoulWorld.Host)return false;
         if(plates<Capacity)plates++;

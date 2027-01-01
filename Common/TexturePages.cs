@@ -22,7 +22,7 @@ public sealed class TexturePages : ModSystem {
         internal Texture2D Owned;
         internal Asset<Texture2D> Managed;
         internal long Last,Requested;
-        internal bool Queued;
+        internal bool Queued,CommonSkin;
     }
 
     private const string Root="Remnant/Sanctum/";
@@ -33,6 +33,12 @@ public sealed class TexturePages : ModSystem {
     private static readonly ConditionalWeakTable<Texture2D,Page> snapshots=new();
     private static readonly Queue<Page> queue=new();
     private static readonly long[] worn=new long[14];
+    // A single decoder and a synchronous draw can overlap. Their staging arrays
+    // must never alias. Only the live byte range goes to FNA.
+    private static byte[] asyncBuffer,drawBuffer;
+    // Vanity can mask a look for two rotations. Keep only frequently
+    // revisited small sheets for longer than the three-look grace.
+    private const int RotationGrace=480;
     private static readonly string[] pose=Names(Root+"Pose",8);
     private static readonly string[] rise=Names(Root+"Arrival/Sheet",10);
     private static readonly string[] fall=Names(Root+"Farewell/Fall",11);
@@ -43,7 +49,7 @@ public sealed class TexturePages : ModSystem {
     private static GraphicsDevice device;
     private static long frame;
     private static bool managed;
-    private static long switched;
+    private static long switched,lastWorldPass;
     private static Page pending;
     private static Task<RawPage> worker;
     private static string[] Names(string prefix,int count){
@@ -64,12 +70,12 @@ public sealed class TexturePages : ModSystem {
             try{worker.GetAwaiter().GetResult();}
             catch(Exception e){Mod.Logger.Debug(e);}
         }
-        worker=null;pending=null;
+        worker=null;pending=null;asyncBuffer=drawBuffer=null;
         var release=pages.Values.Where(p=>p.Owned!=null).Select(p=>p.Owned).ToArray();
         Main.QueueMainThreadAction(()=>{foreach(var t in release)t.Dispose();});
         DrawMetrics.Flush(Mod);
         snapshots.Clear();queue.Clear();pages.Clear();costume.Clear();Array.Clear(worn);
-        device=null;owner=null;frame=0;managed=false;
+        device=null;owner=null;frame=lastWorldPass=switched=0;managed=false;
         AscentCanvas.ResetSource();
     }
 
@@ -79,8 +85,11 @@ public sealed class TexturePages : ModSystem {
     }
 
     private static Page Material(int look,string name){
-        if(!costume.TryGetValue((look,name),out var page))
+        if(!costume.TryGetValue((look,name),out var page)){
             costume[(look,name)]=page=Find($"Art/Ascent/S{look}/{name}",look);
+            page.CommonSkin=name is "Faces" or "Panoply" or "Celestial" or "Arcs" or "Held" or
+                "Pinion" or "Folded" or "Ready" or "FoldedReady" or "FlightPose" or "SolarPose";
+        }
         return page;
     }
 
@@ -162,6 +171,7 @@ public sealed class TexturePages : ModSystem {
             if(!page.Managed.IsLoaded)page.Managed.Wait();
         }
         DrawMetrics.Wait(start,page.Key);
+        DrawMetrics.PageEvent(start,frame,"sync",page.Key);
         return managed||page.Owned==null?page.Managed.Value:page.Owned;
     }
 
@@ -181,9 +191,21 @@ public sealed class TexturePages : ModSystem {
     }
     private static void WarmOpening()=>Warm(rise,[7,0,5,8,2,4,9,1,6,3]);
 
+    // A direct join can skip both the desk and the lobby. Start the first
+    // independent inflate while the render thread parses the timeline.
+    internal static void PrimeOpening(){
+        if(owner==null||Main.gameMenu)return;
+        CheckDevice();
+        if(managed)return;
+        WarmOpening();
+        Dispatch();
+    }
+
     private static void Outfit(int look,string[] keys){
         if(look<=0||look>=worn.Length)return;
-        worn[look]=frame;
+        // Let private pages follow actual visibility, including vanity and
+        // transition rules. Speculation here uploads multiple hidden layers.
+        if(!managed)return;
         foreach(var key in keys)Warm(Material(look,key));
     }
 
@@ -194,20 +216,31 @@ public sealed class TexturePages : ModSystem {
         if(stage is >0 and <8){
             Warm(Find("Remnant/TrialAtlas"));
             Warm(Find("Remnant/BladeViews"));
+            if(stage==6)Warm(Find("Remnant/TerraEcho"));
         }
         // Rush has no lobby. Its last countdown provides the same head start.
+        bool opening=stage==8&&!managed&&ZenithArrival.Warming;
+        // Leave the first two seconds to the opening pages. The first
+        // playable pose follows the 672-tick intro. Resolve earlier on a
+        // late join, cancelled intro or an actual frame request.
+        int age=opening?ZenithArrival.Age:ZenithArrival.Duration;
         if(stage==8||ZenithArrival.Warming||(!DuelField.Running&&RushFinale.Last)){
             WarmOpening();
             if(stage==8){
-                Warm(pose,[0,3,7,4,1,2,5,6]);
-                if(DuelField.Fighting)Warm(fall,[0,1,4,6,7,8,9,10,2,5,3]);
+                if(age>=120)Warm(pose,[0,3,7,4,1,2,5,6]);
+                if(DuelField.Fighting&&age>=336)Warm(fall,[0,1,4,6,7,8,9,10,2,5,3]);
             }
         }else if(RemnantDesk.PreviewFinal){
             Warm(Find(pose[0]));Warm(Find(pose[3]));
             // A cancelled preview must not pin all ten engine-owned pages.
             if(!managed)WarmOpening();
         }
-        if(stage>=4&&DuelField.Fighting)Warm(Find("Art/EmpyreanWell"));
+        // The stage VIII card also draws the shared glints. The art itself
+        // is still sampled by the original draw code at the same game tick.
+        if((ZenithArrival.Warming&&ZenithArrival.Age>=ZenithArrival.Ready-60)||
+           (TrialHerald.IsResult&&TrialHerald.Age is >=-60 and <0))
+            Warm(Find("Remnant/TrialAtlas"));
+        if(stage>=4&&DuelField.Fighting&&age>=252)Warm(Find("Art/EmpyreanWell"));
         foreach(var p in Main.ActivePlayers){
             var s=p.GetModPlayer<ZenithPlayer>();
             if(s.Helm||s.Plate||s.Boots||s.Full)Outfit(CelestialArt.Look(s.Rank,s.BloodHead),basic);
@@ -226,12 +259,16 @@ public sealed class TexturePages : ModSystem {
     }
 
     private static void Upload(Page p,RawPage raw){
+        long began=DrawMetrics.PageStart();
         var texture=new Texture2D(device,raw.Width,raw.Height);
-        try{texture.SetData(raw.Pixels);}
+        DrawMetrics.PageEvent(began,frame,"alloc",p.Key);
+        int size=checked(raw.Width*raw.Height*4);
+        try{texture.SetData(raw.Pixels,0,size);}
         catch{texture.Dispose();throw;}
         if(p.Look>0)snapshots.Add(texture,p);
         p.Owned=texture;
-        DrawMetrics.Upload(raw.Pixels.Length);
+        DrawMetrics.Upload(size);
+        DrawMetrics.PageEvent(began,frame,"up",p.Key);
     }
 
     private static void Fallback(Page p,Exception error){
@@ -245,8 +282,16 @@ public sealed class TexturePages : ModSystem {
         pending=null;worker=null;
         try{
             var raw=task.GetAwaiter().GetResult();
-            if(!managed&&p.Managed==null&&(required||frame-p.Requested<=16))
+            if(!managed&&p.Managed==null&&(required||!Main.gameMenu&&frame-p.Requested<=16)){
+                // Several opening sheets are needed just two ticks apart.
+                // Hand the worker the other buffer while the graphics thread
+                // consumes this one. Do not double-buffer the large poses.
+                if(queue.Count!=0&&p.Key.StartsWith(Root+"Arrival/",StringComparison.Ordinal)){
+                    (asyncBuffer,drawBuffer)=(drawBuffer,asyncBuffer);
+                    Dispatch();
+                }
                 Upload(p,raw);
+            }
         }catch(Exception e){if(!managed)Fallback(p,e);}
     }
 
@@ -256,21 +301,37 @@ public sealed class TexturePages : ModSystem {
         if(!managed&&frame%30==1&&Packs()){managed=true;switched=frame;}
         DrawMetrics.Frame(owner);
         if(frame%6==1&&!Main.gameMenu)Predict();
-        if(worker!=null&&worker.IsCompleted)Finish(false);
+        // A texture allocation at the front of the frame can serialize
+        // with presentation. Retire speculative work after the world pass.
+        // Full-map views and suppressed tile passes still make progress.
+        if((managed||Main.gameMenu||frame-lastWorldPass>2)&&worker!=null&&worker.IsCompleted)Finish(false);
+        Dispatch();
+        if(frame%30==0)Sweep();
+    }
+
+    public override void PostDrawTiles(){
+        if(lastWorldPass==frame)return;
+        lastWorldPass=frame;
+        if(worker==null||!worker.IsCompleted)return;
+        Finish(false);
+        Dispatch();
+    }
+
+    private static void Dispatch(){
         while(worker==null&&queue.TryDequeue(out var p)){
             p.Queued=false;
             if(p.Managed!=null||(!managed&&p.Owned!=null)||frame-p.Requested>16||Main.gameMenu)continue;
             if(managed)p.Managed=Request(p,AssetRequestMode.AsyncLoad);
             else {
                 pending=p;
-                worker=Task.Run(()=>RawPage.Read(owner,p.Key));
+                worker=Task.Run(()=>RawPage.Read(owner,p.Key,true));
             }
             break;
         }
-        if(frame%30==0)Sweep();
     }
 
     private static void Sweep(){
+        if((Main.gameMenu||managed)&&worker==null)asyncBuffer=drawBuffer=null;
         foreach(var p in pages.Values){
             var t=p.Owned;
             if(t==null)continue;
@@ -284,27 +345,36 @@ public sealed class TexturePages : ModSystem {
                 if(!Main.gameMenu&&p.Look>0){
                     int newer=0;
                     foreach(long touched in worn)if(touched>last)newer++;
-                    if(newer>=3)grace=120;
+                    if(newer>=3)grace=p.CommonSkin&&(long)t.Width*t.Height<=896*1024?RotationGrace:120;
                 }
                 if(frame-last<grace)continue;
             }
+            long began=DrawMetrics.PageStart();
             p.Owned=null;
             DrawMetrics.Release(4L*t.Width*t.Height);
             t.Dispose();
+            DrawMetrics.PageEvent(began,frame,"drop",p.Key);
         }
     }
 
     private readonly record struct RawPage(int Width,int Height,byte[] Pixels) {
         // Same version, dimensions and premultiplied RGBA bytes as tML's
         // RawImgReader. Independent package stream, at most one read ahead.
-        internal static RawPage Read(Mod mod,string path){
+        internal static RawPage Read(Mod mod,string path,bool asyncRead=false){
             using var input=mod.GetFileStream(path+".rawimg",true);
             using var reader=new BinaryReader(input);
             if(reader.ReadInt32()!=1)throw new InvalidDataException(path);
             int w=reader.ReadInt32(),h=reader.ReadInt32();
             if(w<=0||h<=0||w>16384||h>16384)throw new InvalidDataException(path);
-            var bytes=GC.AllocateUninitializedArray<byte>(checked(w*h*4));
-            input.ReadExactly(bytes);
+            int size=checked(w*h*4);
+            ref byte[] cache=ref (asyncRead?ref asyncBuffer:ref drawBuffer);
+            const int limit=32*1024*1024;
+            byte[] bytes=cache;
+            if(bytes==null||bytes.Length<size){
+                bytes=GC.AllocateUninitializedArray<byte>(size);
+                if(size<=limit)cache=bytes;
+            }
+            input.ReadExactly(bytes.AsSpan(0,size));
             return new(w,h,bytes);
         }
     }

@@ -8,7 +8,7 @@ internal static partial class RiteArt {
     private static void Impact(SpriteBatch b,Projectile pr,TrialAvatar a,int s,int source,Vector2 at,Vector2 dir){
         int age=(int)pr.ai[1],rank=a.Stage;
         if(s==TrialShot.Well){Singularity(b,pr.Center,at,rank,age);return;}
-        Ribbon(b,pr,a,false);
+        if(!RiteCanvas.PresentCut(b,pr,a))Ribbon(b,pr,a,false);
     }
     internal static void Singularity(SpriteBatch b,Vector2 world,Vector2 at,int stage,int age,int detonation=GodStrike.Blast){
         bool final=stage==8;

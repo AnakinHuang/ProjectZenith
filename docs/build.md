@@ -4,11 +4,13 @@
 
 [Reforging / 天顶重铸](reforging.md) / [Developer notes / 开发规范](development_standard.md)
 
-## v2.0.1
+## v2.1.0
+
+[Package identity / 包指纹](releases/v2.1.0.json) / [Performance / 性能说明](performance.md)
 
 Run `python -B docs/check_release.py --tmod ProjectZenith.tmod` from the source root with the frozen package. A new build can differ in binary identity. Keep the recording mod out of the game package.
 
-将冻结的正式包放到项目根目录，运行 `python -B docs/check_release.py --tmod ProjectZenith.tmod`。本地重编的文件哈希可能不同。拍摄辅助模组仅用于独立拍摄环境。
+将待核对的验收包放到项目根目录，运行 `python -B docs/check_release.py --tmod ProjectZenith.tmod`。本地重编的文件哈希可能不同。拍摄辅助模组仅用于独立拍摄环境。
 
 ## English
 
@@ -51,3 +53,7 @@ Use a disposable copy of the ProjectZenith source. Copy [DashProbe.cs.txt](tests
 Copy the five files alongside [StarProbe.cs.txt](tests/StarProbe.cs.txt), including that file to a disposable mod that references ProjectZenith. Change each extension from .cs.txt to .cs. Run in an isolated server profile with default settings. The probes check both switches, both directions of gravity, wing charge, combat and the dragon sequence. Keep this test mod out of your normal Mods folder.
 
 将 [StarProbe.cs.txt](tests/StarProbe.cs.txt) 及同目录下另四份文件复制到一个引用 ProjectZenith 的独立测试模组中，将扩展名从 .cs.txt 改为 .cs。在独立服务端环境用默认设置运行，检查两个特效开关、正反重力、六剑充能、战斗和龙魂出入阵。日常游玩无需安装测试模组。
+
+The package check reads the release manifest, the current trailer and the archived galleries. On the original build machine, add `--check-publish-source` to compare both icons, the Workshop description and change notes at the path stored in the binary. A local rebuild creates a different artifact.
+
+检查器会核对发行清单、本版预告和历史图集。在构建机器上加 `--check-publish-source`，核对安装包记录的源码路径下的两张图标、工坊正文和更新日志。本地重编产物需单独识别。

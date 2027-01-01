@@ -95,8 +95,8 @@ public sealed partial class ZenithArrival {
             return;
         }
         var g=Main.instance.GraphicsDevice;
-        if(sheets==null)Prepare(Mod.GetFileBytes(Root+"Rise.bin"),
-            TexturePages.Opening);
+        if(sheets==null||painter==null)TexturePages.PrimeOpening();
+        if(sheets==null)Prepare(Mod.GetFileBytes(Root+"Rise.bin"),TexturePages.Opening);
         var view=Screen(g);
         var at=(origin-Main.screenPosition-new Vector2(view.Left,view.Top))*.5f;
         int moment=Battle?Math.Min(Ready,Age):Age;

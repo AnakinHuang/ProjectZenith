@@ -71,7 +71,11 @@ public sealed partial class GodStrike:ModProjectile {
     internal bool HasWave(ZenithGod a)=>Style==GodShot.Edge&&(Double||facing!=0||a.Blade)&&Steel(a).Wave>=0&&Steel(a).Wave<WaveEnd;
     private bool heardWell;
     internal byte Weapon;
+    // The synced fan bit distinguishes a committed fan from an ordinary
+    // sword or a pursuing Collapse star, even after the caster changes moves.
     internal bool FanBlade;
+    internal bool VortexStar=>Style==GodShot.Star&&FanBlade;
+    internal const int StarCore=28;
     internal int EchoIndex=>Math.Clamp((Age-18)/24,0,Count-1);
     internal int EchoWeapon=>EchoIndex%2==0?Weapon:Weapon==OrbitDeck.Fractal?OrbitDeck.Zenith:OrbitDeck.Fractal;
     internal Vector2 EchoAxis=>Vector2.UnitX.RotatedBy(EchoIndex==2?0:EchoIndex==0?MathHelper.PiOver4:-MathHelper.PiOver4);
@@ -97,7 +101,9 @@ public sealed partial class GodStrike:ModProjectile {
     internal bool Pull=>Style==GodShot.Well&&Age>=10&&Age<Grow;
     internal void Bind(ZenithGod a){
         battle=a.Battle;Phase=a.Phase;Count=ZenithGod.EchoCount(Phase);Age=0;
-        facing=0;clock=0;tracking=true;flight=Projectile.velocity;shortFuse=Style==GodShot.Well&&a.ShortWell;
+        FanBlade=Style==GodShot.Star&&a.Move==GodMove.Vortex;
+        facing=0;clock=0;tracking=!VortexStar;flight=Projectile.velocity;shortFuse=Style==GodShot.Well&&a.ShortWell;
+        if(VortexStar)Projectile.velocity=Vector2.Zero;
         if(Style==GodShot.Trace)StartTrace(a);
         if(Style==GodShot.Echo)Projectile.knockBack=0;
         ApplyFracture();Projectile.netUpdate=true;
@@ -187,13 +193,21 @@ public sealed partial class GodStrike:ModProjectile {
             (marked??=new bool[Main.maxPlayers])[p.whoAmI]=true;
         if(Style!=GodShot.Echo)Owner?.Report(p,info.Damage,Projectile.identity);
     }
+    public override void ModifyDamageHitbox(ref Rectangle hitbox){
+        // Leave the networked projectile pivot alone. Some pressure tests
+        // call Colliding directly with Projectile.Hitbox, so fit it there too.
+        if(VortexStar)hitbox=Utils.CenteredRectangle(Projectile.Center,new Vector2(StarCore));
+    }
     public override bool? Colliding(Rectangle hitbox,Rectangle targetHitbox){
         if(CanDamage()==false)return false;
         if(Style==GodShot.Well)return Vector2.DistanceSquared(Projectile.Center,Vector2.Clamp(Projectile.Center,
             targetHitbox.TopLeft(),targetHitbox.BottomRight()))<=Radius*Radius;
-        if(Style is GodShot.Star or GodShot.Sword)return hitbox.Intersects(targetHitbox);
+        if(Style is GodShot.Star or GodShot.Sword){
+            if(VortexStar)ModifyDamageHitbox(ref hitbox);
+            return hitbox.Intersects(targetHitbox);
+        }
         foreach(var e in shape)if(e.Hit(targetHitbox))return true;
-        return false;
+        return Style==GodShot.Trace&&ImprintHit(targetHitbox);
     }
     private void Line(Vector2 u,Vector2 v,float w,int tint=0){
         if(!DuelField.Bounded){
@@ -229,6 +243,40 @@ public sealed partial class GodStrike:ModProjectile {
             var to=Point(i);Line(from,to,BladeWidth((2*i-1f)/TrialImpact.Sectors-1,crest),tint);from=to;
         }
     }
+    // Both live blades grow from the held edges. The initial radius
+    // advantage eases out without a backwards step. The original travel
+    // curve, including its open-arena extension, resumes at tick 16.
+    private void CrossWave(int tick,int face,float travel){
+        float remain=1-Math.Clamp(tick/16f,0,1);
+        float radius=travel+128*remain*remain;
+        float depth=TrialImpact.Depth(radius),width=CrestWidth(travel);
+        float close=MathHelper.SmoothStep(0,1,1-remain);
+        float relax=MathHelper.SmoothStep(1,0,Math.Clamp(tick/20f,0,1));
+        float span=depth+(224*.76f-TrialImpact.Depth(224))*relax;
+        // Match the very same two midpoints through the first outward
+        // step. Ease the horizontal centre back without moving either tip
+        // inward. Both ribbons and contact consume this single path.
+        float crown=tick==0?Upright(.5f,1,radius,1).X:span-42*relax;
+        float join=MathHelper.SmoothStep(1,0,Math.Clamp((tick-1)/15f,0,1));
+        float setback=(radius-crown)*join*join;
+        // Grow the missing rear half from the two tips. Both openings
+        // point behind the frozen attack facing, never below the boss.
+        float upright=MathHelper.Lerp(MathHelper.PiOver2,TrialImpact.Opening(radius),close);
+        for(int part=0;part<2;part++){
+            bool gold=part==0;
+            float sweep=gold?TrialImpact.Opening(depth):upright;
+            Vector2 last=default;
+            for(int i=0;i<=TrialImpact.Sectors;i++){
+                var u=TrialImpact.Axis(i,sweep);
+                Vector2 local=gold?new((radius*u.X-setback)*face,depth*u.Y*face):
+                    tick==0?Upright(i/(float)TrialImpact.Sectors,face,radius,1):
+                    new((span*u.X-42*relax)*face,radius*u.Y*face);
+                var next=Projectile.Center+local;
+                if(i!=0)Line(last,next,BladeWidth((2*i-1f)/TrialImpact.Sectors-1,width),gold?2:1);
+                last=next;
+            }
+        }
+    }
     private void Cut(ZenithGod a){
         if(!Double&&facing==0)Projectile.Center=a.NPC.Center;
         var pose=Steel(a);
@@ -250,7 +298,8 @@ public sealed partial class GodStrike:ModProjectile {
             if(!DuelField.Bounded)r+=(TrialImpact.OpenExtent-2236)*Math.Clamp((t-65)/64f,0f,1f);
             Vector2 d=new(pose.Face,0);
             if(pose.Move==GodMove.Fork){Arc(d.RotatedBy(-MathHelper.PiOver4),r,1);Arc(d.RotatedBy(MathHelper.PiOver4),r,2);}
-            else {Arc(d,r,pose.Move==GodMove.Counter?1:2);if(pose.Move==GodMove.Plus)Arc(Vector2.UnitY,r,1);}
+            else if(pose.Move==GodMove.Plus)CrossWave(t,pose.Face,r);
+            else Arc(d,r,1);
         }
         if(!Bright(a))return;
         bool broad=shape.Count>=32;
@@ -273,7 +322,16 @@ public sealed partial class GodStrike:ModProjectile {
         }
         if(packet!=null)SoulWire.Dispel(packet);
     }
+    // Preserve the launch vector across ticks and syncs. Clients joining
+    // during the pause derive exactly the same speed from the synced age.
+    internal static float VortexPace(int age)=>age<=5?0:age>=14?1:
+        MathHelper.SmoothStep(0,1,(age-5)*(1f/9f));
     private void Chase(Player p){
+        if(VortexStar){
+            Projectile.velocity=flight*VortexPace(Age);
+            Projectile.Center+=Projectile.velocity;
+            return;
+        }
         var to=p.Center-Projectile.Center;
         if(!DuelField.InReach(Victim,Owner.NPC.Center)||Age>48||to.LengthSquared()<176*176)tracking=false;
         if(tracking){

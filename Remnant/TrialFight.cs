@@ -234,11 +234,12 @@ public partial class TrialAvatar:ModNPC {
         cooldownSlot=ImmunityCooldownID.Bosses;
         return true;
     }
-    public override bool? CanBeHitByItem(Player player,Item item)=>DuelField.InReach(player.whoAmI,NPC.Center)?null:false;
-    public override bool? CanBeHitByProjectile(Projectile q)=>!DuelField.Fighting||
-        (DuelField.InReach(q.owner,NPC.Center)&&DuelField.Inside(q.Center))?null:false;
+    public override bool? CanBeHitByItem(Player player,Item item)=>!protection.Active&&DuelField.InReach(player.whoAmI,NPC.Center)?null:false;
+    public override bool? CanBeHitByProjectile(Projectile q)=>!protection.Active&&
+        (!DuelField.Fighting||DuelField.InReach(q.owner,NPC.Center)&&DuelField.Inside(q.Center))?null:false;
     public override void PostAI(){
         if(!NPC.active)return;
+        protection.Apply(NPC);
         DuelField.ConfineBoss(NPC);
         if(InRite&&RiteFrame>=Gather-12)RiteBoundary.Check();
         furyMark.Update(NPC,FuryLevel==2);
@@ -291,6 +292,8 @@ public partial class TrialAvatar:ModNPC {
     }
     public override void AI(){
         if(!NPC.active)return;
+        protection.BeforeAI(NPC);
+        if(flash>0)flash--;
         TrialSize.Fit(NPC);
         SelectOpponent();
         var p=NPC.HasValidTarget?Main.player[NPC.target]:null;
@@ -443,6 +446,21 @@ public partial class TrialAvatar:ModNPC {
         }
     }
     private bool nextFractal;
+    private byte terraIndex;
+    // The host stamps one choice on the echo. Projectile AI carries that
+    // choice for its whole flight, even when several echoes overlap.
+    internal int EchoWeapon(int style){
+        if(!TrialShot.IsEcho(style))return 0;
+        return Stage switch{
+            6=>TrialShot.Terra+terraIndex,
+            7=>nextFractal?OrbitDeck.Fractal:OrbitDeck.Zenith,
+            _=>0
+        };
+    }
+    private void SpendEcho(int weapon){
+        if(weapon is >=TrialShot.Terra and <=TrialShot.TrueLight)terraIndex=(byte)((terraIndex+1)%3);
+        else if(weapon is OrbitDeck.Fractal or OrbitDeck.Zenith)nextFractal=!nextFractal;
+    }
     private bool Fire(Vector2 at,Vector2 direction,int style,int delay,float speed,bool counter=false){
         var vel=direction*(speed+Tier*.9f)*(TrialShot.IsSpell(style)?1:Fury);
         // Enemy projectiles deal twice their stored damage. Touch already
@@ -462,12 +480,11 @@ public partial class TrialAvatar:ModNPC {
             Strike(ShotDamage(ratio));
         if(DuelField.Bounded)at=DuelField.Clamp(at,DuelField.Bounds,16,16);
         int code=TrialShot.WithFace(style,Stage,Face)|(counter?TrialShot.CounterFlag:0);
-        bool echo=Stage==7&&TrialShot.IsEcho(style);
-        int weapon=echo?(nextFractal?OrbitDeck.Fractal:OrbitDeck.Zenith):0;
+        int weapon=EchoWeapon(style);
         code|=weapon<<TrialShot.WeaponShift;
         int id=Projectile.NewProjectile(NPC.GetSource_FromAI(),at,vel,ModContent.ProjectileType<TrialBlade>(),power,1,Main.myPlayer,NPC.whoAmI,delay,code);
         if(id>=Main.maxProjectiles)return false;
-        if(echo)nextFractal=!nextFractal;
+        if(weapon!=0)SpendEcho(weapon);
         return true;
     }
     public override bool PreDraw(SpriteBatch b,Vector2 screenPos,Color light){if(!RiteCanvas.Shows(this))RiteArt.Draw(b,this,screenPos);return false;}

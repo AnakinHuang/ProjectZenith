@@ -4,6 +4,24 @@
 
 [Reforging / 天顶重铸](reforging.md) / [Combat and flight / 战斗与飞行实录](actions.md) / [Compatibility / 模组兼容](compatibility.md)
 
+[Read the new charge cues / 读懂冲刺提示](trials.md) / [Loading and outfit changes / 入场与换装](performance.md)
+
+<a id="upgrade"></a>
+
+## Where to start / 从哪里开始
+
+| Your game / 当前进度 | Next step / 下一步 |
+| --- | --- |
+| New player / 第一次玩 | Show a copper or tin helmet to the Guide. Leave a room for the Zenith Remnant. / 拿铜盔或锡盔问向导，给天顶残魂留间空房。 |
+| Coming from v1.4 / 从 v1.4 升级 | Back up your player and world. Bring your existing gear and presets. Check the Spirit Record, offer spirits and challenge the Remnant. / 备份角色和世界，沿用装备和预设。翻开「神魄与试炼」，先查记录，再交神魄、发起邀战。 |
+| Returning to v2 / 玩过 v2 | [Read the visor, charge paths and cross wave](trials.md#en). Check your loaded version before joining friends. / 看[镜片焰色、冲刺路径与合刃](trials.md#cn)，联机前核对实际加载的版本。 |
+
+[Watch the new trailer / 双语预告](screenshots/v2.md) / [Eight in-game stills / 八张实机截图](screenshots/README.md#capture-210)
+
+For a quieter screen, select **Reduce effects** to keep the brief dash path. With **Disable effects**, follow the direction mark. Zenith Mirage lists the key bound to ammo switching.
+
+想让画面清爽一些，可用「精简特效」保留短暂的冲刺轨迹。选「关闭特效」时，看方向提示即可。切换弹药的按键可在天顶幻术上查看。
+
 ![Eight stages / 八阶试炼](third_knock/Trials.png)
 
 <a id="english"></a>
@@ -78,7 +96,7 @@ Hold a summon weapon or whip and keep landing hits. Your minions and sentries co
 Double-tap left or right, or use Calamity's dash key. With a full set and no mount, one input launches one suit dash. Active accessories count even if their appearance is hidden. EVS functional vanity slots work too. An ordinary vanity slot or an item in your bag adds nothing.
 
 - The strongest speed tier and the strongest bash are selected independently. Statis' Void Sash gives up to 25% more speed and distance. Asgardian Aegis contributes 1,000 base bash damage and God Slayer Inferno. A successful shield hit can extend remaining immunity.
-- Evasion Scarf or Deep Diver reduces the starting cooldown by 25% once. The scarf dodge shares Calamity's cooldown. Ambergris adds a fading burst and an extra recovery step every third tick. The armor finishes the current movement before starting another dash. Wall crossing keeps its own cooldown and 20-tile limit.
+- Evasion Scarf or Deep Diver reduces the starting cooldown by 25% once. The scarf dodge shares Calamity's cooldown. Ambergris adds a fading burst and about 17 ms of extra recovery every 50 ms. The armor finishes the current movement before starting another dash. Wall crossing keeps its own cooldown and 20-tile limit.
 - Old Duke's Scales applies its 25% boost after the suit selects a dash accessory. Both dashes spend 20% of the meter once at launch. Crossing a wall costs no extra stamina. After 1.5 seconds without a dash, stamina starts recovering, faster while standing still. Exhaustion halves dash speed until stamina is full, even if you take the scales off.
 - The pauldron grants knockback protection and 10 percentage points of damage reduction during movement. Diamond of the Deep and Sea Spirit Amulet fire their own charged projectiles. Shield blasts and dash riders use suit hits instead of extra trails. Separate active abilities keep their keybinds.
 
@@ -207,7 +225,7 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 双击左右方向键，或使用灾厄冲刺键。穿齐套装且未骑乘时，每次只发动一次天顶套冲刺。隐藏外观不影响加成。EVS 已功能化的时装栏也有效，普通时装栏和背包不计入。
 
 - 速度档位和盾击分别取最高值。虚空腰带最多提高 25% 速度与距离，阿斯加德之庇护提供 1000 点基础盾击伤害和弑神怒焰。命中时若盾牌提供的无敌时间更长，则保留较长的时间。
-- 闪避围巾和深潜者可使初始冷却缩短 25%，两者同时装备只计算一次。围巾闪避沿用灾厄冷却。龙涎香提供逐渐衰减的起步加速，每 3 帧额外恢复 1 帧。当前动作结束后才能再次冲刺，穿墙仍有独立冷却和 20 格上限。
+- 闪避围巾和深潜者可使初始冷却缩短 25%，两者同时装备只计算一次。围巾闪避沿用灾厄冷却。龙涎香提供逐渐衰减的起步加速，每 50 毫秒额外恢复约 17 毫秒。当前动作结束后才能再次冲刺，穿墙仍有独立冷却和 20 格上限。
 - 套装选定冲刺饰品的速度档位后，硫海遗爵之鳞再提高 25% 冲刺速度。日耀冲撞和星璇穿梭起步时各消耗 20% 耐力，穿墙不重复扣除。停止冲刺 1.5 秒后开始恢复耐力，静止时恢复更快。耐力耗尽后冲刺速度减半，摘下鳞片也要等耐力回满才能解除疲惫。
 - 肩甲在冲刺期间提供抗击退和 10 个百分点的减伤。深海之钻和海灵护符会发射已蓄好的弹幕。盾牌爆炸和冲刺附伤由天顶套结算，省去重复拖尾。独立主动技能仍使用各自的按键。
 
@@ -263,6 +281,8 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 - **本地设置 / 星璇虚化** 中可选择跟随 **EVS** 或 **OTC** 的隐身人物不透明度，只影响自己的角色。两个开关默认关闭。同时开启时默认采用 EVS。想用 OTC，就在 OTC 打开总开关和 **优先使用 OTC 的人物设置**。所选来源均不可用时，沿用 PZ 的玩家不透明度。神影仍可单独调节。
 - 若不想在步行遇到障碍时自动起跳，可在 **本地设置 / 天顶之翼** 关闭 **天顶之翼自动跃障**。两种模式下均可按住跳跃键连跳。
 - 调试模式在最下方，默认关闭。
+
+<a id="keepsakes"></a>
 
 ## Five paths / 五件终章饰品
 

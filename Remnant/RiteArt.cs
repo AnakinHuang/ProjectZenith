@@ -202,6 +202,7 @@ internal static partial class RiteArt {
                     Stamp(b,24,q,a,.64f,(i<0?Color.MediumPurple:Color.Crimson)*fade);
                 }
                 break;
+            // The split moon belongs to the entrance only. Keep the actual blade between the two halves.
             case 3:
                 var z=p-new Vector2(0,60);
                 Stamp(b,19,z-new Vector2(7,16)*close,0,1,white);
@@ -209,7 +210,7 @@ internal static partial class RiteArt {
                 Stamp(b,12,z+new Vector2(122*(k-.48f),-42*(k-.48f)),-.34f,1,white);
                 break;
             case 4:
-                Stamp(b,38,p+new Vector2(28,1),0,.84f,white);
+                // Three jewels introduce the Hallowed trial. No parry before a hit.
                 for(int j=-1;j<=1;j++){
                     float amount=S((k-.13f*(j+1))*5);
                     var q=p+new Vector2(j*29,-58+Abs(j)*8);
@@ -398,7 +399,7 @@ internal static partial class RiteArt {
         if(a.Dash)for(int j=DashMemory.Count;j>=1;j--){
             if(!DashMemory.Sample(n,a.ShadowAge,j,out var ghost))continue;
             var shade=Local(ghost-screen);
-            FlightImage(b,a,body,shade,Color.Lerp(glow,Color.White,.4f)*(.61f-.105f*j),d<0,true);
+            FlightImage(b,a,body,shade,Color.Lerp(glow,Color.White,.4f)*(.61f-.105f*j),d<0,true,ghost:true);
             Ring(b,shade,9,new Color(14,32,68)*.94f,0,0);
             Ring(b,shade,7,new Color(163,249,255)*.96f,0,0);
         }
@@ -422,12 +423,6 @@ internal static partial class RiteArt {
                 Beam(b,core+u*reach,core+v*reach,(k%2==0?Color.Cyan:Color.MediumPurple)*(.15f+.4f*wind));
                 Stamp(b,24,core+u*reach,0,.14f+.09f*wind,Color.LightCyan*.94f);
             }
-        }
-        if(stage==3&&tele){
-            var z=p-new Vector2(0,118);float w=Math.Clamp((wind-.48f)*3f,0,1);
-            Stamp(b,19,z+new Vector2(-5,-9)*w,0,.85f,Color.Lavender);
-            Stamp(b,20,z+new Vector2(5,9)*w,0,.85f,Color.Lavender);
-            if(w>0)Beam(b,z+new Vector2(-52,19),z+new Vector2(52,-19),Color.Aquamarine*w);
         }
         if(a.Guard){
             float beat=Sin(PI*Math.Clamp(2f*a.Tick/a.Warn,0,1));
@@ -479,7 +474,6 @@ internal static partial class RiteArt {
             if(Abs(at.X-half.X)>span.X||Abs(at.Y-half.Y)>span.Y)return;
         }
         if(TrialShot.Stationary(s)){Impact(b,pr,a,s,source,at,u);return;}
-        int tile=a.Stage==6&&s==1?15:Steel(source);
         Color hue=a.Stage==5?(source==5?new Color(255,216,122):new Color(190,137,255)):s==1?Color.Aquamarine:Shade(a);
         if(s>=TrialShot.Echo){Technique(b,pr,a,at,u,s);return;}
         hue=Danger(hue);
@@ -491,8 +485,8 @@ internal static partial class RiteArt {
             float limit=DuelField.Limit(pr.Center,u,s==4?920:a.Skill==4||a.Skill==5?740:430);
             if(limit>gap){
                 var cue=at+u*gap;
-                Beam(b,cue,at+u*limit,hue*.48f,1.5f);
-                Stamp(b,Chevron,cue,u.ToRotation(),.54f,hue*.96f);
+                Forecast(b,cue,at+u*limit,hue,.48f,false);
+                TrialGuide.Head(b,StagePoint(cue),u,hue*.96f);
                 Stamp(b,Spark,cue,u.ToRotation(),.34f,Color.White*.87f);
             }
             return;
@@ -503,18 +497,26 @@ internal static partial class RiteArt {
         // can already be clear of the hub while the five blades still coincide.
         if(fan)reveal=Min(reveal,S((TrialShot.Age(pr)-13)/8f));
         if(pr.ai[1]>0){
-            Beam(b,at,at+u*(s==4?920:a.Skill==4||a.Skill==5?740:430),hue*.48f);
+            Forecast(b,at,at+u*(s==4?920:a.Skill==4||a.Skill==5?740:430),hue,.48f);
             Stamp(b,Dial,at,TrialShot.Age(pr)*.068f,.42f,hue*.72f);
             Stamp(b,Spark,at,0,.65f,hue);
         }else{
             if(reveal>.08f)Wake(b,at-u*12,u,hue*reveal,TrialShot.Age(pr),fan?.72f:1.61f);
             Stamp(b,FlightEdge,at,u.ToRotation(),1,hue*(.63f*reveal));
         }
-        var grip=at-u*((a.Stage==1?16:a.Stage>=5?35:26)*TrialSize.Growth);
+        // Use the actual held master, including the face frozen at release.
+        // Its socket is 32,24. Put the tip on the front of the existing core,
+        // never move the projectile itself. The handle trails outside it.
         float yaw=u.ToRotation();
-        if(!fan&&pr.ai[1]<=0&&reveal>.001f)Stamp(b,tile,grip-u*(13*TrialSize.Growth),yaw,1.12f*TrialSize.Growth,hue*(.28f*reveal));
-        if(reveal>.001f)Stamp(b,tile,grip,yaw,1.16f*TrialSize.Growth,hot*((pr.ai[1]>0?.64f:1)*reveal));
-        if(reveal<1)Stamp(b,Chevron,at,yaw,.56f,hue*(1-reveal));
+        int side=u.X<0?-1:1;
+        float size=.83f*TrialSize.Growth;
+        float bladeReach=(Tip(source)+Hilt(source)/WeaponScale)*size;
+        var grip=at-u*(bladeReach-TrialSize.Core(s)*.5f);
+        if(!fan&&pr.ai[1]<=0&&reveal>.001f)
+            TrialSword(b,source,grip-u*(13*TrialSize.Growth),side,yaw,size,hue*(.28f*reveal));
+        if(reveal>.001f)
+            TrialSword(b,source,grip,side,yaw,size,hot*((pr.ai[1]>0?.64f:1)*reveal));
+        if(reveal<1)TrialGuide.Head(b,StagePoint(at),u,hue*(1-reveal));
         Stamp(b,Spark,at,yaw,.31f,Color.White*.84f);
         if(pr.ai[1]<=0)Barb(b,at+u*15,u,6,reveal);
     }

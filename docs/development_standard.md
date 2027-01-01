@@ -31,3 +31,11 @@ Each call returns a fresh array of runtime IDs. The filtered list follows the av
 - `item.Prefix(-2)` uses the current character's collection and the configured chances. Server-side callers can set the owner with `Main.CurrentPlayerOverride`. / 标准重铸按当前角色的收集记录和配置几率判定。服务端可指定当前玩家。
 - `item.Prefix(-1)` keeps the natural acquisition pool. `item.Prefix(-3)` probes eligibility. / 普通获取沿用原词缀池，资格检查不改变装备。
 - Positive IDs use tModLoader's normal compatibility checks. Keep the editor's permission checks and use its normal prefix reset and sync path. / 正编号沿用 tModLoader 的装备适用性检查，保留编辑器的权限检查、词缀重置和同步流程。
+
+## Media checks / 发行素材核对
+
+[Capture manifest / 实录清单](screenshots/v2.json) / [Gallery / 图集](screenshots/README.md#capture-210) / [Previous edition / 上一版](screenshots/third_knock.md)
+
+Check both languages against the same timeline. Separate the feature era from the capture version. Keep the first four shots for equipment and the last four for the trials. Use stills for reduced motion, animated WebP for playback and a small GIF fallback. Keep platform-specific encodes outside the mod tree.
+
+中英文共用一条时间线，玩法首次出现的版本与实录版本分别标记。前四张展示装备，后四张展示试炼。减少动态效果时显示静帧，默认播放 WebP，并保留轻量 GIF。平台专用动图独立存放。

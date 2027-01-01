@@ -12,6 +12,14 @@ internal static class DrawMetrics {
     private static int count;
     private static double wait,worst;
     private static string slowest;
+    private static readonly bool trace=enabled&&Environment.GetEnvironmentVariable("PZ_PERF_PAGES")=="1";
+    private static readonly System.Text.StringBuilder pages=trace?new(8192):null;
+    internal static long PageStart()=>trace?Stopwatch.GetTimestamp():0;
+    internal static void PageEvent(long stamp,long frame,string kind,string key){
+        if(!trace||stamp==0||pages.Length>32768)return;
+        long us=(long)Stopwatch.GetElapsedTime(stamp).TotalMicroseconds;
+        pages.Append(frame).Append(',').Append(kind).Append(',').Append(us).Append(',').Append(key).Append('|');
+    }
     internal static long Start()=>enabled?Stopwatch.GetTimestamp():0;
     internal static void Hit(){if(enabled)hits++;}
     internal static void Upload(int size){
@@ -42,6 +50,7 @@ internal static class DrawMetrics {
         Array.Sort(samples,0,count);
         double P(int percentile)=>samples[(count*percentile-1)/100];
         mod.Logger.Info(FormattableString.Invariant($"PZ_PERF frames={count} p95_ms={P(95):F2} p99_ms={P(99):F2} hits={hits} sync={misses} wait_ms={wait:F2} max_ms={worst:F2} slowest={slowest} private_pages_bytes={bytes} peak_bytes={peak} uploads={uploads} evictions={evictions} process_alloc_delta={next-allocated}"));
+        if(trace&&pages.Length>0){mod.Logger.Info("PZ_PAGES "+pages.ToString());pages.Clear();}
         allocated=next;count=0;hits=misses=evictions=uploads=0;
         wait=worst=0;slowest=null;peak=bytes;
     }

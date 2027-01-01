@@ -176,7 +176,11 @@ def publication(version):
     en, _, zh = front.partition("## 🇨🇳 中文更新日志")
     check(en.count("\n- ") == zh.count("\n- ") > 0, "English and Chinese bullet counts")
     check(bullets[0] == bullets[1] == bullets[2], "Release notes and both changelogs differ")
+    check(plain == read(f"docs/releases/v{version}.txt") and notes == read(f"docs/releases/v{version}.md"),
+          "Release archives must match the bilingual copy")
     for t in [md, workshop, changelog, plain, notes]:
+        # Keep the author's punctuation in the bilingual film title.
+        t = t.replace("The Third Knock · Before the Draw / 第三下 · 拔剑之前", "")
         check(not any(c in t for c in "—–→←·×‘’“”"), "Use series typography")
         check(not re.search(r"Fargo\s*灵魂|\d+\s*刻|\bTBD\b|\bTODO\b", t), "Review terminology")
     for locale, names in [
@@ -198,6 +202,73 @@ def publication(version):
             check(locale_text.count(entry + ": {") == 1, f"Missing or duplicate {entry} in {locale}")
         check(locale_text.count("ZenithDragon.DisplayName:") == 1, f"Dragon name in {locale}")
     print(f"PASS {links()} local references, five siblings, bilingual release and Workshop text")
+
+
+def verify_trailers(brand):
+    screens = ROOT / "docs/screenshots"
+    index = "docs/screenshots/v2.json"
+    current = json.loads(read(index))
+    version = dict(s.split(" = ", 1) for s in read("build.txt").splitlines() if " = " in s)["version"]
+    details = json.loads(read(f"docs/releases/v{version}.json"))
+    # The combat footage predates the final helmet and pauldron fix.
+    source_version = details["trailerFromVersion"]
+    origin = json.loads(read(f"docs/releases/v{source_version}.json"))
+    check(current["version"] == origin["version"] == source_version and
+          details["trailerSourceSHA256"] == next(
+              item["sha256"] for item in current["captureBuilds"] if item["role"] == "combat pickups") and
+          details["trailerSourceSHA256"] == "2df5c1acc3246269abd6c74ebfb993fb77d924bf468846e63ed5a07b89ee035d" and
+          details["trailerManifest"] == index and details["trailerManifestSHA256"] == digest(ROOT / index)
+          and details["trailerEdit"] == current["edit"], "Capture provenance")
+    check("v" + source_version + "</div>" in read("docs/Project_Zenith.html"), "Interactive edition footer")
+    urls = current["trailers"]
+    check(set(urls) == set(current["covers"]) == set(current["titles"]) == {"en", "zh"} and
+          re.fullmatch(r"https://youtu\.be/[\w-]{11}", urls["en"]) and
+          re.fullmatch(r"https://www\.bilibili\.com/video/BV[A-Za-z0-9]{10}/", urls["zh"]),
+          "Bilingual trailer URLs")
+    pages = ("README.md", "RELEASE_NOTES.md", "docs/actions.md", "docs/screenshots/README.md",
+             "docs/screenshots/v2.md", "docs/collection.md", "docs/Project_Zenith.html",
+             "docs/showcase.md", "docs/assets/README.md", "docs/releases/README.md")
+    for page in pages:
+        for link in urls.values():
+            check(read(page).count(link) == 1, f"Expected one {source_version} trailer link for {link} in {page}")
+    check(current["fps"] == 60 and current["frames"] == 10219 and
+          set(current["films"]) == {"en", "zh"} and
+          len({f["audioSHA256"] for f in current["films"].values()}) == 1 and
+          all(f["frames"] == current["frames"] and f["fps"] == "60/1" for f in current["films"].values()),
+          "Bilingual picture and sound timeline")
+    sheet = read("docs/screenshots/v2.md")
+    times = [c["at"] for c in current["chapters"]]
+    check(len(times) == 10 and times[0] == "00:00" and times == sorted(set(times)) and
+          all("| {at} | {en} / {zh} |".format(**c) in sheet for c in current["chapters"]), "Trailer chapters")
+    for lang, cover in current["covers"].items():
+        check(dimensions(screens / cover["path"]) == (1920, 1080) and
+              digest(screens / cover["path"]) == cover["sha256"] and
+              f'href="{urls[lang]}"><img src="{cover["path"]}"' in sheet, "Trailer cover " + lang)
+    stills = current["captures"]
+    check([s["featureEra"] for s in stills] == ["v1.4"] * 4 + ["v2"] * 4 and
+          len({s["sha256"] for s in stills}) == 8, "Eight equipment and trial captures")
+    for item in stills:
+        p = screens / item["path"]
+        check(item["kind"] == "gameplay" and dimensions(p) == tuple(item["cropXYWH"][2:]) and
+              digest(p) == item["sha256"] and p.stat().st_size == item["bytes"] and
+              f'src="{item["path"]}"' in read("docs/screenshots/README.md"), "Still " + p.name)
+    archive = json.loads(read("docs/screenshots/third_knock.json"))
+    check(archive["version"] == "2.0.1" and archive["trailers"]["en"] != urls["en"] and
+          archive["trailers"]["en"] in read("docs/screenshots/third_knock.md"), "Film archive")
+    for edition, folder, page in [(archive, "v2", "third_knock.md"), (current, "v210", "v2.md")]:
+        clips = edition["clips"]
+        check(len(clips) == len({c["clip"] for c in clips}) == 16, "Expected 16 replay clips per edition")
+        gallery = read("docs/screenshots/" + page)
+        for clip in clips:
+            stem = clip["clip"]
+            check(set(clip["files"]) == {stem + tail for tail in (".gif", ".webp", "_play.webp")},
+                  "Missing replay media " + stem)
+            for name, meta in clip["files"].items():
+                path = brand / folder / name
+                check(path.stat().st_size == meta["bytes"] and digest(path) == meta["sha256"]
+                      and (not name.endswith(".gif") or meta["bytes"] < 1_000_000)
+                      and f"project_zenith/{folder}/{name}" in gallery, "Web replay " + name)
+    print("PASS two trailers, 10 chapters, eight gameplay shots, 16 current and 16 archived clips")
 
 
 def artwork(version):
@@ -247,35 +318,8 @@ def artwork(version):
     check(thumb == brand / "trailer.jpg" and thumb.read_bytes().startswith(b"\xff\xd8\xff") and
           f"](assets/project_zenith/trailer.jpg)]({video})" in read("docs/actions.md"),
           "The approved trailer thumbnail must link to the video")
-    # The interactive guide tracks the released game. The older capture manifest
-    # still pins the original trailer and the v1.3 replays above.
-    current = json.loads(read("docs/screenshots/v2.json"))
-    release = dict(s.split(" = ", 1) for s in read("build.txt").splitlines() if " = " in s)["version"]
-    details = json.loads(read(f"docs/releases/v{release}.json"))
-    captured = details.get("trailerFromVersion", release)
-    if captured != release:
-        source = json.loads(read(f"docs/releases/v{captured}.json"))
-        check(source["version"] == captured and source["sha256"] == details["trailerSourceSHA256"],
-              "Unknown source for the replay gallery")
-    check(current["version"] == captured and "v" + captured + "</div>" in read("docs/Project_Zenith.html"),
-          "Interactive gallery footer version")
-    for page in ("README.md", "docs/actions.md", "docs/screenshots/README.md", "docs/screenshots/v2.md"):
-        for link in current["trailers"].values():
-            check(read(page).count(link) == 1, f"Expected one {current['version']} trailer link for {link} in {page}")
-    check(set(current["trailers"]) == {"en", "zh"} and
-          re.fullmatch(r"https://youtu\.be/[\w-]{11}", current["trailers"]["en"]) and
-          re.fullmatch(r"https://www\.bilibili\.com/video/BV[A-Za-z0-9]{10}/", current["trailers"]["zh"]),
-          "Bilingual trailer URLs")
-    check(len(current["clips"]) == len({c["clip"] for c in current["clips"]}) == 16, "Expected 16 v2 replays")
-    for clip in current["clips"]:
-        stem = clip["clip"]
-        check(set(clip["files"]) == {stem + tail for tail in (".gif", ".webp", "_play.webp")},
-              "Missing v2 replay media " + stem)
-        for name, meta in clip["files"].items():
-            path = brand / "v2" / name
-            check(path.stat().st_size == meta["bytes"] and digest(path) == meta["sha256"]
-                  and (not name.endswith(".gif") or meta["bytes"] < 1_000_000)
-                  and "project_zenith/v2/" + name in read("docs/screenshots/v2.md"), "v2 capture " + name)
+    # The v1 archive, the first v2 film and the current trailer are distinct editions.
+    verify_trailers(brand)
     plates = gallery["plates"]
     check(len({item["sha256"] for item in plates}) == 6, "Expected six distinct plates")
     for item in plates:

@@ -10,7 +10,8 @@ namespace ProjectZenith.Common;
 // Each input frame is isolated before expansion (no neighbouring frame or palette bleed).
 public sealed class RiteCanvas:ModSystem {
     private static readonly Dictionary<(Texture2D,Rectangle),Texture2D> art=new();
-    private static RenderTarget2D target;
+    private static RenderTarget2D target,near;
+    private static Projectile wave;
     private static SpriteBatch pen;
     private static Vector2 start;
     private static TrialAvatar actor;
@@ -24,19 +25,36 @@ public sealed class RiteCanvas:ModSystem {
     private static void Release(){
         foreach(var t in art.Values)t?.Dispose();
         art.Clear();pen?.Dispose();pen=null;target?.Dispose();target=null;actor=null;shown=false;
+        near?.Dispose();near=null;wave=null;
     }
     private static void Prepare(GameTime _){
-        shown=false;actor=null;
+        shown=false;actor=null;wave=null;
         if(Main.gameMenu||!DuelField.Fighting||(uint)DuelField.Boss>=Main.maxNPCs||
             Main.npc[DuelField.Boss].ModNPC is not TrialAvatar a||
             !a.NPC.active){
             if(pen!=null)Release();
             return;
         }
-        // Keep the target allocated between dashes without changing I–VI's
-        // regular idle layer. Sample a charge and all of its ghosts together.
-        if(!Main.mapFullscreen&&(a.Clock<78||a.Dash||a.InRite||a.Recovering||a.Stage==7||Bolts(a)))
-            Compose(Main.instance.GraphicsDevice,a);
+        // A cut and the actor share the world grid, even in the first
+        // six stages where an idle pose normally uses the regular layer.
+        if(!Main.mapFullscreen){
+            var cut=FindCut(a);
+            if(cut!=null||a.Clock<78||a.Dash||a.InRite||a.Recovering||a.Stage==7||a.Move==TrialMove.Mirror||Bolts(a))
+                Compose(Main.instance.GraphicsDevice,a,cut);
+        }
+        if(wave==null&&near!=null){near.Dispose();near=null;}
+    }
+    private static Projectile FindCut(TrialAvatar a){
+        foreach(var q in Main.ActiveProjectiles)
+            if(q.ModProjectile is TrialBlade&&(int)q.ai[0]==a.NPC.whoAmI&&TrialShot.Kind(q)==TrialShot.DrawCut)
+                return q;
+        return null;
+    }
+    internal static bool SampledCut(Projectile q,TrialAvatar a)=>wave==q&&actor==a&&near!=null;
+    internal static bool PresentCut(SpriteBatch b,Projectile q,TrialAvatar a){
+        if(!shown||!SampledCut(q,a))return false;
+        b.Draw(near,GodArt.Snap(start-Main.screenPosition),null,Color.White,0,Vector2.Zero,2,SpriteEffects.None,0);
+        return true;
     }
     private static bool Match(Projectile q,TrialAvatar a)=>q.ModProjectile is TrialBlade&&
         (int)q.ai[0]==a.NPC.whoAmI&&TrialShot.Sampled(q,a);
@@ -44,12 +62,12 @@ public sealed class RiteCanvas:ModSystem {
         foreach(var q in Main.ActiveProjectiles)if(Match(q,a))return true;
         return false;
     }
-    internal static void Compose(GraphicsDevice g,TrialAvatar a){
+    internal static void Compose(GraphicsDevice g,TrialAvatar a,Projectile cut=null){
         var half=new Vector2(Main.screenWidth,Main.screenHeight)*.5f;
         var view=half/Main.GameViewMatrix.Zoom;
         int w=Math.Clamp((int)MathF.Ceiling(view.X)+192,256,4096);
         int h=Math.Clamp((int)MathF.Ceiling(view.Y)+192,256,4096);
-        if(target!=null&&(target.IsDisposed||target.GraphicsDevice!=g||target.Width<w||target.Height<h))Release();
+        if(target!=null&&(target.IsDisposed||target.GraphicsDevice!=g||target.Width<w||target.Height<h||near?.IsDisposed==true))Release();
         target??=new RenderTarget2D(g,w,h,false,SurfaceFormat.Color,DepthFormat.None,0,RenderTargetUsage.PreserveContents);
         pen??=new SpriteBatch(g);
         start=GodArt.Snap(Main.screenPosition+half-new Vector2(target.Width,target.Height));
@@ -61,9 +79,22 @@ public sealed class RiteCanvas:ModSystem {
             g.SetRenderTarget(target);g.Clear(Color.Transparent);
             pen.Begin(SpriteSortMode.Deferred,BlendState.AlphaBlend,SamplerState.PointClamp,DepthStencilState.None,
                 RasterizerState.CullNone,null,matrix);
+            if(cut!=null)RiteArt.Ribbon(pen,cut,a,true);
             RiteArt.Draw(pen,a,Main.screenPosition);
             foreach(var q in Main.ActiveProjectiles)if(Match(q,a))RiteArt.Blade(q,a,pen);
-            pen.End();actor=a;
+            pen.End();
+            // The near arc is presented by this projectile's own PreDraw.
+            // Preserve the original depth around the boss and the player.
+            if(cut!=null){
+                near??=new RenderTarget2D(g,target.Width,target.Height,false,SurfaceFormat.Color,
+                    DepthFormat.None,0,RenderTargetUsage.PreserveContents);
+                g.SetRenderTarget(near);g.Clear(Color.Transparent);
+                pen.Begin(SpriteSortMode.Deferred,BlendState.AlphaBlend,SamplerState.PointClamp,DepthStencilState.None,
+                    RasterizerState.CullNone,null,matrix);
+                RiteArt.Ribbon(pen,cut,a,false);
+                pen.End();
+            }
+            actor=a;wave=cut;
         }finally{
             g.SetRenderTargets(old);g.Viewport=vp;g.ScissorRectangle=sc;
             g.BlendState=blend;g.DepthStencilState=depth;g.RasterizerState=raster;g.SamplerStates[0]=sample;

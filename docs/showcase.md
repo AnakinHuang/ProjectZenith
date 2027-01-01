@@ -1,10 +1,12 @@
 # Project Zenith / 天顶计划
 
+[v2.1.0 - Before the Draw / 拔剑之前](releases/v2.1.0.md) / [Trial guide / 试炼指南](trials.md)
+
 [Home / 首页](../README.md) / [Player guide / 玩家指南](guide.md) / [Art notes / 美术设计](artwork.md) / [Interactive edition / 下载交互版](https://github.com/AnakinHuang/ProjectZenith/raw/refs/heads/main/docs/Project_Zenith.html)
 
-[▶ The Third Knock / 第三下](screenshots/v2.md) / [Eight trials / 八阶试炼](trials.md)
+[▶ The Third Knock · Before the Draw / 第三下 · 拔剑之前 (2:50)](screenshots/v2.md) / [Eight trials / 八阶试炼](trials.md) / [YouTube](https://youtu.be/875opDON9_g) / [哔哩哔哩](https://www.bilibili.com/video/BV1fq2tzCEPR/)
 
-[▶ Starlight in the Scales / 星落鳞间 (56s)](https://youtu.be/TV95Ch1i0lQ) / [Eight gameplay clips / 八段实录](actions.md) / [Series guide / 系列指南](collection.md)
+[▶ Starlight in the Scales / 星落鳞间 (56s)](https://youtu.be/TV95Ch1i0lQ) / [Action archive / 历代实录](actions.md) / [Series guide / 系列指南](collection.md)
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/project_zenith/campaign/01_zenith.webp"><img src="assets/project_zenith/campaign/01_zenith.gif" width="1080" alt="A Crown of Stars / 群星加冕"></picture>
 

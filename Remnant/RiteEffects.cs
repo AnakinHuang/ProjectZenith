@@ -2,6 +2,7 @@ using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.ID;
 using static System.MathF;
 
 namespace ProjectZenith.Common;
@@ -23,7 +24,7 @@ internal static partial class RiteArt {
         for(int i=0;i<4;i++){
             float t=i*PI/2+turn;
             Vector2 q=center+Polar(t,reach);
-            Beam(b,q,q+Polar(t-.68f,9),c,2);Beam(b,q,q+Polar(t+.68f,9),c,2);
+            TrialGuide.Head(b,StagePoint(q),-t.ToRotationVector2(),c,0);
             Stamp(b,24,q,0,.17f,c);
         }
     }
@@ -39,21 +40,15 @@ internal static partial class RiteArt {
         if(tele){
             if(mode==TrialMove.Lock)LockMark(b,target,wind,c);
             else Ring(b,target,8+14*(1-wind),c*.8f,-a.Clock*.024f,4);
-            if(mode==TrialMove.Mirror){
-                for(int j=-1;j<=1;j+=2){
-                    Vector2 at=Local(TrialAvatar.Lens(a.NPC.Center,j)-screen);
-                    Beam(b,at,target,c*(.17f+.38f*wind),1);
-                    Ring(b,at,19+4*(1-wind),c*.57f,wind*2,4);
-                    Stamp(b,191,at,(target-at).ToRotation(),1.35f,Color.White*S(wind*3));
-                }
-            }
             if(mode==TrialMove.Lash){
                 Vector2 tip=Local(TrialShot.Anchor(a,aim)-screen+aim*DuelField.Limit(TrialShot.Anchor(a,aim),aim,TrialShot.Length(a.Stage)));
-                Beam(b,p,tip,c*(.18f+.34f*wind),1);
+                Forecast(b,p,tip,c,.18f+.34f*wind);
                 for(int j=-1;j<=1;j+=2)
                     Stamp(b,24,tip+Polar(angle+PI*.5f,j*10*(1-wind)),angle,.28f,c*wind);
             }
         }
+        if(mode==TrialMove.Lock){ThrowAim(b,a,p,d,aim,wind,tele);return;}
+        if(mode==TrialMove.Mirror){RifleAim(b,a,p,screen,d,wind,tele);return;}
         if(mode is TrialMove.Solar or TrialMove.Vortex){
             if(a.Dash){
                 aim=a.NPC.velocity.SafeNormalize(aim);angle=aim.ToRotation();
@@ -77,8 +72,7 @@ internal static partial class RiteArt {
             }
         }
         float cloak=rift&&tele?1-.53f*wind:1;
-        int tile=mode switch{
-            TrialMove.Mirror=>191,TrialMove.Lock=>192,TrialMove.Lash=>193,_=>a.Stage==7?18:9+a.Face};
+        int tile=mode==TrialMove.Lash?193:a.Stage==7?18:9+a.Face;
         bool sword=mode is TrialMove.Solar or TrialMove.Vortex;
         float down=tele?1-S(wind*3):S((age-17)/19f);
         float rest=FacingPitch(d,sword?CarryPitch:ReadyPitch);
@@ -95,7 +89,7 @@ internal static partial class RiteArt {
         Stamp(b,tile,palm,turn,WeaponScale,Color.White);
         var wrist=Wrist(turn,d);
         Grip(b,palm,a.SuitTile,d,cloak,wrist.pitch,wrist.view);
-        Stamp(b,24,palm+Polar(turn,mode==TrialMove.Mirror?40:26),turn,.36f,c*release);
+        Stamp(b,24,palm+Polar(turn,26),turn,.36f,c*release);
     }
     private static void Gem(SpriteBatch b,int tile,int role,Vector2 at,float scale,Color tint,Vector2? anchor=null){
         if(role==0){Stamp(b,tile,at,0,scale,tint,anchor:anchor);return;}
@@ -104,12 +98,6 @@ internal static partial class RiteArt {
     }
     private static void Defenses(SpriteBatch b,TrialAvatar a,Vector2 p,int d){
         int cap=a.Capacity+(a.CanEvade?1:0);
-        if(a.FuryLevel>0){
-            var row=StagePoint(p+new Vector2(0,cap==0?-77:-95));
-            bool full=a.FuryLevel==2;
-            int span=cap==0?(full?30:12):(int)MathF.Ceiling((cap-1)*10*Zoom)+32;
-            a.furyMark.Draw(b,row,a.Clock,span,full,cap==0&&full);
-        }
         for(int j=0;j<cap;j++){
             float x=(j-(cap-1)*.5f)*20f;
             Vector2 q=p+new Vector2(x,-95+.006f*x*x);
@@ -118,11 +106,41 @@ internal static partial class RiteArt {
             if(on)Stamp(b,24,q,0,extra?.27f:.17f,Color.White*.65f,anchor:p);
         }
         if(a.Deflect>0){
-            float pct=a.Deflect/12f;
-            var q=p+new Vector2(d*(37+22*(1-pct)),0);
-            Stamp(b,SweepArc,q,d>0?.9f:PI+.9f,.74f+.36f*(1-pct),Color.Gold*pct,anchor:p);
-            Stamp(b,38,q,0,.87f+.26f*(1-pct),Color.White*(.4f+.6f*pct),d>0,p);
-            Stamp(b,24,q,0,.85f*pct,Color.Wheat,anchor:p);
+            // The guardian has its own clock. Ease into the brace over seven
+            // frames, yield under the impact and return through the last twenty.
+            float age=TrialAvatar.ParryLength-a.Deflect;
+            float lift=S((age+1)/7f),hold=S(a.Deflect/20f);
+            float raise=hold*(lift+(1-lift)*S(a.ParryCarry/20f));
+            float recoil=S((age-7)/3)*(1-S((age-10)/6));
+            float opacity=.67f*raise;
+            // Pose zero is the Remnant that also leads the sword echo.
+            // The wrist, bevel, crest and streamers reflect as a single image.
+            int face=a.Face,level=a.FuryLevel;
+            float tilt=d*(.32f*(1-raise)-.068f*recoil);
+            var at=PixelPoint(p+new Vector2(d*(25+34*raise-5*recoil),-10+9*raise+3*recoil),p);
+            var flip=d<0?SpriteEffects.FlipHorizontally:SpriteEffects.None;
+            if(level==2){
+                // Gold is the same pose cropped at (16,12). Its (64,64) pivot
+                // therefore becomes (48,52). No sword pixels are repainted.
+                b.Draw(FurySheet.Guards.Value,at,new Rectangle(face%3*96,face/3*96,96,96),
+                    Color.White*opacity,tilt,new Vector2(48,52),Zoom,flip,0);
+            }else b.Draw(Atlas,at,Frame(141+face),Color.White*opacity,tilt,new Vector2(64),Zoom,flip,0);
+            if(level>0){
+                var lamp=new FuryLight(a.FuryClock,level==2,opacity,a.furyMark.Heat);
+                // Side visor, rear pauldron, raised arm and the two loose greaves.
+                lamp.Plume(b,0,at+new Vector2(10*d,-20).RotatedBy(tilt)*Zoom,-d,Zoom,tilt);
+                lamp.Plume(b,1,at+new Vector2(-19*d,-10).RotatedBy(tilt)*Zoom,-d,Zoom,tilt);
+                lamp.Plume(b,2,at+new Vector2(6*d,-7).RotatedBy(tilt)*Zoom,d,Zoom,tilt);
+                lamp.Plume(b,3,at+new Vector2(-18*d,20).RotatedBy(tilt)*Zoom,-d,Zoom,tilt);
+                lamp.Plume(b,4,at+new Vector2(-2*d,20).RotatedBy(tilt)*Zoom,d,Zoom,tilt);
+            }
+            float glint=1-S(Abs(age-7)/5);
+            if(glint>0){
+                Color tone=level==2?new Color(255,210,91):level==1?new Color(93,255,239):Shade(a);
+                var contact=at+new Vector2(25*d,-31).RotatedBy(tilt)*Zoom;
+                b.Draw(Atlas,contact,Frame(Spark),Color.Lerp(tone,Color.White,.38f)*glint,
+                    tilt-1.28f*d,new Vector2(64),(.41f+.36f*glint)*Zoom,flip,0);
+            }
         }
         if(a.Evading){
             for(int i=1;i<7;i+=2){
@@ -213,6 +231,26 @@ internal static partial class RiteArt {
             if(j<a.Charge)Stamp(b,24,at,0,.34f,Color.Violet*fade);
         }
     }
+    // An echo is a swordsman even when the caster or a stationary
+    // mirror fires a gun. Preserve the original four / two pose clocks.
+    private const int TerraPage=384; // First virtual tile after the 384 TrialAtlas cells.
+    internal static int EchoBlade(int face,int weapon,int pose,bool fullSwing,bool wind){
+        if(weapon is OrbitDeck.Zenith or OrbitDeck.Fractal)return OrbitDeck.EchoTile(weapon,pose);
+        if(face==7&&weapon is TrialShot.TrueNight or TrialShot.TrueLight){
+            // Each replacement sword has four swings and two wrist poses
+            // drawn onto the VI body. Preserve the original cell origin.
+            return TerraPage+(weapon-TrialShot.TrueNight)*6+(fullSwing?pose:wind?4:5);
+        }
+        if(fullSwing)return 141+face+pose*9;
+        // III has its own pair. IV, both V visors and VI follow in order.
+        return (face==3?252:212+2*(face-4))+(wind?0:1);
+    }
+    private static void EchoStamp(SpriteBatch b,int tile,Vector2 at,float tilt,float scale,Color ink,bool left){
+        if(tile<TerraPage){Stamp(b,tile,at,tilt,scale,ink,left);return;}
+        int k=tile-TerraPage;
+        b.Draw(TexturePages.Image("Remnant/TerraEcho"),PixelPoint(at,null),new Rectangle(k%4*128,k/4*128,128,128),
+            ink,tilt,new Vector2(64),scale*Zoom,left?SpriteEffects.FlipHorizontally:SpriteEffects.None,0);
+    }
     private static void Technique(SpriteBatch b,Projectile pr,TrialAvatar a,Vector2 at,Vector2 u,int s){
         int age=TrialShot.Age(pr);
         float kSize=TrialSize.Growth;
@@ -245,52 +283,48 @@ internal static partial class RiteArt {
             trail=Danger(trail);
             float alpha=wind?S((age+1)/18f):1;
             int pose=age<23?0:age<32?1:age<43?2:3;
-            int group=source switch {
-                TrialMove.Solar=>0,TrialMove.Mirror or TrialMove.Vortex=>1,
-                TrialMove.Lash=>2,TrialMove.Lock=>3,_=>-1
-            };
-            int tile=group<0?141+face+pose*9:(face==3?252:212+group*10+2*(face-4))+(wind?0:1);
             int blade=TrialShot.Weapon(pr);
             bool paired=blade is OrbitDeck.Zenith or OrbitDeck.Fractal;
-            if(paired)tile=OrbitDeck.EchoTile(blade,pose);
+            int tile=EchoBlade(face,blade,pose,source is TrialMove.Signature or TrialMove.Nebula,wind);
             Color armor=paired?Color.White:hot;
             float tilt=u.X<0?MathHelper.WrapAngle(r-PI):r;
             // The echo carries baked-in steel. Keep it on the front side
             // of vertical through the raised and lowered wrist poses.
-            if(group<=0&&EdgePose.Curved(EdgePose.Skin(face)))tilt=Math.Clamp(tilt,-.53f,1.23f);
+            if(EdgePose.Curved(EdgePose.Skin(face)))tilt=Math.Clamp(tilt,-.53f,1.23f);
             if(wind){
                 float gap=Max(0,61*kSize-Vector2.Dot(pr.Center-a.NPC.Center,u));
-                if(gap<305)Beam(b,at+u*gap,at+u*305,trail*(.19f+.5f*alpha),1);
+                if(gap<305)Forecast(b,at+u*gap,at+u*305,trail,.19f+.5f*alpha,gap<=0);
                 if(gap>0){
-                    Stamp(b,Chevron,at+u*gap,r,.73f,trail*(.37f+.55f*alpha));
+                    TrialGuide.Head(b,StagePoint(at+u*gap),u,trail*(.37f+.55f*alpha));
                     Stamp(b,24,at+u*gap,r,.29f,Color.White*alpha);
                     return;
                 }
-                Stamp(b,tile,at-u*(12*(1-alpha)),tilt*.47f,(.56f+.69f*alpha)*kSize,armor*(.68f*alpha),u.X<0);
+                EchoStamp(b,tile,at-u*(12*(1-alpha)),tilt*.47f,(.56f+.69f*alpha)*kSize,armor*(.68f*alpha),u.X<0);
                 Stamp(b,24,at,0,.59f*alpha,Color.LightCyan);
             }else{
                 float Fade(Vector2 v)=>S((Vector2.Distance(v,a.NPC.Center-Main.screenPosition)/kSize-35)/61);
                 float show=Fade(at);
-                if(show<1)Stamp(b,Chevron,at,r,.63f,trail*(1-show));
+                if(show<1)TrialGuide.Head(b,StagePoint(at),u,trail*(1-show));
                 if(show>.02f)Wake(b,at,u,trail*show,age,1.72f);
                 for(int j=3;j>0;j--){
                     var echo=at-u*(j*23);
                     float ink=Fade(echo)*show;
-                    if(ink>.02f)Stamp(b,tile,echo,tilt*.47f,1.25f*kSize,trail*((.32f-.072f*j)*ink),u.X<0);
+                    if(ink>.02f)EchoStamp(b,tile,echo,tilt*.47f,1.25f*kSize,trail*((.32f-.072f*j)*ink),u.X<0);
                 }
-                if(show>.01f)Stamp(b,tile,at,tilt*.47f,1.25f*kSize,armor*((paired?.97f:.90f)*show),u.X<0);
+                if(show>.01f)EchoStamp(b,tile,at,tilt*.47f,1.25f*kSize,armor*((paired?.97f:.90f)*show),u.X<0);
                 Stamp(b,24,at,r,.44f,Color.LightSalmon);
                 Barb(b,at+u*23,u,7,show);
             }
             return;
         }
+        if(s==TrialShot.Reflection){MirrorRound(b,pr,a.Stage,at,u,age,kSize);return;}
         if(s==TrialShot.Return){
             Color parried=ember;
             if(wind){
-                Beam(b,at,at+u*180,parried*.58f);
+                Forecast(b,at,at+u*180,parried,.58f);
                 Stamp(b,Dial,at,age*.13f,.41f,parried);
             }else Wake(b,at,u,parried,age,1.32f);
-            Stamp(b,Chevron,at,r,1.18f*kSize,parried);
+            TrialGuide.Head(b,StagePoint(at),u,parried,2);
             if(!wind)Barb(b,at+u*13,u,6,1);
             Stamp(b,Spark,at,r,.61f,Color.White);
             return;
@@ -335,10 +369,9 @@ internal static partial class RiteArt {
         Color c=s switch{
             TrialShot.Flare=>Forms[1],TrialShot.Left or TrialShot.Right=>Forms[5],_=>Forms[2]};
         c=Danger(c);
-        int icon=s switch{
-            TrialShot.Left or TrialShot.Right or TrialShot.Flare=>196,_=>195};
+        bool thrown=s is TrialShot.Left or TrialShot.Right;
         if(wind){
-            Beam(b,at,at+u*234,c*.50f,1);
+            Forecast(b,at,at+u*234,c,.50f);
             Stamp(b,24,at,0,.51f,c);
         }else{
             for(int j=1;j<=4;j++){
@@ -352,7 +385,40 @@ internal static partial class RiteArt {
             Wake(b,at-u*8,u,c,age,1.12f);
             Stamp(b,FlightEdge,at,r,.85f,c*.7f);
         }else Stamp(b,Dial,at,-r+age*.08f,.37f,c*.62f);
-        Stamp(b,icon,at,r,1.52f*kSize,hot*(wind?.72f:1));
+        if(thrown){
+            var kit=ThrowKit(a.Stage,TrialShot.SourceFace(pr,a));
+            // Spinning pairs counter-rotate. Knives and spears keep the tip
+            // along the actual velocity, including the short guidance turn.
+            bool axial=a.Stage==7||kit.shot==Terraria.ID.ProjectileID.ShadowFlameKnife;
+            float spin=axial?PI/2:kit.angle+(wind?0:age*(s==TrialShot.Left?-.31f:.31f));
+            NativeFrame(b,kit.shot,true,0,at,new Vector2(.5f),kit.flying*kSize,r+spin,Color.White*(wind?.72f:1));
+        }else if(s==TrialShot.Flare){
+            // Borrow one arrow frame only. No vanilla AI, extra spawns or debuffs.
+            int id=a.Stage switch{
+                2=>ProjectileID.FireArrow,3=>ProjectileID.HellfireArrow,
+                4=>ProjectileID.HolyArrow,
+                5=>TrialShot.SourceFace(pr,a)==6?ProjectileID.VenomArrow:ProjectileID.IchorArrow,
+                6=>ProjectileID.ChlorophyteArrow,7=>ProjectileID.MoonlordArrow,
+                _=>throw new ArgumentOutOfRangeException(nameof(a.Stage))
+            };
+            NativeFrame(b,id,true,0,at,new Vector2(.5f),44*kSize,r+PI/2,Color.White*(wind?.72f:1));
+        }else if(s==TrialShot.Rift&&b!=null&&!Main.dedServ){
+            // Share the ammunition of the current tier, but never its mirror
+            // muzzle or telegraph. Keep a two-pixel streak readable at any zoom.
+            var gun=Rifle(a.Stage);
+            var ink=Color.White*(wind?.72f:1);
+            if(a.Stage==6)NativeFrame(b,gun.shot,true,age/4,at,new Vector2(.5f),32*kSize,r+PI/2,ink);
+            else{
+                var texture=Native(gun.shot,true);
+                var frame=texture.Frame(1,Math.Max(1,Main.projFrames[gun.shot]),0,0);
+                var profile=RoundProfile(kSize);
+                float wide=Math.Clamp(profile.length*frame.Width/frame.Height,profile.shaft,profile.crest);
+                var end=at-u*(profile.length*.5f);
+                Beam(b,end,at+u*(profile.length*.5f),wine*(wind?.58f:.89f),wide+4);
+                b.Draw(texture,StagePoint(at),frame,ink,r+PI/2,frame.Size()*.5f,
+                    new Vector2(wide/frame.Width,profile.length/frame.Height)*Zoom,SpriteEffects.None,0);
+            }
+        }
         if(!wind)Barb(b,at+u*16,u,6,1);
     }
 }

@@ -58,7 +58,7 @@ public sealed class GodCanvas:ModSystem {
             foreach(var s in foreground)s.Paint(painter,start,a);
             painter.End();
             foreach(var edge in foreground){
-                if(!edge.HasWave(a))continue;
+                if(!edge.HasWave(a)&&!edge.Priming(a))continue;
                 ribbon??=new BasicEffect(g){VertexColorEnabled=true,TextureEnabled=false,
                     Projection=Matrix.CreateOrthographicOffCenter(0,scene.Width,scene.Height,0,0,1)};
                 g.BlendState=BlendState.AlphaBlend;g.RasterizerState=RasterizerState.CullNone;

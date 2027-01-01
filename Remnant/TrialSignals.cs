@@ -13,14 +13,13 @@ internal static partial class RiteArt {
     private static Color Danger(Color element)=>Color.Lerp(element,ember,.69f);
     private static void Barb(SpriteBatch b,Vector2 at,Vector2 dir,float reach,float opacity){
         if(opacity<.04f)return;
-        var side=new Vector2(-dir.Y,dir.X);
-        var back=at-dir*reach;
-        for(int pass=0;pass<2;pass++){
-            Color ink=(pass==0?wine:amber)*opacity;
-            float weight=pass==0?5:2;
-            Beam(b,at,back+side*reach,ink,weight);
-            Beam(b,at,back-side*reach,ink,weight);
-        }
+        TrialGuide.Head(b,StagePoint(at),dir,amber*opacity,reach>=8?1:0);
+    }
+    private static void Forecast(SpriteBatch b,Vector2 start,Vector2 end,Color hue,float power,bool cap=true){
+        Vector2 from=StagePoint(start),to=StagePoint(end);
+        Vector2 first=from+Main.screenPosition,last=to+Main.screenPosition;
+        if(!TrialImpact.Clip(ref first,ref last))return;
+        TrialGuide.Sight(b,first-Main.screenPosition,last-Main.screenPosition,hue,power,cap);
     }
     private static void RaysEdge(SpriteBatch b,Vector2 start,Vector2 u,float span,bool live,float power){
         var normal=new Vector2(-u.Y,u.X);

@@ -175,8 +175,10 @@ internal static partial class RiteArt {
         Regalia(null,face,anchor,ProjectZenith.Common.Regalia.Size*weight,
             Color.White*power,seconds,rack,false,scale,0,queue,wingOpacity,ringOpacity);
     }
-    private static void Harness(SpriteBatch b,TrialAvatar a,Vector2 p,float t,float fade=1,float unfold=1)=>
+    private static void Harness(SpriteBatch b,TrialAvatar a,Vector2 p,float t,float fade=1,float unfold=1){
         Regalia(b,a.Face,p,Figure,Color.White*fade,t,a.Rack,a.Fourth,unfold,a.Form);
+        TrialSeal(b,a,p,t,fade);
+    }
     private static void Airframe(SpriteBatch b,TrialAvatar a,int body,Vector2 p,float opacity,bool left,bool jointed=false){
         FlightImage(b,a,body,p,Color.White*opacity,left,jointed);
     }
@@ -186,7 +188,7 @@ internal static partial class RiteArt {
         internal static RigPose From(TrialAvatar a)=>new(a.Face,a.LegPose,a.TorsoLean,a.HelmPitch,a.LegTrail);
         internal Vector2 Socket(Vector2 p,float x,float y)=>p+new Vector2(x,y).RotatedBy(TorsoLean);
     }
-    private static void FlightImage(SpriteBatch b,TrialAvatar a,int body,Vector2 p,Color tint,bool left,bool jointed=false,bool skipHelm=false,bool bothArms=false,SideSword? sword=null){
+    private static void FlightImage(SpriteBatch b,TrialAvatar a,int body,Vector2 p,Color tint,bool left,bool jointed=false,bool skipHelm=false,bool bothArms=false,SideSword? sword=null,bool ghost=false){
         float balance=0;
         if(jointed){
             float age=a.Countering?CounterBeat(TrialAvatar.Answer-a.CounterLeft):a.Tick-a.Warn;
@@ -195,14 +197,18 @@ internal static partial class RiteArt {
                 (a.Countering||a.DrawSide!=0)?.31f*press:
                 a.Dash?.33f:.055f*Sin(a.Clock*.11f);
         }
-        FlightImage(b,RigPose.From(a),body,p,tint,left,balance,jointed,skipHelm,bothArms,sword);
+        var source=jointed&&!ghost&&a.FuryLevel>0?a:null;
+        FlightImage(b,RigPose.From(a),body,p,tint,left,balance,jointed,skipHelm,bothArms,sword,source);
     }
-    private static void FlightImage(SpriteBatch b,RigPose a,int body,Vector2 p,Color tint,bool left,float balance,bool jointed=false,bool skipHelm=false,bool bothArms=false,SideSword? sword=null){
+    private static void FlightImage(SpriteBatch b,RigPose a,int body,Vector2 p,Color tint,bool left,float balance,bool jointed=false,bool skipHelm=false,bool bothArms=false,SideSword? sword=null,TrialAvatar source=null,float goldExit=0){
         // Each piece has a physical joint. Both plates overlap at the neck
         // and belt. Only the shared root is snapped; do not round each layer.
         var at=Snap(p);
         var flip=left?FlipHorizontally:None;
         int id=Plate(body)-256,side=left?-1:1;
+        // The native cyan / solar rows contain the complete jewel and lens shading.
+        // Keep the attack row for arms, weapons, legs and their occlusion.
+        int glass=source==null?id:source.Face+(source.FuryLevel==2?9:0);
         var sheet=Frame(256+id);
         // Route intact joint sprites around the intact armour. Splitting
         // the plate changes point-sampling ties at fractional actor scales.
@@ -220,17 +226,28 @@ internal static partial class RiteArt {
             if(!bothArms)b.Draw(Joints,StagePoint(at+joint.RotatedBy(a.TorsoLean)),new Rectangle(576+(id%9)*64,(id/9)*96,64,88),
                 tint,a.TorsoLean+side*(balance+.29f*a.LegTrail*side),new Vector2(32,64)+joint,
                 new Vector2(Zoom),flip,0);
-            b.Draw(Joints,StagePoint(at),new Rectangle((id%9)*64,(id/9)*96,64,88),tint,a.TorsoLean,
+            b.Draw(Joints,StagePoint(at),new Rectangle((glass%9)*64,(glass/9)*96,64,88),tint,a.TorsoLean,
                 new Vector2(32,64),new Vector2(Zoom),flip,0);
+            if(goldExit>0)b.Draw(Joints,StagePoint(at),new Rectangle(a.Face*64,96,64,88),tint*goldExit,
+                a.TorsoLean,new Vector2(32,64),new Vector2(Zoom),flip,0);
         }else{
             b.Draw(Atlas,StagePoint(at),new Rectangle(sheet.X,sheet.Y+64,128,24),tint,a.TorsoLean,new Vector2(64,0),Zoom,flip,0);
             b.Draw(Atlas,StagePoint(at),breast,tint,a.TorsoLean,new Vector2(32,64),Zoom,flip,0);
         }
-        if(!skipHelm)Helmet(b,a,id,at,side,tint);
+        if(!skipHelm){
+            Helmet(b,a,glass,at,side,tint);
+            if(goldExit>0)Helmet(b,a,9+a.Face,at,side,tint*goldExit);
+            if(source!=null)TrialLights(b,source,a,at,hip,side,tint.A/255f);
+        }
         if(near!=0)sword.Value.Draw(b,a,p,side,near);
     }
-    private static void Helmet(SpriteBatch b,TrialAvatar a,int id,Vector2 at,int side,Color tint)=>
-        Helmet(b,RigPose.From(a),id,at,side,tint);
+    // The single and twin 360-degree casts draw the helmet last, above the arms.
+    private static void Helmet(SpriteBatch b,TrialAvatar a,int id,Vector2 at,int side,Color tint){
+        var rig=RigPose.From(a);
+        int level=a.FuryLevel;
+        Helmet(b,rig,level==0?id:a.Face+(level==2?9:0),at,side,tint);
+        if(level!=0)TrialLights(b,a,rig,at,rig.Socket(at,0,23),side,tint.A/255f);
+    }
     private static void Helmet(SpriteBatch b,RigPose a,int id,Vector2 at,int side,Color tint){
         var helm=new Rectangle(1024+(id%8)*64,3648+(id/8)*64,64,64);
         var neck=new Vector2(side*4,-10);

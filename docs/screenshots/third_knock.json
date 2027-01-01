@@ -1,0 +1,430 @@
+{
+  "version": "2.0.1",
+  "language": "en",
+  "trailers": {
+    "en": "https://youtu.be/2eu3fKDvU5I"
+  },
+  "fps": 60,
+  "clips": [
+    {
+      "clip": "01_duel",
+      "shot": 24,
+      "sourceFrames": [
+        1030,
+        1229
+      ],
+      "poster": 1149,
+      "crop": null,
+      "rate": 1,
+      "files": {
+        "01_duel.gif": {
+          "bytes": 874148,
+          "sha256": "fe9529fde3aa676832fa5100cef08c6d427643881e42f665744023a014d961c7"
+        },
+        "01_duel.webp": {
+          "bytes": 215688,
+          "sha256": "418a9b16c3ccbe7d19c14dadfd7152d16b6c28c7472c7ced2da9ed1238c2bea1"
+        },
+        "01_duel_play.webp": {
+          "bytes": 796746,
+          "sha256": "8f3702a3b987806e7373897762a4cd00f060eabb1967b483ad056013cf9f7020"
+        }
+      }
+    },
+    {
+      "clip": "02_guard",
+      "shot": 2,
+      "sourceFrames": [
+        18,
+        308
+      ],
+      "poster": 225,
+      "crop": [
+        1280,
+        720,
+        320,
+        180
+      ],
+      "rate": 1.45,
+      "files": {
+        "02_guard.gif": {
+          "bytes": 865104,
+          "sha256": "a6e37a26be807203705ec6c121dd912c0f6439ee9e30151694d6f1a62d9053c6"
+        },
+        "02_guard.webp": {
+          "bytes": 176756,
+          "sha256": "2aec0fd9687334954f4687933eb942b23f4d6bf60cec3ac0d1c8b375b112f08e"
+        },
+        "02_guard_play.webp": {
+          "bytes": 701304,
+          "sha256": "df89bc67533a45c7f36cb85b1e320a062099f8663033d498598c87df7ae74702"
+        }
+      }
+    },
+    {
+      "clip": "03_forms",
+      "shot": 23,
+      "sourceFrames": [
+        0,
+        576
+      ],
+      "poster": 337,
+      "crop": [
+        960,
+        540,
+        444,
+        370
+      ],
+      "rate": 2,
+      "files": {
+        "03_forms.gif": {
+          "bytes": 925542,
+          "sha256": "361714e14b3c4825f3e2800a137b4f1c2d1ddd897277dc96485a3a1a9a9fd76d"
+        },
+        "03_forms.webp": {
+          "bytes": 53656,
+          "sha256": "548e6b40a64e36118b3e51afda4f0780aedca3150a6eb56a80824dad64330d1f"
+        },
+        "03_forms_play.webp": {
+          "bytes": 946158,
+          "sha256": "db7f21eb4a96a5799d38aefb1bdfd793b0b457aba07bb7c3d9a291226ff27b9c"
+        }
+      }
+    },
+    {
+      "clip": "04_keeper",
+      "shot": 3,
+      "sourceFrames": [
+        6,
+        345
+      ],
+      "poster": 250,
+      "crop": null,
+      "rate": 1.28,
+      "files": {
+        "04_keeper.gif": {
+          "bytes": 921222,
+          "sha256": "79158a975b1362258dfc4aec300f1db0ceffc1a217bce4b7db171b964b7b9df6"
+        },
+        "04_keeper.webp": {
+          "bytes": 275252,
+          "sha256": "ef0d8d2997ecbd3beaf2d4eb9453312063b506bc6a0637f5dc50acb6d4c2e4dd"
+        },
+        "04_keeper_play.webp": {
+          "bytes": 364564,
+          "sha256": "440a094d95030a857a6fd5bd1eec3eb0024eb3a6f3499bd9ed312894c7618306"
+        }
+      }
+    },
+    {
+      "clip": "05_night",
+      "shot": 7,
+      "sourceFrames": [
+        76,
+        266
+      ],
+      "poster": 167,
+      "crop": [
+        1504,
+        846,
+        208,
+        100
+      ],
+      "rate": 1,
+      "files": {
+        "05_night.gif": {
+          "bytes": 894333,
+          "sha256": "575fc1f5942ea522ff4becc3553047ccdead70551e0980233d00dea94d737fa0"
+        },
+        "05_night.webp": {
+          "bytes": 169052,
+          "sha256": "671a09edc0c4f9ded07f181f4a3fae74a4e8e3cb1a7f4fd334d847a35c63cdd6"
+        },
+        "05_night_play.webp": {
+          "bytes": 609690,
+          "sha256": "5411cc5b046cef1e790b9cd818e477764c84a02325ff96904f8c3de079810a2f"
+        }
+      }
+    },
+    {
+      "clip": "06_wyrm",
+      "shot": 10,
+      "sourceFrames": [
+        213,
+        425
+      ],
+      "poster": 402,
+      "crop": null,
+      "rate": 1,
+      "files": {
+        "06_wyrm.gif": {
+          "bytes": 767233,
+          "sha256": "6c01ee54365efe2d839aa3b2e0b4afc194ce66f106c3473712948f0ca717ab7b"
+        },
+        "06_wyrm.webp": {
+          "bytes": 451646,
+          "sha256": "4085b007dd315841aaa090d5871dc4bfb9706c4b7fe0d6fb5cfe340f4173c6b2"
+        },
+        "06_wyrm_play.webp": {
+          "bytes": 1582638,
+          "sha256": "35eb0f4de5937f9a4e0901481906d8ea7da4d6041a8b1d5156bb03eb10fc8b69"
+        }
+      }
+    },
+    {
+      "clip": "07_relics",
+      "shot": 28,
+      "sourceFrames": [
+        239,
+        383
+      ],
+      "poster": 312,
+      "crop": null,
+      "rate": 1.25,
+      "files": {
+        "07_relics.gif": {
+          "bytes": 909364,
+          "sha256": "1025ea3ed08c6655666a453ea9debd42aa3a10b315fd82a81dd32bec31fc4569"
+        },
+        "07_relics.webp": {
+          "bytes": 267282,
+          "sha256": "1509b6edb0175f0a5e05480b1d9cac8260551648bfe013197f1e1ee24c3e901d"
+        },
+        "07_relics_play.webp": {
+          "bytes": 1662458,
+          "sha256": "7912f00321d46c16adfdbfb3caa75b4cddd37fe67d4b3ed8d401d238d829ffe9"
+        }
+      }
+    },
+    {
+      "clip": "08_prism",
+      "shot": 24,
+      "sourceFrames": [
+        2170,
+        2388
+      ],
+      "poster": 2240,
+      "crop": null,
+      "rate": 1,
+      "files": {
+        "08_prism.gif": {
+          "bytes": 716759,
+          "sha256": "9cbdf9c787fdc183548ebd735d390a4f31f793bc73c17b64db81e0cd7a24eb9b"
+        },
+        "08_prism.webp": {
+          "bytes": 253896,
+          "sha256": "ecddae465690a7cf0ace84f3d3986268efa8d4163f663a8fce0a5fda762654c0"
+        },
+        "08_prism_play.webp": {
+          "bytes": 1870960,
+          "sha256": "36c2448bc502b3936f75586e8a4dc358ae68d33d2cab4af6afa730ac6c67deeb"
+        }
+      }
+    },
+    {
+      "clip": "09_wells",
+      "shot": 12,
+      "sourceFrames": [
+        57,
+        289
+      ],
+      "poster": 214,
+      "crop": null,
+      "rate": 1,
+      "files": {
+        "09_wells.gif": {
+          "bytes": 983027,
+          "sha256": "45e9172d50092ba60b3009857abdd1ca3ef05dc9f33b059bc8eda4360a4799e2"
+        },
+        "09_wells.webp": {
+          "bytes": 207776,
+          "sha256": "9c93ac7b148c70cd4f43e104f2f46ca11f2c77ed4381bfbd23d409a7f3ad65aa"
+        },
+        "09_wells_play.webp": {
+          "bytes": 989516,
+          "sha256": "3377e54b6af9aeed654746fde1ae7cd79b707c9aa20498634c4b2f28709d7c82"
+        }
+      }
+    },
+    {
+      "clip": "10_auric",
+      "shot": 11,
+      "sourceFrames": [
+        227,
+        473
+      ],
+      "poster": 326,
+      "crop": null,
+      "rate": 1,
+      "files": {
+        "10_auric.gif": {
+          "bytes": 844477,
+          "sha256": "44df1c2347affc5382642f4aca5a2254c6ea064dfc8cc18fedd198ec26055ed1"
+        },
+        "10_auric.webp": {
+          "bytes": 277844,
+          "sha256": "b698426b3f2d002662d1d23cd5d9d24608b3e1c1ed9b1a8360df82b91710fba1"
+        },
+        "10_auric_play.webp": {
+          "bytes": 1093296,
+          "sha256": "1752f6212d3ce06a63778eae14874390d7d1cc2a97f34c66644a4799f449e80d"
+        }
+      }
+    },
+    {
+      "clip": "11_twin",
+      "shot": 14,
+      "sourceFrames": [
+        288,
+        522
+      ],
+      "poster": 369,
+      "crop": null,
+      "rate": 1,
+      "files": {
+        "11_twin.gif": {
+          "bytes": 792698,
+          "sha256": "9169f1086163006ee97d075403d066dcfba026e1593801a36e62f0bd1f1fc733"
+        },
+        "11_twin.webp": {
+          "bytes": 509896,
+          "sha256": "2896d3859a57451db3f7022be7db809db40d1c955331f82b423852a35f0b59bb"
+        },
+        "11_twin_play.webp": {
+          "bytes": 1304726,
+          "sha256": "8d056129aeab6c7c99640ac8adf8e3a003d03d9f72170c3a25cc0afeaf94dd54"
+        }
+      }
+    },
+    {
+      "clip": "12_arrival",
+      "shot": 24,
+      "sourceFrames": [
+        297,
+        674
+      ],
+      "poster": 614,
+      "crop": null,
+      "rate": 1.45,
+      "files": {
+        "12_arrival.gif": {
+          "bytes": 969653,
+          "sha256": "3c948266f4a9d4d6b388077c536e0c576992b09df7b11d38946878d4b9816ce3"
+        },
+        "12_arrival.webp": {
+          "bytes": 247594,
+          "sha256": "5b573f6aff03a9616220d4eeab22af90f5c957309bf31d4d20d05e96e6f2dde1"
+        },
+        "12_arrival_play.webp": {
+          "bytes": 986924,
+          "sha256": "9127183c9c617324c17edc96e5ebc8c1386eccef75ec10b6092153e82b106b22"
+        }
+      }
+    },
+    {
+      "clip": "13_plus",
+      "shot": 24,
+      "sourceFrames": [
+        761,
+        1028
+      ],
+      "poster": 948,
+      "crop": null,
+      "rate": 1.1,
+      "files": {
+        "13_plus.gif": {
+          "bytes": 979220,
+          "sha256": "bb91a045a85c391369ec3ce0188b3727f81023d206a59d2a8bfee8acf06b0381"
+        },
+        "13_plus.webp": {
+          "bytes": 210526,
+          "sha256": "ce450c6c7801479230792cbc52fba968636328810619b84cd801079fcf3669e8"
+        },
+        "13_plus_play.webp": {
+          "bytes": 843506,
+          "sha256": "27936e123b918ac52b8276c2b78907518669a682c0fa1eee35506cbea6eb36d6"
+        }
+      }
+    },
+    {
+      "clip": "14_echo",
+      "shot": 24,
+      "sourceFrames": [
+        1230,
+        1468
+      ],
+      "poster": 1300,
+      "crop": null,
+      "rate": 1,
+      "files": {
+        "14_echo.gif": {
+          "bytes": 993318,
+          "sha256": "ddfe691b760126d6fec0e6db5d9da42a34860d038a84e3ec7a97985442ef5560"
+        },
+        "14_echo.webp": {
+          "bytes": 245568,
+          "sha256": "0fa34c1cb7072f3d2203cdd5c7632f4e9e7e42f1a626e0e6bccd12fc03c82dcb"
+        },
+        "14_echo_play.webp": {
+          "bytes": 990052,
+          "sha256": "3ae11b45943c1e4882781ac589a692f9f881d8fe66787874c8959b0f32997be2"
+        }
+      }
+    },
+    {
+      "clip": "15_triple",
+      "shot": 24,
+      "sourceFrames": [
+        1795,
+        1960
+      ],
+      "poster": 1930,
+      "crop": null,
+      "rate": 1,
+      "files": {
+        "15_triple.gif": {
+          "bytes": 792158,
+          "sha256": "3105ba1a76b50f05608b464fbfc9c4f3974bc090e36fe0ed2334e20c7adfd3ff"
+        },
+        "15_triple.webp": {
+          "bytes": 222170,
+          "sha256": "a5a80d49d25874c419b5498644a1edb464df026c4f450ec647eaa100cc964f73"
+        },
+        "15_triple_play.webp": {
+          "bytes": 1628246,
+          "sha256": "084178d6d1ec287b760f7f0aaa496042d330835ce73a3085c9b02e41c78b6d0e"
+        }
+      }
+    },
+    {
+      "clip": "16_unity",
+      "shot": 21,
+      "sourceFrames": [
+        0,
+        840
+      ],
+      "poster": 401,
+      "crop": [
+        1344,
+        756,
+        288,
+        308
+      ],
+      "rate": 2.2,
+      "files": {
+        "16_unity.gif": {
+          "bytes": 948340,
+          "sha256": "6b3343fec7088c5107d5c2b2c163f1b962f21114c49b0f193093b5067b8f9d7f"
+        },
+        "16_unity.webp": {
+          "bytes": 169768,
+          "sha256": "6543196ef400ec85fc7c7652f8b16ec2c49c30fdf0912f33f587906af7a7c519"
+        },
+        "16_unity_play.webp": {
+          "bytes": 2173926,
+          "sha256": "455348759e88a1a1069d325768c2416ed4ea692b53744db64867dd1e0184a434"
+        }
+      }
+    }
+  ]
+}
