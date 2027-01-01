@@ -14,19 +14,16 @@
 
 ![Source version v2.1.0](docs/badges/version.svg) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
+**One suit of armor for every class. Six swords for wings. A guardian who fights beside you.**<br>
+**一套盔甲，随手中的武器变换形态。背上六剑为翼，身后神影同行。**
+
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="icon_workshop.png"><img src="docs/assets/project_zenith/icon/workshop.gif" width="360" alt="Project Zenith / 天顶计划 - 六剑升空"></picture>
 
 [🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/ProjectZenith/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/ProjectZenith/issues) / [🧩 Collection / 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-[English](#english) / [简体中文](#simplified-chinese) / v2.0.1 (2:42) / [▶ YouTube (EN)](https://youtu.be/2eu3fKDvU5I) / [▶ 哔哩哔哩（中文）](https://www.bilibili.com/video/BV1fq2tzCEPR/) / [📸 Screenshots / 游戏截图](#screenshots) / [📦 Installation / 安装](#installation)
+[English](#english) / [简体中文](#simplified-chinese) / [v2 Huge Update](#huge-update) / [v2 重大更新](#v2-cn)
 
-</div>
-
-<a href="docs/screenshots/v2.md"><img src="docs/third_knock/The_Third_Knock.png" alt="The Third Knock - 16 gameplay clips / 第三下 - 十六段实录"></a>
-
-<div align="center">
-
-*Video unavailable? [Watch 16 gameplay clips](docs/screenshots/v2.md) / 若视频尚未开放，可直接观看十六段实录。*
+v2.0.1 (2:42) / [▶ YouTube (EN)](https://youtu.be/2eu3fKDvU5I) / [▶ 哔哩哔哩（中文）](https://www.bilibili.com/video/BV1fq2tzCEPR/) / [📸 Screenshots / 游戏截图](#screenshots) / [📦 Installation / 安装](#installation)
 
 </div>
 
@@ -34,25 +31,103 @@
 
 ## 🌐 English
 
-**You know the figure that steps in front of a killing blow. Now it steps into the arena.**
+### Remember your first chest?
 
-Leave a room for the Zenith Remnant. Each spirit you bring home fills another line in the record. Take your first challenge with a copper blade still on your belt, then forge your way through seven trials. For the eighth, the Remnant draws two swords.
+Is that copper helmet still in there? Maybe the bee armor you wore in the jungle is next to it. A few chests over, you might even have all four sets you forged after the pillars fell.
 
-- **New here?** One suit answers five kinds of weapons. Swing a sword, trade it for a bow or let the Apparition take the whip. Six blades carry you into the sky.
-- **Back from v1.4?** Keep your character, equipment and presets. Shimmer returns the materials in your old fragments. Visit the Spirit Record for the next hand-in.
-- **Playing together?** Invite your party before the fight. After the duel, speak to the Remnant about outstanding rewards.
+The Zenith brings the swords of your journey back for one last fight. **I wanted the armor that took those hits for you to have its turn.**
+
+Project Zenith adds an armor set you forge piece by piece as you travel through Terraria. It works with all four base classes. Pick up a different weapon in the middle of a fight and the figure behind you changes stance.
+
+**Start with a copper or tin helmet.** Show it to the Guide, then save a room for the Zenith Remnant. Open his Spirit Record to see which foes to hunt and which spirits to bring home. Work on the helm, breastplate and greaves separately. The wings have their own recipe.
+
+Wear all three pieces of Zenith armor and the Apparition takes up the First Fractal. Three crystals store blocks. Light the fourth and you can dodge a blow with all three shields intact.
+
+### One Guardian, Five Answers
+
+| Pick up a weapon | Watch the Apparition |
+| --- | --- |
+| **Solar** / Melee | Double-tap left or right to charge. A Solar double steps in to guard you. Two sword cuts cross where you strike. |
+| **Vortex** / Ranged | Fire once and hear two shots. The second shot costs no ammo. Double-tap Down to phase, then dash as a blade through enemies and thin walls. |
+| **Nebula** / Magic | Keep the Last Prism on target. Build four stacks to complete the star and widen the beam. With a magic weapon and a stack, healing potions restore mana and mana potions can heal you on a cooldown. |
+| **Stardust** / Summon | Your minions and sentries set the rhythm. The Apparition cycles through Dark Harvest, Kaleidoscope and Morning Star. Keep a summon weapon in hand and sustain hits to call a Zenith Stardust Dragon. It needs no minion slots and can fly alongside the original. |
+| **Empyrean** / Throwing and rogue | Pin a target and throw. A gravity well draws enemies together. Press **comma** to toggle guidance and **period** to cycle targets. Calamity stealth strikes give the throw an extra kick. |
+
+Thorium's Thrower calls on Empyrean. Bard and damaging Healer attacks light up Nebula. Each keeps its own damage type.
+
+### Six blades for wings
+
+Equip **Zenith Wings**. Hold **Down + Jump** to ride a blade, release Jump to dive, or wear the full set and hold **Up + Jump** to climb. Land hits to charge the six swords. Attack when they're ready and watch them leave the formation in pairs. On their way back, they can heal you.
+
+First Fractal echoes inflict **Zenith Pressure**. The mark deals damage over time, weakens the enemy's attacks and chips away at its defense. Draw the **Zenith** in full armor and the echoes turn gold. The sword awakens as **Unbound** even before you earn the Sigil.
+
+The Goblin Tinkerer can roll accessory modifiers on armor and vanity pieces, pets and light pets, minecarts, mounts and hooks. Craft or pick up the three final armor pieces, Zenith Wings and the Zenith on one character to unlock Unbound modifiers. Once recorded, the items can go back in the chest.
+
+<a id="huge-update"></a>
+
+### 🌙 v2 Huge Update - The Third Knock
+
+> I always stood behind you. Today, let me see you draw your blade.
+
+The first time you met, the Remnant nudged your copper shortsword half an inch forward. Seven trials later, there's a knock at the door. Then another. The third comes from your side.
+
+- **Eight trials.** Offer spirits to the Remnant and challenge him for free, alone or with friends. Wait for your party to join the roster. After a win, buy portable seals with gel and coins. A seal is spent only when the fight starts.
+- **The last door.** Clear the first seven trials, finish forging and check the finale page for any missing gear, spirits and the two Divine Souls. For Light, release a Prismatic Lacewing in the Hallow and fight the empowered Empress entirely in daylight. For Darkness, fight the Empress by night or seek the Primordial Wyrm in Calamity's Abyss.
+- **A duel with the Zenith God.** The figure behind you takes solid form. He brings the Unbound Zenith and the First Fractal. Ten more swords circle overhead. Read the cross and X slashes, slip past the dragon and find a gap between eight turning beams.
+- **The spoils.** Your first victory over the Zenith God in each world earns five Unity Gel. On Expert or higher, one is in the bag and four await you at the Remnant. Rematches award one. Save a spare Zenith. The Sigil, Mirage, Rune, Pact and Scroll each take a sword and bring Unbound bonuses to weapons of their class. Hang a trophy, change a Master relic's finish in Shimmer or hold **Shift** to read a chapter of his story.
+
+**Back from v1.4?** Keep your gear and presets. Drop retired fragments in Shimmer for their materials. The Spirit Record recognizes some past victories. Spirit offerings and trial wins have their own entries.
 
 <a id="simplified-chinese"></a>
 
 ## 🇨🇳 简体中文
 
-**你见过他替你挡下最后一击。这一次，他站到了你对面。**
+### 还记得第一只箱子放在哪儿吗？
 
-给天顶残魂留一间空房。每带回一枚神魄，册子上就多出一行旧事。腰间那把铜短剑先别急着卖。走过七阶试炼，第八场，他会亲自拔剑。
+那顶陪你下过矿洞的铜盔，旁边也许还放着沾了蜂蜜的蜜蜂盔甲。再往后翻几只箱子，说不定还能凑齐四座天界柱倒下后，你亲手做的那四套战甲。
 
-- **第一次来？** 换把武器试试。神影会随你挥剑、替你补上一箭，也会接过长鞭。起跳，脚下六剑就是你的翅膀。
-- **从 v1.4 回来？** 角色、装备和预设都能沿用。旧碎片投入微光，找残魂打开「神魄与试炼」，看看还缺哪一笔。
-- **和朋友一起？** 开战前先入阵。散场后少拿了首胜奖励，记得回去找残魂。
+天顶剑让一路挥过的剑再度并肩。**我也想让那些替你挡过伤害的盔甲，陪你再战一次。**
+
+天顶计划给泰拉瑞亚添了一套能沿途锻造、供全职业共用的盔甲。原版四职业都能穿。打到一半，收起弓，换上鞭子，看看身后的神影会做什么。
+
+**先带一顶铜盔或锡盔去问向导。** 给天顶残魂留一间房，翻开「神魄与试炼」，看看下一位要找的老对手、下一枚要交的神魄。头、胸、腿可以分开锻造，天顶之翼另有配方。
+
+穿齐 **天顶战盔、天顶胸甲和天顶护胫**，神影便在你身后握起第一分形。三枚结晶为格挡蓄力。第四枚亮起时，你能先闪过一击，把三层护盾都留下来。
+
+### 一位神影，五种回应
+
+| 你手中的武器 | 身后的回应 |
+| --- | --- |
+| **日耀** / 近战 | 双击左、右任一方向键冲进敌阵，日耀分身上前格挡。你一剑挥下，两道剑痕在敌群中交错。 |
+| **星璇** / 远程 | 一发子弹，两声枪响。神影镜射不额外消耗弹药。双击下键进入虚化，再冲刺就能化剑穿敌，越过薄墙。 |
+| **星云** / 魔法 | 让终极棱镜照住敌人。第四层亮起，六芒星合拢，光束也随之变宽。手持法器且至少有一层增幅时，喝红药回蓝，喝蓝药还能回血，回血有冷却。 |
+| **星尘** / 召唤 | 仆从与哨兵命中，神影依次挥出暗黑收割、万花筒和晨星。第四鞭交给你。手持召唤武器持续命中，还能唤来不占栏位的天顶星尘龙。你的星尘龙有伴了。 |
+| **皇天** / 投掷与盗贼 | 锁定目标，掷出飞刃，黑洞把一群敌人拽到一处。默认按 **逗号** 切换制导，按 **句号** 轮换目标。灾厄盗贼还能借潜伏攻击增强这一击。 |
+
+装了瑟银？投手唤起皇天，吟游诗人和牧师的伤害类攻击点亮星云。武器保留原有的伤害类型。
+
+### 六剑为翼
+
+戴上 **天顶之翼**，按住 **下 + 跳跃** 御剑悬停，松开跳跃便可俯冲。穿齐天顶套再按住 **上 + 跳跃** 加速升空。一路命中，六剑逐柄蓄能，蓄满后再出手，六剑两两出鞘，归位时还能替你回一口血。
+
+第一分形的回响会给敌人留下 **天顶威压**。印记持续造成伤害，削弱敌人的攻击，逐步削去防御。穿齐三件盔甲，拔出 **天顶剑**，回响便会染成金色。还没拿到剑印，这把剑就能 **全解放**。
+
+哥布林工匠也有了新活。盔甲、时装、宠物、光照宠物、矿车、坐骑和抓钩都能重铸饰品词缀。同一角色制作或拾取过三件天顶盔甲、天顶之翼和天顶剑，还能解锁全解放词缀。登记过的装备，放心放回箱子。
+
+<a id="v2-cn"></a>
+
+### 🌙 v2 重大更新 - 第三下
+
+> 「以前我总站在你身后。今天，让我看看你拔剑的样子。」
+
+初见时，他只替你把铜短剑往前送了半寸。七场试炼过后，门里传来两声轻响。第三下，响在你这一边。
+
+- **八阶试炼。** 交付神魄，找残魂邀战。一个人也好，叫上朋友也好，第一场免费，第一百场也免费。组队记得等队友入阵。打赢之后可用凝胶和钱币买便携试炼印，开战才扣。
+- **走到门前。** 完成前七阶和终阶锻造，翻开终章页，核对还差的装备、神魄与光暗神魂。收集神魂之光时，去神圣地放飞七彩草蛉，趁白昼击败强化的光之女皇，全程伤害都要打在白天。神魂之暗在独立版找夜间女皇，灾厄路线则去深渊找始源妖龙。
+- **天顶神，完全显现。** 那个替你挡刀的家伙有了实体，站到了你对面。他带了两把剑，全解放天顶剑和第一分形。哦，头顶那十把也算他带的。看清十字斩与 X 字斩的起手，避开龙首，再从八道旋转的光束之间找条生路。
+- **带回战利品。** 角色在本世界首胜天顶神可得五枚天人合一凝胶，专家及以上袋中一枚，另找残魂领四枚，复战每胜一枚。剑印、幻术、符文、契约与卷轴能让对应职业的武器获得全解放加成。每件都要用一把天顶剑，别把备用那把卖了。纪念章挂上墙，大师圣物投入微光可换色。捡到传颂之物，按住 **Shift** 读一读他没说出口的话。
+
+**从 v1.4 回来？** 装备和预设都能沿用。旅途起点、终点的旧碎片投入微光即可返还材料。残魂记得一部分旧敌，神魄交付和试炼胜场另记。
 
 **[Eight trials, migration and rewards / 八阶试炼、旧档与奖励](docs/trials.md)**
 
@@ -62,7 +137,13 @@ Leave a room for the Zenith Remnant. Each spirit you bring home fills another li
 
 ### v2.0.1 - The Third Knock / 第三下
 
-[Trailer and all 16 clips / 双语预告与全部十六段实录](docs/screenshots/v2.md#replays)
+<a href="docs/screenshots/v2.md"><img src="docs/third_knock/The_Third_Knock.png" alt="The Third Knock - 16 gameplay clips / 第三下 - 十六段实录"></a>
+
+<div align="center">
+
+[Bilingual trailer / 双语预告](docs/screenshots/v2.md) &nbsp; | &nbsp; [All 16 clips / 十六段实机回放](docs/screenshots/v2.md#replays)
+
+</div>
 
 From the first parry to the last turn of the prisms. Select a title for the still frame.  
 从替你挡刀的神影，到八束棱镜交汇的那一刻。点击标题查看高清静帧。
@@ -127,14 +208,6 @@ From the first parry to the last turn of the prisms. Select a title for the stil
 **tModLoader 1.4.4 Stable.** Existing characters and worlds work. Install the same version on the server and every client. The four base classes work with Project Zenith alone. Compatible throwing weapons can use Empyrean. Calamity supplies rogue stealth strikes.
 
 **适用于 tModLoader 1.4.4 稳定版。** 已有角色和世界可以继续使用。联机时，服务端与所有玩家安装相同版本。原版四职业无需其他模组，皇天支持适配的投掷武器，潜伏攻击由灾厄提供。
-
-**Show equipment rarity** under **Local Settings / Status display** adds the current rarity below the name of vanilla and modded gear. Standard colors include their rank, such as Rank 11 for Purple. Special rarities keep their names. Turning it off leaves the name and its colors intact.
-
-If frames drop, try **Local Settings / Appearance / Reduce effects**. Choose **Disable effects** to hide the six blades and halo as well. With OTC 5.1, **Follow OTC opacity** lets you fade the Apparition while keeping the blades bright.
-
-在 **本地设置 / 状态显示** 中可切换 **显示装备稀有度**。普通稀有度显示等级和颜色，例如紫色对应 11 级。特殊稀有度保留专名，关闭后保留原有名称和颜色。
-
-跑图或战斗掉帧时，可在 **本地设置 / 外观** 开启 **精简特效**。想连六剑和光环也一起隐藏，选择 **关闭特效**。装有 OTC 5.1 时，开启 **跟随 OTC 透明度**，还能单独调淡神影，保留六剑的亮度。
 
 <a id="art-in-motion"></a>
 
