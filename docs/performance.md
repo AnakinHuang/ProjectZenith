@@ -22,6 +22,10 @@ At 32 or more illuminated edges, the slash first rejects groups outside an ordin
 
 斩波达到 32 条边时，先排除普通弹幕轨迹触及不到的整组线段。手持武器仍走原判定。候选线段按原顺序精确求交，线段列表按需扩容。
 
+The Zenith God's cross, X and counter waves use the stage VII crest at the centre of the arc, scaled by the 1.70 body ratio. The nominal width grows from 72 to 96 world pixels. Two-pixel tips, the centreline, reach, timing and melee segments are unchanged. The same segment widths drive the ribbon, player contact and projectile clearing, including the counter double.
+
+天顶神的十字、X 字和反击斩按七阶弧心厚度与实体母版的 1.70 倍比例换算。波心标称厚度从出手的 72 世界像素逐渐增至 96，两端仍收至 2 像素。弧线中心、延伸距离、时序和近身剑刃不变。绘制、玩家受击与清弹共用线段宽度，虚化分身反击同样生效。
+
 ## Atlas audit / 图集核对
 
 Run `python -B docs/audit_atlas.py` from the checkout. It reads PNG dimensions and the three binary tables, checks rectangle bounds and overlap, counts references and reports the first frame that uses each page. It does not rewrite assets.

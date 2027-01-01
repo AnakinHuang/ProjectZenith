@@ -284,7 +284,8 @@ public sealed partial class GodStrike {
             if(!live){
                 if(Style==GodShot.Edge){
                     float f=Math.Clamp((WaveEnd-Steel(a).Wave)/14f,0,1);
-                    GodArt.Bar(b,u,v,6,tone*(f*.52f));
+                    GodArt.Bar(b,u,v,e.Width,tone*(f*.34f));
+                    GodArt.Bar(b,u,v,e.Width*.64f,Color.Lerp(tone,Color.White,.32f)*(f*.18f));
                 }else{
                     GodArt.Bar(b,u,v,4,tone*.9f);
                     if(Style==GodShot.Rays)GodArt.Bar(b,u,v,e.Width,tone*.16f);

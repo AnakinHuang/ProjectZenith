@@ -204,20 +204,29 @@ public sealed partial class GodStrike:ModProjectile {
         if(TrialImpact.Slab(p.X,d.X,box.Width/2,ref lo,ref hi)&&TrialImpact.Slab(p.Y,d.Y,box.Height/2,ref lo,ref hi)
            &&hi>lo&&d.LengthSquared()>.01f)shape.Add(new(u+d*lo,u+d*hi,w,tint));
     }
-    internal static float BladeWidth(float x){
+    // Tier VII at the front of the ribbon (u = UnitX), in world pixels.
+    // Use the authored body ratio, not the configurable avatar or NPC hitbox.
+    // The centreline, aperture, travel and two-pixel tips stay in world space.
+    internal static float CrestWidth(float radius){
+        const float mass=.43f+.73f*.5f+.83f,body=1.70f;
+        float t=Math.Clamp(radius/500f,0,1);
+        float width=(25f+10f*t*t*(3-2*t))*mass*body;
+        return 2*MathF.Round(width*.5f);
+    }
+    internal static float BladeWidth(float x,float crest){
         float f=Math.Clamp(1-MathF.Abs(x),0,1);
-        return 2+52*f*(1.5f-.5f*f);
+        return 2+(crest-2)*f*(1.5f-.5f*f);
     }
     private void Arc(Vector2 axis,float r,int tint){
         Vector2 c=Projectile.Center,side=new(-axis.Y,axis.X);
-        float depth=TrialImpact.Depth(r),sweep=TrialImpact.Opening(depth);
+        float depth=TrialImpact.Depth(r),sweep=TrialImpact.Opening(depth),crest=CrestWidth(r);
         Vector2 Point(int i){
             var u=TrialImpact.Axis(i,sweep);
             return c+axis*(r*u.X)+side*(depth*u.Y);
         }
         var from=Point(0);
         for(int i=1;i<=TrialImpact.Sectors;i++){
-            var to=Point(i);Line(from,to,BladeWidth((2*i-1f)/TrialImpact.Sectors-1),tint);from=to;
+            var to=Point(i);Line(from,to,BladeWidth((2*i-1f)/TrialImpact.Sectors-1,crest),tint);from=to;
         }
     }
     private void Cut(ZenithGod a){
