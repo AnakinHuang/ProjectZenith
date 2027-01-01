@@ -17,9 +17,15 @@ internal sealed class AscentCanvas
     private readonly Tile[] tiles=new Tile[HalfShade+2];
     private readonly record struct Tile(int Width,int Height,uint[] Pixels);
 
-    internal AscentCanvas(byte[] data,int width=Width,int height=Height){
-        stride=width;rows=height;
-        Pixels=new uint[stride*rows];
+    // Decode the canonical plates once. Pixels of a source tile are read-only.
+    // Cutouts, shadow halves, framebuffers and projection state stay per canvas.
+    private static Tile[] source;
+    internal static void ResetSource()=>source=null;
+    internal static AscentCanvas Open(Func<byte[]> read,int width=Width,int height=Height)
+        =>new(source??=Decode(read()),width,height);
+    internal AscentCanvas(byte[] data,int width=Width,int height=Height):this(Decode(data),width,height){}
+    private static Tile[] Decode(byte[] data){
+        var tiles=new Tile[256];
         using var stream=new DeflateStream(new MemoryStream(data,false),CompressionMode.Decompress);
         using var rd=new BinaryReader(stream);
         if(rd.ReadUInt32()!=0x35415a50)throw new InvalidDataException("PZA5");
@@ -31,6 +37,12 @@ internal sealed class AscentCanvas
             stream.ReadExactly(bytes);
             tiles[i]=new(w,h,pixels);
         }
+        return tiles;
+    }
+    private AscentCanvas(Tile[] plates,int width,int height){
+        stride=width;rows=height;
+        Pixels=new uint[stride*rows];
+        Array.Copy(plates,tiles,plates.Length);
         if(width==2*FieldProjection.Side){
             for(int i=0;i<9;i++){
                 // Cut half-plates from the matching costume, never the face.

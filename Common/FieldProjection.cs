@@ -22,7 +22,7 @@ public sealed class FieldProjection : ModSystem
     }
     private Texture2D Render(Ascension a){
         var device=Main.instance.GraphicsDevice;
-        canvas??=new AscentCanvas(Mod.GetFileBytes("Art/AscentStage.bin"),2*Side,Rows);
+        canvas??=AscentCanvas.Open(()=>Mod.GetFileBytes("Art/AscentStage.bin"),2*Side,Rows);
         if(sheet==null || sheet.IsDisposed || sheet.GraphicsDevice!=device){
             sheet?.Dispose();
             sheet=new Texture2D(device,2*Side,Rows);

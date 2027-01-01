@@ -11,12 +11,12 @@ namespace ProjectZenith.Common;
 
 public sealed partial class CelestialArt
 {
-    static Asset<Texture2D> bloodBody,bloodSuit,bloodWing,bloodSight,bloodWell,bloodMist,bloodCorona;
+    static Asset<Texture2D> bloodBody,bloodSuit,bloodWing,bloodSight,bloodMist;
     static void LoadEmpyrean()
     {
         Asset<Texture2D> Get(string name) => ModContent.Request<Texture2D>("ProjectZenith/Art/Empyrean"+name);
         bloodBody=Get("Spirit"); bloodSuit=Get("Armor"); bloodWing=Get("Wings");
-        bloodSight=Get("Sight"); bloodWell=Get("Well"); bloodMist=Get("Mist"); bloodCorona=Get("Corona");
+        bloodSight=Get("Sight"); bloodMist=Get("Mist");
     }
     internal static void RogueWear(List<DrawData> cache,float weight)
     {
@@ -28,7 +28,7 @@ public sealed partial class CelestialArt
     // hides the spirit, changes gravity, mounts or leaves the viewport.
     public override void PostDrawTiles()
     {
-        if (Main.dedServ || Main.gameMenu || bloodWell==null || Rig==null) return;
+        if (Main.dedServ || Main.gameMenu || Rig==null) return;
         float opacity=OpacityLink.Effects;
         bool simple=VortexDisplay.CurrentDetail!=EffectDetail.Full || opacity<=0;
         bool open=false;

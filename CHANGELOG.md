@@ -1,5 +1,19 @@
 # 📋 Changelog
 
+## 2.1.0 - Before the Draw / 拔剑之前
+
+English
+
+- Trial artwork begins loading while you prepare. The opening, both endings and all sword poses keep their original frames.
+- Active armour, vanity and wings keep their textures. Idle pages can be released between looks and encounters.
+- Both ascent scenes share the same source tiles. The Zenith God now draws projectiles in fewer passes through the list and skips distant groups of slash segments before testing contact.
+
+简体中文
+
+- 备战时提前读取试炼画面。开场、双退场和每一式剑招都保留原来的帧。
+- 正在使用的盔甲、时装和剑翼会保留贴图。换装或战斗结束后，闲置的贴图可以逐步释放。
+- 两种升阶演出共用同一套底图。天顶神绘制弹幕时少遍历两次列表，扩散斩先排除远离弹幕的弧段，再逐段检查接触。
+
 ## 2.0.1 - The Third Knock / 第三下
 
 English

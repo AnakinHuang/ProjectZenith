@@ -47,7 +47,7 @@ public sealed class AscentTheatre : ModSystem
         if(!z.Full || rank<1)return true;
         float t=a.Time;
         var device=Main.instance.GraphicsDevice;
-        canvas??=new AscentCanvas(Mod.GetFileBytes("Art/AscentStage.bin"));
+        canvas??=AscentCanvas.Open(()=>Mod.GetFileBytes("Art/AscentStage.bin"));
         if(surface==null||surface.IsDisposed||surface.GraphicsDevice!=device){
             surface?.Dispose();
             surface=new Texture2D(device,AscentCanvas.Width,AscentCanvas.Height);

@@ -2,7 +2,6 @@ using System;
 using System.IO;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using Terraria;
 using Terraria.ID;
 using Terraria.GameContent;
@@ -14,21 +13,20 @@ internal readonly record struct DivineFrame(int Page,Rectangle Box,Vector2 Origi
 public sealed class GodArt:ModSystem {
     private const string Path="Remnant/Sanctum/";
     private static DivineFrame[] frames;
-    private static Texture2D[] sheets;
     public override void Load(){
         // The exact same coordinates are available on a headless server.
         using var r=new BinaryReader(new MemoryStream(Mod.GetFileBytes(Path+"Poses.bin")));
-        frames=new DivineFrame[1335];sheets=new Texture2D[8];
+        frames=new DivineFrame[1335];
         Vector2 Read()=>new(r.ReadInt16(),r.ReadInt16());
         for(int i=0;i<frames.Length;i++){
             int sheet=r.ReadInt16();
             var rect=new Rectangle(r.ReadInt16(),r.ReadInt16(),r.ReadInt16(),r.ReadInt16());
             frames[i]=new(sheet,rect,-Read(),Read(),Read(),Read(),Read());
-            if((uint)sheet>=sheets.Length||rect.Width<=0||rect.Height<=0)throw new InvalidDataException("Sanctum atlas frame "+i);
+            if((uint)sheet>=8||rect.Width<=0||rect.Height<=0)throw new InvalidDataException("Sanctum atlas frame "+i);
         }
         if(r.BaseStream.Position!=r.BaseStream.Length)throw new InvalidDataException("Sanctum atlas version");
     }
-    public override void Unload(){frames=null;sheets=null;}
+    public override void Unload(){frames=null;}
     internal static DivineFrame Get(int frame)=>frames[frame];
     internal static int Pose(ZenithGod a)=>a.Blade&&a.Time<a.ClipEnd?
         a.Steel.Atlas:
@@ -36,7 +34,7 @@ public sealed class GodArt:ModSystem {
     internal static Vector2 Snap(Vector2 p)=>new(2*Round(p.X*.5f),2*Round(p.Y*.5f));
     internal static void Paste(SpriteBatch b,int index,Vector2 pos,int face,Color color,float scale=2,float angle=0){
         var f=frames[index];
-        Texture2D tex=sheets[f.Page]??=ModContent.Request<Texture2D>("ProjectZenith/"+Path+"Pose"+f.Page,AssetRequestMode.ImmediateLoad).Value;
+        Texture2D tex=TexturePages.Pose(f.Page);
         var origin=f.Origin;
         if(face<0)origin.X=f.Box.Width-origin.X;
         b.Draw(tex,Snap(pos),f.Box,color,angle,origin,scale,face<0?SpriteEffects.FlipHorizontally:SpriteEffects.None,0);
@@ -44,7 +42,7 @@ public sealed class GodArt:ModSystem {
     internal static void Portrait(SpriteBatch b,Rectangle area,Color color){
         float size=Math.Min(area.Width/205f,area.Height/218f);
         Vector2 p=area.Center.ToVector2()+new Vector2(0,7*size);
-        foreach(int i in new[]{36,720,722})Paste(b,i,p,1,color,size);
+        Paste(b,36,p,1,color,size);Paste(b,720,p,1,color,size);Paste(b,722,p,1,color,size);
     }
     internal static void Bar(SpriteBatch b,Vector2 a,Vector2 z,float width,Color tint){
         a=Snap(a);z=Snap(z);var d=z-a;

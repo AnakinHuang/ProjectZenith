@@ -2,7 +2,6 @@ using System;
 using System.IO;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -98,7 +97,8 @@ public sealed partial class ZenithArrival {
         }
         var g=Main.instance.GraphicsDevice;
         if(sheets==null)Prepare(Mod.GetFileBytes(Root+"Rise.bin"),
-            i=>ModContent.Request<Texture2D>(Mod.Name+"/"+Root+"Sheet"+i,AssetRequestMode.ImmediateLoad).Value);
+            TexturePages.Opening);
+        else TexturePages.Bind(sheets,true);
         var view=Screen(g);
         var at=(origin-Main.screenPosition-new Vector2(view.Left,view.Top))*.5f;
         int moment=Battle?Math.Min(Ready,Age):Age;

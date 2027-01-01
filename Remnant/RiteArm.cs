@@ -164,7 +164,7 @@ internal static partial class RiteArt {
         Color tint=Color.Lerp(Color.White,new Color(180,173,224),.30f*Max(0,-pose.Depth));
         View(b,face,pose.Hand,d,pose.Row,0,tint);
     }
-    private static Texture2D ViewAtlas=>ModContent.Request<Texture2D>("ProjectZenith/Remnant/BladeViews",AssetRequestMode.ImmediateLoad).Value;
+    private static Texture2D ViewAtlas=>TexturePages.Image("Remnant/BladeViews");
     // The title player retains the original complete Zenith inlay.
     private static Texture2D ReleasedEdge=>ModContent.Request<Texture2D>("ProjectZenith/Art/ZenithHeld",AssetRequestMode.ImmediateLoad).Value;
     private static Texture2D OrdinaryEdge=>ModContent.Request<Texture2D>("ProjectZenith/Remnant/HandSteel",AssetRequestMode.ImmediateLoad).Value;

@@ -2,7 +2,6 @@ using System;
 using System.IO;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -95,7 +94,8 @@ public sealed partial class ZenithFarewell {
         if(!Visible()||WaitForSample){if(!running&&painter!=null)Release();return;}
         var g=Main.instance.GraphicsDevice;
         if(sheets==null)Prepare(Mod.GetFileBytes(Root+"Fall.bin"),
-            i=>ModContent.Request<Texture2D>(Mod.Name+"/"+Root+"Fall"+i,AssetRequestMode.ImmediateLoad).Value);
+            TexturePages.Ending);
+        else TexturePages.Bind(sheets,false);
         viewport=Screen(g);
         Vector2 start=Main.screenPosition+new Vector2(viewport.Left,viewport.Top);
         Compose(g,cue.Cut,age,side,viewport.Width/2,viewport.Height/2,ModContent.GetInstance<VortexDisplay>().DisableEffects,

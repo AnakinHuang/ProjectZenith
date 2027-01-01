@@ -79,6 +79,7 @@ public sealed partial class GodStrike:ModProjectile {
     private bool tracking;
     private Vector2[] links;
     private List<LitEdge> shape;
+    private EdgeGroups groups;
     private int arcStart;
     private bool[] marked;
     private Vector2 flight;
@@ -123,7 +124,7 @@ public sealed partial class GodStrike:ModProjectile {
     public override void SetDefaults(){
         Projectile.width=Projectile.height=20;Projectile.hostile=true;Projectile.penetrate=-1;
         Projectile.tileCollide=false;Projectile.ignoreWater=true;Projectile.timeLeft=1200;
-        Age=0;Count=2;shape=new(160);marked=null;links=null;
+        Age=0;Count=2;shape=new();groups=null;marked=null;links=null;
     }
     public override bool ShouldUpdatePosition()=>false;
     public override void SendExtraAI(BinaryWriter w){
@@ -234,6 +235,7 @@ public sealed partial class GodStrike:ModProjectile {
         arcStart=shape.Count;
         int t=pose.Wave;
         if(t>=0){
+            shape.EnsureCapacity((pose.Move==GodMove.Counter?1:2)*TrialImpact.Sectors+2);
             float f=Math.Clamp(t/65f,0,1),r=96+2140*f*(.86f+.14f*f);
             if(!DuelField.Bounded)r+=(TrialImpact.OpenExtent-2236)*Math.Clamp((t-65)/64f,0f,1f);
             Vector2 d=new(pose.Face,0);
@@ -241,17 +243,23 @@ public sealed partial class GodStrike:ModProjectile {
             else {Arc(d,r,pose.Move==GodMove.Counter?1:2);if(pose.Move==GodMove.Plus)Arc(Vector2.UnitY,r,1);}
         }
         if(!Bright(a))return;
+        bool broad=shape.Count>=32;
+        if(broad)(groups??=new()).Build(shape);
         List<Projectile> packet=null;
         foreach(var q in Main.ActiveProjectiles){
             if(!BladeContact.Candidate(q))continue;
             bool held=BladeContact.Controller(q);
             if(!held&&(!SoulWorld.Host||!DuelField.Inside(q.Center)))continue;
-            foreach(var e in shape){
-                if(held){if(BladeContact.Probe(q,e.A,e.B,e.Width))break;continue;}
-                if(!e.Intercepts(q))continue;
-                if(Main.netMode==NetmodeID.Server)(packet??=new()).Add(q);
-                q.active=false;break;
+            if(held){
+                foreach(var e in shape)if(BladeContact.Probe(q,e.A,e.B,e.Width))break;
+                continue;
             }
+            bool hit=false;
+            if(broad)hit=groups.Intercepts(shape,q);
+            else foreach(var e in shape)if(e.Intercepts(q)){hit=true;break;}
+            if(!hit)continue;
+            if(Main.netMode==NetmodeID.Server)(packet??=new()).Add(q);
+            q.active=false;
         }
         if(packet!=null)SoulWire.Dispel(packet);
     }

@@ -9,7 +9,10 @@
 **你的旅途，由你掌控。**<br>
 *From a copper helm to a crown of stars.*
 
-![Source version v2.0.1](docs/badges/version.svg) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
+> **v2.1.0 dev** / [Performance testing / 性能验证](docs/performance.md)
+> The live version and trailer are v2.0.1. 工坊正式版和实录均为 v2.0.1。
+
+![Source version v2.1.0](docs/badges/version.svg) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="icon_workshop.png"><img src="docs/assets/project_zenith/icon/workshop.gif" width="360" alt="Project Zenith / 天顶计划 - 六剑升空"></picture>
 

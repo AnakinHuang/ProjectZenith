@@ -77,7 +77,7 @@ public partial class TrialAvatar {
 public sealed partial class CelestialArt {
     internal static Texture2D RackSheet(int key){
         if(key is >=5 and <=9)return TrialHorizon.Sheet;
-        if(key==4)return bloodWell.Value;
+        if(key==4)return TexturePages.Image("Art/EmpyreanWell");
         if(key==1)return halo.Value;
         if(key==2||key==3)return Material(key+1,"Arcs");
         bool small=key/10 is 2 or 4,lit=key>=30;

@@ -66,6 +66,7 @@ public sealed partial class RemnantDesk:ModSystem {
     internal static bool IsOpen=>keeper>=0;
     internal static bool InShop=>IsOpen&&cursor.Trading;
     private static int stage=>cursor.Stage;
+    internal static bool PreviewFinal=>IsOpen&&stage==8;
     private static bool wasDown,click;
     private static float z;
     private static Vector2 anchor;

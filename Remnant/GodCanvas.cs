@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -7,6 +8,7 @@ namespace ProjectZenith.Common;
 // One native 2x2 grid for body, rays, arc tips and foreground. Camera zoom
 // never changes the simulation. Render in a separate pass, outside world batches.
 public sealed class GodCanvas:ModSystem {
+    private static readonly List<GodStrike> foreground=new();
     private static SpriteBatch painter;
     private static BasicEffect ribbon;
     private static RenderTarget2D scene;
@@ -46,14 +48,17 @@ public sealed class GodCanvas:ModSystem {
             g.SetRenderTarget(scene);g.Clear(Color.Transparent);
             painter.Begin(SpriteSortMode.Deferred,BlendState.AlphaBlend,SamplerState.PointClamp,DepthStencilState.None,
                 RasterizerState.CullNone,null,Matrix.CreateScale(.5f,.5f,1f));
-            foreach(var q in Main.ActiveProjectiles)if(q.ModProjectile is GodStrike well&&well.Style is GodShot.Well or GodShot.Trace&&well.Belongs(a))
-                well.Paint(painter,start,a);
-            GodArt.Draw(painter,a,start);
-            foreach(var q in Main.ActiveProjectiles)if(q.ModProjectile is GodStrike s&&s.Style is not (GodShot.Well or GodShot.Trace)&&s.Belongs(a))
-                s.Paint(painter,start,a);
-            painter.End();
+            // Partition in slot order; wells and traces stay behind the actor.
             foreach(var q in Main.ActiveProjectiles){
-                if(q.ModProjectile is not GodStrike edge||!edge.Belongs(a)||!edge.HasWave(a))continue;
+                if(q.ModProjectile is not GodStrike s||!s.Belongs(a))continue;
+                if(s.Style is GodShot.Well or GodShot.Trace)s.Paint(painter,start,a);
+                else foreground.Add(s);
+            }
+            GodArt.Draw(painter,a,start);
+            foreach(var s in foreground)s.Paint(painter,start,a);
+            painter.End();
+            foreach(var edge in foreground){
+                if(!edge.HasWave(a))continue;
                 ribbon??=new BasicEffect(g){VertexColorEnabled=true,TextureEnabled=false,
                     Projection=Matrix.CreateOrthographicOffCenter(0,scene.Width,scene.Height,0,0,1)};
                 g.BlendState=BlendState.AlphaBlend;g.RasterizerState=RasterizerState.CullNone;
@@ -61,6 +66,7 @@ public sealed class GodCanvas:ModSystem {
             }
             battle=a.Battle;
         }finally{
+            foreground.Clear();
             g.SetRenderTargets(old);g.Viewport=viewport;g.ScissorRectangle=scissor;
             g.BlendState=blend;g.DepthStencilState=depth;g.RasterizerState=raster;g.SamplerStates[0]=sampling;
         }

@@ -83,9 +83,8 @@ public sealed partial class CelestialArt : ModSystem
             TextureAssets.Item[ItemID.Zenith] = originalItem;
         originalItem = zenithEdge = heldAtlas = null;
         panoply=visorStyles=collaredVisors=null;
-        materials.Clear();
         Rig = null;
-        bloodBody=bloodSuit=bloodWing=bloodSight=bloodMist=bloodWell=bloodCorona=null;
+        bloodBody=bloodSuit=bloodWing=bloodSight=bloodMist=null;
         stellarBody=stellarSuit=stellarWing=stellarSeal=null;
         verdant=veil=optic=sunSpirit=sunArmor=sunHalfSpirit=sunHalfArmor=solarStride=riftEcho=astralStaff=null;
         spectrum = regalia = seal = null;
@@ -356,12 +355,12 @@ public sealed partial class CelestialArt : ModSystem
                 origin=new Vector2(16);
             }
             else if(i==CelestialRig.BloodWell) {
-                sprite=bloodWell.Value;
+                sprite=TexturePages.Image("Art/EmpyreanWell");
                 area=new Rectangle(part.Shine%12*125,part.Shine/12*85,125,85);
                 origin=new Vector2(62,42);
             }
             else if(i==CelestialRig.BloodCorona) {
-                sprite=bloodCorona.Value;
+                sprite=TexturePages.Image("Art/EmpyreanCorona");
                 area=new Rectangle(part.Shine*255,0,255,255);
                 origin=new Vector2(127.5f);
             }

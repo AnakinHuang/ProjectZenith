@@ -1,8 +1,6 @@
 using System;
-using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
@@ -12,11 +10,7 @@ namespace ProjectZenith.Common;
 
 public sealed partial class CelestialArt
 {
-    private static readonly Dictionary<(int,string),Texture2D> materials=new();
-    private static Texture2D Material(int level,string key) {
-        if(materials.TryGetValue((level,key),out var t))return t;
-        return materials[(level,key)]=ModContent.Request<Texture2D>($"ProjectZenith/Art/Ascent/S{level}/{key}",AssetRequestMode.ImmediateLoad).Value;
-    }
+    private static Texture2D Material(int level,string key)=>TexturePages.Skin(level,key);
     internal static int Look(int rank,bool red=false) => rank switch {
         2 when red=>12,5 when !Main.dayTime=>13,>=7=>0,_=>rank
     };

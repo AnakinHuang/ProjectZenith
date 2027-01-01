@@ -1,17 +1,13 @@
-v2.0.1 - The Third Knock / 第三下
+v2.1.0 - Before the Draw / 拔剑之前
 
 English
 
-- Give the Zenith Remnant a home. Return the spirits of fallen foes, forge each piece of your kit and face eight trials alone or with friends.
-- Meet the Zenith God in a duel of two blades, ten orbiting swords and one last turn of the prisms. The opening and both endings have their own scenes.
-- Spend your first five Unity Gel on the Sigil, Mirage, Rune, Pact or Scroll. Open Expert bags and check the Remnant for unclaimed rewards.
-- Trade for seals after each victory. Collect trophies, craft missing chapters at a Bookcase and switch Master relic finishes in Shimmer.
-- Keep your old equipment and presets. Return retired fragments to Shimmer for materials. Review the Spirit Record before issuing your first challenge.
+- Trial artwork begins loading while you prepare. The opening, both endings and all sword poses keep their original frames.
+- Active armour, vanity and wings keep their textures. Idle pages can be released between looks and encounters.
+- Both ascent scenes share the same source tiles. The Zenith God now draws projectiles in fewer passes through the list and skips distant groups of slash segments before testing contact.
 
 简体中文
 
-- 给天顶残魂留一间空房。交付神魄，逐件锻造盔甲与剑翼，独自或组队迎战八阶试炼。
-- 第八场，天顶神亲自拔剑。双刃交锋、十剑环行，八束棱镜转完最后一圈，胜败各有一幕终章。
-- 首胜的五枚天人合一凝胶，可分别用于剑印、幻术、符文、契约与卷轴。专家及以上记得开袋，再找残魂补领。
-- 首胜后可购买试炼印。收集纪念章，在书架补做传颂之物，大师圣物投入微光即可换色。
-- 旧装备与预设继续使用。旧碎片投入微光返还材料，开战前记得翻一翻「神魄与试炼」。
+- 备战时提前读取试炼画面。开场、双退场和每一式剑招都保留原来的帧。
+- 正在使用的盔甲、时装和剑翼会保留贴图。换装或战斗结束后，闲置的贴图可以逐步释放。
+- 两种升阶演出共用同一套底图。天顶神绘制弹幕时少遍历两次列表，扩散斩先排除远离弹幕的弧段，再逐段检查接触。

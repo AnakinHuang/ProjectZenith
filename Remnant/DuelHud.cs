@@ -14,6 +14,7 @@ namespace ProjectZenith.Common;
 
 public sealed partial class DuelHud:ModSystem {
     private static int ready,keeper=-1;
+    internal static int PendingStage=>ready;
     private static bool pressed,click;
     private static Vector2 corner;
     private static float zoom;

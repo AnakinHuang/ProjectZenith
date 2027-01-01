@@ -3,12 +3,11 @@ using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
-using ReLogic.Content;
 using System;
 using static System.MathF;
 namespace ProjectZenith.Common;
 internal static partial class RiteArt {
-    private static Texture2D Atlas=>ModContent.Request<Texture2D>("ProjectZenith/Remnant/TrialAtlas",AssetRequestMode.ImmediateLoad).Value;
+    private static Texture2D Atlas=>TexturePages.Image("Remnant/TrialAtlas");
     private static readonly Color[] Ink=[Color.White,new(230,155,95),new(219,89,165),new(171,129,255),new(255,219,123),new(255,185,104),new(72,249,172),new(104,235,252),new(238,202,118)];
     internal static Color Hue(int page)=>Ink[Math.Clamp(page,0,8)];
     private static Vector2 Snap(Vector2 p)=>new(Round(p.X),Round(p.Y));

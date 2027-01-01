@@ -251,7 +251,13 @@ def artwork(version):
     # still pins the original trailer and the v1.3 replays above.
     current = json.loads(read("docs/screenshots/v2.json"))
     release = dict(s.split(" = ", 1) for s in read("build.txt").splitlines() if " = " in s)["version"]
-    check(current["version"] == release and "v" + release + "</div>" in read("docs/Project_Zenith.html"),
+    details = json.loads(read(f"docs/releases/v{release}.json"))
+    captured = details.get("trailerFromVersion", release)
+    if captured != release:
+        source = json.loads(read(f"docs/releases/v{captured}.json"))
+        check(source["version"] == captured and source["sha256"] == details["trailerSourceSHA256"],
+              "Unknown source for the replay gallery")
+    check(current["version"] == captured and "v" + captured + "</div>" in read("docs/Project_Zenith.html"),
           "Interactive gallery footer version")
     for page in ("README.md", "docs/actions.md", "docs/screenshots/README.md", "docs/screenshots/v2.md"):
         for link in current["trailers"].values():
