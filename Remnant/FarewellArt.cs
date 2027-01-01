@@ -13,19 +13,17 @@ public sealed partial class ZenithFarewell {
     private readonly record struct DrawPart(ushort Tile,short X,short Y,ushort Width,ushort Height,byte Opacity,byte Layer,byte Track,byte Variant);
     private static Region[] regions;
     private static DrawPart[][] frames;
-    private static Texture2D[] sheets;
+    private static TexturePages.Timeline sheets;
     internal static void Prepare(byte[] stream,Func<int,Texture2D> image){
         using var r=new BinaryReader(new MemoryStream(stream,false));
         if(r.ReadUInt32()!=0x33425A50||r.ReadUInt16()!=Win||r.ReadUInt16()!=Loss||r.ReadUInt16()!=Short||r.ReadUInt16()!=2)
             throw new InvalidDataException("Zenith farewell timeline");
-        var atlas=new Texture2D[r.ReadUInt16()];var table=new Region[r.ReadUInt16()];
+        var atlas=new TexturePages.Timeline(r.ReadUInt16(),(Win+Loss+Short)/2,image);var table=new Region[r.ReadUInt16()];
         if(r.ReadUInt16()!=14)throw new InvalidDataException("Zenith farewell cadence");
-        for(int i=0;i<atlas.Length;i++)atlas[i]=image(i);
         for(int i=0;i<table.Length;i++){
             int index=r.ReadByte();
             var region=new Rectangle(r.ReadUInt16(),r.ReadUInt16(),r.ReadUInt16(),r.ReadUInt16());
-            if(index>=atlas.Length||region.Right>atlas[index].Width||region.Bottom>atlas[index].Height)
-                throw new InvalidDataException("Zenith farewell sheet");
+            atlas.Check(index,region);
             table[i]=new Region((byte)index,region);
         }
         var all=new DrawPart[(Win+Loss+Short)/2][];
@@ -34,6 +32,7 @@ public sealed partial class ZenithFarewell {
             for(int i=0;i<parts.Length;i++){
                 parts[i]=new DrawPart(r.ReadUInt16(),r.ReadInt16(),r.ReadInt16(),r.ReadUInt16(),r.ReadUInt16(),r.ReadByte(),r.ReadByte(),r.ReadByte(),r.ReadByte());
                 if(parts[i].Tile>=table.Length||parts[i].Layer>11||(parts[i].Variant&7)>4||(parts[i].Variant>>3)>5)throw new InvalidDataException("Zenith farewell sprite");
+                atlas.Mark(j,table[parts[i].Tile].Page);
             }
         }
         if(r.BaseStream.Position!=r.BaseStream.Length)throw new InvalidDataException("Zenith farewell trailing bytes");
@@ -95,7 +94,6 @@ public sealed partial class ZenithFarewell {
         var g=Main.instance.GraphicsDevice;
         if(sheets==null)Prepare(Mod.GetFileBytes(Root+"Fall.bin"),
             TexturePages.Ending);
-        else TexturePages.Bind(sheets,false);
         viewport=Screen(g);
         Vector2 start=Main.screenPosition+new Vector2(viewport.Left,viewport.Top);
         Compose(g,cue.Cut,age,side,viewport.Width/2,viewport.Height/2,ModContent.GetInstance<VortexDisplay>().DisableEffects,
@@ -156,6 +154,7 @@ public sealed partial class ZenithFarewell {
         int dx=Round(target.X)-ox-112*direction,dy=Round(target.Y)-oy+12;
         float ex=MathF.Max(1,(Math.Max(ox,w-ox)+35)/268f);
         float ey=MathF.Max(1,(Math.Max(oy-80,h-oy+80)+35)/214f);
+        sheets.Bind(frame);
         var old=g.GetRenderTargets();var port=g.Viewport;var scissor=g.ScissorRectangle;
         var blend=g.BlendState;var depth=g.DepthStencilState;var raster=g.RasterizerState;var sampling=g.SamplerStates[0];
         try{

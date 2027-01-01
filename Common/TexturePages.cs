@@ -92,10 +92,38 @@ public sealed class TexturePages : ModSystem {
     internal static Texture2D Opening(int index)=>Image(rise[index]);
     internal static Texture2D Ending(int index)=>Image(fall[index]);
 
-    // Timeline tables keep direct references while visible. Rebind after
-    // expiry, a source change, a device reset or a world transition.
-    internal static void Bind(Texture2D[] table,bool intro){
-        for(int i=0;i<table.Length;i++)table[i]=intro?Opening(i):Ending(i);
+    // Keep only the per-frame page mask in the timeline. A late join can
+    // start at any frame. Resolve its textures before changing render targets.
+    internal sealed class Timeline {
+        private readonly Func<int,Texture2D> image;
+        private readonly uint[] required;
+        private readonly Point[] bounds;
+        private readonly Texture2D[] sheets;
+        internal Timeline(int count,int length,Func<int,Texture2D> source){
+            if(count is <1 or >32)throw new InvalidDataException("Timeline page count");
+            image=source;
+            required=new uint[length];
+            bounds=new Point[count];
+            sheets=new Texture2D[count];
+        }
+        internal void Check(int index,Rectangle r){
+            if((uint)index>=(uint)bounds.Length||r.Width<=0||r.Height<=0)
+                throw new InvalidDataException("Timeline region");
+            ref var p=ref bounds[index];
+            p.X=Math.Max(p.X,r.Right);
+            p.Y=Math.Max(p.Y,r.Bottom);
+        }
+        internal void Mark(int frame,int page)=>required[frame]|=1u<<page;
+        internal void Bind(int frame){
+            for(uint mask=required[frame];mask!=0;mask&=mask-1){
+                int i=System.Numerics.BitOperations.TrailingZeroCount(mask);
+                var t=image(i);
+                if(t.Width<bounds[i].X||t.Height<bounds[i].Y)
+                    throw new InvalidDataException("Timeline sheet bounds");
+                sheets[i]=t;
+            }
+        }
+        internal Texture2D this[int index]=>sheets[index];
     }
 
     private static bool Packs()=>Main.AssetSourceController?.ActiveResourcePackList?.EnabledPacks.Any()==true;
@@ -146,9 +174,12 @@ public sealed class TexturePages : ModSystem {
         p.Queued=true;queue.Enqueue(p);
     }
 
-    private static void Warm(string[] names){
-        foreach(var name in names)Warm(Find(name));
+    // First-use order comes from Rise.bin and Fall.bin. Page indices in
+    // the asset tables stay stable. Always rebind the actual frame on draw.
+    private static void Warm(string[] names,ReadOnlySpan<int> order){
+        foreach(var index in order)Warm(Find(names[index]));
     }
+    private static void WarmOpening()=>Warm(rise,[7,0,5,8,2,4,9,1,6,3]);
 
     private static void Outfit(int look,string[] keys){
         if(look<=0||look>=worn.Length)return;
@@ -164,14 +195,17 @@ public sealed class TexturePages : ModSystem {
             Warm(Find("Remnant/TrialAtlas"));
             Warm(Find("Remnant/BladeViews"));
         }
-        if(stage==8||ZenithArrival.Warming){
-            Warm(rise);
+        // Rush has no lobby. Its last countdown provides the same head start.
+        if(stage==8||ZenithArrival.Warming||(!DuelField.Running&&RushFinale.Last)){
+            WarmOpening();
             if(stage==8){
-                Warm(pose);
-                if(DuelField.Fighting)Warm(fall);
+                Warm(pose,[0,3,7,4,1,2,5,6]);
+                if(DuelField.Fighting)Warm(fall,[0,1,4,6,7,8,9,10,2,5,3]);
             }
         }else if(RemnantDesk.PreviewFinal){
             Warm(Find(pose[0]));Warm(Find(pose[3]));
+            // A cancelled preview must not pin all ten engine-owned pages.
+            if(!managed)WarmOpening();
         }
         if(stage>=4&&DuelField.Fighting)Warm(Find("Art/EmpyreanWell"));
         foreach(var p in Main.ActivePlayers){
