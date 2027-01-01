@@ -112,10 +112,11 @@ public sealed partial class ZenithFarewell {
         g.SetRenderTarget(face);g.Clear(Color.Transparent);
         BeginBatch();
         foreach(var part in portrait){
-            if(part.texture==null||part.texture.IsDisposed||part.texture.GraphicsDevice!=g)continue;
+            var texture=TexturePages.Resolve(part.texture);
+            if(texture==null||texture.IsDisposed||texture.GraphicsDevice!=g)continue;
             var pos=new Vector2(20,27)+part.position;
             var tint=Color.Lerp(part.color,Color.White*(part.color.A/255f),.58f);
-            painter.Draw(part.texture,pos,part.sourceRect,tint,part.rotation,part.origin,part.scale,part.effect,0);
+            painter.Draw(texture,pos,part.sourceRect,tint,part.rotation,part.origin,part.scale,part.effect,0);
             hasFace=true;
         }
         painter.End();

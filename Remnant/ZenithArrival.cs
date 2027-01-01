@@ -14,6 +14,7 @@ public sealed partial class ZenithArrival : ModSystem {
     internal const int Duration=672, Burst=496, Ready=600;
     internal static int Age=>Duration-Remaining;
     private static int Remaining=>demo>0?demo:SoulWorld.Awakening;
+    internal static bool Warming=>Remaining>0&&Visible();
     private static int demo,leader=-1,keeper=-1,side=1;
     private static Vector2 origin;
     private static string owner;

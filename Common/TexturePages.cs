@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -27,6 +28,9 @@ public sealed class TexturePages : ModSystem {
     private const string Root="Remnant/Sanctum/";
     private static readonly Dictionary<string,Page> pages=new();
     private static readonly Dictionary<(int,string),Page> costume=new();
+    // A delayed party wipe may replay an old DrawData snapshot. Associate
+    // the page with its retired texture without keeping that texture alive.
+    private static readonly ConditionalWeakTable<Texture2D,Page> snapshots=new();
     private static readonly Queue<Page> queue=new();
     private static readonly long[] worn=new long[14];
     private static readonly string[] pose=Names(Root+"Pose",8);
@@ -64,7 +68,7 @@ public sealed class TexturePages : ModSystem {
         var release=pages.Values.Where(p=>p.Owned!=null).Select(p=>p.Owned).ToArray();
         Main.QueueMainThreadAction(()=>{foreach(var t in release)t.Dispose();});
         DrawMetrics.Flush(Mod);
-        queue.Clear();pages.Clear();costume.Clear();Array.Clear(worn);
+        snapshots.Clear();queue.Clear();pages.Clear();costume.Clear();Array.Clear(worn);
         device=null;owner=null;frame=0;managed=false;
         AscentCanvas.ResetSource();
     }
@@ -82,6 +86,8 @@ public sealed class TexturePages : ModSystem {
 
     internal static Texture2D Skin(int look,string key)=>Get(Material(look,key));
     internal static Texture2D Image(string path)=>Get(Find(path));
+    internal static Texture2D Resolve(Texture2D recorded)=>
+        recorded!=null&&snapshots.TryGetValue(recorded,out var page)?Get(page):recorded;
     internal static Texture2D Pose(int index)=>Image(pose[index]);
     internal static Texture2D Opening(int index)=>Image(rise[index]);
     internal static Texture2D Ending(int index)=>Image(fall[index]);
@@ -153,14 +159,17 @@ public sealed class TexturePages : ModSystem {
     private static void Predict(){
         int stage=DuelField.Running?DuelField.Stage:DuelHud.PendingStage;
         if(DuelField.Running&&!DuelField.Member(Main.myPlayer)&&!DuelField.LocalEntrant)stage=0;
+        if((uint)stage>8)stage=0;
         if(stage is >0 and <8){
             Warm(Find("Remnant/TrialAtlas"));
             Warm(Find("Remnant/BladeViews"));
         }
-        if(stage==8){
+        if(stage==8||ZenithArrival.Warming){
             Warm(rise);
-            Warm(pose);
-            if(DuelField.Fighting)Warm(fall);
+            if(stage==8){
+                Warm(pose);
+                if(DuelField.Fighting)Warm(fall);
+            }
         }else if(RemnantDesk.PreviewFinal){
             Warm(Find(pose[0]));Warm(Find(pose[3]));
         }
@@ -186,6 +195,7 @@ public sealed class TexturePages : ModSystem {
         var texture=new Texture2D(device,raw.Width,raw.Height);
         try{texture.SetData(raw.Pixels);}
         catch{texture.Dispose();throw;}
+        if(p.Look>0)snapshots.Add(texture,p);
         p.Owned=texture;
         DrawMetrics.Upload(raw.Pixels.Length);
     }
