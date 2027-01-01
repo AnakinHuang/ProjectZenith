@@ -131,6 +131,7 @@ Mods: {
 			Home: "Ten blades slide home. The copper shortsword at your hip gives a soft reply."
 			Second: Who stands at the door, carrying your first blade?
 			Third: "A third knock. This time, it’s your turn to answer."
+			NoRoom: "No safe arena nearby. The Zenith God will fight you here without walls."
 			Last: "Boss Rush  ·  Fight {0}  ·  Zenith God, Fully Manifest"
 		}
 
@@ -2496,6 +2497,8 @@ Mods: {
 						Open fields keep site selection and party invites.
 						Waves and final attacks travel farther.
 						The rules lock when the invitation opens.
+						The Boss Rush finale reads this setting at spawn.
+						With walls on, the party moves to a safe arena. With walls off, the fight starts nearby.
 						'''
 				}
 
@@ -4142,9 +4145,9 @@ Mods: {
 			+{0}% ranged damage and +{1}% ranged crit chance
 			Retains scope zoom and reduces aggro by 400
 			'''
-		AmmoEquip: Cycle ammo · Equip to receive a Calamity accessory key
-		AmmoSlots: Cycle ammo · No free Calamity accessory key
-		AmmoKey: Cycle ammo · {0}  [c/83E5E5:{1}]
+		AmmoEquip: Cycle ammo  [c/E3C989:Hotkey]  Equip to receive a Calamity key
+		AmmoSlots: Cycle ammo  [c/E3C989:Hotkey]  No free Calamity accessory key
+		AmmoKey: Cycle ammo  [c/E3C989:Hotkey]  {0}  [c/83E5E5:{1}]
 		AmmoUnbound: Unbound · Assign in Controls
 		AmmoUnavailable: Ammo cycling is unavailable in this Calamity version
 		PouchStats:

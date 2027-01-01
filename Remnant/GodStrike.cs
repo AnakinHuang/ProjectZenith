@@ -85,9 +85,10 @@ public sealed partial class GodStrike:ModProjectile {
     private Vector2 flight;
     internal ZenithGod Owner=>ZenithGod.Active is ZenithGod a&&Belongs(a)?a:null;
     internal bool Belongs(ZenithGod a)=>a!=null&&a.Battle==battle&&a.NPC.whoAmI==(int)Projectile.ai[0];
-    internal const int Grow=180,Hold=120,Blast=Grow+Hold,Radius=560;
+    internal const int Grow=180,Hold=144,Blast=Grow+Hold,Radius=560;
+    internal static int Fuse(bool quick)=>Blast-(quick?30:0);
     private bool shortFuse;
-    internal int Detonation=>shortFuse?Blast-30:Blast;
+    internal int Detonation=>Fuse(shortFuse);
     internal const int DragonBody=51;
     internal static float WellRadius(int age)=>Radius*Math.Clamp(age/(float)Grow,0,1);
     internal static int EchoAt(int index)=>30+24*index;

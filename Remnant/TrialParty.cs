@@ -78,6 +78,14 @@ public sealed class TrialParty:ModSystem {
     internal static bool CanFollow(Player p,Player leader,bool follows)=>follows&&
         leader!=null&&leader.active&&!leader.ghost&&!leader.dead&&DuelField.Member(leader.whoAmI)&&
         p.whoAmI!=leader.whoAmI&&p.active&&!p.dead&&!p.ghost&&DuelField.Nearby(p);
+    internal static bool FollowsAny(Player p,System.Collections.Generic.List<Player> members){
+        if(!IsBot(p.whoAmI))return false;
+        try{
+            var b=brain(p.whoAmI);
+            return b!=null&&mode.GetValue(b)?.ToString()=="Follow"&&
+                following(p.whoAmI) is Player owner&&!IsBot(owner.whoAmI)&&members.Contains(owner);
+        }catch(Exception e){Disable(e);return false;}
+    }
     internal static bool Joins(Player p){
         if(!IsBot(p.whoAmI))return false;
         try{

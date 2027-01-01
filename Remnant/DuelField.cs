@@ -113,7 +113,8 @@ internal static partial class DuelField {
         if(!Fighting)return true;
         if(!Member(id))return false;
         var p=Main.player[id];
-        return p!=null&&p.active&&!p.ghost&&!p.dead&&(Bounded||p.DistanceSQ(boss)<=OpenRange*OpenRange);
+        return p!=null&&p.active&&!p.ghost&&!p.dead&&
+            (Bounded?Fits(p.position,p):p.DistanceSQ(boss)<=OpenRange*OpenRange);
     }
     // Check direct strikes, net strikes and target selection against the same roster.
     internal static bool MayAttack(Player p,NPC target){
@@ -255,6 +256,10 @@ internal static partial class DuelField {
     }
     internal static void Warp(Player p,Vector2 dest){
         p.RemoveAllGrapplingHooks();p.velocity=Vector2.Zero;
+        // A fallback site or a return seat can lie beyond a remote player's loaded map.
+        if(Main.netMode==NetmodeID.Server&&!TrialParty.IsBot(p.whoAmI)&&!TerraBotWard.Owns(p)&&
+            Netplay.Clients[p.whoAmI] is {IsActive:true,State:10})
+            RemoteClient.CheckSection(p.whoAmI,dest);
         p.Teleport(dest,TeleportationStyleID.RodOfDiscord);
         p.fallStart=p.fallStart2=(int)(dest.Y/16);
         if(Main.netMode==NetmodeID.Server)

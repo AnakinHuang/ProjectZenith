@@ -8,7 +8,7 @@ namespace ProjectZenith.Common;
 
 // Geometry and clocks are shared by the server's damage tests and the client.
 internal static class TrialImpact {
-    internal const int FlightEnd=46, LayerTime=15, Hold=48, Burst=8, Fade=18;
+    internal const int FlightEnd=46, LayerTime=15, Hold=60, Burst=8, Fade=18;
     internal const int Tell=16, FadeArc=14, Sectors=144;
     // A world-space sweep, independent of camera zoom and client resolution.
     internal static int Extent(int stage)=>stage switch{1=>384,2=>512,3=>704,4=>888,5=>1120,6=>1480,_=>2200};

@@ -12,7 +12,7 @@ namespace ProjectZenith.Common;
 
 // Optional integration. Calamity owns the stage, countdown, network packets,
 // completion ratio, first/repeat dialogue selection and final reward.
-public sealed class RushFinale:ModSystem {
+public sealed partial class RushFinale:ModSystem {
     private const BindingFlags Static=BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic;
     private static FieldInfo active,stage;
     private static MethodInfo dialogue;
@@ -94,6 +94,7 @@ public sealed class RushFinale:ModSystem {
     }
     private static void Interlude(NPC previous){
         if(!Last||!SoulWorld.Host)return;
+        RememberParty(previous);
         if(!cross){dialogue.Invoke(null,[bridge]);return;}
         // Souls DLC replaces Tick, swallowing every unknown dialogue phase.
         // Pace these three localised messages on the host's actual countdown.
@@ -102,13 +103,14 @@ public sealed class RushFinale:ModSystem {
         Say("Mutant");
     }
     public override void PostUpdateWorld(){
+        if((haveFight||party.Count!=0)&&!Last)ForgetParty();
         if(speech==0)return;
         if(!Last||!SoulWorld.Host||DuelField.Running){speech=0;return;}
         int left=(int)countdown.GetValue(null);
         if(speech==1&&left<=2*beat){Say("Second");speech=2;}
         if(left<=beat){Say("Third");speech=0;}
     }
-    public override void ClearWorld()=>speech=0;
+    public override void ClearWorld(){speech=0;ForgetParty();}
     private static void Finish(NPC npc){
         if(cross&&SoulWorld.Host)Say("Home");
         finish(npc);
@@ -122,43 +124,19 @@ public sealed class RushFinale:ModSystem {
     private static void Spawn(int type){
         if(!SoulWorld.Host||type!=ModContent.NPCType<ZenithGod>()||!Last||TrialFight.Active)return;
         if(DuelField.Running||SoulWorld.Awakening>0)return;
-        var middle=new Vector2(Main.maxTilesX*8,Main.maxTilesY*8);
-        Player leader=null;
-        foreach(var p in Main.ActivePlayers)if(!p.dead&&!p.ghost&&
-            (leader==null||p.DistanceSQ(middle)<leader.DistanceSQ(middle)))leader=p;
-        if(leader==null||!DuelField.RushRoster(leader))return;
-        if(!ZenithGod.Start(null,leader,true)){DuelField.Finish();return;}
+        var leader=ChooseLeader();
+        if(leader==null)return;
+        bool requested=DuelField.Planned;
+        var fighters=Roster(leader,requested);
+        if(!DuelField.RushRoster(leader,fighters,out var spawn))return;
+        if(!ZenithGod.Start(null,leader,true,spawn)){DuelField.Finish();return;}
+        foreach(var p in fighters)DuelField.Ground(p);
+        ForgetParty();
+        if(requested&&!DuelField.Walls)Say("NoRoom");
         speech=0;Say("Last",last+1);
     }
     public override void Unload(){
-        active=stage=countdown=fast=null;cross=false;speech=0;dialogue=null;bridge=null;finish=null;installed=false;last=-1;
-    }
-}
-
-internal static partial class DuelField {
-    // Boss Rush uses its current arena. Do not consume seals, move bystanders,
-    // require character progression or send fighters back to the Remnant.
-    internal static bool RushRoster(Player leader){
-        if(!SoulWorld.Host||!RushFinale.Last||Running||!leader.active||leader.dead||leader.ghost)return false;
-        const int span=96;
-        var tile=leader.Center.ToTileCoordinates();
-        int edge=Border+span,top=Border+Height(span);
-        if(Main.maxTilesX<2*edge||Main.maxTilesY<2*top)return false;
-        Reset();
-        Centre=new(Math.Clamp(tile.X,edge,Main.maxTilesX-edge),
-            Math.Clamp(tile.Y-6,top,Main.maxTilesY-top));
-        Radius=Goal=span;Stage=8;Leader=leader.whoAmI;
-        LockRules();
-        if(!Fits(leader.position,leader)){
-            // Edge of the world. Recenter in legal world coordinates while
-            // retaining the native fight location.
-            Centre=new(Math.Clamp(tile.X,span+1,Main.maxTilesX-span-1),
-                Math.Clamp(tile.Y,Height(span)+1,Main.maxTilesY-Height(span)-1));
-        }
-        foreach(var p in Main.ActivePlayers)if(!p.dead&&!p.ghost&&Fits(p.position,p))
-            joined[p.whoAmI]=true;
-        if(!Member(Leader)){Reset();return false;}
-        return true;
+        ForgetParty();active=stage=countdown=fast=null;cross=false;speech=0;dialogue=null;bridge=null;finish=null;installed=false;last=-1;
     }
 }
 

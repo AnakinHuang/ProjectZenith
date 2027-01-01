@@ -11,6 +11,12 @@
 3. Choose a free challenge, invite allies and wait for everyone to join. Esc opens your inventory during preparation. Use the on-screen controls to cancel or withdraw. A portable seal becomes available after a win and is spent when the fight starts.
 4. Arena walls start on. Mounts inside start off. The host can change both under Trials and finale. Without walls, a wave or prism can still reach you off screen. Step out of the prism's center before it fires.
 
+### Boss Rush
+
+After Supreme Calamitas, or after the Mutant in the supported Fargo DLC sequence, the Zenith God appears near a living player. The host locks in the wall and mount rules when the finale starts. With walls on, the party moves to a safe arena near the fight if possible. A bot at spawn cannot pick the battleground. If the search finds no usable space, a message announces an open fight. With walls off, nobody moves and the attacks have no arena edge.
+
+The Remnant and the Union Trial Seal share the same preparation window. You can still ask for a sky arena without walls. The seal sold by the Mutant works the same way. You cannot start a second trial during the rush. Rush victories advance the event and give its usual reward. Defeat the Zenith God in a regular trial for the seal unlock and trial loot.
+
 ### What opens the door?
 
 Win trials I through VII in this world. Have one character craft or pick up the final helm, plate, greaves, Zenith Wings and Zenith. You can put them away. Meet the final forge milestone, deliver the required spirits and return both Divine Souls. Check the finale page for missing entries.
@@ -31,6 +37,12 @@ A first personal victory in this world gives five Unity Gel in total. Rematches 
 2. 给天顶残魂安家，翻开「神魄与试炼」。旧世界的击败记录能补回一部分旧敌，神魄交付和试炼胜场单独记录。旧版旅途起点、终点碎片可投入微光返还材料。
 3. 在残魂处免费邀战，等队友入阵再开打。备战时按 Esc 可整理背包。取消或撤阵请点窗口里的按钮。首胜后可购买便携试炼印，开战才消耗。
 4. 默认开启界壁，界内默认禁骑。房主可在「试炼与终章」分别调整。无界时，屏幕外的斩波与棱镜仍能打到你。终式亮起前，记得离开正中心。
+
+### Boss Rush 终战
+
+击败至尊灾厄后，天顶神会在存活的玩家附近现身。灾法 DLC 若将突变体排在最后，则接在突变体之后。终战开场时锁定房主的界壁与坐骑规则。开启界壁会优先在交战处附近选址，把队伍一起送入安全场地。留在出生点的机器人无法决定战场。若搜索不到合适的场地，会提示本场就地无界开战。关闭界壁时全队留在原地，招式也不会被界壁截断。
+
+残魂邀战与试炼印共用备战窗口。无界时仍可主动选择空中场地。突变体商店出售的是同一枚试炼印。Boss Rush 期间无法再开试炼。终战沿用事件结算，想解锁试炼印或领取试炼战利品，请另行挑战天顶神。
 
 ### 门前还差什么？
 

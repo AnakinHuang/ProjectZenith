@@ -5,9 +5,13 @@ English
 - Trial artwork begins loading while you prepare. The opening, both endings and all sword poses keep their original frames.
 - Active armour, vanity and wings keep their textures. Idle pages can be released between looks and encounters.
 - Both ascent scenes share the same source tiles. The Zenith God now draws projectiles in fewer passes through the list and skips distant groups of slash segments before testing contact.
+- The Boss Rush finale follows the players. With walls on, the party enters a safe arena. With walls off, the fight starts nearby and attacks travel freely.
+- Mirage labels the ammo hotkey. Black holes linger 0.2 seconds longer in trials IV to VII and 0.4 seconds longer in trial VIII. Pull duration and damage stay the same.
 
 简体中文
 
 - 备战时提前读取试炼画面。开场、双退场和每一式剑招都保留原来的帧。
 - 正在使用的盔甲、时装和剑翼会保留贴图。换装或战斗结束后，闲置的贴图可以逐步释放。
 - 两种升阶演出共用同一套底图。天顶神绘制弹幕时少遍历两次列表，扩散斩先排除远离弹幕的弧段，再逐段检查接触。
+- Boss Rush 终战跟随玩家选址。开界壁时全队传入安全场地，关界壁时就地开战，招式也能越过原来的边界。
+- 天顶幻术标明了切换弹药的快捷键。四至七阶的黑洞多停留 0.2 秒，天顶神的黑洞多停留 0.4 秒。吸附时长和伤害保持原样。

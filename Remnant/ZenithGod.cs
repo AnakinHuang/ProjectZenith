@@ -85,10 +85,11 @@ public sealed partial class ZenithGod:ModNPC {
         float factor=world.EnemyMaxLifeMultiplier+(!world.IsJourneyMode&&Main.getGoodWorld?1:0);
         if(factor>0&&factor!=1)NPC.lifeMax=Math.Max(1,(int)Math.Round(NPC.lifeMax/(double)factor));
     }
-    internal static bool Start(NPC keeper,Player p,bool rush=false){
+    internal static bool Start(NPC keeper,Player p,bool rush=false,Vector2? rushSpawn=null){
         if(!SoulWorld.Host||!DuelField.HasRoster||DuelField.Stage!=8)return false;
         if(rush ? !RushFinale.Last : RushFinale.Active||!SoulWorld.End(SoulWorld.For(p)))return false;
-        var pos=DuelField.Spawn(p);
+        if(!DuelField.Member(p.whoAmI)||rush!=rushSpawn.HasValue)return false;
+        var pos=rushSpawn??DuelField.Spawn(p);
         int slot=NPC.NewNPC(keeper?.GetSource_FromAI()??p.GetSource_Misc("ZenithSeal"),(int)pos.X,(int)pos.Y,ModContent.NPCType<ZenithGod>(),Target:p.whoAmI);
         if(slot>=Main.maxNPCs||Main.npc[slot].ModNPC is not ZenithGod god)return false;
         DuelField.Bind(slot);god.Open(p,pos,rush);

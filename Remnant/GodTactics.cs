@@ -374,7 +374,8 @@ public sealed partial class ZenithGod {
                 if(host&&Time is 1 or 31 or 61)PlaceWell((Time-1)/30);
                 if(host&&Time==78){if(Phase==2)Rain(p);else Spread(p,2);}
                 if(host&&Time==139)Fan(p);
-                if(host&&Time>=(fastWells?375:405))Enter(GodMove.Approach,p);
+                // Three wells staggered by 30 ticks. Keep the previous recovery after the final burst.
+                if(host&&Time>=GodStrike.Fuse(fastWells)+105)Enter(GodMove.Approach,p);
                 break;
             case GodMove.Prism:
                 NPC.dontTakeDamage=true;
