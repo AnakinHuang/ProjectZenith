@@ -15,7 +15,7 @@
 
 [🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/ProjectZenith/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/ProjectZenith/issues) / [🧩 Collection / 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-[English](#english) / [简体中文](#simplified-chinese) / v2.0.1 (3:01) / [▶ YouTube (EN)](https://youtu.be/etj8C6fIGlo) / [▶ 哔哩哔哩（中文）](https://www.bilibili.com/video/BV1fq2tzCEPR/) / [📸 Screenshots / 游戏截图](#screenshots) / [📦 Installation / 安装](#installation)
+[English](#english) / [简体中文](#simplified-chinese) / v2.0.1 (2:42) / [▶ YouTube (EN)](https://youtu.be/2eu3fKDvU5I) / [▶ 哔哩哔哩（中文）](https://www.bilibili.com/video/BV1fq2tzCEPR/) / [📸 Screenshots / 游戏截图](#screenshots) / [📦 Installation / 安装](#installation)
 
 </div>
 

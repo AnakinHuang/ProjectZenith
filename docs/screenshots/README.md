@@ -6,7 +6,7 @@
 
 ## 📸 [v2.0.1 / The Third Knock / 第三下](v2.md)
 
-[▶ YouTube (EN)](https://youtu.be/etj8C6fIGlo) / [▶ 哔哩哔哩（中文）](https://www.bilibili.com/video/BV1fq2tzCEPR/) / [16 gameplay clips / 十六段实录](v2.md)
+[▶ YouTube (EN)](https://youtu.be/2eu3fKDvU5I) / [▶ 哔哩哔哩（中文）](https://www.bilibili.com/video/BV1fq2tzCEPR/) / [16 gameplay clips / 十六段实录](v2.md)
 
 | [Home and Spirit Record / 残魂与神魄](../assets/project_zenith/v2/04_keeper.webp) | [The third knock / 第三下](../assets/project_zenith/v2/12_arrival.webp) |
 | :---: | :---: |

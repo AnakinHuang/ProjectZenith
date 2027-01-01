@@ -8,7 +8,7 @@
 
 ## v2.0.1 / From one beam to eight / 从一道光到八道光
 
-**The Third Knock / 第三下 (3:01)**　[▶ YouTube (EN)](https://youtu.be/etj8C6fIGlo) / [▶ 哔哩哔哩（中文）](https://www.bilibili.com/video/BV1fq2tzCEPR/)
+**The Third Knock / 第三下 (2:42)**　[▶ YouTube (EN)](https://youtu.be/2eu3fKDvU5I) / [▶ 哔哩哔哩（中文）](https://www.bilibili.com/video/BV1fq2tzCEPR/)
 
 | [Parry and flight / 格挡与御剑](assets/project_zenith/v2/02_guard.webp) | [Twin singularities / 皇天双黑洞](assets/project_zenith/v2/09_wells.webp) |
 | :---: | :---: |
