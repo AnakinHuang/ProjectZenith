@@ -4,6 +4,11 @@ Project Zenith · 天顶计划
 
 从一柄铜短剑，到十剑归位。为天顶残魂留一间空房，带回神魄，逐阶锻造盔甲与剑翼。前七场是试炼。第八场，轮到你和天顶神过招。
 
+【天顶手札与天顶魂魄】
+悬停手札轻按 Shift 翻页，右键拆封领取补给。残魂商店可免费翻阅、重新购买。
+专家及以上的天顶神宝藏袋默认有 1/200 概率开出天顶魂魄。装备在普通宠物栏，击杀永久成长。在背包中按 Shift + 右键切换神影操控。隐藏宠物会暂停加成和成长，击杀数保留。
+灾厄 Boss Rush 可分别开关七阶金源与天顶神，修改后重载。
+
 【从旧世界归来】
 已有的天顶装备可以继续使用。旅途起点与终点的碎片不再拼合，投入微光即可取回材料。
 打开「神魄与试炼」，看看残魂记起了哪些旧敌。带回的神魄需要亲手交付，八场试炼也要亲自应战。
@@ -21,6 +26,11 @@ Project Zenith · 天顶计划
 “I always stood behind you. Today, let me see you draw your blade.”
 
 It began with a copper shortsword. Give the Zenith Remnant a home, return the spirits and forge your armor and wings one piece at a time. Seven trials lead to a duel with the Zenith God.
+
+Zenith Field Notes and Zenith Soul
+Tap Shift over the notes to turn pages. Right-click to open the pack. Read for free or buy another copy at the Remnant's shop.
+Expert+ Zenith God bags have a 1/200 default chance to drop Zenith Soul. Equip it in the regular pet slot to gain permanent kill progress. Shift + right-click it in your inventory to toggle steering. Hiding the pet pauses bonuses and growth. Kill progress is saved.
+The host can toggle Auric and the Zenith God separately in Calamity Boss Rush. Reload to apply.
 
 Returning to an old world
 Keep wearing your Zenith gear. Journey’s Beginning and Journey’s End fragments no longer combine. Drop them into Shimmer to recover their materials.

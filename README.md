@@ -9,11 +9,11 @@
 **你的旅途，由你掌控。**<br>
 *From a copper helm to a crown of stars.*
 
-> **v2.1.0 - Before the Draw / 拔剑之前**<br>
-> [New to Zenith?](#english) / [Back from v1.4?](#huge-update) / [What's changed in v2.1?](docs/releases/v2.1.0.md)<br>
-> [第一次玩](#simplified-chinese) / [从 v1.4 回来](#v2-cn) / [已玩过 v2，看看这次改了什么](docs/releases/v2.1.0.md#cn)
+> **v2.2.0 - Kindred Spirits / 魂归一处**<br>
+> [New to Zenith?](#english) / [Back from v1.4?](#huge-update) / [What's changed in v2.2?](docs/releases/v2.2.0.md)<br>
+> [第一次玩](#simplified-chinese) / [从 v1.4 回来](#v2-cn) / [已玩过 v2，看看这次改了什么](docs/releases/v2.2.0.md#cn)
 
-![Source version v2.1.0](docs/badges/version.svg) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
+![Source version v2.2.0](docs/badges/version.svg) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
 **One suit of armor for every class. Six swords for wings. A guardian who fights beside you.**<br>
 **一套盔甲，随手中的武器变换形态。背上六剑为翼，身后神影同行。**
@@ -39,6 +39,8 @@ Is that copper helmet still in there? Maybe the bee armor you wore in the jungle
 The Zenith brings the swords of your journey back for one last fight. **I wanted the armor that took those hits for you to have its turn.**
 
 Project Zenith adds an armor set you forge piece by piece as you travel through Terraria. It works with all four base classes. Pick up a different weapon in the middle of a fight and the figure behind you changes stance.
+
+**Open your inventory.** Hover over the free Zenith Field Notes and tap Shift to turn pages. Right-click to claim the supplies. The Remnant keeps a readable copy in his shop.
 
 **Start with a copper or tin helmet.** Show it to the Guide, then save a room for the Zenith Remnant. Open his Spirit Record to see which foes to hunt and which spirits to bring home. Work on the helm, breastplate and greaves separately. The wings have their own recipe.
 
@@ -75,9 +77,15 @@ The Goblin Tinkerer can roll accessory modifiers on armor and vanity pieces, pet
 The first time you met, the Remnant nudged your copper shortsword half an inch forward. Seven trials later, there's a knock at the door. Then another. The third comes from your side.
 
 - **Eight trials.** Offer spirits to the Remnant and challenge him for free, alone or with friends. Wait for your party to join the roster. After a win, buy portable seals with gel and coins. A seal is spent only when the fight starts.
-- **The last door.** Clear the first seven trials, finish forging and check the finale page for any missing gear, spirits and the two Divine Souls. For Light, release a Prismatic Lacewing in the Hallow and fight the empowered Empress entirely in daylight. For Dark, use a Prismatic Lacewing at night and defeat both halves of First Fractal · Empress of Light before dawn. With Calamity, seek the Primordial Wyrm in the Abyss.
+- **The last door.** Clear the first seven trials, finish forging and check the finale page for any missing gear, spirits and the two Divine Souls. For Light, release a Prismatic Lacewing in the Hallow and fight the empowered Empress entirely in daylight. For Dark, use a Prismatic Lacewing at night and defeat both halves of First Fractal - Empress of Light before dawn. With Calamity, seek the Primordial Wyrm in the Abyss.
 - **A duel with the Zenith God.** The figure behind you takes solid form. He brings the Unbound Zenith and the First Fractal. Ten more swords circle overhead. Read the cross and X slashes, slip past the dragon and find a gap between eight turning beams.
 - **The spoils.** Your first victory over the Zenith God in each world earns five Unity Gel. On Expert or higher, one is in the bag and four await you at the Remnant. Rematches award one. Save a spare Zenith. The Sigil, Mirage, Rune, Pact and Scroll each take a sword and bring Unbound bonuses to weapons of their class. Hang a trophy, change a Master relic's finish in Shimmer or hold **Shift** to read a chapter of his story.
+
+### v2.2 - Kindred Spirits
+
+Expert and Master treasure bags from the Zenith God can also contain **Zenith Soul** (1 in 200 by default). The pet shares your armor Apparition. Hold Shift to see its milestones. Shift + right-click the item to toggle steering. Hiding the pet pauses its bonuses and progress. Your kills stay with the character.
+
+Watch the dragons after their first dive. They stay in the fight, and a second can join them. Break the prism for a 1.5-second chance to finish the fight. In Calamity Boss Rush, Auric follows Yharon. Hosts can toggle this fight and the Zenith God independently.
 
 **Already playing v2?** Watch the visor. Cyan marks a phase change. Gold signals fury. A brief trail shows the width of a charge. In multiplayer, each fighter returns to their own starting point after an arena duel.
 
@@ -95,7 +103,9 @@ The first time you met, the Remnant nudged your copper shortsword half an inch f
 
 天顶计划给泰拉瑞亚添了一套能沿途锻造、供全职业共用的盔甲。原版四职业都能穿。打到一半，收起弓，换上鞭子，看看身后的神影会做什么。
 
-**先带一顶铜盔或锡盔去问向导。** 给天顶残魂留一间房，翻开「神魄与试炼」，看看下一位要找的老对手、下一枚要交的神魄。头、胸、腿可以分开锻造，天顶之翼另有配方。
+**先看背包里的天顶手札。** 悬停轻按 Shift 翻阅七页指南，右键拆封领取补给。拆封后还能在残魂商店免费翻阅。
+
+**带一顶铜盔或锡盔去问向导。** 给天顶残魂留一间房，翻开「神魄与试炼」，看看下一位要找的老对手、下一枚要交的神魄。头、胸、腿可以分开锻造，天顶之翼另有配方。
 
 穿齐 **天顶战盔、天顶胸甲和天顶护胫**，神影便在你身后握起第一分形。三枚结晶为格挡蓄力。第四枚亮起时，你能先闪过一击，把三层护盾都留下来。
 
@@ -130,9 +140,15 @@ The first time you met, the Remnant nudged your copper shortsword half an inch f
 初见时，他只替你把铜短剑往前送了半寸。七场试炼过后，门里传来两声轻响。第三下，响在你这一边。
 
 - **八阶试炼。** 交付神魄，找残魂邀战。一个人也好，叫上朋友也好，第一场免费，第一百场也免费。组队记得等队友入阵。打赢之后可用凝胶和钱币买便携试炼印，开战才扣。
-- **走到门前。** 完成前七阶和终阶锻造，翻开终章页，核对还差的装备、神魄与光暗神魂。收集神魂之光时，去神圣地放飞七彩草蛉，趁白昼击败强化的光之女皇，全程伤害都要打在白天。神魂之暗在独立版要用夜间草蛉引出第一分形 · 光之女皇，黎明前击败两体。灾厄路线则去深渊找始源妖龙。
+- **走到门前。** 完成前七阶和终阶锻造，翻开终章页，核对还差的装备、神魄与光暗神魂。收集神魂之光时，去神圣地放飞七彩草蛉，趁白昼击败强化的光之女皇，全程伤害都要打在白天。神魂之暗在独立版要用夜间草蛉引出第一分形 - 光之女皇，黎明前击败两体。灾厄路线则去深渊找始源妖龙。
 - **天顶神，完全显现。** 那个替你挡刀的家伙有了实体，站到了你对面。他带了两把剑，全解放天顶剑和第一分形。哦，头顶那十把也算他带的。看清十字斩与 X 字斩的起手，避开龙首，再从八道旋转的光束之间找条生路。
 - **带回战利品。** 角色在本世界首胜天顶神可得五枚天人合一凝胶，专家及以上袋中一枚，另找残魂领四枚，复战每胜一枚。剑印、幻术、符文、契约与卷轴能让对应职业的武器获得全解放加成。每件都要用一把天顶剑，别把备用那把卖了。纪念章挂上墙，大师圣物投入微光可换色。捡到传颂之物，按住 **Shift** 读一读他没说出口的话。
+
+### v2.2 - 魂归一处
+
+专家及以上天顶神宝藏袋默认有 1/200 概率开出普通宠物 **天顶魂魄**，穿套装后与神影合一。按住 Shift 查看成长档位，背包中按 Shift + 右键切换操控。隐藏宠物会暂停加成与成长，已有击杀数保存在角色上。
+
+天顶龙冲刺结束后仍会追击，下一条也可能加入。打破棱镜后，有 1.5 秒机会结束战斗。灾厄 Boss Rush 在犽戎之后加入七阶金源，房主可分别开关这场战斗和天顶神。
 
 **已经玩过 v2？** 看镜片，青焰提示转阶段，金焰代表狂化。冲刺前的淡轨会短暂标出宽度。组队传进试炼场，退场时各自回到出发的位置。
 

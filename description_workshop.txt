@@ -1,74 +1,71 @@
 [h1]Project Zenith[/h1]
 [b]One suit for every class. Six blades for wings. A guardian at your back.[/b]
-Forge your armor as you travel through Terraria. Switch weapons mid-fight and the Apparition changes stance with you. All four base classes work with Project Zenith alone.
 
-[h2]💡 Why I Made This Mod[/h2]
-Remember your first chest? That copper helmet might still be in there, right next to the bee armor. The Zenith brought our old swords back together. I wanted the armor that took those hits for us to have one last adventure.
+[h2]💡 Why I made it[/h2]
+Zenith brings your old swords together. I wanted the armor you wore along the way to grow with you too.
 
-[h2]🔨 From a copper helm to a crown of stars[/h2]
-Show the Guide a copper or tin helmet. Save a room for the Zenith Remnant and open his Spirit Record. Hunt the foes he remembers, bring him their spirits and forge your gear piece by piece.
+[h2]🔨 Build your set[/h2]
+Tap Shift over your free Zenith Field Notes to turn pages. Right-click to open the supply pack. Show the Guide a Copper or Tin Helmet. Upgrade the helm, chest and greaves separately. Craft Zenith Wings for blade hover (Down + Jump) and a six-sword volley.
 
-Wear the Zenith Helm, Breastplate and Greaves. The Apparition draws the First Fractal. Three crystals store blocks. When the fourth lights up, you can dodge a blow and keep all three.
-
-[h2]✨ One Guardian, Five Answers[/h2]
+The full set summons an Apparition. As you upgrade, you gain up to three shields and a dodge. Your weapon selects its stance.
 [list]
-[*][b]Solar / Melee[/b] - Dash into the fray. A Solar double guards you and crossing blades follow your swing.
-[*][b]Vortex / Ranged[/b] - The Apparition mirrors your shot at no extra ammo cost. Double-tap Down to phase, then dash through enemies and thin walls.
-[*][b]Nebula / Magic[/b] - Sustained hits close the star at four stacks. With a magic weapon and at least one stack, healing potions restore mana and mana potions can heal you on a cooldown.
-[*][b]Stardust / Summon[/b] - The Apparition wields Dark Harvest, Kaleidoscope and Morning Star. Sustain hits to call a slot-free Zenith Stardust Dragon.
-[*][b]Empyrean / Throwing and rogue[/b] - Pin a target and draw enemies into a gravity well. Compatible throwers can use this path without Calamity.
+[*][b]Solar / Melee[/b] - Dash, block and strike with crossing blades.
+[*][b]Vortex / Ranged[/b] - Mirror shots for free. Double-tap Down, then dash through enemies and thin walls.
+[*][b]Nebula / Magic[/b] - Build four stacks and recover life or mana with potions.
+[*][b]Stardust / Summon[/b] - Cycle Dark Harvest, Kaleidoscope and Morning Star. Call a slot-free dragon.
+[*][b]Empyrean / Throwing and rogue[/b] - Lock on and pull enemies into a gravity well.
 [/list]
 
-Equip Zenith Wings. Hold Down + Jump to hover on a blade. Keep landing hits, then send all six swords into the fight. First Fractal echoes mark enemies with Zenith Pressure, wearing down their defense. Wield the Zenith in full armor to awaken its Unbound form. The echoes turn gold.
+[h2]🌙 The Remnant and eight trials[/h2]
+Defeat the Eye of Cthulhu, collect its spirit and leave a room for the Zenith Remnant. Open his Spirit Record. Offer spirits and challenge him for free, solo or together. Earn gel for crafting and unlock portable seals for rematches. Read the notes free at his shop or buy a replacement.
 
-The Goblin Tinkerer can reforge armor, vanity gear, pets, mounts, minecarts and hooks. Craft or pick up the three final armor pieces, wings and Zenith on one character to unlock Unbound modifiers.
+Prototype / Blight / Nightfall / Hallowed / Hero / Terra / Zenith
+After seven trials, check the finale page for missing gear and Divine Souls. In the Hallow, release a Prismatic Lacewing by day for Light. For Dark, kill a Lacewing at night and defeat both First Fractal Empresses before dawn or hunt the Primordial Wyrm on the Calamity route. Your guardian becomes the eighth boss, the Zenith God. Hold Shift over lore drops to read his story.
 
-[h2]🌙 v2 Huge Update - The Third Knock[/h2]
-[i]I always stood behind you. Today, let me see you draw your blade.[/i]
+[h2]🎁 Gear and rewards[/h2]
+Wield Zenith with the final suit for Unbound echoes. Use Unity Gel and spare Zeniths to craft the Sigil, Mirage, Rune, Pact and Scroll for other weapons. Expert+ finale bags can also drop Zenith Soul (1/200). The pet grows with kills. Shift + right-click it in inventory to toggle steering. Hiding the pet pauses bonuses and growth. Kill progress is saved. Your first clear in a world earns five Unity Gel. On Expert+, collect four of them from the Remnant.
 
-Challenge the Remnant for free, alone or with friends. Win a trial to buy its portable seal. After seven trials, check the finale page for missing milestones and both Divine Souls. In the eighth, your guardian takes solid form. He brings two swords. Ten more circle overhead.
+The Goblin can reforge armor and pets. Collect the final set, wings and Zenith on one character to unlock Unbound modifiers.
 
-Defeat the Zenith God to start crafting five class accessories. Your first win in each world earns five Unity Gel. On Expert or higher, open the bag and claim the other four from the Remnant. Hold Shift over a lore item to read his story.
-
-[b]Back from v1.4?[/b] Keep your gear and presets. Drop retired fragments in Shimmer for their materials. The record remembers some past foes. Offerings and trial wins are tracked separately.
+[h2]🧩 Optional mods[/h2]
+Calamity adds rogue gear, recipes and two optional Boss Rush fights. Fargo's Souls has its own preset. Thorium supports throwing, bard and healer attacks. No dependencies. Use matching versions in multiplayer.
 
 [hr][/hr]
 
 [h1]🇨🇳 天顶计划[/h1]
 [b]一套盔甲，全职业共用。背上六剑为翼，身后神影同行。[/b]
-从第一顶铜盔到月亮领主之后，沿途锻造你的天顶套。原版四职业都能穿。打到一半换把武器，神影也会跟着你变换招式。
 
 [h2]💡 开发初衷[/h2]
-还记得第一只箱子放在哪儿吗？那顶陪你下过矿洞的铜盔，也许还和沾了蜂蜜的蜜蜂盔甲躺在一起。天顶剑让一路挥过的剑再度并肩。我也想让那些替你挡过伤害的盔甲，陪你再战一次。
+天顶剑让一路用过的剑有了归宿。我也想让那些陪你打过 Boss 的盔甲，能从开荒一直穿到毕业。
 
-[h2]🔨 从一顶铜盔开始[/h2]
-带一顶铜盔或锡盔去问向导。给天顶残魂留间房，翻开「神魄与试炼」，找到他记得的老对手，带回神魄，逐件锻造盔甲与剑翼。
+[h2]🔨 天顶套怎么做[/h2]
+新老角色各送一本天顶手札。悬停轻按 Shift 翻页，右键拆包领取补给。拿铜盔或锡盔问向导，头、胸、腿逐件升级。另做天顶之翼，按住下键和跳跃御剑悬停，蓄满后六剑齐发。
 
-穿齐天顶战盔、天顶胸甲和天顶护胫，神影便在你身后握起第一分形。三枚结晶为格挡蓄力。第四枚亮起时，你能先闪过一击，把三层护盾都留下来。
-
-[h2]✨ 一位神影，五种回应[/h2]
+穿齐三件召出神影，升阶逐步解锁三层护盾和一次闪避。换武器即可切换形态。
 [list]
-[*][b]日耀 / 近战[/b] - 冲进敌阵，日耀分身为你格挡。挥剑时，两道剑痕在敌群中交错。
-[*][b]星璇 / 远程[/b] - 一发子弹，两声枪响。神影镜射不额外消耗弹药，双击下键虚化，再冲刺便可化剑穿敌，越过薄墙。
-[*][b]星云 / 魔法[/b] - 持续命中，四层成星。至少一层且手持法器时，喝红药回蓝，喝蓝药还能回血，回血有冷却。
-[*][b]星尘 / 召唤[/b] - 神影轮用暗黑收割、万花筒和晨星。持续命中唤出不占栏位的天顶星尘龙。
-[*][b]皇天 / 投掷与盗贼[/b] - 锁定敌人，投刃唤出黑洞。适配的投掷武器在独立环境也能唤起皇天。
+[*][b]日耀 / 近战[/b] - 双击左右方向键冲撞，神影格挡，挥剑追加交叉斩。
+[*][b]星璇 / 远程[/b] - 镜射不额外耗弹。双击下键虚化，再冲刺可穿敌、越过薄墙。
+[*][b]星云 / 魔法[/b] - 命中叠加四层增幅，喝红药回蓝，喝蓝药回血。
+[*][b]星尘 / 召唤[/b] - 神影轮用暗黑收割、万花筒和晨星，持续命中召出不占栏位的天顶星尘龙。
+[*][b]皇天 / 投掷与盗贼[/b] - 锁定目标，掷出飞刃，黑洞聚怪。
 [/list]
 
-戴上天顶之翼，按住下键和跳跃键御剑悬停。持续命中，蓄满后再出手，六剑齐发。第一分形的回响留下天顶威压，逐步削去敌人的防御。穿齐天顶套，天顶剑便能全解放，回响也会染成金色。
+[h2]🌙 天顶残魂与八阶试炼[/h2]
+击败克苏鲁之眼，拾取天顶神魄，留一间空房给天顶残魂。打开「神魄与试炼」，按提示交付神魄，单人或组队免费邀战。获胜可得锻造用的凝胶，还能购买便携试炼印。手札可在残魂商店免费翻阅或重新购买。
 
-哥布林工匠能给盔甲、时装、宠物、坐骑、矿车和抓钩重铸词缀。同一角色制作或拾取过三件天顶盔甲、天顶之翼和天顶剑，还能解锁全解放词缀。
+雏形 / 邪染 / 永夜 / 神圣 / 英雄 / 泰拉 / 天顶
+打完七阶，在终章页核对装备、锻造进度与光暗神魂。神魂之光需要在神圣地放飞七彩草蛉，全程白天击败强化女皇。神魂之暗在独立版要在夜间击杀草蛉，于黎明前击败两位第一分形女皇，灾厄路线则去深渊找始源妖龙。第八战，曾经替你挡剑的神影化身天顶神。按住 Shift 阅读首胜获得的传颂之物。
 
-[h2]🌙 v2 重大更新 - 第三下[/h2]
-[i]「以前我总站在你身后。今天，让我看看你拔剑的样子。」[/i]
+[h2]🎁 装备与战利品[/h2]
+最终套配天顶剑可触发全解放回响。用天人合一凝胶和额外的天顶剑合成剑印、幻术、符文、契约和卷轴，让对应职业的其他武器也能全解放。专家及以上天顶神宝藏袋默认有 1/200 概率开出普通宠物天顶魂魄。击杀永久成长，在背包按 Shift + 右键切换神影操控。隐藏宠物会暂停加成和成长，击杀数保留。角色在本世界首胜天顶神共得五枚凝胶，专家及以上别忘了找残魂领其中四枚。
 
-找残魂邀战，单人组队都免费。打赢后可买便携试炼印。走过七阶，翻开终章页，核对进度和光暗神魂。第八场，那个总替你挡刀的家伙有了实体，站到了你对面。他带了两把剑。哦，头顶那十把也算他带的。
+哥布林工匠可重铸盔甲和宠物。同一角色集齐最终三件套、天顶之翼和天顶剑，还能解锁全解放词缀。
 
-击败天顶神，锻造五件职业饰品。角色在本世界首胜可得五枚天人合一凝胶，专家及以上袋中一枚，另找残魂领四枚。捡到传颂之物，按住 Shift 读一读他没说出口的话。
-
-[b]从 v1.4 回来？[/b] 装备和预设继续用。旧碎片投入微光即可返还材料。残魂记得一部分旧敌，神魄交付和试炼胜场另记。
+[h2]🧩 模组适配[/h2]
+灾厄支持盗贼、扩展配方和两场可独立开关的 Boss Rush 战斗。法狗魂灵有专用预设，瑟银支持投手、吟游诗人和牧师的伤害类攻击。无需前置，联机请统一版本。
 
 [hr][/hr]
+[url=https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/guide.md]Player guide / 玩家指南[/url] / [url=https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/trials.md]Trial guide / 试炼攻略[/url]
 💬 [url=https://github.com/AnakinHuang/ProjectZenith]GitHub - Guides & Feedback / 指南与反馈[/url]
 
 [h2]🧩 Anakin's QoL Collection / 同系列模组[/h2]

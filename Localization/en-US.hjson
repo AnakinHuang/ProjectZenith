@@ -142,6 +142,8 @@ Mods: {
 		}
 
 		SoulPet: {
+			SteerOn: "[c/83E5E5:Apparition steering on]"
+			SteerOff: "[c/FFAD63:Apparition steering off]"
 			Count: Zenith Soul · {0} / {1} kills
 			Next: Next at {0} kills · {1}
 			Complete: I can walk on my own now. I think.
@@ -155,8 +157,9 @@ Mods: {
 			Pierce: Armor penetration +{0}
 			Life: Base life {0} × {1}% = +{2} life
 			LifeFull: Base life {0} × {1}% = +{2} life in total
+			Combined: Includes Sigil -{0}% · Total shield time -{1}%, dodge cooldown -{2}%
 			Times: Per shield layer {0} → {1} s, dodge {2} → {3} s
-			NeedSet: Requires the final Zenith set and an active or equipped Soul
+			NeedSet: Requires the final Zenith set and an active Zenith Soul buff
 			First: No bonuses yet
 			Away: Growth and bonuses pause while away
 			Recovery: Final Zenith set · Shield time -{0}%, dodge cooldown -{1}%
@@ -1629,6 +1632,7 @@ Mods: {
 					Tooltip:
 						'''
 						Percent less time per shield layer with the full final Zenith set.
+						Adds to the Sigil reduction up to a combined 99%.
 						Range 0 to 80, default [c/E3C989:10], step 1.
 						'''
 				}
@@ -1638,6 +1642,7 @@ Mods: {
 					Tooltip:
 						'''
 						Percent less time on the dodge cooldown with the full final Zenith set.
+						Adds to the Sigil reduction up to a combined 99%.
 						Range 0 to 80, default [c/E3C989:10], step 1.
 						'''
 				}
@@ -2043,7 +2048,8 @@ Mods: {
 					Tooltip:
 						'''
 						Range 0% to 30%, default [c/E3C989:10%], step 1%.
-						Hold Zenith with the Sigil to speed up set recovery, cooldowns and blade charge.
+						Hold Zenith with the Sigil to shorten shield recharge time and dodge cooldown.
+						Adds to the Zenith Soul reduction up to 99%. Other set recovery and wing blade charge speed up by this percentage.
 						'''
 				}
 
@@ -3008,9 +3014,10 @@ Mods: {
 				Tooltip:
 					'''
 					Summons an apparition that joins your armor’s own apparition
-					Guide it with your movement keys and release them to call it back
+					With steering on, use movement keys to guide it and release to recall it
+					[c/E3C989:Shift + right-click] in your inventory to toggle steering
 					Kills stay with your character. Bonuses apply while bonded
-					Hidden in the pet slot, it still grows and grants its bonuses
+					Hiding the pet pauses bonuses and growth. Your kill count is saved
 					'''
 			}
 
@@ -4298,7 +4305,7 @@ Mods: {
 				With the set, eligible stats of other
 				weapons rise to {0}% of their base values
 				Holding Zenith grants {2}% more to six stats
-				and {1}% faster recharge and recovery
+				and cuts shield recharge time and dodge cooldown by {1}%
 				'''
 			UnboundInfo:
 				'''
@@ -4585,8 +4592,8 @@ Mods: {
 			'''
 		SwordLink:
 			'''
-			Wield Zenith with the Sigil to speed up set recharge and cooldowns by [c/E3C989:{0}%]
-			The six wing blades charge faster too
+			Wield Zenith with the Sigil to cut shield recharge time and dodge cooldown by [c/E3C989:{0}%]
+			This adds to Zenith Soul. Other set recovery and wing blade charge speed up by [c/E3C989:{0}%]
 			With the full set, Zenith gains an additional [c/E3C989:{1}%] to the following stats
 			Damage, speed, crit chance, knockback, size and shot speed
 			'''
@@ -4735,6 +4742,8 @@ Mods: {
 					LikeNPC_Princess: "{NPCName} promised to remember my name until I can."
 					Princess_LovesNPC: "{NPCName} remembers everyone coming home. I’ll leave a light on for him."
 				}
+
+				Census.SpawnCondition: Leave a vacant house. On the trial route, collect your first Zenith Psyche.
 			}
 
 			CrownWyrm.DisplayName: Zenith Dragon

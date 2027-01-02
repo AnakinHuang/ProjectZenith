@@ -1,0 +1,17 @@
+{
+  "version": "2.2.0",
+  "mediaFromVersion": "1.3.0",
+  "filename": "ProjectZenith.tmod",
+  "bytes": 45362634,
+  "sha256": "7b796066fb3bf4d51b089854052678728283cd54ba89cdf8b074e8837a5ab394",
+  "loader": "2026.10.3.1",
+  "terraria": "1.4.4.9",
+  "side": "Both",
+  "source_files": 1022,
+  "source_sha256": "dddaefbdbd1df7b8b8ad42c530479c97879731e750392bde7f6433a04f1e993e",
+  "trailerFromVersion": "2.1.0",
+  "trailerSourceSHA256": "2df5c1acc3246269abd6c74ebfb993fb77d924bf468846e63ed5a07b89ee035d",
+  "trailerEdit": "Cut 5 R2",
+  "trailerManifest": "docs/screenshots/v2.json",
+  "trailerManifestSHA256": "4c221a8de2d41f9a8a58aab7b18cde0cc9e1fad7eb3e9eadf622e94c22361bab"
+}

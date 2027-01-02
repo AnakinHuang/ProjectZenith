@@ -4,9 +4,9 @@
 
 [Reforging / 天顶重铸](reforging.md) / [Developer notes / 开发规范](development_standard.md)
 
-## v2.1.0
+## v2.2.0
 
-[Package identity / 包指纹](releases/v2.1.0.json) / [Performance / 性能说明](performance.md)
+[Package identity / 包指纹](releases/v2.2.0.json) / [Performance / 性能说明](performance.md)
 
 Run `python -B docs/check_release.py --tmod ProjectZenith.tmod` from the source root with the frozen package. A new build can differ in binary identity. Keep the recording mod out of the game package.
 

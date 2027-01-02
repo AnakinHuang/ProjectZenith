@@ -1,12 +1,12 @@
-# Project Zenith v2.1.0 - Before the Draw / 拔剑之前
+# Project Zenith v2.2.0 - Kindred Spirits / 魂归一处
 
-The first time his visor lit up, he was blocking a hit for you. This time, watch where he points the blade.
+Start with the Field Notes. Return to the Remnant for the trials, then bring a new companion home.
 
-第一次看见镜片亮起，他替你挡下了一击。这一次，留意他的剑尖朝向哪里。
+翻开天顶手札，跟着残魂走完八阶试炼，再把天顶魂魄带回家。
 
 [Trial guide / 试炼指南](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/trials.md) / [Performance / 性能说明](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/performance.md)
 
-**The Third Knock · Before the Draw / 第三下 · 拔剑之前**
+**v2.1.0 footage / 上版实录 - The Third Knock · Before the Draw / 第三下 · 拔剑之前**
 
 [▶ YouTube (EN)](https://youtu.be/875opDON9_g) / [▶ 哔哩哔哩（中文）](https://www.bilibili.com/video/BV1fq2tzCEPR/) / [2:50 - Chapters and 16 clips / 章节与十六段实录](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/screenshots/v2.md)
 
@@ -30,49 +30,27 @@ Your old equipment and presets carry over. Give the Zenith Remnant a room and ch
 
 ## ✨ What's new
 
-- Watch the visor. Cyan fire marks the second phase. Gold lights the armour, visor and gems when the boss goes berserk. Look for a star inside an existing halo. The flames fade when the fight ends.
-- In Trial III, Night's Edge splits the moon once on entry. The repeated moon and blue line before each wave are gone.
-- The Zenith God's downward cut traces a cyan arc from top to bottom. The horizontal cut adds a gold arc. The centres of the two cutting edges meet directly in front of him and expand together. Both gaps face behind him. The hit tests follow the two arcs.
-- In trials I to VII, flying swords use the same sprite as the blade held by the boss. Solar dashes send out two arrows and Vortex dashes leave three rounds, with different ammunition for each trial. Their paths and hitboxes are unchanged.
-- In trials II to VII, the paired throw uses a different weapon in each trial. The Terra trial now throws two Possessed Hatchets. The red target and gravity wells work as before.
-- In trials III to VII, both mirrors now match the gun and ammunition in the boss's hand. Flying echoes and their trails carry each trial's swords. In trial VI they cycle through the Terra Blade, True Night's Edge and True Excalibur. The Zenith God fires four wider fans of larger Vortex stars. The stars pause briefly before accelerating to full speed. The second and fourth leave the middle open.
-- The same guardian that strikes in a sword echo now raises its blade to parry. The flames turn cyan in phase two and gold when the boss goes berserk. Each shield the Zenith God spends cracks and scatters into eight pieces.
-- A boss that spends a shield is invulnerable for 0.8 seconds. A dodge grants 1.6 seconds, including the sidestep. The guardian fades after the block ends. The Hallowed trial opens with three gems and no parry.
-- Shield recharge now follows world difficulty for trials II to VIII. A shield takes 3.25 to 2.75 seconds in trial VII and 2.5 to 2 seconds in trial VIII.
-- In trial VIII, one to four charged shields reduce incoming damage by 50%, 60%, 70% or 80% after base resistance. Each shield now recharges faster than in trial VII. The default dodge cooldown stays at 15 seconds.
-- Trials I to VIII share a set of direction cues. Reduce effects keeps a faint path for key dashes. Disable effects keeps the direction cue. The dragon still leads its charge.
-- The Zenith God's cross, X and counter waves widen from 72 to 96 world pixels along the middle of each arc. The edges taper away. Reflections use the same width and hit test.
-- The sword in the Zenith God's rift dash now matches the 2x blade in those swings. Its echoes and contact area follow the same perspective. The last exposed echo ends in a point.
-- The Zenith God's five gems have deeper facets. A cyan glow grows stronger at 35% health. Gold and the star appear after the prism and its recovery.
-- Trial artwork starts loading during preparation. The opening, both endings and every sword pose keep their original frames. The two ascent scenes share their base tiles.
-- Armour, vanity and wings keep recently used textures ready for quick changes. Idle pages are released over time. The Zenith God checks fewer distant slash segments and draws projectiles in fewer passes.
-- The Boss Rush finale follows living players, even in the Underworld. With walls on, the party enters a safe arena when one is available. With walls off, the fight starts nearby and attacks travel freely.
-- Returning players and revived companions rejoin the right fight. In multiplayer, each participant returns to their own starting point after arena travel. Late spectators keep their position.
-- Zenith Mirage shows the ammo hotkey. Black holes linger 0.2 seconds longer in trials IV to VII and 0.4 seconds longer in trial VIII. Pull duration and damage stay the same.
+- Every character gets a seven-page field guide. Tap Shift to turn pages, right-click to open the starter kit, or read a free copy at the Remnant's shop.
+- Expert and Master Zenith God bags can drop Zenith Soul (1 in 200 by default). This pet shares your armor Apparition, gains bonuses from kills and never attacks. Shift + right-click it in your inventory to toggle steering. Hiding the pet pauses bonuses and growth but keeps your kill count.
+- At 15,000 kills, the active Soul and the Sigil each cut shield recharge time and dodge cooldown by 10% with the final set. Hold Zenith for the Sigil bonus. Together they cut both times by 20% at default settings.
+- On the standalone Dark Soul route, defeat both First Fractal Empresses before dawn. The two share one health bar and award one victory. Calamity keeps the Primordial Wyrm route.
+- The Remnant now enters each of the first seven suits as the armor comes together. Watch the gems for shield charges and the winged gem for a dodge. The Zenith God's visor signals a Vortex volley.
+- The Zenith God's dragons stay in battle until slain or the fight ends. More than one can hunt you. Watch their bodies and tails as well as their heads.
+- Normal phase changes wait for the current attack. The last prism accelerates from 36 to 48 degrees per second and sweeps 1 to 1.75 turns. Finish the boss within 1.5 seconds after it breaks or prepare for knockback and stronger shields.
+- Calamity Boss Rush now places Auric after Yharon. Hosts can toggle Auric and the Zenith God separately and reload to apply. Play regular trials to earn trial rewards.
 
 <a id="cn"></a>
 
 ## 🇨🇳 中文更新日志
 
-- 看镜片就能辨认战况。进入第二阶段，盔甲与镜片燃起青焰。狂化后，镜片与宝石一起转为金色，已有的光环内亮起星纹。散场时，金焰随之熄灭。
-- 三阶永夜剑斩月只在入场时上演一次。修复了每次扩散斩蓄力时重复出现月亮和青线的问题。
-- 天顶神十字斩的挥光跟随剑尖收尾。青色刃波顺着竖劈从上往下展开，横斩后，青金两道刃波的弧顶在正中相接，再一起向外扩散。两道刃波的缺口都朝向身后，判定随刃波移动。
-- 前七阶的本命飞剑与 Boss 手中剑刃共用剑图。日耀冲刺的两支箭和星璇冲刺的三发弹药随试炼变化，轨迹与判定不变。
-- 二至七阶的双投换上各阶投掷武器。泰拉阶投出两把疯狂飞斧，红色锁定提示和黑洞机制不变。
-- 三至七阶的镜像射击换上各阶的枪械与弹种，两侧镜像与本体同步换装。飞出的回响与残影统一持本阶剑刃。六阶按泰拉刃、真永夜刃、真断钢剑的顺序轮换。天顶神的星璇弹幕扩大为四排扇面，星弹更大，离手后短暂停顿再加速。第二、四排在中线留出空隙。
-- 前七阶格挡时，由剑之回响中的神影现身架剑，二阶段燃起青焰，狂化后转为金焰。天顶神每消耗一层护盾，盾面会沿裂纹碎成八片。
-- Boss 每消耗一层护盾获得 0.8 秒无敌，闪避获得 1.6 秒无敌，含闪避动作本身。神影在格挡结束后收剑淡出。神圣阶入场保留三颗宝石，移除误显的格挡羽翼。
-- 二至八阶 Boss 的护盾回充随世界难度提高而加快。从普通到传奇，七阶每层由 3.25 秒缩短至 2.75 秒，八阶由 2.5 秒缩短至 2 秒。
-- 八阶天顶神剩余一至四层护盾时，在基础减伤后分别再减免 50%、60%、70%、80% 的伤害。护盾回充快于七阶，闪避默认冷却仍为 15 秒。
-- 一至八阶统一了方向提示，龙首冲撞保留原有造型。「精简特效」下，关键冲刺仍有淡淡的轨迹。开启「关闭特效」后保留基本方向提示。
-- 天顶神的十字、X 字与反击扩散斩，弧心厚度从出手时的 72 世界像素逐渐增至 96，波尾自然收细。分身反击沿用相同宽度与判定。
-- 天顶神在星璇穿梭时化身的剑放大至 2 倍，与三式扩散斩的持剑比例一致。残影与碰撞范围随透视同步变化，最外侧的残影以剑尖收尾。
-- 天顶神的五枚宝石加深了切面纹理。生命降到 35% 时青焰增强，破棱镜并结束回气后，金焰与狂化星纹一同亮起。
-- 备战时开始预读试炼画面。开场、两种退场和每一式剑招都保留原有帧序，两种升阶演出共用底图。
-- 盔甲、时装与剑翼保留近期使用的贴图，方便连续换装，闲置图页逐步回收。天顶神绘制弹幕时减少重复遍历，扩散斩先排除远处的弧段。
-- 在地狱也能就近迎战 Boss Rush 终场。开启界壁时，找到安全场地就将全队送入场内。关闭界壁时就地开战，招式不受边界限制。
-- 重连的玩家与复活的机器人能跟上战斗。联机传送入场后，参战者散场时各自回到原位。中途加入的旁观者留在原地。
-- 天顶幻术标明了切换弹药的快捷键。四至七阶的黑洞多停留 0.2 秒，天顶神的黑洞多停留 0.4 秒。吸附时长和伤害保持原样。
+- 每位角色获赠七页天顶手札。轻按 Shift 翻页，右键拆开启程礼包。拆封后仍可在残魂商店免费翻阅。
+- 专家及以上的天顶神宝藏袋默认有 1/200 概率开出天顶魂魄。普通宠物与套装神影合一，靠击杀成长，不主动攻击。在背包按 Shift + 右键切换操控。隐藏宠物会暂停加成与成长，保留已有击杀数。
+- 穿齐最终套，天顶魂魄达到 15,000 击杀且 Buff 生效时，护盾充能时间和闪避冷却默认各缩短 10%。佩戴剑印并手持天顶剑时再减 10%，合计缩短 20%。
+- 独立版收集神魂之暗时，需在黎明前击败两位第一分形女皇。两体共用一条血条，只结算一次。灾厄路线仍挑战始源妖龙。
+- 前七阶开场时，残魂随盔甲组装融入胸甲。观察护盾宝石和带翼的闪避宝石判断防御状态。天顶神的镜片变色会提示星璇弹幕。
+- 天顶神召出的龙会留到阵亡或战斗结束，多条龙可同时追击。除了龙头，还要避开龙身与龙尾。
+- 常规转阶段会等当前招式结束。终式棱镜从每秒 36 度加速到 48 度，按难度转 1 至 1.75 圈。破棱镜后有 1.5 秒收尾，错过就要应对击退和狂化后的强化护盾。
+- 灾厄 Boss Rush 在犽戎之后加入七阶金源。房主可分别开关金源与天顶神，修改后重载。试炼奖励仍要在常规邀战中获取。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 
@@ -98,6 +76,6 @@ Back up your character and world before upgrading. Keep one copy of the mod enab
 
 [🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/artwork.md)
 
-**v2.1.0 / ProjectZenith.tmod / SHA-256**
+**v2.2.0 / ProjectZenith.tmod / SHA-256**
 
-    d5b93c54cf2c4014a5617eecdb2031c2bc6804cb73c4c96ac94d49f4c55c0d66
+    7b796066fb3bf4d51b089854052678728283cd54ba89cdf8b074e8837a5ab394

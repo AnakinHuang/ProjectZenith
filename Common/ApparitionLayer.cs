@@ -497,7 +497,7 @@ public sealed class ApparitionLayer : PlayerDrawLayer
         if (!AllowPose(d)) return false;
         var state = d.drawPlayer.GetModPlayer<ZenithPlayer>();
         bool rack=HasWings(d.drawPlayer);
-        bool companion=!state.Full && d.drawPlayer.GetModPlayer<SpiritBond>().Visible;
+        bool companion=!state.Full && d.drawPlayer.GetModPlayer<SpiritBond>().Bonded;
         var opacity=OpacityLink.Back;
         return opacity.Effects>0 && (state.Full || rack || companion) ||
             opacity.Wings>0 && companion ||
@@ -509,7 +509,7 @@ public sealed class ApparitionLayer : PlayerDrawLayer
         var player = drawInfo.drawPlayer;
         var state=player.GetModPlayer<ZenithPlayer>();
         var pet=(!Main.gameMenu && player.whoAmI==Main.myPlayer ? Main.LocalPlayer : player).GetModPlayer<SpiritBond>();
-        bool solo=!Main.gameMenu && !state.Full && pet.Visible;
+        bool solo=!Main.gameMenu && !state.Full && pet.Bonded;
         using var scope=new Ascent.Scope(solo ? null : player);
         var opacity=OpacityLink.Back;
         if (opacity.Effects<=0 && opacity.Wings<=0) return;

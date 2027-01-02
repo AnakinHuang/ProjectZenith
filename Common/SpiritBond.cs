@@ -19,18 +19,21 @@ internal sealed partial class SpiritBond : ModPlayer
     private bool imported;
     internal int Kills {get;private set;}
 
-    // The pet toggle removes the vanilla buff. An occupied pet slot retains
-    // the bond even then. Merely carrying a copy never grants a bonus.
-    private bool Slotted=>Player.miscEquips[0] is {IsAir:false,ModItem:ZenithSoul};
-    internal bool Bonded=>Player.active && !Player.dead && !Player.ghost &&
-        (Slotted || Player.HasBuff<ZenithCompanion>());
-    internal bool Visible=>Bonded && !Player.hideMisc[0];
+    // Only the active, visible pet grants stats and earns kills. The item
+    // switch controls movement of the armor apparition independently.
+    private ZenithSoul EquippedSoul=>Player.miscEquips[0] is {IsAir:false,ModItem:ZenithSoul soul}?soul:null;
+    internal ZenithSoul UsedSoul;
+    private bool Steering=>(EquippedSoul??UsedSoul)?.Steering??true;
+    private bool Alive=>Player.active && !Player.dead && !Player.ghost;
+    internal bool Bonded=>Alive && !Player.hideMisc[0] && Player.HasBuff<ZenithCompanion>();
+    private bool HasCompanion=>Alive && (EquippedSoul!=null || Bonded);
     public override void Initialize(){
         Kills=0;
         ClearSession();
     }
     private void ClearSession(){
         imported=false;
+        UsedSoul=null;
         ClearMotion();
         shieldClock=dodgeClock=default;
     }
@@ -134,10 +137,12 @@ internal sealed partial class SpiritBond : ModPlayer
         var set=Player.GetModPlayer<ZenithPlayer>();
         var gear=Ascent.At(Ascent.Final);
         int shield=gear.WardTicks,dodge=gear.DodgeSeconds*60;
-        string Before(int ticks)=>GearText.Seconds(set.RealTicks(ticks));
-        string After(int ticks,int reduction)=>Before((ticks*(100-reduction)+99)/100);
-        string details=Text("Times",Before(shield),After(shield,Settings.SpiritGuard),
-            Before(dodge),After(dodge,Settings.SpiritDodge));
+        int link=set.LinkPercent;
+        int guard=RecoveryClock.Reduction(link,Settings.SpiritGuard);
+        int evade=RecoveryClock.Reduction(link,Settings.SpiritDodge);
+        string Seconds(int ticks,int reduction)=>GearText.Seconds(RecoveryClock.Duration(ticks,reduction));
+        string details=Text("Times",Seconds(shield,0),Seconds(shield,guard),Seconds(dodge,0),Seconds(dodge,evade));
+        if(link>0)details=Text("Combined",link,guard,evade)+"\n"+details;
         return details+(set.Crowned && Bonded ? "" : "\n"+Text("NeedSet"));
     }
     internal string Summary(bool all){
@@ -154,26 +159,34 @@ internal sealed partial class SpiritBond : ModPlayer
         return text.ToString();
     }
 
-    // Shorten elapsed time, not just +10% speed. Preserve the unspent
-    // fraction across ticks and never accelerate any other combat clock.
+    // Both sources reduce the same base duration. One clock per resource
+    // keeps fractional work out of the Sigil's unrelated speed bonuses.
     internal struct RecoveryClock
     {
         private int carry,rate;
-        internal int Advance(int reduction,int ticks){
-            if(rate!=reduction){rate=reduction;carry=0;}
+        internal static int Reduction(int link,int soul)=>Math.Clamp(link+soul,0,99);
+        internal static int Duration(int ticks,int reduction,int credit=0)=>
+            ticks<=0?0:(ticks*(100-reduction)-credit+99)/100;
+        internal int Advance(int reduction,bool running){
+            if(rate!=reduction || !running){rate=reduction;carry=0;}
+            if(!running)return 0;
             int cost=100-rate;
-            carry+=ticks*100;
+            carry+=100;
             int steps=carry/cost;
             carry%=cost;
             return steps;
         }
-        internal readonly int Remaining(int ticks)=>ticks<=0?0:(ticks*(100-rate)-carry+99)/100;
+        internal readonly int Remaining(int ticks)=>Duration(ticks,rate,carry);
     }
     private RecoveryClock shieldClock,dodgeClock;
-    internal void StepWard(Resonance ward,bool equipped,bool alive,bool finalSet,int ticks){
-        bool linked=alive && equipped && finalSet && Kills>=Cap && Bonded;
-        int layers=shieldClock.Advance(linked?Settings.SpiritGuard:0,ticks);
-        int cooldown=dodgeClock.Advance(linked?Settings.SpiritDodge:0,ticks);
+    internal void StepWard(Resonance ward,bool equipped,bool alive,bool finalSet,int link){
+        bool eligible=alive && equipped && finalSet;
+        bool soul=eligible && Kills>=Cap && Bonded;
+        if(!eligible)link=0;
+        int guard=RecoveryClock.Reduction(link,soul?Settings.SpiritGuard:0);
+        int evade=RecoveryClock.Reduction(link,soul?Settings.SpiritDodge:0);
+        int layers=shieldClock.Advance(guard,alive && equipped && !ward.DodgeReady);
+        int cooldown=dodgeClock.Advance(evade,ward.Cooldown>0);
         ward.Step(equipped,alive,layers,cooldown);
     }
     internal int ShieldTicks(int ticks)=>shieldClock.Remaining(ticks);

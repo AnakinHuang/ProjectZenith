@@ -10,7 +10,7 @@
 
 </div>
 
-[v2.1.0 - Before the Draw / 拔剑之前](releases/v2.1.0.md) / [Trial guide / 试炼指南](trials.md)
+[v2.2.0 - Kindred Spirits / 魂归一处](releases/v2.2.0.md) / [Trial guide / 试炼指南](trials.md)
 
 ## Five QoL tools / 五款实用工具
 

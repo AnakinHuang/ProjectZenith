@@ -1,4 +1,7 @@
 using System.Collections.Generic;
+using System.IO;
+using Microsoft.Xna.Framework.Graphics;
+using Terraria.ModLoader.IO;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -9,6 +12,22 @@ namespace ProjectZenith.Items
 {
     public sealed class ZenithSoul : ModItem
     {
+        internal bool Steering { get; private set; } = true;
+        public override bool CanRightClick()=>Main.keyState.PressingShift();
+        public override bool ConsumeItem(Player player)=>false;
+        public override void RightClick(Player player){
+            Steering=!Steering;
+            Item.NetStateChanged();
+        }
+        public override void SaveData(TagCompound tag){
+            if(!Steering)tag["SteeringOff"]=true;
+        }
+        public override void LoadData(TagCompound tag)=>Steering=!tag.GetBool("SteeringOff");
+        public override void NetSend(BinaryWriter writer)=>writer.Write(Steering);
+        public override void NetReceive(BinaryReader reader)=>Steering=reader.ReadBoolean();
+        public override void PostDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame,
+            Color drawColor, Color itemColor, Vector2 origin, float scale)
+            =>ModePip.Draw(spriteBatch,position,Steering);
         public override void SetStaticDefaults(){
             Item.ResearchUnlockCount=1;
             ItemID.Sets.ItemNoGravity[Type]=true;
@@ -24,11 +43,13 @@ namespace ProjectZenith.Items
             Item.expert=true;
         }
         public override void UseStyle(Player player,Rectangle heldItemFrame){
+            if(player.itemTime==0)player.GetModPlayer<SpiritBond>().UsedSoul=this;
             if(player.whoAmI==Main.myPlayer && player.itemTime==0)
                 player.AddBuff(Item.buffType,3600);
         }
         public override void ModifyTooltips(List<TooltipLine> lines){
             if(Main.gameMenu || Main.myPlayer>=Main.maxPlayers || !Main.LocalPlayer.TryGetModPlayer<SpiritBond>(out var bond))return;
+            lines.Add(new TooltipLine(Mod,"PZSoulSteering",GearText.Text(Steering?"SoulPet.SteerOn":"SoulPet.SteerOff")));
             lines.Add(new TooltipLine(Mod,"PZSoulCount",bond.Status()){OverrideColor=new Color(131,229,229)});
             if(Main.keyState.PressingShift()){
                 lines.Add(new TooltipLine(Mod,"PZSoulGrowth",bond.Summary(true)));

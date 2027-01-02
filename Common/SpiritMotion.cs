@@ -35,7 +35,7 @@ internal sealed partial class SpiritBond
         sampled=true;
     }
     public override void ProcessTriggers(TriggersSet keys){
-        if(Main.dedServ || Player.whoAmI!=Main.myPlayer || !Bonded)return;
+        if(Main.dedServ || Player.whoAmI!=Main.myPlayer || !HasCompanion)return;
         if(ReadingText){ Sample(false,false,false,false);return; }
         var k=Main.keyState;
         Sample(keys.Left||k.IsKeyDown(Keys.A),keys.Right||k.IsKeyDown(Keys.D),
@@ -53,7 +53,7 @@ internal sealed partial class SpiritBond
         Mod.Logger.Debug($"[PZ soul] draw full={full} carrier={carrier:F2} parts={parts} drift={drift}");
     }
     internal void UpdateMotion(){
-        if(Main.gameMenu || !Visible){ClearMotion();return;}
+        if(Main.gameMenu || !HasCompanion){UsedSoul=null;ClearMotion();return;}
         var p=Player;
         bool local=!Main.dedServ && p.whoAmI==Main.myPlayer;
         bool full=p.GetModPlayer<ZenithPlayer>().Full;
@@ -66,7 +66,7 @@ internal sealed partial class SpiritBond
             else Sample(p.controlLeft,p.controlRight,p.controlUp,p.controlDown);
         }
         sampled=false;
-        if(p.CCed || local && ReadingText || full && Main.LocalPlayer.GetModPlayer<ZenithPlayer>().Hidden)
+        if(!Steering || p.CCed || local && ReadingText || full && Main.LocalPlayer.GetModPlayer<ZenithPlayer>().Hidden)
             requested=default;
         var prev=drift;
         drift=Steer(drift,requested.X,requested.Y);
@@ -86,7 +86,7 @@ internal sealed partial class SpiritBond
                 p.velocity.Y!=0 || p.wingTime>0 && p.controlJump,false,p.width);
     }
 
-    internal Vector2 LocalOffset=>drift==Vector2.Zero || !Visible ? Vector2.Zero :
+    internal Vector2 LocalOffset=>drift==Vector2.Zero || !HasCompanion ? Vector2.Zero :
         new Vector2(drift.X,drift.Y*Player.gravDir)/Regalia.Size;
     internal WingMotion Solo=>Pose(solo);
     internal WingMotion Pose(WingMotion original){

@@ -12,7 +12,7 @@
 
 | Your game / 当前进度 | Next step / 下一步 |
 | --- | --- |
-| New player / 第一次玩 | Show a copper or tin helmet to the Guide. Leave a room for the Zenith Remnant. / 拿铜盔或锡盔问向导，给天顶残魂留间空房。 |
+| New player / 第一次玩 | Read your Zenith Field Notes, then show the Guide a Copper or Tin Helmet. / 先翻开天顶手札，再拿铜盔或锡盔问向导。 |
 | Coming from v1.4 / 从 v1.4 升级 | Back up your player and world. Bring your existing gear and presets. Check the Spirit Record, offer spirits and challenge the Remnant. / 备份角色和世界，沿用装备和预设。翻开「神魄与试炼」，先查记录，再交神魄、发起邀战。 |
 | Returning to v2 / 玩过 v2 | [Read the visor, charge paths and cross wave](trials.md#en). Check your loaded version before joining friends. / 看[镜片焰色、冲刺路径与合刃](trials.md#cn)，联机前核对实际加载的版本。 |
 
@@ -27,6 +27,14 @@ For a quieter screen, select **Reduce effects** to keep the brief dash path. Wit
 <a id="english"></a>
 
 ## English
+
+### Zenith Field Notes
+
+Each character receives one free **Zenith Field Notes · Starter Kit** on first entering a world with this update, including existing characters. If your inventory is full, free a slot. Hover and tap **Shift** to cycle through seven pages. The first page follows this world's trials.
+
+**Right-clicking in your inventory consumes one copy.** Every kit contains 20 Torches, 40 Rope, 3 Lesser Healing Potions and 2 Recall Potions. Defeat the Eye of Cthulhu, pick up its Zenith Psyche and leave a vacant room for the Zenith Remnant.
+
+To read again, open the **Remnant shop** and hover over **Notes** in the upper right. You can turn pages for free. Click through to buy a copy on any route. The base price is 30 silver with standard supplies. Other mods can raise it by changing supply values. Shop discounts apply. Buying another copy gives you another kit. A character's free copy is issued only once across worlds.
 
 ### First stop, the Remnant
 
@@ -140,6 +148,31 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 - **Hold Down** in midair to fall faster, even with no flight time left. Release Down to fall normally. Hold **Down + Jump** to hover on a blade. With the full set, hold **Up + Jump** to climb faster.
 - **Double-tap Down** to toggle Vortex phase. Use Up if you reversed the armor set controls. Successful crossings have a 4-second base cooldown. You can still dash while it recovers.
 
+<a id="zenith-soul"></a>
+
+### Zenith Soul
+
+The Zenith God's treasure bag has a separate 1 in 200 chance to drop this pet when opened in Expert or higher. Put it in the regular pet slot. Your movement keys guide the Apparition, halo and sword wings. Let go to bring them back. With a complete armor set, the two Apparitions share a single body. The pet never attacks or reflects damage.
+
+**Shift + right-click** the Soul in your inventory to toggle steering. It starts on and is saved on the item. Hiding the pet removes its buff, pausing bonuses and kill progress. Show it again to resume. With the Soul equipped, the armor Apparition still follows the item's steering switch. Your kill count stays with the character across worlds and replacement copies. Check the buff for live bonuses, or hold Shift over the item for the full list.
+
+| Kills | Default benefit |
+|---:|---|
+| 500 | +30% movement speed |
+| 1,000 | +15 defense |
+| 1,500 | +10% damage reduction |
+| 2,500 | +2 minion slots and +2 sentry slots |
+| 3,500 | +10% damage |
+| 5,000 | +10 percentage points of critical strike chance |
+| 6,666 | +20 armor penetration |
+| 9,999 | +10% of base maximum life |
+| 12,500 | +20% of base maximum life in total |
+| 15,000 | With the final Zenith set, shield recharge time and dodge cooldown each drop by 10% |
+
+With the pet buff active at 15,000 kills, wield Zenith with the Sigil to combine both reductions. By default, 10% + 10% cuts each shield layer from 2.5 to 2 seconds and dodge cooldown from 30 to 24 seconds. Each combined reduction caps at 99%.
+
+The server's Zenith Soul section controls the bag odds and each benefit. Set the denominator to 0 to disable drops or 1 to guarantee them. These settings apply across armor presets.
+
 ### Local settings
 
 - General contains the welcome message switch.
@@ -156,6 +189,14 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 <a id="simplified-chinese"></a>
 
 ## 简体中文
+
+### 天顶手札
+
+新老角色首次在这个版本进世界时，各获赠一本 **天顶手札 · 启程礼包**。背包装满时，腾出一格就会送达。悬停手札，轻按 **Shift** 循环翻阅七页指南。首页会根据本世界的试炼进度提示下一步。
+
+**在背包右键拆封会消耗一本手札。** 每本都能开出 20 支火把、40 段绳、3 瓶弱效治疗药水和 2 瓶回忆药水。击败克苏鲁之眼，拾取天顶神魄，给天顶残魂留间空房。
+
+想再看时，打开 **残魂商店**，悬停右上角的「手札」按钮即可免费翻页。点进去能买到新的礼包，三条路线都常备。常规物价下标价 30 银，享受商店折扣。其他模组调高物资价值时，标价可能上调。每本都能拆封，换世界不会重复赠送。
 
 ### 先去找残魂
 
@@ -268,6 +309,31 @@ The default Empyrean halo closes around your target. Gold marks light up at all 
 - **Shift + 右键** 点击背包里的护胫切换疾行。对天顶之翼使用相同操作，可切换翼靴和跑鞋。跑鞋模式会关闭飞行、悬停和快速坠落。
 - 空中按住 **下键** 快速坠落，松开恢复正常下落。飞行时间耗尽后也能用。按住 **下 + 跳跃** 御剑悬停，穿齐天顶套后还可按住 **上 + 跳跃** 加速爬升。
 - **双击下键** 切换星璇虚化。反转套装按键后改用上键。成功穿墙后默认冷却 4 秒，期间仍然可以普通冲刺。
+
+<a id="天顶魂魄"></a>
+
+### 天顶魂魄
+
+在专家或更高难度开启天顶神宝藏袋时，默认有 1/200 的独立概率获得这只普通宠物。装备后，用移动键引导神影、光环和六翼，松开后它们会回到身边。穿齐套装时，两位神影合为一体。魂魄不会反伤，也不会主动攻击。
+
+在背包中对魂魄按 **Shift + 右键** 切换神影操控，默认开启，开关随物品保存。关闭普通宠物可见性会移除 Buff，暂停属性加成和击杀成长。重新显示后继续生效。魂魄仍在宠物栏时，套装神影的移动只看物品开关。击杀数保存在角色上，换世界或换一枚魂魄都能接着成长。悬停 Buff 查看当前加成，悬停道具并按住 Shift 查看全部档位。
+
+| 击杀数 | 默认加成 |
+|---:|---|
+| 500 | 移动速度 +30% |
+| 1,000 | 防御 +15 |
+| 1,500 | 伤害减免 +10% |
+| 2,500 | 仆从栏、哨兵栏各 +2 |
+| 3,500 | 全伤害 +10% |
+| 5,000 | 暴击率提高 10 个百分点 |
+| 6,666 | 盔甲穿透 +20 |
+| 9,999 | 生命上限增加基础值的 10% |
+| 12,500 | 生命上限合计增加基础值的 20% |
+| 15,000 | 穿齐最终天顶套时，护盾充能时间和闪避冷却各缩短 10% |
+
+达到 15,000 击杀后，保持宠物 Buff 生效，佩戴剑印并手持天顶剑，两项缩减都按基础时间加算。默认 10% + 10%，每层护盾从 2.5 秒缩短到 2 秒，闪避冷却从 30 秒缩短到 24 秒。两项缩减各自最多 99%。
+
+服务端设置的「天顶魂魄」一栏可以分别调整掉率和每项收益。掉率分母填 0 关闭掉落，填 1 必出。所有装备预设共用这组设置。
 
 ### 本地设置
 

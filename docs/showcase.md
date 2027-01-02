@@ -1,6 +1,6 @@
 # Project Zenith / 天顶计划
 
-[v2.1.0 - Before the Draw / 拔剑之前](releases/v2.1.0.md) / [Trial guide / 试炼指南](trials.md)
+[v2.2.0 - Kindred Spirits / 魂归一处](releases/v2.2.0.md) / [Trial guide / 试炼指南](trials.md)
 
 [Home / 首页](../README.md) / [Player guide / 玩家指南](guide.md) / [Art notes / 美术设计](artwork.md) / [Interactive edition / 下载交互版](https://github.com/AnakinHuang/ProjectZenith/raw/refs/heads/main/docs/Project_Zenith.html)
 

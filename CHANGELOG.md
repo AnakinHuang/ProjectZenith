@@ -1,5 +1,29 @@
 # 📋 Changelog
 
+## 2.2.0 - Kindred Spirits / 魂归一处
+
+- Every character gets a seven-page field guide. Tap Shift to turn pages, right-click to open the starter kit, or read a free copy at the Remnant's shop.
+- Expert and Master Zenith God bags can drop Zenith Soul (1 in 200 by default). This pet shares your armor Apparition, gains bonuses from kills and never attacks. Shift + right-click it in your inventory to toggle steering. Hiding the pet pauses bonuses and growth but keeps your kill count.
+- At 15,000 kills, the active Soul and the Sigil each cut shield recharge time and dodge cooldown by 10% with the final set. Hold Zenith for the Sigil bonus. Together they cut both times by 20% at default settings.
+- On the standalone Dark Soul route, defeat both First Fractal Empresses before dawn. The two share one health bar and award one victory. Calamity keeps the Primordial Wyrm route.
+- The Remnant now enters each of the first seven suits as the armor comes together. Watch the gems for shield charges and the winged gem for a dodge. The Zenith God's visor signals a Vortex volley.
+- The Zenith God's dragons stay in battle until slain or the fight ends. More than one can hunt you. Watch their bodies and tails as well as their heads.
+- Normal phase changes wait for the current attack. The last prism accelerates from 36 to 48 degrees per second and sweeps 1 to 1.75 turns. Finish the boss within 1.5 seconds after it breaks or prepare for knockback and stronger shields.
+- Calamity Boss Rush now places Auric after Yharon. Hosts can toggle Auric and the Zenith God separately and reload to apply. Play regular trials to earn trial rewards.
+
+### 🇨🇳 中文更新日志
+
+- 每位角色获赠七页天顶手札。轻按 Shift 翻页，右键拆开启程礼包。拆封后仍可在残魂商店免费翻阅。
+- 专家及以上的天顶神宝藏袋默认有 1/200 概率开出天顶魂魄。普通宠物与套装神影合一，靠击杀成长，不主动攻击。在背包按 Shift + 右键切换操控。隐藏宠物会暂停加成与成长，保留已有击杀数。
+- 穿齐最终套，天顶魂魄达到 15,000 击杀且 Buff 生效时，护盾充能时间和闪避冷却默认各缩短 10%。佩戴剑印并手持天顶剑时再减 10%，合计缩短 20%。
+- 独立版收集神魂之暗时，需在黎明前击败两位第一分形女皇。两体共用一条血条，只结算一次。灾厄路线仍挑战始源妖龙。
+- 前七阶开场时，残魂随盔甲组装融入胸甲。观察护盾宝石和带翼的闪避宝石判断防御状态。天顶神的镜片变色会提示星璇弹幕。
+- 天顶神召出的龙会留到阵亡或战斗结束，多条龙可同时追击。除了龙头，还要避开龙身与龙尾。
+- 常规转阶段会等当前招式结束。终式棱镜从每秒 36 度加速到 48 度，按难度转 1 至 1.75 圈。破棱镜后有 1.5 秒收尾，错过就要应对击退和狂化后的强化护盾。
+- 灾厄 Boss Rush 在犽戎之后加入七阶金源。房主可分别开关金源与天顶神，修改后重载。试炼奖励仍要在常规邀战中获取。
+
+[Player guide / 玩家指南](docs/guide.md) / [Trials / 试炼](docs/trials.md)
+
 ## 2.1.0 - Before the Draw / 拔剑之前
 
 [Coming from v1.4? / 从 v1.4 升级](docs/guide.md#upgrade) / [Trailer and eight screenshots / 预告与八张截图](docs/screenshots/README.md#capture-210) / [Trial guide / 试炼指南](docs/trials.md) / [Release notes / 发行说明](docs/releases/v2.1.0.md)

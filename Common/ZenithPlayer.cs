@@ -65,8 +65,8 @@ public sealed class ZenithPlayer : ModPlayer
         if (remaining<=0 || rate==0) return System.Math.Max(0,remaining);
         return (remaining*100-linkFraction+99+rate)/(100+rate);
     }
-    internal int ShieldETA=>RealTicks(Player.GetModPlayer<SpiritBond>().ShieldTicks(Resonance.LayerTicks-Ward.Meter));
-    internal int DodgeETA=>RealTicks(Player.GetModPlayer<SpiritBond>().DodgeTicks(Ward));
+    internal int ShieldETA=>Player.GetModPlayer<SpiritBond>().ShieldTicks(Resonance.LayerTicks-Ward.Meter);
+    internal int DodgeETA=>Player.GetModPlayer<SpiritBond>().DodgeTicks(Ward);
     public bool Hidden { get; private set; }
     internal bool HasHiddenChoice { get; private set; }
     internal void SetHidden(bool hidden,bool remember)
@@ -383,7 +383,7 @@ public sealed class ZenithPlayer : ModPlayer
         BonusTick=linkFraction/100;
         linkFraction%=100;
         if (Full) Ward.Limit(Rank);
-        Player.GetModPlayer<SpiritBond>().StepWard(Ward,Full,alive,Crowned,1+BonusTick);
+        Player.GetModPlayer<SpiritBond>().StepWard(Ward,Full,alive,Crowned,rate);
         if (!Main.gameMenu && OwnsWard)
             ZenithStatus.Refresh(Player, Full && alive);
         if (alive && Full && !Main.gameMenu) {
