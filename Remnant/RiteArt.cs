@@ -42,19 +42,6 @@ internal static partial class RiteArt {
             Beam(b,p+u*radius,p+v*radius,c,anchor:attached?p:null);
         }
     }
-    private static void Form(SpriteBatch b,int face,Vector2 p,float alpha,float lift,bool left,bool spirit=false){
-        Rectangle r=Frame(spirit?face:Plate(face));
-        if(lift<.45f){Stamp(b,spirit?face:Plate(face),p,0,1,Color.White*alpha,left);return;}
-        // Independent helmet, cuirass, greaves. Quantize offsets only once
-        // so a half-pixel camera pan cannot open a seam on the closing frame.
-        Vector2 pivot=Snap(p);
-        for(int part=0;part<3;part++){
-            int y=part==0?0:part==1?(spirit?60:58):(spirit?78:85);
-            int end=part==2?128:part==0?(spirit?60:58):(spirit?78:85);
-            var at=pivot+new Vector2(0,y-64+Round(lift*(part-1)));
-            b.Draw(Atlas,StagePoint(at),new Rectangle(r.X,r.Y+y,128,end-y),Color.White*alpha,0,new Vector2(64,0),Zoom,left?SpriteEffects.FlipHorizontally:SpriteEffects.None,0);
-        }
-    }
     private static void Grip(SpriteBatch b,Vector2 hand,int tile,int d,float opacity=1,float angle=0,int view=3,float size=1,Color? tint=null){
         int face=tile<9?tile:(tile-96)%9;
         var source=new Rectangle(face*64+16*view,608,16,14);
@@ -342,9 +329,12 @@ internal static partial class RiteArt {
             float k=a.Clock/78f;
             Ring(b,p,107-52*k,glow*Sin(k*PI),-3*k,6);
             Stamp(b,24,p,0,.9f,glow*Sin(k*PI));
+            var soul=EntrySoul(stage,a.Clock,d,VortexDisplay.CurrentDetail);
+            EnterSuit(b,face,p,d,soul);
             Memory(b,stage,p,k);
             float emerge=S((k-.35f)/.54f);
             if(emerge>0)Harness(b,a,p,t,emerge,emerge);
+            DefenseGems(b,a,p);
             if(stage==5&&k>=.85f){
                 var rig=new RigPose(face,0,0,0,0);
                 FlightImage(b,rig,face,p,Color.White,d<0,0,true,sword:Carry(rig,p,d,0,35+(a.Clock-66)));
@@ -357,7 +347,7 @@ internal static partial class RiteArt {
                 float angle=d==1?pitch:PI-pitch;
                 TrialSword(b,face,hilt,d,angle,WeaponScale,Color.White*S(k*5));
             }
-            Form(b,face,p,alpha,64*Pow(1-k,3),d<0);
+            Form(b,face,p,alpha,64*Pow(1-k,3),d<0,lightAge:soul.LightAge);
             return;
         }
         int body=a.SuitTile;

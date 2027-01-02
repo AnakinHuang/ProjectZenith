@@ -14,13 +14,13 @@ public sealed partial class CelestialRig
 
     internal void ReducedVisible(WingMotion motion, int dir, int gravity, float time,
         int charge, bool full, bool wings, WingFlight flight, int lens, StarRite rite,
-        bool showEffects,bool showWings)
+        bool showEffects,bool showWings,Vector2 petOffset=default)
     {
         Parts.Clear();
         Visor=default;
         float dial=rite?.Dial ?? 0, transfer=rite?.Transfer ?? 0;
         var flip=gravity<0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
-        var ring=new Vector2(0,-22-27*ZenithMotion.Ease(dial)) + ZenithMotion.HaloOffset(motion,0);
+        var ring=petOffset+new Vector2(0,-22-27*ZenithMotion.Ease(dial)) + ZenithMotion.HaloOffset(motion,0);
         if (transfer>0) ring=Vector2.Lerp(ring,rite.Dock,transfer);
         if (showWings && (wings || flight.Active)) {
             // Keep the physical attack trajectory. The resting rack mounts on

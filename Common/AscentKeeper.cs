@@ -93,6 +93,7 @@ public sealed partial class AscentKeeper : ModNPC
     }
     public override void AddShops(){
         var shop=new NPCShop(Type);
+        shop.Add(Items.ZenithFieldNotes.Stock());
         Condition vendor=new(Mod.GetLocalization("Remnant.Vendor"),()=>TrialForge.Sold);
         for(int i=1;i<=7;i++)shop.Add(Mod.Find<ModItem>(Gels[i-1]).Type,JourneyForge.Gate(i),vendor);
         shop.Add(ModContent.ItemType<UnionGel>(),new Condition(Mod.GetLocalization("Remnant.Union"),()=>JourneyForge.Open(11)),vendor);

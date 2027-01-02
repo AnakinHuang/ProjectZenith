@@ -21,9 +21,13 @@ public sealed class RemnantLifeBar : ModBossBar {
         int i=info.npcIndexToAimAt;
         if((uint)i>=Main.maxNPCs)return false;
         NPC n=Main.npc[i];
-        if(!n.active||n.life<=0||n.lifeMax<=0||n.ModNPC is not (TrialAvatar or ZenithGod))return false;
+        if(!n.active||n.life<=0||n.lifeMax<=0)return false;
+        if(n.type==NPCID.HallowBoss&&n.TryGetGlobalNPC<EmpressDay>(out var pair)&&pair.Bar(n,out int hp,out int max)){
+            life=hp;lifeMax=max;
+        }else if(n.ModNPC is TrialAvatar or ZenithGod){
+            life=n.life;lifeMax=n.lifeMax;
+        }else return false;
         head=n.GetBossHeadTextureIndex();
-        life=n.life;lifeMax=n.lifeMax;
         // Parry stacks aren't secondary hit points. Never hide the HP
         // total behind a fake shield or drop tracking during the final rite.
         shield=shieldMax=0;

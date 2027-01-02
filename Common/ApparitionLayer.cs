@@ -497,16 +497,20 @@ public sealed class ApparitionLayer : PlayerDrawLayer
         if (!AllowPose(d)) return false;
         var state = d.drawPlayer.GetModPlayer<ZenithPlayer>();
         bool rack=HasWings(d.drawPlayer);
-        if (!state.Full && !rack && !state.Volley.Flight.Active) return false;
+        bool companion=!state.Full && d.drawPlayer.GetModPlayer<SpiritBond>().Visible;
         var opacity=OpacityLink.Back;
-        return opacity.Effects>0 && (state.Full || rack) ||
+        return opacity.Effects>0 && (state.Full || rack || companion) ||
+            opacity.Wings>0 && companion ||
             opacity.Wings>0 && (rack || state.Volley.Flight.Active || state.Motion.Aerial.RideTicks!=0);
     }
 
     protected override void Draw(ref PlayerDrawSet drawInfo)
     {
         var player = drawInfo.drawPlayer;
-        using var scope=new Ascent.Scope(player);
+        var state=player.GetModPlayer<ZenithPlayer>();
+        var pet=(!Main.gameMenu && player.whoAmI==Main.myPlayer ? Main.LocalPlayer : player).GetModPlayer<SpiritBond>();
+        bool solo=!Main.gameMenu && !state.Full && pet.Visible;
+        using var scope=new Ascent.Scope(solo ? null : player);
         var opacity=OpacityLink.Back;
         if (opacity.Effects<=0 && opacity.Wings<=0) return;
         Vector2 anchor = drawInfo.Position + player.Size * .5f - Main.screenPosition;
@@ -523,7 +527,6 @@ public sealed class ApparitionLayer : PlayerDrawLayer
                 opacity:opacity.Effects,wingOpacity:opacity.Wings);
             return;
         }
-        var state = player.GetModPlayer<ZenithPlayer>();
         var vortex=player.GetModPlayer<VortexPlayer>();
         var settings=ModContent.GetInstance<VortexDisplay>();
         var flight = state.Wings ? state.Volley.Flight : default;
@@ -531,10 +534,25 @@ public sealed class ApparitionLayer : PlayerDrawLayer
             flight = flight with { Origin = flight.Origin - player.Center, Focus = flight.Focus - player.Center };
         if (settings.Detail==EffectDetail.Reduced) {
             int g=(int)player.gravDir;
-            CelestialArt.Rig.ReducedVisible(state.Motion,player.direction,g,Main.GlobalTimeWrappedHourly,
-                state.VisibleLayers,state.Full,HasWings(player),flight,state.LensStage,
-                state.Full ? player.GetModPlayer<StarRite>() : null,opacity.Effects>0,opacity.Wings>0);
-            CelestialArt.EmitPlayer(anchor,drawInfo.DrawDataCache,g,ZenithMotion.Compact(state.Motion,1f)>.5f ? 1f : 0f,opacity.Effects,opacity.Wings);
+            var pose=solo ? pet.Solo : state.Motion;
+            CelestialArt.Rig.ReducedVisible(pose,player.direction,g,Main.GlobalTimeWrappedHourly,
+                state.VisibleLayers,state.Full,solo || HasWings(player),flight,state.LensStage,
+                state.Full ? player.GetModPlayer<StarRite>() : null,opacity.Effects>0,opacity.Wings>0,pet.LocalOffset);
+            CelestialArt.EmitPlayer(anchor,drawInfo.DrawDataCache,g,ZenithMotion.Compact(pose,1f)>.5f ? 1f : 0f,opacity.Effects,opacity.Wings);
+            pet.ReportPose(state.Full,solo?1:state.Carrier,CelestialArt.Rig.Parts.Count);
+            vortex.ArmorBegin=drawInfo.DrawDataCache.Count;
+            return;
+        }
+        if(solo){
+            // One final-rank costume. No charge gems, attacks, second rack or
+            // combat effects when the player is wearing unrelated equipment.
+            int g=(int)player.gravDir;
+            var viewer=Main.LocalPlayer.GetModPlayer<ZenithPlayer>();
+            CelestialArt.Rig.Back(pet.Solo,player.direction,g,Main.GlobalTimeWrappedHourly,
+                0,true,true,1f,false,flight:flight,bodyOpacity:viewer.BodyOpacity*.01f,
+                showEffects:opacity.Effects>0,showWings:opacity.Wings>0,companionOnly:true);
+            CelestialArt.EmitPlayer(anchor,drawInfo.DrawDataCache,g,opacity:opacity.Effects,wingOpacity:opacity.Wings);
+            pet.ReportPose(state.Full,solo?1:state.Carrier,CelestialArt.Rig.Parts.Count);
             vortex.ArmorBegin=drawInfo.DrawDataCache.Count;
             return;
         }
@@ -549,7 +567,7 @@ public sealed class ApparitionLayer : PlayerDrawLayer
         Vector2? sightPoint = state.Focus.Point - player.Center;
         if (sight && !view.Visible && TerraBotWard.HasPointer(player))
             sightPoint = Main.MouseWorld - player.Center;
-        CelestialArt.Rig.Back(state.Motion, player.direction, (int)player.gravDir, Main.GlobalTimeWrappedHourly,
+        CelestialArt.Rig.Back(pet.Pose(state.Motion), player.direction, (int)player.gravDir, Main.GlobalTimeWrappedHourly,
             state.VisibleLayers, state.Full, HasWings(player), state.Carrier, state.Glow > 0, state.BladeCharge,
             Main.LocalPlayer.GetModPlayer<ZenithPlayer>().OffsetLens, flight, opacity.Effects>0 ? state.Whips.DrawView(player) : default, state.Flash > 0, state.VortexFacing,
             Main.LocalPlayer.GetModPlayer<ZenithPlayer>().BodyOpacity * .01f,
@@ -566,6 +584,7 @@ public sealed class ApparitionLayer : PlayerDrawLayer
         CelestialArt.EmitPlayer(anchor, drawInfo.DrawDataCache, (int)player.gravDir,
             ZenithMotion.Compact(state.Motion, 1f - ZenithMotion.Ease(state.Carrier))*(1-rush.Fusion),opacity.Effects*visibility,opacity.Wings*visibility,
             FieldProjection.DisplayRack(player,ascent)?FieldProjection.RackOpacity(ascent.Time):-1);
+        pet.ReportPose(state.Full,solo?1:state.Carrier,CelestialArt.Rig.Parts.Count);
         vortex.ArmorBegin=drawInfo.DrawDataCache.Count;
     }
 }
@@ -629,7 +648,7 @@ public sealed class ParryLayer : PlayerDrawLayer
         }
         if (state.Motion.FlowTick > 0 && surge.Silhouette>0) {
             CelestialArt.LightArmor(drawInfo.DrawDataCache, state.Motion.FlowTick, state.Carrier, state.Motion.Wave.Armor/9f, surge.Silhouette*opacity);
-            CelestialArt.Rig.Focus(state.Motion, player.direction, (int)player.gravDir, Main.GlobalTimeWrappedHourly,
+            CelestialArt.Rig.Focus(player.GetModPlayer<SpiritBond>().Pose(state.Motion), player.direction, (int)player.gravDir, Main.GlobalTimeWrappedHourly,
                 state.Carrier, viewer.OffsetLens, Regalia.Local(CastingHand(player),(int)player.gravDir), state.Focus.Side, phase.Blend, surge.Silhouette);
             CelestialArt.EmitPlayer(drawInfo.Position + player.Size * .5f - Main.screenPosition, drawInfo.DrawDataCache,(int)player.gravDir,opacity:opacity);
         }

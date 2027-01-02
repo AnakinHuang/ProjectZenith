@@ -10,7 +10,14 @@ public sealed partial class ZenithGod {
     internal static int Interval(int tier,int mode)=>360+24*(3-tier)+12*Math.Max(0,3-mode);
     internal static int EchoCount(int phase)=>phase<2?2:3;
     private Vector2 wellHub;
+    private bool Committed=>Blade||Rushing||Move is GodMove.Vortex or GodMove.Serpent or GodMove.Collapse;
     private void Enter(GodMove next,Player p,bool periodic=false){
+        // Consume a pending phase at the existing recovery boundary. No gap
+        // where the life cap is open, no second scheduling of this attack.
+        if(next==GodMove.Approach&&SoulWorld.Host&&Committed&&Phase<2&&NPC.life<=Threshold){
+            Mod.Logger.Debug($"[PZ gate] completed {Move} tick={Time} phase={Phase} battle={Battle}");
+            Transition(p);return;
+        }
         NPC.ai[0]=(float)next;NPC.ai[1]=0;NPC.netUpdate=true;
         NPC.damage=0;NPC.velocity=Vector2.Zero;
         NPC.direction=NPC.spriteDirection=p.Center.X<NPC.Center.X?-1:1;
@@ -55,12 +62,12 @@ public sealed partial class ZenithGod {
         }else if(next==GodMove.Prism){
             AxisOrigin=DuelField.Bounded?Hub:NPC.Center;
             if(p.Distance(AxisOrigin)<210)AxisOrigin=Trim(AxisOrigin+new Vector2(p.Center.X<AxisOrigin.X?260:-260,-86),120);
-            Direction=Vector2.UnitX;Dodge=false;Plates=Flash=Evade=0;protection=default;
+            Direction=Vector2.UnitX;DrainWard();
         }
     }
     private void Transition(Player p){
         NPC.life=Threshold;NPC.ai[2]++;Evade=Flash=cycle=0;veilEnd=resumeTick=0;
-        queuedTarget=-1;veil=VeilKind.None;slotsSinceBlade=1;actions=0;ClearShots(Phase<3);
+        queuedTarget=-1;veil=VeilKind.None;slotsSinceBlade=1;actions=0;ClearShots(Phase<3,keepWyrm:true);
         firstWells=Phase==2;followVeil=false;pattern=-1;fastWells=false;
         ResetSample();
         if(Phase==3)ResetBurst();
@@ -232,9 +239,11 @@ public sealed partial class ZenithGod {
     }
     // Two pairs frame the rain at tick 70. Even rows leave the centre
     // open. No steering once fired, so a visible lane stays a lane.
+    private static ReadOnlySpan<int> VolleyTicks=>[28,52,88,112];
     internal static (int count,float step) VortexRow(int time,int phase){
-        if(time is not (28 or 52 or 88 or 112))return (0,0);
-        int count=(phase>=2?11:9)-(time is 52 or 112?1:0);
+        int row=VolleyTicks.IndexOf(time);
+        if(row<0)return (0,0);
+        int count=(phase>=2?11:9)-(row&1);
         return(count,MathHelper.ToRadians(phase>=2?150:120)/(count-1));
     }
     private void Volley(Player p){
@@ -307,7 +316,7 @@ public sealed partial class ZenithGod {
             NPC.velocity=Vector2.Zero;NPC.damage=0;
             // Continue a committed attack on both peers. Leash
             // controls withdrawal, never the speed of a visible attack.
-            if(!Blade&&Move!=GodMove.Prism&&!Retreating&&!Rushing)return;
+            if(!Blade&&!Terminal&&!Retreating&&!Rushing)return;
         }else if(host)leash=0;
         if(Move==GodMove.Arrival){
             NPC.velocity=Vector2.Zero;NPC.damage=0;NPC.dontTakeDamage=true;
@@ -321,7 +330,12 @@ public sealed partial class ZenithGod {
             if(host)NPC.netUpdate=true;
         }
         if(host)ReconcileHits();
-        if(host&&Phase<3&&NPC.life<=Threshold&&Move!=GodMove.Veil){Transition(p);return;}
+        if(host&&Phase<3&&NPC.life<=Threshold&&Move!=GodMove.Veil){
+            // A lethal prism gate is still immediate. For normal gates keep
+            // the attack clock running with the same threshold as HitEffect.
+            if(Phase==2||!Committed){Transition(p);return;}
+            NPC.life=Threshold;NPC.dontTakeDamage=true;
+        }
         if(cooldownVeil>0)cooldownVeil--;
         if(burstLock>0)burstLock--;
         if(Flash>0)Flash--;if(bladeWait>0)bladeWait--;
@@ -332,20 +346,10 @@ public sealed partial class ZenithGod {
             if(host&&Evade==0)NPC.netUpdate=true;
             return;
         }
-        // Freeze just the local attack clock for mobile casts. The world,
-        // hazards and other cooldowns keep ticking. Never skip a locked tell,
-        // a whip pull or a volley/blink pair by taking a new scheduler slot.
-        if(host&&burstQueued&&!Terminal&&!Phased&&
-            (Move is GodMove.Vortex or GodMove.Collapse||
-             Move==GodMove.Serpent&&queuedTarget<0&&(Time<80||Time>=136))){
-            Split(p);
-            if(Retreating)return;
-        }
+        // A damage-triggered retreat waits for ReadApproach or the gate.
+        // Its counter image has its own clock, including across a later veil.
         NPC.ai[1]++;
-        if(host&&!Phased&&!Terminal&&Phase<3){
-            if(dodgeWait>0&&--dodgeWait==0){Dodge=true;NPC.netUpdate=true;}
-            if(Plates<4&&++recharge>=GuardDelay(false)){Plates++;recharge=0;NPC.netUpdate=true;}
-        }
+        RechargeWard();
         switch(Move){
             case GodMove.Approach:
                 Circle(p);
@@ -405,10 +409,17 @@ public sealed partial class ZenithGod {
                         if(host){Spawn(GodShot.Rays,AxisOrigin,Vector2.Zero,id);NPC.netUpdate=true;}
                     }
                 }
-                if(Time<Gather+Lap)PrismGuard.Update(this);
-                if(host&&Time>=Gather+Lap){
+                int at=Time-Gather,duration=PrismDuration;
+                if(host&&(at==0||at==PrismCruise/2||at==PrismCruise||at==TrialScale.PrismLap||at==duration-1)&&at<duration){
+                    // At the half-tick endpoints report the last two displayed samples.
+                    int sample=Math.Max(1,at);
+                    float rate=21600*(PrismTurns(sample,Quarters)-PrismTurns(sample-1,Quarters));
+                    Mod.Logger.Debug($"[PZ prism] battle={Battle} tick={at} lap={duration} degPerSec={rate:F2} bounded={DuelField.Bounded} members={DuelField.Count} quarters={Quarters} tier={Tier} mode={Mode} route={Route}");
+                }
+                if(at<duration)PrismGuard.Update(this);
+                if(host&&at>=duration){
                     // One server-side transition, including in Boss Rush. No
-                    // per-tick clamp: the player owns all 60 recovery ticks.
+                    // per-tick clamp. Damage during recovery stays on the boss.
                     int amount=FinalRecovery(NPC.lifeMax)-NPC.life;
                     if(amount>0){
                         NPC.life+=amount;
@@ -416,12 +427,27 @@ public sealed partial class ZenithGod {
                         if(!Main.dedServ||Main.netMode==NetmodeID.Server)NPC.HealEffect(amount,true);
                     }
                     Enter(GodMove.Spent,p);
+                    recoilLife=0;
+                    ReportOpening("open");
                     ResetBurst();
                 }
                 break;
             case GodMove.Spent:
-                NPC.dontTakeDamage=false;NPC.velocity=Vector2.Zero;
-                if(host&&Time>=60){
+                NPC.dontTakeDamage=Repelling;NPC.velocity=Vector2.Zero;
+                if(!host)break;
+                if(Time is RecoilLead or RecoveryTicks)NPC.netUpdate=true;
+                if(Time==RecoveryTicks){
+                    recoilLife=NPC.life;
+                    ClearHostileVolley();
+                }
+                // Preserve the exact health earned at the deadline, including a
+                // last-tick hit. Also cover debuffs bypassing normal hit hooks.
+                if(Repelling&&recoilLife>0&&NPC.life<recoilLife){
+                    NPC.life=recoilLife;NPC.netUpdate=true;
+                }
+                if(Time is 60 or RecoilLead or RecoveryTicks)ReportOpening("sample");
+                if(Time>=FuryStart){
+                    ReportOpening("fury");
                     // Recovery hits must never seed a retaliation on the first free tick.
                     ResetBurst();cycle=0;slotsSinceBlade=1;Enter(GodMove.Approach,p);
                 }
@@ -430,15 +456,74 @@ public sealed partial class ZenithGod {
         if(DuelField.Bounded)DuelField.ConfineBoss(NPC);
         else NPC.Center=Trim(NPC.Center,60);
     }
+    // Sparse encounter checkpoints, including the previous 60-tick cutoff.
+    private void ReportOpening(string mark)=>
+        Mod.Logger.Debug($"[PZ opening] battle={Battle} event={mark} tick={Time} hp={Math.Max(0,NPC.life)}/{NPC.lifeMax} tier={Tier} mode={Mode} rush={Rush}");
     internal static int FinalRecovery(int max)=>Math.Max(1,(int)((max*35L+50)/100));
     internal const float Pi8=MathHelper.Pi/8;
-    internal Vector2 Axis(int k)=>Direction.RotatedBy(MathHelper.PiOver4*k+
-        MathHelper.TwoPi*Math.Clamp((Time-Gather)/(float)Lap,0,1));
-    private void ClearShots(bool preserveEcho=false){
-        foreach(var q in Main.ActiveProjectiles)if(q.ModProjectile is GodStrike g&&g.Belongs(this)&&
-            (!preserveEcho||g.Style!=GodShot.Echo))q.Kill();
+    // First revolution: 60 ticks at 36 deg/s, 392 easing up, 62 at 48.
+    // Every extra 90 degrees takes exactly 112.5 ticks at cruise. Keep all
+    // original samples, then round only the release tick up to the next integer.
+    internal const int PrismCruise=TrialScale.PrismLap-62;
+    internal static int PrismTicks(int quarters)=>TrialScale.PrismLap+((quarters-4)*225+1)/2;
+    internal static float PrismTurns(int elapsed,int quarters){
+        const int lead=60,ramp=PrismCruise-lead;
+        int t=Math.Max(0,elapsed);
+        // Cap lookahead at the true endpoint, including fractional final ticks.
+        if(t>=TrialScale.PrismLap)
+            return (float)Math.Min(quarters*.25,1+(t-TrialScale.PrismLap)/450d);
+        double u=Math.Clamp((t-lead)/(double)ramp,0,1);
+        double integral=ramp*u*u*u*(1-u*.5)+Math.Max(0,t-PrismCruise);
+        return (float)((36*t+12*integral)/(360*60));
     }
-    private bool Spawn(GodShot style,Vector2 at,Vector2 v,int target,int windup=0,bool fan=false,int mirror=0){
+    internal Vector2 Axis(int k,int ahead=0)=>Direction.RotatedBy(MathHelper.PiOver4*k+
+        MathHelper.TwoPi*PrismTurns(Time-Gather+ahead,Quarters));
+    // A dragon's projectile is the persistent articulated body of a living
+    // NPC. It already pauses for the prism and must keep its owner and HP.
+    internal static bool HostileVolley(Projectile q){
+        if(!q.active||!q.hostile||q.friendly||q.minion||q.sentry||q.bobber||
+           q.aiStyle==ProjAIStyleID.Hook||q.ModProjectile is GodStrike { Style:GodShot.Dragon })return false;
+        if(q.type>0&&q.type<ProjectileLoader.ProjectileCount&&
+           (Main.projPet[q.type]||ProjectileID.Sets.LightPet[q.type]))return false;
+        return (uint)q.owner>=Main.maxPlayers||Main.player[q.owner].heldProj!=q.whoAmI;
+    }
+    private void ClearHostileVolley(){
+        // One host sweep on the impulse tick, never a lasting suppression zone.
+        // The arena limits protect other fights elsewhere in the same world.
+        System.Collections.Generic.List<Projectile> cleared=null;
+        var bounds=DuelField.Bounds;
+        int count=0;
+        foreach(var q in Main.ActiveProjectiles){
+            if(!HostileVolley(q))continue;
+            if(q.ModProjectile is not GodStrike shot||!shot.Belongs(this)){
+                if(DuelField.Bounded){
+                    if(!bounds.Intersects(q.Hitbox)&&!bounds.Contains(q.Center.ToPoint()))continue;
+                }else if(q.DistanceSQ(NPC.Center)>DuelField.OpenRange*DuelField.OpenRange)continue;
+            }
+            if(Main.netMode==NetmodeID.Server)(cleared??=new()).Add(q);
+            // Kill hooks can spawn children, detonate the shot or alter tiles.
+            q.active=false;
+            count++;
+        }
+        if(cleared!=null)SoulWire.Dispel(cleared,this);
+        Mod.Logger.Debug($"[PZ recoil] battle={Battle} tick={Time} cleared={count} bounded={DuelField.Bounded}");
+    }
+    private void ClearShots(bool preserveCasts=false,bool keepWyrm=false){
+        if(SoulWorld.Host)foreach(var n in Main.ActiveNPCs){
+            if(n.ModNPC is not CrownWyrm head||!head.Belongs(this))continue;
+            if(keepWyrm)head.Gate(Phase);
+            else head.Withdraw();
+        }
+        foreach(var q in Main.ActiveProjectiles){
+            if(q.ModProjectile is not GodStrike g||!g.Belongs(this))continue;
+            if(keepWyrm&&g.Style==GodShot.Dragon)continue;
+            // Only the prism or teardown cancels an already launched projectile.
+            if(preserveCasts&&(g.IndependentEdge||g.Style is GodShot.Echo or GodShot.Star or
+                GodShot.Sword or GodShot.Trace or GodShot.Well))continue;
+            q.Kill();
+        }
+    }
+    private bool Spawn(GodShot style,Vector2 at,Vector2 v,int target,int windup=0,bool fan=false,int mirror=0,CrownWyrm repair=null){
         if(!SoulWorld.Host||!Live)return false;
         int hit=Power(style,mirror!=0);
         int id=Projectile.NewProjectile(NPC.GetSource_FromAI(),at,v,ModContent.ProjectileType<GodStrike>(),
@@ -446,7 +531,7 @@ public sealed partial class ZenithGod {
         if(id>=Main.maxProjectiles||Main.projectile[id].ModProjectile is not GodStrike g)return false;
         g.MirrorFace=(sbyte)mirror;
         g.Bind(this);
-        if(style==GodShot.Dragon)CrownWyrm.Attach(this,g);
+        if(style==GodShot.Dragon)return CrownWyrm.Attach(this,g,repair);
         if(style==GodShot.Sword){
             g.Weapon=(orbit??=new()).Peek();
             orbit.Advance();

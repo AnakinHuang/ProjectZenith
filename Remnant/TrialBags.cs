@@ -43,6 +43,7 @@ public abstract class TrialBag : ModItem {
         loot.Add(ItemDropRule.Common(GelFor(Stage),1,Count(Stage),Count(Stage)));
         int coins=Stage switch{1=>1,2=>2,3=>3,4=>5,5=>6,6=>8,7=>12,_=>25};
         loot.Add(ItemDropRule.Common(ItemID.GoldCoin,1,coins,coins));
+        if(Stage==8)loot.Add(new SpiritBagRoll());
     }
     public sealed override void PostUpdate(){
         Lighting.AddLight(Item.Center,new Vector3(.19f,.32f,.43f)*(.78f+.18f*MathF.Sin(Main.GlobalTimeWrappedHourly*4)));
@@ -55,7 +56,14 @@ public sealed class HallowedBag:TrialBag{internal override int Stage=>4;}
 public sealed class HeroBag:TrialBag{internal override int Stage=>5;}
 public sealed class TerraBag:TrialBag{internal override int Stage=>6;}
 public sealed class CrownBag:TrialBag{internal override int Stage=>7;}
-public sealed class UnionBag:TrialBag{internal override int Stage=>8;}
+public sealed class UnionBag:TrialBag{
+    internal override int Stage=>8;
+    public override void ModifyTooltips(List<TooltipLine> lines){
+        int odds=SpiritBagRoll.Odds;
+        string line=GearText.Text(odds>0?"SoulPet.Chance":"SoulPet.Disabled",odds);
+        lines.Add(new TooltipLine(Mod,"PZSoulChance",line){OverrideColor=new Color(131,229,229)});
+    }
+}
 
 // Native boss bag reporting and instanced pickups. Keep receipts on the dying
 // NPC only, never on the shared drop rule. Offline entrants collect at the desk.

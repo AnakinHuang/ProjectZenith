@@ -79,7 +79,7 @@ public sealed partial class CelestialRig
         WingFlight flight = default, StarSwing whip = default, bool blocking = false, int focus = 0, float bodyOpacity = 1f,
         MirrorPose mirror = default, float phaseBody = .50f, bool sight = true, Vector2? sightPoint = null, float optic = 1f, RushPose rush = default, RogueView rogue = default, bool rearPoint = true,
         float growth = 0, int guardTicks = 0, ArmorForm form = ArmorForm.Zenith, Player actor = null, Vector2 hand = default,
-        bool showEffects = true, bool showWings = true)
+        bool showEffects = true, bool showWings = true, bool companionOnly = false)
     {
         Parts.Clear();
         Visor = default;
@@ -444,7 +444,7 @@ public sealed partial class CelestialRig
             int tone=ringIndex>=0 ? Parts[ringIndex].Palette :
                 heat>0 ? SolarTone(heat) :
                 jade>0 ? -jade : passive!=ArmorForm.Zenith ? ArmorTheme.Tone(passive) : waveLight.Ring;
-            int sockets=Math.Clamp(shown-1,0,4);
+            int sockets=companionOnly ? 0 : Math.Clamp(shown-1,0,4);
             for (int i = 0; i < sockets; i++) {
                 float horizontal = (i - (sockets-1)*.5f) * 12f;
                 Vector2 at = V(wardAnchor + new Vector2(horizontal * (1 - .10f * offset - .10f * compact), (Math.Abs(horizontal) > 10 ? -28 : -31) - 22 * offset + 3f * compact), 1, gravity);

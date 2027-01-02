@@ -17,14 +17,15 @@ public sealed partial class RushFinale:ModSystem {
     private static FieldInfo active,stage;
     private static MethodInfo dialogue;
     private static object bridge;
-    private static int last=-1;
+    private static int last=-1,auricIndex=-1,beforeAuric=-1,afterAuric=-1;
     private static Action<NPC> finish;
     private static bool installed,cross;
     private static int speech,beat;
     private static FieldInfo countdown,fast;
     internal static int Speech=>speech;
     internal static bool Active=>active?.GetValue(null) is true;
-    internal static bool Last=>installed&&Active&&stage.GetValue(null) is int at&&at==last;
+    internal static bool Auric=>installed&&auricIndex>=0&&Active&&stage.GetValue(null) is int at&&at==auricIndex;
+    internal static bool Last=>installed&&last>=0&&Active&&stage.GetValue(null) is int at&&at==last;
     internal static int Life(int normal)=>(int)Math.Clamp((6L*normal+2)/5,1,int.MaxValue);
     public override void PostSetupContent(){
         if(!ModLoader.TryGetMod("CalamityMod",out var cal))return;
@@ -34,55 +35,82 @@ public sealed partial class RushFinale:ModSystem {
         if(active==null||stage==null||!cal.TryFind<ModNPC>("SupremeCalamitas",out var witch)){
             Mod.Logger.Warn("Boss Rush API unavailable. The Remnant trial remains available.");return;
         }
-        var voice=cal.Code.GetType("CalamityMod.Systems.BossRushDialogueSystem");
-        dialogue=voice?.GetMethod("StartDialogue",Static);
-        var line=voice?.GetNestedType("BossRushDialogueEvent",BindingFlags.Public|BindingFlags.NonPublic);
-        var ctor=line?.GetConstructor(BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic,
-            null,[typeof(string),typeof(int),typeof(Func<bool>)],null);
-        if(cal.Call("GetBossRushEntries") is not RushList entries||entries.Count==0||
-            rush.GetField("BossDeathEffects",Static)?.GetValue(null) is not IDictionary<int,Action<NPC>> deaths||
-            !deaths.TryGetValue(entries[^1].id,out finish)||finish==null||dialogue==null||ctor==null||
-            voice.GetField("BossRushDialogue",Static)?.GetValue(null) is not IDictionary lines){
-            Mod.Logger.Warn("Unknown Boss Rush roster or dialogue API. Kept the original finale.");return;
+        var config=ModContent.GetInstance<ZenithBalance>();
+        bool addGod=config.ZenithRushFinale,addArmor=config.AuricRush;
+        if(!addGod&&!addArmor)return;
+        if(cal.Call("GetBossRushEntries") is not RushList entries||entries.Count==0){
+            Mod.Logger.Warn("Unknown Boss Rush roster. No changes made.");return;
         }
         int previous=entries[^1].id;
         cross=ModLoader.HasMod("FargowiltasCrossmod")&&ModLoader.TryGetMod("FargowiltasSouls",out var souls)&&
             souls.TryFind<ModNPC>("MutantBoss",out var mutant)&&previous==mutant.Type;
         countdown=rush.GetField("BossRushSpawnCountdown",Static);
-        fast=voice.GetField("GottaGoFast",Static);
-        if(previous!=witch.Type&&(!cross||countdown==null)){
-            Mod.Logger.Warn("Unrecognised Boss Rush ending. Kept the installed roster.");return;
+        int god=ModContent.NPCType<ZenithGod>(),armor=TrialFight.TypeFor(7);
+        if(entries.Exists(e=>e.id==god||e.id==armor)){
+            Mod.Logger.Warn("The roster already includes a Zenith trial. Kept the installed roster.");return;
         }
-        int god=ModContent.NPCType<ZenithGod>();
-        if(entries.Exists(e=>e.id==god)||!entries.Exists(e=>e.id==witch.Type)){
-            Mod.Logger.Warn("Boss Rush roster has already been replaced. No duplicate Zenith God added.");return;
+        // Insert by identity. A modded roster can put other encounters
+        // between Yharon and Draedon, or replace either one.
+        int slot=cal.TryFind<ModNPC>("Draedon",out var engineer)?entries.FindIndex(e=>e.id==engineer.Type):-1;
+        int yharon=cal.TryFind<ModNPC>("Yharon",out var dragon)?entries.FindIndex(e=>e.id==dragon.Type):-1;
+        if(addArmor&&(yharon<0||slot<=yharon)){
+            Mod.Logger.Warn("Auric trial skipped. Unable to identify the Yharon / Draedon interval.");
+            addArmor=false;
         }
-        var phase=dialogue.GetParameters()[0].ParameterType;
-        int unused=2048;
-        do{bridge=Enum.ToObject(phase,unused++);}while(lines.Contains(bridge));
-        Array sequence=Array.CreateInstance(line,3);
-        string[] words=["First","Second","Third"];
-        for(int i=0;i<words.Length;i++)
-            sequence.SetValue(ctor.Invoke(["Mods.ProjectZenith.Rush."+words[i],i==2?120:162,null]),i);
-        // The previous final callback plays the *ending*. It must run only
-        // once, on the new last death, before Calamity sets downedBossRush.
-        // Every original spawn delegate, time override and multipart list is preserved.
+        IDictionary<int,Action<NPC>> deaths=null;
+        IDictionary lines=null;
+        Array sequence=null;
+        if(addGod){
+            var voice=cal.Code.GetType("CalamityMod.Systems.BossRushDialogueSystem");
+            dialogue=voice?.GetMethod("StartDialogue",Static);
+            fast=voice?.GetField("GottaGoFast",Static);
+            var line=voice?.GetNestedType("BossRushDialogueEvent",BindingFlags.Public|BindingFlags.NonPublic);
+            var ctor=line?.GetConstructor(BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic,
+                null,[typeof(string),typeof(int),typeof(Func<bool>)],null);
+            deaths=rush.GetField("BossDeathEffects",Static)?.GetValue(null) as IDictionary<int,Action<NPC>>;
+            lines=voice?.GetField("BossRushDialogue",Static)?.GetValue(null) as IDictionary;
+            if(previous!=witch.Type&&(!cross||countdown==null)||!entries.Exists(e=>e.id==witch.Type)||
+                deaths==null||!deaths.TryGetValue(previous,out finish)||finish==null||deaths.ContainsKey(god)||
+                dialogue==null||ctor==null||lines==null){
+                Mod.Logger.Warn("Unrecognised Boss Rush ending. Kept the installed finale.");
+                addGod=false;
+            }else if(!cross){
+                var phase=dialogue.GetParameters()[0].ParameterType;
+                int unused=2048;
+                do{bridge=Enum.ToObject(phase,unused++);}while(lines.Contains(bridge));
+                sequence=Array.CreateInstance(line,3);
+                string[] words=["First","Second","Third"];
+                for(int i=0;i<words.Length;i++)
+                    sequence.SetValue(ctor.Invoke(["Mods.ProjectZenith.Rush."+words[i],i==2?120:162,null]),i);
+            }
+        }
+        if(!addGod&&!addArmor)return;
         var original=new RushList(entries);
-        entries.Add((god,0,Spawn,180,true,.28f,[god,ModContent.NPCType<CrownWyrm>()],null));
+        if(addArmor)entries.Insert(slot,(armor,0,SpawnAuric,180,true,.20f,[armor,ModContent.NPCType<TrialDragon>()],null));
+        if(addGod)entries.Add((god,0,Spawn,180,true,.28f,[god,ModContent.NPCType<CrownWyrm>()],null));
         try{
-            if(!cross)lines.Add(bridge,sequence);
+            if(sequence!=null)lines.Add(bridge,sequence);
             Commit(cal,"SetBossRushEntries",entries);
-            Commit(cal,"CreateCustomDeathEffectForBossRush",previous,(Action<NPC>)Interlude);
-            Commit(cal,"CreateCustomDeathEffectForBossRush",god,(Action<NPC>)Finish);
+            if(addGod){
+                // Transfer the previous ending only when adding a new last death.
+                Commit(cal,"CreateCustomDeathEffectForBossRush",previous,(Action<NPC>)Interlude);
+                Commit(cal,"CreateCustomDeathEffectForBossRush",god,(Action<NPC>)Finish);
+            }
             var verify=cal.Call("GetBossRushEntries") as RushList;
-            if(verify==null||verify.Count!=entries.Count||verify[^1].id!=god||
-                !deaths.ContainsKey(god)||deaths[previous]!=(Action<NPC>)Interlude)
+            if(verify==null||verify.Count!=entries.Count||addArmor&&verify[slot].id!=armor||
+                verify[^1].id!=(addGod?god:previous)||addGod&&
+                (!deaths.ContainsKey(god)||deaths[previous]!=(Action<NPC>)Interlude))
                 throw new InvalidOperationException("Boss Rush entry was not retained");
-            last=entries.Count-1;installed=true;
-            Mod.Logger.Info($"Boss Rush · Zenith God is entry {last+1}. Native first/repeat endings deferred.");
+            auricIndex=addArmor?slot:-1;last=addGod?entries.Count-1:-1;installed=true;
+            if(addArmor){
+                beforeAuric=entries[auricIndex-1].id;
+                afterAuric=entries[auricIndex+1].id;
+            }
+            if(addArmor)Mod.Logger.Info($"Boss Rush · Auric trial is entry {auricIndex+1} before Draedon.");
+            if(addGod)Mod.Logger.Info($"Boss Rush · Zenith God is entry {last+1}. Native first/repeat endings deferred.");
         }catch(Exception ex){
-            if(!cross)lines.Remove(bridge);
-            deaths[previous]=finish;deaths.Remove(god);
+            if(sequence!=null)lines.Remove(bridge);
+            if(addGod){deaths[previous]=finish;deaths.Remove(god);}
             cal.Call("SetBossRushEntries",original);
             Mod.Logger.Warn("Restored the prior Boss Rush roster: "+ex.Message);
         }
@@ -102,8 +130,16 @@ public sealed partial class RushFinale:ModSystem {
         speech=1;countdown.SetValue(null,3*beat);
         Say("Mutant");
     }
+    // Calamity may advance the stage before or after GlobalNPC.OnKill.
+    // Observe the actual predecessor without replacing its death effects.
+    private static bool AuricHandoff=>installed&&auricIndex>0&&Active&&
+        stage.GetValue(null) is int at&&(at==auricIndex-1||at==auricIndex);
+    internal static bool ReleaseAuric=>!Active||afterAuric>=0&&NPC.AnyNPCs(afterAuric);
+    internal static void RememberAuricParty(NPC npc){
+        if(npc.type==beforeAuric&&SoulWorld.Host&&AuricHandoff)RememberParty(npc);
+    }
     public override void PostUpdateWorld(){
-        if((haveFight||party.Count!=0)&&!Last)ForgetParty();
+        if((haveFight||party.Count!=0)&&!Last&&!AuricHandoff)ForgetParty();
         if(speech==0)return;
         if(!Last||!SoulWorld.Host||DuelField.Running){speech=0;return;}
         int left=(int)countdown.GetValue(null);
@@ -121,6 +157,21 @@ public sealed partial class RushFinale:ModSystem {
         if(Main.netMode==NetmodeID.Server)Terraria.Chat.ChatHelper.BroadcastChatMessage(text,color);
         else if(!Main.dedServ)Main.NewText(text.ToString(),color);
     }
+    private static void SpawnAuric(int type){
+        if(!SoulWorld.Host||type!=TrialFight.TypeFor(7)||!Auric||TrialFight.Active||
+            DuelField.Running||SoulWorld.Awakening>0)return;
+        var leader=ChooseLeader();
+        if(leader==null)return;
+        bool requested=DuelField.Planned;
+        var fighters=Roster(leader,requested);
+        if(!DuelField.RushRoster(leader,fighters,out var spawn,auric:true))return;
+        if(!TrialFight.Start(null,leader,7,spawn)){DuelField.Finish();return;}
+        foreach(var p in fighters)DuelField.Ground(p);
+        ForgetParty();
+        ModContent.GetInstance<RushFinale>().Mod.Logger.Debug($"[PZ auric] start leader={leader.whoAmI} members={fighters.Count} requested={requested} walls={DuelField.Walls} span={DuelField.Radius} distance={leader.Distance(spawn):F0} clear={DuelField.Safe(Main.npc[DuelField.Boss].position,TrialSize.Width,TrialSize.Height)}");
+        if(requested&&!DuelField.Walls)Say("AuricNoRoom");
+        Say("Auric");Say("Seventh",auricIndex+1);
+    }
     private static void Spawn(int type){
         if(!SoulWorld.Host||type!=ModContent.NPCType<ZenithGod>()||!Last||TrialFight.Active)return;
         if(DuelField.Running||SoulWorld.Awakening>0)return;
@@ -136,7 +187,7 @@ public sealed partial class RushFinale:ModSystem {
         speech=0;Say("Last",last+1);
     }
     public override void Unload(){
-        ForgetParty();active=stage=countdown=fast=null;cross=false;speech=0;dialogue=null;bridge=null;finish=null;installed=false;last=-1;
+        ForgetParty();active=stage=countdown=fast=null;cross=false;speech=0;dialogue=null;bridge=null;finish=null;installed=false;last=auricIndex=beforeAuric=afterAuric=-1;
     }
 }
 

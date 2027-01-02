@@ -19,6 +19,7 @@ internal static partial class DuelField {
     internal const int Waiting=30000;
     internal static bool Lobby=>Running&&Timer==Waiting;
     internal static bool Sky;
+    private static bool rushField; // host-only return and retirement policy
     // The server locks this choice when opening the lobby. The roster,
     // boss budget, rewards and invitations do not depend on wall physics.
     internal static bool Walls { get; private set; }
@@ -161,7 +162,7 @@ internal static partial class DuelField {
     }
     internal static void Reset(){
         RiteBoundary.Reset();
-        keeper=Boss=Leader=-1;Stage=Refinement=closing=Timer=tick=0;Radius=Goal=Initial;Sky=Walls=Mounts=LocalEntrant=false;
+        keeper=Boss=Leader=-1;Stage=Refinement=closing=Timer=tick=0;Radius=Goal=Initial;rushField=Sky=Walls=Mounts=LocalEntrant=false;
         Centre=default;Array.Clear(joined);Array.Clear(returning);Array.Clear(lastSafe);Array.Clear(origin);Array.Clear(reEntry);
     }
     // Independent of Main.LocalPlayer; the server rejects housing, real town
@@ -269,14 +270,32 @@ internal static partial class DuelField {
         if(!Running||ticks<=0){Finish();return;}
         closing=ticks;Sync();
     }
+    private static bool ReturnHome(Player p,Vector2 home){
+        if(Safe(home,p.width,p.height)){Warp(p,home);return true;}
+        // Lava can flow over a former seat during a long Rush fight.
+        // Prefer a nearby clear position over abandoning a player in the sky.
+        if(!rushField)return false;
+        for(int d=1;d<=12;d++)for(int y=-d;y<=d;y++)for(int x=-d;x<=d;x++){
+            if(Math.Max(Math.Abs(x),Math.Abs(y))!=d)continue;
+            var at=home+new Vector2(x,y)*16;
+            if(Safe(at,p.width,p.height)){Warp(p,at);return true;}
+        }
+        return false;
+    }
     internal static void Finish(){
         if(!Running)return;
+        int exact=0,near=0,blocked=0;
         if(SoulWorld.Host&&Sky){
             foreach(var p in Main.ActivePlayers){
                 var home=origin[p.whoAmI];
-                if(!p.dead&&!p.ghost&&Member(p.whoAmI)&&home!=Vector2.Zero&&Safe(home,p.width,p.height))Warp(p,home);
+                if(p.dead||p.ghost||!Member(p.whoAmI)||home==Vector2.Zero)continue;
+                if(!ReturnHome(p,home))blocked++;
+                else if(Vector2.DistanceSquared(p.position,home)<1)exact++;
+                else near++;
             }
         }
+        if(rushField&&Stage==7)
+            ModContent.GetInstance<RushFinale>().Mod.Logger.Debug($"[PZ auric] release walls={Walls} exact={exact} nearby={near} blocked={blocked}");
         Reset();Sync();
     }
     private static void Cancel(string reason){
@@ -366,6 +385,9 @@ internal static partial class DuelField {
             finale.AbortRush();return;
         }
         if(Closing){
+            // A faster native countdown or cancellation can precede the
+            // end of the farewell. Never cage the start of the next battle.
+            if(rushField&&Stage==7&&RushFinale.ReleaseAuric){Finish();return;}
             if(--closing==0){
                 if(finale is {Rush:true,Curtain:true})finale.ReleaseRush();
                 Finish();
@@ -387,6 +409,9 @@ internal static partial class DuelField {
             return;
         }
         if((uint)Boss>=Main.maxNPCs||!Main.npc[Boss].active||(Stage==8?Main.npc[Boss].ModNPC is not ZenithGod:Main.npc[Boss].ModNPC is not TrialAvatar)){Finish();return;}
+        if(Stage==7&&Main.npc[Boss].ModNPC is TrialAvatar { AuricEntry:true } auric&&!RushFinale.Auric){
+            auric.AbortAuric();return;
+        }
         bool change=false;
         for(int i=0;i<Main.maxPlayers;i++)if(joined[i]&&
             (!Main.player[i].active||Main.player[i].dead||Main.player[i].ghost)){
@@ -491,7 +516,7 @@ internal static partial class DuelField {
             if(SoulWorld.Host){
                 // If terrain has completely sealed the arena, let the player
                 // out rather than repeatedly searching or forcing a solid tile.
-                if(origin[id]!=default&&Safe(origin[id],p.width,p.height))Warp(p,origin[id]);
+                if(origin[id]!=default)ReturnHome(p,origin[id]);
                 Drop(id);
             }
             return;

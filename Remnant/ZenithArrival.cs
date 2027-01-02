@@ -129,7 +129,7 @@ public sealed partial class ZenithArrival : ModSystem {
             sent=true;
             foreach(var pl in Main.ActivePlayers){
                 if(pl.dead||pl.ghost||!DuelField.Member(pl.whoAmI))continue;
-                Vector2 pulse=BattleRecoil(pl.Center-(origin-new Vector2(0,218)),side,pl.gravDir);
+                Vector2 pulse=BattleRecoil(pl.Center-(origin-new Vector2(0,FootOffset)),side,pl.gravDir);
                 Push(pl,pulse);
                 if(Main.netMode==NetmodeID.Server){
                     var packet=SoulWire.Packet(SoulAction.ArrivalBurst);

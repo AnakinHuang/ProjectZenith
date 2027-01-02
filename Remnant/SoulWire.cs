@@ -11,7 +11,7 @@ using static ProjectZenith.Common.Chapters;
 
 namespace ProjectZenith.Common;
 
-internal enum SoulAction:byte { Talk, Offer, Challenge, Claim, Purchase, Ascend, Snapshot, Refresh, Arrival, Dispel, FieldState, Enlist, Herald, Retreat, ArrivalBurst, Outcome, GodHit, FoundArmour, Payment }
+internal enum SoulAction:byte { Talk, Offer, Challenge, Claim, Purchase, Ascend, Snapshot, Refresh, Arrival, Dispel, FieldState, Enlist, Herald, Retreat, ArrivalBurst, Outcome, GodHit, FoundArmour, Payment, RecoilClear }
 
 internal static class SoulWire {
     private static readonly ulong[] Sent=new ulong[256];
@@ -111,7 +111,10 @@ internal static class SoulWire {
         if(Main.netMode==NetmodeID.Server){
             var text=arg==null?NetworkText.FromKey(path):NetworkText.FromKey(path,arg);
             if(to==null)ChatHelper.BroadcastChatMessage(text,color);
-            else ChatHelper.SendChatMessageToClient(text,color,to.whoAmI);
+            // A tracked bot or a client leaving the fight can have a player
+            // seat without a chat socket. Never interrupt a wall correction.
+            else if((uint)to.whoAmI<Main.maxPlayers&&Netplay.Clients[to.whoAmI] is {IsActive:true,Socket:not null})
+                ChatHelper.SendChatMessageToClient(text,color,to.whoAmI);
         }else if(to==null||to.whoAmI==Main.myPlayer){
             Main.NewText(arg==null?Language.GetTextValue(path):Language.GetTextValue(path,arg),color);
         }
@@ -144,17 +147,20 @@ internal static class SoulWire {
     internal static void Broadcast(){
         if(Main.netMode==NetmodeID.Server)foreach(Player p in Main.ActivePlayers)Sync(p);
     }
-    internal static void Dispel(System.Collections.Generic.List<Projectile> shots){
-        var w=Packet(SoulAction.Dispel);w.Write((ushort)shots.Count);
+    internal static void Dispel(System.Collections.Generic.List<Projectile> shots,ZenithGod recoil=null){
+        var w=Packet(recoil==null?SoulAction.Dispel:SoulAction.RecoilClear);
+        if(recoil!=null)w.Write(recoil.Battle);
+        w.Write((ushort)shots.Count);
         foreach(var p in shots){w.Write((byte)p.owner);w.Write(p.identity);w.Write(p.type);}
         w.Send();
     }
-    private static void RemoveShots(BinaryReader r){
+    private static void RemoveShots(BinaryReader r,bool hostile=false){
         int n=r.ReadUInt16();if(n> Main.maxProjectiles)return;
         var keys=new System.Collections.Generic.HashSet<(int owner,int identity,int type)>();
         for(int i=0;i<n;i++)keys.Add((r.ReadByte(),r.ReadInt32(),r.ReadInt32()));
         foreach(var q in Main.ActiveProjectiles)
-            if(keys.Contains((q.owner,q.identity,q.type))&&TrialAvatar.Transient(q))q.active=false;
+            if(keys.Contains((q.owner,q.identity,q.type))&&
+               (hostile?ZenithGod.HostileVolley(q):TrialAvatar.Transient(q)))q.active=false;
     }
     internal static void Read(BinaryReader r,int sender){
         var a=(SoulAction)r.ReadByte();
@@ -164,6 +170,11 @@ internal static class SoulWire {
             if(a==SoulAction.Outcome){ZenithGod.ReceiveOutcome(r);return;}
             if(a==SoulAction.FieldState){DuelField.Read(r);return;}
             if(a==SoulAction.Dispel){RemoveShots(r);return;}
+            if(a==SoulAction.RecoilClear){
+                uint battle=r.ReadUInt32();
+                if(ZenithGod.Active is {Live:true} boss&&boss.Battle==battle)RemoveShots(r,true);
+                return;
+            }
             if(a==SoulAction.Arrival){ShowWelcome();return;}
             if(a==SoulAction.Herald){TrialHerald.Read(r);return;}
             if(a==SoulAction.ArrivalBurst){ZenithArrival.ReceiveBurst(r);return;}

@@ -66,20 +66,24 @@ public sealed class Resonance
     }
     public float Multiplier => Layers switch { 3 => (100-Tuning.Gear.WardHigh)/100f, 1 or 2 => (100-Tuning.Gear.WardLow)/100f, _ => 1f };
 
-    public void Step(bool equipped, bool alive)
+    public void Step(bool equipped, bool alive) => Step(equipped, alive, 1, 1);
+
+    internal void Step(bool equipped, bool alive, int layerTicks, int cooldownTicks)
     {
         if (!alive) ResetEchoes();
         else if (!equipped) Swings = CompanionHits = partialItem = 0;
         // The cooldown is time, not charge. Swapping gear cannot cancel it.
-        if (Cooldown > 0) Cooldown--;
+        if (Cooldown > 0) Cooldown=Math.Max(0,Cooldown-cooldownTicks);
         if (!alive) { Layers = Meter = 0; DodgeReady = false; return; }
-        if (!equipped || Saturated || DodgeReady) return;
-        Meter=Math.Min(Meter,LayerTicks);
-        if (++Meter < LayerTicks) return;
-        if (Layers < MaxLayers) Layers++;
-        else if (Cooldown == 0) DodgeReady = true;
-        else { Meter = LayerTicks; return; }
-        Meter = 0;
+        if (!equipped) return;
+        for(int i=0;i<layerTicks && !Saturated && !DodgeReady;i++){
+            Meter=Math.Min(Meter,LayerTicks);
+            if (++Meter < LayerTicks) continue;
+            if (Layers < MaxLayers) Layers++;
+            else if (Cooldown == 0) DodgeReady = true;
+            else { Meter = LayerTicks; return; }
+            Meter = 0;
+        }
     }
 
     public void StealthHit()

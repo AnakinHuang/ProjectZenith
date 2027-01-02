@@ -43,26 +43,30 @@ internal static class PrismGuard {
     internal static bool Landing(ZenithGod a,Player p,out Vector2 pos,Vector2? entry=null){
         pos=default;
         Vector2 axis=a.Axis(0),outward=entry??Outward(a,p);
-        int nearest=(int)MathF.Round(MathHelper.WrapAngle(outward.ToRotation()-axis.ToRotation()-ZenithGod.Pi8)/MathHelper.PiOver4);
+        // Bias the fallback between the current and predicted lane centres.
+        // Before ignition, the six-tick preview holds the locked direction.
+        Vector2 future=a.Axis(0,6);
+        Vector2 bisector=(axis+future).SafeNormalize(axis);
+        int nearest=(int)MathF.Round(MathHelper.WrapAngle(outward.ToRotation()-bisector.ToRotation()-ZenithGod.Pi8)/MathHelper.PiOver4);
         // Try the eight center lines first. In built-up arenas also search
         // both sides of those lanes, retaining clearance through tick +6.
         for(int pass=0;pass<3;pass++)for(int j=0;j<8;j++){
             int lane=nearest+(j%2==1?(j+1)/2:-j/2);
             float offset=pass==0?0:pass==1?.095f:-.095f;
-            Vector2 mid=axis.RotatedBy(ZenithGod.Pi8+MathHelper.PiOver4*lane+offset);
+            Vector2 mid=bisector.RotatedBy(ZenithGod.Pi8+MathHelper.PiOver4*lane+offset);
             for(int radius=256;radius<=928;radius+=32){
                 Vector2 pick=a.AxisOrigin+mid*radius;
                 var box=Utils.CenteredRectangle(pick,p.Size);
                 var corner=box.TopLeft();
                 if(DuelField.Bounded&&!DuelField.Fits(corner,p)||!DuelField.Safe(corner,p.width,p.height))continue;
-                if(!Clear(a.AxisOrigin,axis,box,86)||!Clear(a.AxisOrigin,axis.RotatedBy(MathHelper.TwoPi*6/a.Lap),box))continue;
+                if(!Clear(a.AxisOrigin,axis,box,86)||!Clear(a.AxisOrigin,future,box,86))continue;
                 pos=corner;return true;
             }
         }
         return false;
     }
     internal static void Update(ZenithGod a){
-        if(a.Time<Ready||a.Time>=ZenithGod.Gather+a.Lap)return;
+        if(a.Time<Ready||a.Time>=ZenithGod.Gather+a.PrismDuration)return;
         RiteBoundary.Eight(a);
     }
     internal static void Draw(SpriteBatch b,ZenithGod a,Vector2 screen,bool quiet){

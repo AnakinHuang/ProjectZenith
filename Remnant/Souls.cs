@@ -110,6 +110,7 @@ public sealed class DefeatBook:GlobalNPC {
         return true;
     }
     public override void OnKill(NPC npc){
+        RushFinale.RememberAuricParty(npc);
         if(!SoulWorld.Host || !ByType.TryGetValue(npc.type,out var e) || !Finished(npc,e))return;
         if(last[e.Id]!=0 && Main.GameUpdateCount>=last[e.Id] && Main.GameUpdateCount-last[e.Id]<2)return;
         last[e.Id]=Main.GameUpdateCount;
@@ -141,6 +142,8 @@ public sealed class DefeatBook:GlobalNPC {
             }else if(near!=null)SoulWire.Voice("NotReady",near);
         }else if(needRadiant){
             SoulWire.Voice("Lace",eligible);
+        }else if(npc.type==NPCID.HallowBoss&&near!=null&&!Main.dayTime&&EmpressDay.DarkOpen){
+            SoulWire.Voice("NightHint",near);
         }else if(npc.type==NPCID.HallowBoss&&near!=null&&(SoulWorld.Collected&B(Sun))==0){
             SoulWire.Voice("Sun",near);
         }

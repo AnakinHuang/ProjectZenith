@@ -37,11 +37,11 @@ public sealed partial class RemnantDesk {
         if(Button(29,102,182,40,T("材料回购","Materials"),!calls))cursor.Select(DeskView.Materials);
         if(Button(218,102,182,40,T("首领召唤物","Summons"),calls))cursor.Select(DeskView.Summons);
         calls=cursor.View==DeskView.Summons;
-        if(TrialForge.Sold){
-            if(Button(671,102,200,40,T("买凝胶 · 卖物品","Buy gel · Sell items"),false,false,true)){
-                ReturnToKeeper(true);return;
-            }
-        }else Text(T("凝胶由试炼奖励获得","Win trials to earn gel"),648,121,224,sky,.86f,1);
+        string counter=TrialForge.Sold?T("手札 · 凝胶 · 出售","Notes · Gel · Sell"):T("手札 · 出售","Notes · Sell");
+        if(Button(671,102,200,40,counter,false,false,true)){
+            ReturnToKeeper(true);return;
+        }
+        if(Over(671,102,200,40))HoverItem(ModContent.ItemType<Items.ZenithFieldNotes>(),1);
         Text(T("按凝胶筛选","Gel tier"),409,122,87,muted,.8f);
         int filters=calls?9:8;
         if(Button(495,103,42,37,"<"))cursor.Select(cursor.View,(cursor.Filter+filters-1)%filters);

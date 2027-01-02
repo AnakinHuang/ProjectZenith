@@ -86,6 +86,9 @@ public sealed class ZenithMod : Mod
     {
         try {
             switch (reader.ReadByte()) {
+                case 20:
+                    SpiritBond.Receive(reader,whoAmI);
+                    break;
                 case 19:
                     ProjectZenith.Common.SoulWire.Read(reader,whoAmI);
                     break;

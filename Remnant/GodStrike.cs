@@ -66,6 +66,7 @@ public sealed partial class GodStrike:ModProjectile {
     private GodMove cast;
     private int clock;
     private sbyte facing;
+    internal bool IndependentEdge=>Style==GodShot.Edge&&(Double||facing!=0);
     internal int WaveEnd=>DuelField.Bounded?80:144;
     internal BladePose Steel(ZenithGod a)=>facing!=0?new(cast,Age-clock,facing):Double?new(GodMove.Counter,Age,MirrorFace):a.Steel;
     internal bool HasWave(ZenithGod a)=>Style==GodShot.Edge&&(Double||facing!=0||a.Blade)&&Steel(a).Wave>=0&&Steel(a).Wave<WaveEnd;
@@ -106,6 +107,7 @@ public sealed partial class GodStrike:ModProjectile {
         if(VortexStar)Projectile.velocity=Vector2.Zero;
         if(Style==GodShot.Trace)StartTrace(a);
         if(Style==GodShot.Echo)Projectile.knockBack=0;
+        if(Style==GodShot.Dragon)Projectile.netImportant=true;
         ApplyFracture();Projectile.netUpdate=true;
     }
     private void ApplyFracture(){
@@ -131,13 +133,14 @@ public sealed partial class GodStrike:ModProjectile {
     public override void SetDefaults(){
         Projectile.width=Projectile.height=20;Projectile.hostile=true;Projectile.penetrate=-1;
         Projectile.tileCollide=false;Projectile.ignoreWater=true;Projectile.timeLeft=1200;
-        Age=0;Count=2;shape=new();groups=null;marked=null;links=null;
+        Age=0;Count=2;passNumber=order=0;flank=0;regroup=warm=0;WyrmHead=null;shape=new();groups=null;marked=null;links=null;
     }
     public override bool ShouldUpdatePosition()=>false;
     public override void SendExtraAI(BinaryWriter w){
         w.Write(battle);w.Write(MirrorFace);w.Write((short)Age);w.Write((byte)Phase);w.Write(tracking);w.Write(shortFuse);
         w.Write((byte)(Weapon|(FanBlade?128:0)));w.Write(flight.X);w.Write(flight.Y);
         if(Style==GodShot.Trace)WriteTrace(w);
+        if(Style==GodShot.Dragon){w.Write(passNumber);w.Write(flank);w.Write(order);w.Write(regroup);w.Write(warm);}
         if(Style==GodShot.Dragon&&links!=null){
             w.Write(true);
             foreach(var v in links){var u=v-Projectile.Center;w.Write((short)Round(u.X));w.Write((short)Round(u.Y));}
@@ -148,6 +151,10 @@ public sealed partial class GodStrike:ModProjectile {
         battle=r.ReadUInt32();MirrorFace=r.ReadSByte();Age=r.ReadInt16();Phase=r.ReadByte();Count=ZenithGod.EchoCount(Phase);tracking=r.ReadBoolean();shortFuse=r.ReadBoolean();
         int graphic=r.ReadByte();Weapon=(byte)(graphic&127);FanBlade=(graphic&128)!=0;flight=new(r.ReadSingle(),r.ReadSingle());
         if(Style==GodShot.Trace)ReadTrace(r);
+        if(Style==GodShot.Dragon){
+            ushort pass=r.ReadUInt16();flank=r.ReadSByte();order=r.ReadUInt16();regroup=r.ReadByte();warm=r.ReadByte();
+            if(passNumber!=pass){passNumber=pass;marked=null;}
+        }
         if(r.ReadBoolean()){
             links??=new Vector2[DragonBody+1];
             for(int i=0;i<links.Length;i++)links[i]=Projectile.Center+new Vector2(r.ReadInt16(),r.ReadInt16());
@@ -157,9 +164,9 @@ public sealed partial class GodStrike:ModProjectile {
     }
     internal bool Bright(ZenithGod a)=>Style switch{
         GodShot.Edge=>(Double||facing!=0||a.Blade)&&(Steel(a).Contact||HasWave(a)&&Steel(a).Wave<WaveEnd-14),
-        GodShot.Sword=>Age>0,GodShot.Star=>Age>=12,GodShot.Dragon=>Age>=TrialDragon.Launch&&Age<TrialDragon.Brake,
+        GodShot.Sword=>Age>0,GodShot.Star=>Age>=12,GodShot.Dragon=>!a.WyrmRest&&Age>=TrialDragon.Launch&&Age<TrialDragon.Brake,
         GodShot.Lash=>Age>=28&&Age<48,GodShot.Well=>Age>=Detonation&&Age<Detonation+8,
-        GodShot.Rays=>a.Move==GodMove.Prism&&a.Time>=ZenithGod.Gather&&a.Time<ZenithGod.Gather+a.Lap,
+        GodShot.Rays=>a.Move==GodMove.Prism&&a.Time>=ZenithGod.Gather&&a.Time<ZenithGod.Gather+a.PrismDuration,
         GodShot.Trace=>shape.Count>0,
         GodShot.Echo=>After>=0&&After<4,_=>false};
     public override bool? CanDamage()=>Owner is ZenithGod a&&Bright(a)?null:false;
@@ -341,19 +348,103 @@ public sealed partial class GodStrike:ModProjectile {
         Projectile.Center+=flight*(Age<12?.33f:1);
         Projectile.velocity=flight;
     }
-    private void Dragon(Player p){
+    // Host ownership is object-specific even if tML reuses an identity.
+    internal CrownWyrm WyrmHead {get;private set;}
+    private ushort passNumber,order;
+    private byte regroup,warm;
+    internal bool BodyActive(ZenithGod a)=>warm>=DragonContact.Warmup&&!a.WyrmRest&&a.Live&&links!=null;
+    internal DragonPart Contact(ZenithGod a,Rectangle box){
+        // A live jaw keeps the existing precise projectile damage and hit
+        // callback, even with a body link folding back across it.
+        if(!BodyActive(a)||Colliding(Projectile.Hitbox,box)==true)return DragonPart.None;
+        return DragonContact.Touch(Projectile.Center,links,box);
+    }
+    internal void BindWyrm(CrownWyrm head){
+        WyrmHead=head;order=(ushort)head.NPC.ai[3];
+    }
+    private sbyte flank;
+    private void NewPass(){
+        Age=0;flank=0;marked=null;
+        if(SoulWorld.Host){passNumber++;Projectile.netUpdate=true;}
+    }
+    private void Glide(ZenithGod a,Vector2 goal,float speed){
+        var delta=a.Trim(goal,54)-Projectile.Center;
+        float distance=delta.Length();
+        var desired=delta.SafeNormalize(Vector2.Zero)*Math.Min(distance*.095f,speed);
+        flight=Vector2.Lerp(flight,desired,.19f);
+        Projectile.Center=a.Trim(Projectile.Center+flight,50);
+    }
+    private void Dragon(ZenithGod a,Player p){
+        if(SoulWorld.Host&&(WyrmHead==null||!WyrmHead.Belongs(a)||WyrmHead.Shot(a)!=Projectile)){
+            Projectile.Kill();return;
+        }
+        Projectile.timeLeft=1200;
         Vector2 jaw=Projectile.Center;
         if(links==null){links=new Vector2[DragonBody+1];Array.Fill(links,jaw);}
-        Vector2 chase=DuelField.InReach(p.whoAmI,Owner.NPC.Center)?p.Center+p.velocity*8-jaw:flight;
-        if(Age<TrialDragon.Aim){
-            Vector2 path=chase.SafeNormalize(Vector2.UnitX).RotatedBy(.96f);
-            flight=Vector2.Lerp(flight,path*14,.14f);
-        }else if(Age==TrialDragon.Aim)flight=chase.SafeNormalize(Vector2.UnitX);
-        else if(Age==TrialDragon.Launch)flight*=26*Owner.Anger;
-        if(Age<TrialDragon.Aim||Age>=TrialDragon.Launch){
+        if(Age>=TrialDragon.Period)NewPass();
+        bool target=DuelField.InReach(a.NPC.target,a.NPC.Center);
+        bool pause=a.WyrmRest||!target&&Age<=TrialDragon.Aim;
+        if(pause||regroup>0)warm=0;
+        else if(warm<DragonContact.Warmup)warm++;
+        if(pause||regroup>0){
+            // No extra charge during the prism, recovery or a gate.
+            if(Age>1||flank!=0)NewPass();
+            Age=0;
+            // Stagger the return of surviving heads. Normal casts start
+            // immediately at the existing Serpent cue.
+            if(pause)regroup=(byte)(order*19%127);
+            else regroup--;
+            float orbit=a.Clock*.023f+order*2.39996f;
+            Glide(a,a.NPC.Center+new Vector2(330*Cos(orbit),210*Sin(orbit)),14);
+        }else if(Age<=TrialDragon.Aim){
+            if(SoulWorld.Host&&Victim!=a.NPC.target){
+                Projectile.ai[2]=a.NPC.target;p=Main.player[Victim];flank=0;Projectile.netUpdate=true;
+            }
+            // Approach from the exit side of the previous pass. Near walls
+            // choose a flank with room, then cut back across the arena.
+            var box=a.Limits;
+            if(flank==0)flank=(sbyte)(jaw.X<p.Center.X?-1:1);
+            if(p.Center.X-box.Left<290)flank=1;
+            if(box.Right-p.Center.X<290)flank=-1;
+            int high=((passNumber+order)&1)==0?-1:1;
+            if(p.Center.Y-box.Top<196)high=1;
+            if(box.Bottom-p.Center.Y<196)high=-1;
+            float range=Vector2.Distance(jaw,p.Center);
+            if(Age==TrialDragon.Aim&&(range<160||range>720))Age--;
+            if(Age<TrialDragon.Aim){
+                var offset=new Vector2(flank*(325+36*(order%4)),high*(172+48*Sin(Age*.06f+order*2.39996f)));
+                Glide(a,p.Center+offset,range>740?34:16+a.Phase);
+            }else{
+                // Only the host has a full movement history. Publish the
+                // axis once. A target swap never steers an announced strike.
+                var aim=SoulWorld.Host?a.WyrmAim(p):p.Center;
+                flight=(aim-jaw).SafeNormalize(Vector2.UnitX);
+                if(SoulWorld.Host)Projectile.netUpdate=true;
+            }
+        }else if(Age>=TrialDragon.Launch){
+            if(Age==TrialDragon.Launch){
+                flight*=26*a.Anger;
+                Projectile.damage=Projectile.originalDamage=(a.Impact+1)/2;
+                if(SoulWorld.Host){
+                    Projectile.netUpdate=true;
+                    Mod.Logger.Debug($"[PZ wyrm] charge battle={battle} summon={order} pass={passNumber} phase={a.Phase} target={Victim}");
+                }
+            }
             if(Age>=TrialDragon.Brake)flight*=.90f;
-            jaw=Owner.Trim(jaw+flight,50);Projectile.Center=jaw;
+            // Stop at the same plane as the lane. Never slide along the
+            // boundary into a player who dodged the published direction.
+            var axis=flight.SafeNormalize(Vector2.UnitX);
+            float step=DuelField.Limit(jaw,axis,flight.Length(),50);
+            Projectile.Center=a.Trim(jaw+axis*step,50);
+            if(step<.5f&&Age<TrialDragon.Brake){
+                Age=TrialDragon.Brake;
+                if(SoulWorld.Host)Projectile.netUpdate=true;
+            }
         }
+        jaw=Projectile.Center;
+        // NPC AI runs before projectiles. Align the damageable head with
+        // the rendered jaw again after movement, including the dash.
+        if(SoulWorld.Host)WyrmHead.NPC.Center=jaw;
         float angle=flight.ToRotation();Projectile.rotation=angle;
         Vector2 prior=jaw;
         for(int j=0;j<links.Length;j++){
@@ -383,7 +474,7 @@ public sealed partial class GodStrike:ModProjectile {
         switch(Style){
             case GodShot.Trace:AdvanceTrace(a);break;
             case GodShot.Edge:
-                if(Double||facing!=0 ? Phase!=a.Phase||Steel(a).Wave>=WaveEnd||a.Terminal||a.Curtain : !a.Blade){
+                if(IndependentEdge ? Steel(a).Wave>=WaveEnd||a.Terminal||a.Curtain : !a.Blade){
                     Projectile.Kill();return;
                 }
                 Cut(a);break;
@@ -394,13 +485,7 @@ public sealed partial class GodStrike:ModProjectile {
             case GodShot.Star:
                 Chase(p);if(Age>=126||!DuelField.Inside(Projectile.Center))Projectile.Kill();break;
             case GodShot.Dragon:
-                // The head follows the live threat list only while circling.
-                // Its published launch direction stays fixed through the dash.
-                if(Age<TrialDragon.Aim&&SoulWorld.Host&&Victim!=a.NPC.target&&
-                    DuelField.InReach(a.NPC.target,a.NPC.Center)){
-                    Projectile.ai[2]=a.NPC.target;p=Main.player[Victim];Projectile.netUpdate=true;
-                }
-                Dragon(p);if(Age>=TrialDragon.Period)Projectile.Kill();break;
+                Dragon(a,p);break;
             case GodShot.Lash:
                 Whip(a);if(Age>=50)Projectile.Kill();break;
             case GodShot.Well:

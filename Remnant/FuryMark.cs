@@ -34,6 +34,11 @@ public partial class TrialAvatar {
 
 public sealed partial class ZenithGod {
     internal FuryMark furyMark;
+    // The light starts gathering ten ticks before the impulse. Only the
+    // colour follows this lead. Hits still count until RecoveryTicks.
+    internal const int IgnitionStart=RecoveryTicks-10,IgnitionTicks=26;
+    internal float FlameGold=>Furious?1:Move!=GodMove.Spent?0:
+        MathHelper.SmoothStep(0,1,Math.Clamp((Time-IgnitionStart)/(float)IgnitionTicks,0,1));
     public override void PostAI(){
         if(NPC.active)protection.Apply(NPC);
         furyMark.Update(NPC,Furious&&Live&&!Curtain);
@@ -44,15 +49,19 @@ public sealed partial class ZenithGod {
 // battle timer and do not advance on a second camera draw.
 [Autoload(Side=ModSide.Client)]
 public sealed partial class FurySheet:ModSystem {
-    internal static Asset<Texture2D> Atlas,Guards;
+    internal static Asset<Texture2D> Atlas,Guards,Slots;
     internal static byte[] Seams;
     public override void Load(){
         Atlas=ModContent.Request<Texture2D>("ProjectZenith/Remnant/Sanctum/Fury",AssetRequestMode.AsyncLoad);
         Guards=ModContent.Request<Texture2D>("ProjectZenith/Remnant/Sanctum/GuardGlass",AssetRequestMode.AsyncLoad);
+        Slots=ModContent.Request<Texture2D>("ProjectZenith/Remnant/Sanctum/FurySlots",AssetRequestMode.AsyncLoad);
+        Pulse=ModContent.Request<Texture2D>("ProjectZenith/Remnant/Sanctum/VortexPulse",AssetRequestMode.AsyncLoad);
+        Patches=Mod.GetFileBytes("Remnant/Sanctum/VortexPulse.bin");
+        if(Patches.Length!=PatchBytes)throw new System.IO.InvalidDataException("Vortex pose count");
         Seams=Mod.GetFileBytes("Remnant/Sanctum/Seams.bin");
         if(Seams.Length!=FuryLight.BookLength)throw new System.IO.InvalidDataException("Sanctum seam count");
     }
-    public override void Unload(){Guards=null;Atlas=null;Seams=null;}
+    public override void Unload(){Slots=null;Pulse=null;Patches=null;Guards=null;Atlas=null;Seams=null;}
 }
 
 internal readonly partial struct FuryLight {
@@ -72,10 +81,10 @@ internal readonly partial struct FuryLight {
         strength=quiet?0:Math.Min(1,opacity*(gold?heat:lift*.89f)*(reduced?.76f:1)*display.ArmorLightOpacity/75f);
     }
     private static float Dim(int t,int start,int end)=>MathHelper.SmoothStep(1,0,Math.Clamp((t-start)/(float)(end-start),0,1));
-    private static void Put(SpriteBatch b,Vector2 at,Rectangle src,Vector2 pivot,Vector2 scale,float angle,int side,float amount){
+    private static void Put(SpriteBatch b,Vector2 at,Rectangle src,Vector2 pivot,Vector2 scale,float angle,int side,float amount,bool vortex=false){
         if(amount<1f/255)return;
         if(side<0)pivot.X=src.Width-pivot.X;
-        b.Draw(FurySheet.Atlas.Value,at,src,Color.White*Math.Min(1,amount),angle,pivot,scale,
+        b.Draw((vortex?FurySheet.Pulse:FurySheet.Atlas).Value,at,src,Color.White*Math.Min(1,amount),angle,pivot,scale,
             side<0?SpriteEffects.FlipHorizontally:SpriteEffects.None,0);
     }
     internal void Seal(SpriteBatch b,Vector2 hub,Vector2 mark,Vector2 rim,float angle,int side,float size,float fade=1){
@@ -109,17 +118,19 @@ internal readonly partial struct FuryLight {
                 side<0?SpriteEffects.FlipHorizontally:SpriteEffects.None,0);
         }
     }
-    internal void Plume(SpriteBatch b,int socket,Vector2 anchor,int side,float scale,float angle=0,float pixel=2){
+    internal void Plume(SpriteBatch b,int socket,Vector2 anchor,int side,float scale,float angle=0,float pixel=2,int tint=0){
         if(strength<=0||reduced&&socket>=3)return;
         int part=socket==0?0:socket<=2?1:2;
         int lead=socket switch{1=>7,2=>15,3=>12,4=>19,_=>0};
         int cell=24*part+(tick/3+5+lead)%24;
         var src=new Rectangle(cell%18*18,bank+196+cell/18*20,18,20);
+        // Six colour steps keep every frame's alpha, pivot and scale intact.
+        if(tint>0)src.Y=160*(tint-1)+(full?80:0)+cell/18*20;
         int begin=part==2?0:part==1?4:9;
         float heat=Dim(cooling,begin,begin+13);
         var size=new Vector2(scale,part==1?scale*lift:scale);
         if(cooling>=0)size*=new Vector2(.42f+.58f*heat,.25f+.75f*heat);
-        Put(b,anchor,src,new Vector2(5,16),size,angle,side,strength*heat*(part==2?.76f:1));
+        Put(b,anchor,src,new Vector2(5,16),size,angle,side,strength*heat*(part==2?.76f:1),tint>0);
         if(cooling<=begin||reduced)return;
         // A dying spark takes the color of the last lit socket. No RNG or world particles.
         float u=(cooling-begin)/17f;
@@ -129,10 +140,13 @@ internal readonly partial struct FuryLight {
         Put(b,pixel==1?point.Floor():GodArt.Snap(point),new Rectangle(200,bank+4,1,1),Vector2.Zero,
             new Vector2(pixel),0,1,strength*MathF.Sin(MathHelper.Pi*u));
     }
-    internal void God(SpriteBatch b,Vector2 at,int pose,int face){
+    internal void God(SpriteBatch b,Vector2 at,int pose,int face,float pulse=0){
         int slot=pose is >=1326 and <1334?532+pose-1326:pose-722;
         if((uint)slot>=Sockets||pose is >=1254 and <1326)return;
-        Inlays(b,GodArt.Snap(at),slot,face,2);
+        var p=GodArt.Snap(at);
+        if(pulse<1)Inlays(b,p,slot,face,2);
+        if(pulse>0)FurySheet.Glass(b,p,slot,face,pulse*ink);
+        int tint=(int)MathF.Round(6*pulse);
         if(strength<=0)return;
         // A zero pair denotes a seam hidden behind steel in the authored pose.
         var book=FurySheet.Seams;
@@ -140,7 +154,7 @@ internal readonly partial struct FuryLight {
         for(int s=0;s<(reduced?3:5);s++){
             int x=unchecked((sbyte)book[index++]),y=unchecked((sbyte)book[index++]);
             if(x==0&&y==0)continue;
-            Plume(b,s,at+new Vector2(2*x*face,2*y),s==1||s==3?-face:face,2);
+            Plume(b,s,at+new Vector2(2*x*face,2*y),s==1||s==3?-face:face,2,tint:tint);
         }
     }
 }

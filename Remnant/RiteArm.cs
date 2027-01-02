@@ -189,7 +189,8 @@ internal static partial class RiteArt {
         int id=face==8&&released?9+(int)(time%64)/4:face;
         Rectangle cell=new((id%8)*128,(id/8)*48,128,48);
         var flip=SwordFlip(face,d,angle);
-        b.Draw(OrdinaryEdge,StagePoint(hand),cell,tint,angle,SpiritSteel.Grip,size*Zoom,flip,0);
+        // RenderFigure passes the same projected grip and scale as its body.
+        b.Draw(OrdinaryEdge,hand,cell,tint,angle,SpiritSteel.Grip,size,flip,0);
     }
     internal static void TitleSword(SpriteBatch b,Vector2 hand,float angle,float size,Color tint,uint time){
         b.Draw(ReleasedEdge,StagePoint(hand),SwordAspect.Frame(13+(int)(time%64)),tint,

@@ -91,7 +91,7 @@ public sealed partial class RemnantDesk:ModSystem {
     }
     private static void ReturnToKeeper(bool vendor){
         int npc=keeper;
-        if(!SoulWire.Available(Main.LocalPlayer,npc)||vendor&&!TrialForge.Sold)return;
+        if(!SoulWire.Available(Main.LocalPlayer,npc))return;
         var actor=Main.npc[npc];
         Close();Main.LocalPlayer.SetTalkNPC(npc);
         Main.mouseLeftRelease=false;

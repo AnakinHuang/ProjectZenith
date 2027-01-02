@@ -73,9 +73,11 @@ public sealed partial class RushFinale {
 
 internal static partial class DuelField {
     // Prefer a legal pocket close to the players (including the Underworld).
-    // Check central landing space, the 100px body, terrain, homes and world edges.
-    private static bool RushSite(Point from,List<Player> fighters,out Point site,out Vector2 body){
-        const int span=96;
+    // Test the actual frame, landing area and complete scaled NPC hitbox.
+    // In VII the last stand converges here even after both wall contractions.
+    private static bool RushSite(Point from,List<Player> fighters,bool auric,out Point site,out Vector2 body){
+        int span=auric?Initial:96;
+        int width=auric?TrialSize.Width:100,height=auric?TrialSize.Height:100;
         int left=Border+span,top=Border+Height(span);
         int right=Main.maxTilesX-left,bottom=Main.maxTilesY-top;
         site=default;body=default;
@@ -86,11 +88,13 @@ internal static partial class DuelField {
             if(!InWorld(c,span)||Box(c,span).Contains(Main.spawnTileX*16,Main.spawnTileY*16)||!Room(c,span))return false;
             var hub=c.ToVector2()*16;
             foreach(var p in fighters)if(!Safe(hub-p.Size*.5f,p.width,p.height))return false;
+            // Reserve room to orbit the 176px inner wall without tunnelling.
+            if(auric&&!Safe(hub-new Vector2(320),640,640))return false;
             for(int i=0;i<5;i++){
                 at=hub+(i switch{
                     0=>new Vector2(0,-248),1=>new Vector2(224,-208),2=>new Vector2(-224,-208),
                     3=>new Vector2(196,-104),_=>new Vector2(-196,-104)});
-                if(Safe(at-new Vector2(50),100,100))return true;
+                if(Safe(at-new Vector2(width,height)*.5f,width,height))return true;
             }
             return false;
         }
@@ -115,13 +119,30 @@ internal static partial class DuelField {
             }
         return false;
     }
-    internal static bool RushRoster(Player leader,List<Player> fighters,out Vector2 spawn){
+    // Unbounded fights keep every player in place. The flying boss can
+    // phase through terrain, but prefer a clear visible opening if available.
+    private static Vector2 OpenAuricSpawn(Player leader,Vector2 preferred){
+        int w=TrialSize.Width,h=TrialSize.Height;
+        bool Clear(Vector2 at)=>Vector2.DistanceSquared(at,leader.Center)>=160*160&&
+            Safe(at-new Vector2(w,h)*.5f,w,h);
+        if(Clear(preferred))return preferred;
+        for(int ring=0;ring<5;ring++){
+            float range=ring==0?248:ring==1?192:128+ring*96;
+            for(int i=0;i<24;i++){
+                int step=(i+1)/2*(i%2==0?-1:1);
+                var at=leader.Center-Vector2.UnitY.RotatedBy(step*MathHelper.TwoPi/24)*range;
+                if(Clear(at))return at;
+            }
+        }
+        return preferred;
+    }
+    internal static bool RushRoster(Player leader,List<Player> fighters,out Vector2 spawn,bool auric=false){
         spawn=default;
-        if(!SoulWorld.Host||!RushFinale.Last||Running||fighters.Count==0||fighters[0]!=leader)return false;
+        if(!SoulWorld.Host||!(auric?RushFinale.Auric:RushFinale.Last)||Running||fighters.Count==0||fighters[0]!=leader)return false;
         Reset();LockRules();
         Point tile=leader.Center.ToTileCoordinates();
-        if(Walls&&!RushSite(tile,fighters,out Centre,out spawn)){
-            // A tiny custom world may have no legal 192 x 120 arena. Leave
+        if(Walls&&!RushSite(tile,fighters,auric,out Centre,out spawn)){
+            // A tiny custom world may have no legal bounded arena. Leave
             // every actor free instead of stranding the native countdown.
             Walls=Mounts=false;
             fighters.RemoveAll(p=>p!=leader&&p.DistanceSQ(leader.Center)>OpenRange*OpenRange);
@@ -135,7 +156,9 @@ internal static partial class DuelField {
                 spawn=Clamp(leader.Center+new Vector2(leader.direction*235,96),
                     new Rectangle(160,160,16*(Main.maxTilesX-20),16*(Main.maxTilesY-20)),64,64);
         }
-        Leader=leader.whoAmI;Stage=8;Radius=Goal=96;Sky=Walls;
+        if(auric&&!Walls)spawn=OpenAuricSpawn(leader,spawn);
+        rushField=true;
+        Leader=leader.whoAmI;Stage=auric?7:8;Refinement=auric?3:0;Radius=Goal=auric?Initial:96;Sky=Walls;
         foreach(var p in fighters)joined[p.whoAmI]=true;
         if(!Walls)return true;
         foreach(var p in fighters){

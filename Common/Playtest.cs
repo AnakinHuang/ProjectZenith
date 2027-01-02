@@ -75,7 +75,7 @@ public sealed class Playtest : ModCommand
             caller.Reply(GearText.ProfileName+" · "+g,new Color(243,215,153));
             caller.Reply(Language.GetTextValue("Mods.ProjectZenith.Status",
                 Toggle(p.Full), p.Ward.Charge, GearText.Seconds(p.Ward.DodgeReady ? g.WardTicks : p.Ward.Meter), player.statLifeMax2,
-                player.maxMinions, player.maxTurrets, Toggle(p.Wings), Toggle(!p.Hidden), (p.RealTicks(p.Ward.DodgeWait) + 59) / 60,GearText.Seconds(g.WardTicks)), Color.Aquamarine);
+                player.maxMinions, player.maxTurrets, Toggle(p.Wings), Toggle(!p.Hidden), (p.DodgeETA + 59) / 60,GearText.Seconds(g.WardTicks)), Color.Aquamarine);
             if(Main.netMode==NetmodeID.SinglePlayer&&ZenithGod.Active is {Live:true} god){
                 caller.Reply(god.VeilReport(),new Color(149,229,255));
                 caller.Reply(player.GetModPlayer<GodMotion>().Review(god),Color.LightCyan);

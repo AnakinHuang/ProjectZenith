@@ -32,6 +32,12 @@ public sealed partial class ZenithBalance : ModConfig
     [DefaultValue(TrialBoundary.Always), DataMember, BackgroundColor(43,80,94,224)]
     public TrialBoundary TrialWalls = TrialBoundary.Always;
 
+    [DefaultValue(true), ReloadRequired, DataMember, BackgroundColor(43,80,94,224)]
+    public bool AuricRush = true;
+
+    [DefaultValue(true), ReloadRequired, DataMember, BackgroundColor(43,80,94,224)]
+    public bool ZenithRushFinale = true;
+
     [DefaultValue(false), DataMember, BackgroundColor(43,80,94,224)]
     public bool TrialMounts = false;
 
@@ -48,6 +54,56 @@ public sealed partial class ZenithBalance : ModConfig
     [Range(TrialSize.Minimum,TrialSize.Maximum), Increment(5), SliderColor(131,229,229)]
     public int TrialScale = TrialSize.Default;
 
+
+    // Global companion settings. Swapping an armor preset keeps pet progress and tuning.
+    [Header("SoulPet")]
+    [DefaultValue(200), DataMember, Range(0,100000), Increment(1), SliderColor(131,229,229)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(43,80,94,224)]
+    public int SpiritOdds = 200;
+
+    [DefaultValue(30), DataMember, Range(0,200), Increment(1), SliderColor(131,229,229)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(43,80,94,224)]
+    public int SpiritSpeed = 30;
+
+    [DefaultValue(15), DataMember, Range(0,200), Increment(1), SliderColor(131,229,229)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(43,80,94,224)]
+    public int SpiritDefense = 15;
+
+    [DefaultValue(10), DataMember, Range(0,50), Increment(1), SliderColor(131,229,229)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(43,80,94,224)]
+    public int SpiritEndurance = 10;
+
+    [DefaultValue(2), DataMember, Range(0,20), Increment(1), SliderColor(131,229,229)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(43,80,94,224)]
+    public int SpiritMinions = 2;
+
+    [DefaultValue(2), DataMember, Range(0,20), Increment(1), SliderColor(131,229,229)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(43,80,94,224)]
+    public int SpiritSentries = 2;
+
+    [DefaultValue(10), DataMember, Range(0,100), Increment(1), SliderColor(131,229,229)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(43,80,94,224)]
+    public int SpiritDamage = 10;
+
+    [DefaultValue(10), DataMember, Range(0,100), Increment(1), SliderColor(131,229,229)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(43,80,94,224)]
+    public int SpiritCrit = 10;
+
+    [DefaultValue(20), DataMember, Range(0,200), Increment(1), SliderColor(131,229,229)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(43,80,94,224)]
+    public int SpiritPierce = 20;
+
+    [DefaultValue(20), DataMember, Range(0,100), Increment(1), SliderColor(131,229,229)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(43,80,94,224)]
+    public int SpiritLife = 20;
+
+    [DefaultValue(10), DataMember, Range(0,80), Increment(1), SliderColor(131,229,229)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(43,80,94,224)]
+    public int SpiritGuard = 10;
+
+    [DefaultValue(10), DataMember, Range(0,80), Increment(1), SliderColor(131,229,229)]
+    [CustomModConfigItem(typeof(UI.ZenithNumber)), BackgroundColor(43,80,94,224)]
+    public int SpiritDodge = 10;
 
     [DefaultValue(true), DataMember, BackgroundColor(43, 80, 94, 224)]
     [Header("HitRules")]
@@ -602,6 +658,18 @@ public sealed partial class ZenithBalance : ModConfig
         if(!Enum.IsDefined(Profile)) Profile=ArmoryProfile.Vanilla;
         if(!Enum.IsDefined(TrialWalls))TrialWalls=TrialBoundary.Always;
         TrialScale=TrialSize.Normalize(TrialScale);
+        SpiritOdds=Math.Clamp(SpiritOdds,0,100000);
+        SpiritSpeed=Math.Clamp(SpiritSpeed,0,200);
+        SpiritDefense=Math.Clamp(SpiritDefense,0,200);
+        SpiritEndurance=Math.Clamp(SpiritEndurance,0,50);
+        SpiritMinions=Math.Clamp(SpiritMinions,0,20);
+        SpiritSentries=Math.Clamp(SpiritSentries,0,20);
+        SpiritDamage=Math.Clamp(SpiritDamage,0,100);
+        SpiritCrit=Math.Clamp(SpiritCrit,0,100);
+        SpiritPierce=Math.Clamp(SpiritPierce,0,200);
+        SpiritLife=Math.Clamp(SpiritLife,0,100);
+        SpiritGuard=Math.Clamp(SpiritGuard,0,80);
+        SpiritDodge=Math.Clamp(SpiritDodge,0,80);
         (Vanilla??=GearProfile.Create(ArmoryProfile.Vanilla)).Clamp();
         (Calamity??=new()).Clamp();
         (Fargo??=GearProfile.Create(ArmoryProfile.Fargo)).Clamp();

@@ -37,17 +37,28 @@ public sealed partial class ZenithGod:ModNPC {
     private Dictionary<int,string> entrants;
     internal bool Enrolled(Player p)=>entrants!=null&&entrants.TryGetValue(p.whoAmI,out var key)&&key==p.name;
     private LastStand? fallen;
-    internal const int Gather=96;
+    internal const int Gather=96,RecoveryTicks=90;
+    // Six 15-tick beats. 25 of those 90 ticks already show the expanding tell.
+    internal const int RecoilOverlap=25;
+    private int recoilLife; // Host snapshot, only for the protected tail.
+    // The opening's flash lands on the first protected tick. Its last
+    // shock front fades out at age 566. No second timer travels over the wire.
+    internal const int RecoilLead=RecoveryTicks-RecoilOverlap;
+    internal const int FuryStart=RecoveryTicks+ZenithArrival.BurstEnd-ZenithArrival.Burst;
+    // Launch on the first fully gold tick, after the protected flash.
+    internal const int LaunchTick=IgnitionStart+IgnitionTicks;
+    internal bool Repelling=>Move==GodMove.Spent&&Time>=RecoveryTicks;
     private int cooldownVeil,actions,queuedTarget=-1,slotsSinceBlade=2;
     private bool answered;
     internal bool Furious=>Phase==3&&Move is not (GodMove.Prism or GodMove.Spent);
-    internal bool Finishing=>Phase==3&&Move!=GodMove.Prism;
+    internal bool Finishing=>Phase==3&&Move!=GodMove.Prism&&!Repelling;
     // Faster steps after the final prism, without shortening aimed warnings.
     internal float Anger=>Furious?1.14f+.02f*Tier:1;
     internal int Impact=>(int)MathF.Round(TrialScale.Head(8,Tier,Mode,Touch)*Anger);
     internal bool Rushing=>Move is GodMove.Blink or GodMove.Pursuit;
     internal float ChargeSpeed=>(28+Tier*1.8f)*Anger*(Move==GodMove.Pursuit?.93f:1)*(Rift?1.55f:1);
-    internal int Lap=>TrialScale.Lap(8,Mode,0);
+    internal int Quarters=>FinalRules.PrismQuarters(Tier,Mode,Route);
+    internal int PrismDuration=>PrismTicks(Quarters);
     internal int Warn=>Move==GodMove.Blink&&pass>1?TurnDelay:Move==GodMove.Pursuit?52-3*Tier:42-3*Tier-2*Math.Max(0,Mode-1);
     internal bool Dashing=>Rushing&&Time>=Warn&&Time<Warn+StrokeTicks;
     internal bool Terminal=>Move is GodMove.Prism or GodMove.Spent;
@@ -106,7 +117,7 @@ public sealed partial class ZenithGod:ModNPC {
             v.GetModPlayer<FarewellMemory>().Watch(Battle);
         }
         TrialArmour.EnableBar(NPC);TrialFracture.Contact(NPC,8);
-        ZenithArrival.StartBattle(p,pos+new Vector2(0,218));NPC.netUpdate=true;
+        ZenithArrival.StartBattle(p,pos+new Vector2(0,ZenithArrival.FootOffset));NPC.netUpdate=true;
         SoulWire.Broadcast();
     }
     public override void SendExtraAI(BinaryWriter w){
@@ -133,8 +144,8 @@ public sealed partial class ZenithGod:ModNPC {
     }
     public override bool CheckActive()=>false;
     public override bool CanHitNPC(NPC n)=>false;
-    public override bool? CanBeHitByItem(Player p,Item item)=>!protection.Active&&Live&&DuelField.InReach(p.whoAmI,NPC.Center)?null:false;
-    public override bool? CanBeHitByProjectile(Projectile q)=>!protection.Active&&Live&&DuelField.InReach(q.owner,NPC.Center)&&DuelField.Inside(q.Center)?null:false;
+    public override bool? CanBeHitByItem(Player p,Item item)=>!Repelling&&!protection.Active&&Live&&DuelField.InReach(p.whoAmI,NPC.Center)?null:false;
+    public override bool? CanBeHitByProjectile(Projectile q)=>!Repelling&&!protection.Active&&Live&&DuelField.InReach(q.owner,NPC.Center)&&DuelField.Inside(q.Center)?null:false;
     public override bool CanHitPlayer(Player p,ref int cooldownSlot){
         if(!Live||!(Dashing||Wake)||!DuelField.Member(p.whoAmI))return false;
         cooldownSlot=ImmunityCooldownID.Bosses;
@@ -152,14 +163,24 @@ public sealed partial class ZenithGod:ModNPC {
         int reference=60*Ascent.At(TrialAvatar.RankOf(7,Mode,3)).DodgeSeconds;
         return reference>900?900:reference*(27-Tier)/30;
     }
-    private bool ReadyDodge=>Dodge&&!Phased&&Move==GodMove.Approach&&Phase<3;
+    private bool ReadyDodge=>Dodge&&!Phased&&Move==GodMove.Approach;
+    private void DrainWard(){
+        // The prism removes a ready dodge. A cooldown already in progress
+        // pauses here and keeps its remaining combat ticks.
+        if(Dodge||dodgeWait<=0)dodgeWait=GuardDelay(true);
+        Dodge=false;Plates=recharge=Flash=Evade=0;protection=default;
+    }
+    private void RechargeWard(){
+        if(!SoulWorld.Host||Phased||Terminal)return;
+        if(dodgeWait>0&&--dodgeWait==0){Dodge=true;NPC.netUpdate=true;}
+        if(Plates<4&&++recharge>=GuardDelay(false)){Plates++;recharge=0;NPC.netUpdate=true;}
+    }
+    internal int WardPercent=>Terminal||Plates<=0?0:(Furious?45:35)+10*Plates;
     public override void ModifyIncomingHit(ref NPC.HitModifiers h){
         h.FinalDamage*=1-Reduction;
         if(ReadyDodge){h.SetMaxDamage(1);h.HideCombatText();return;}
         // Apply the remaining plate count once, separately from base resistance.
-        if(Plates>0&&!Terminal)h.FinalDamage*=Plates switch{
-            1=>.50f,2=>.40f,3=>.30f,_=>.20f
-        };
+        if(WardPercent>0)h.FinalDamage*=(100-WardPercent)*.01f;
         if(Phase<3)h.SetMaxDamage(Math.Max(1,NPC.life-Threshold));
     }
     public override void HitEffect(NPC.HitInfo hit){
@@ -183,7 +204,14 @@ public sealed partial class ZenithGod:ModNPC {
     public override bool CheckDead(){
         if(Rush&&released)return RushFinale.Last;
         if(!Live)return false;
-        if(Finishing&&DuelField.Nearest(NPC.Center)<Main.maxPlayers)return !HoldRush();
+        if(Repelling){
+            NPC.life=Math.Max(1,recoilLife);NPC.dontTakeDamage=NPC.netUpdate=true;
+            return false;
+        }
+        if(Finishing&&DuelField.Nearest(NPC.Center)<Main.maxPlayers){
+            if(SoulWorld.Host&&Move==GodMove.Spent)ReportOpening("finish");
+            return !HoldRush();
+        }
         NPC.life=Math.Max(1,Threshold);NPC.dontTakeDamage=true;NPC.netUpdate=true;return false;
     }
     public override bool PreKill()=>Rush?released&&RushFinale.Last:Live&&Finishing&&DuelField.Nearest(NPC.Center)<Main.maxPlayers;

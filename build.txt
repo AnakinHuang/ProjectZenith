@@ -1,6 +1,6 @@
 displayName = [c/83E5E5:Project] [c/E3C989:Zenith] [c/83E5E5:天顶][c/E3C989:计划]
 author = Yuesong Huang
-version = 2.1.0
+version = 2.1.1
 homepage = https://github.com/AnakinHuang/ProjectZenith
 side = Both
 sortAfter = CalamityMod, FargowiltasCrossmod, BossChecklist, ArmorReforge, EquipmentReforge, EquipmentVanitySwitch

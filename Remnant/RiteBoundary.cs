@@ -126,7 +126,7 @@ internal static class RiteBoundary {
         if(speed<aim)p.velocity+=normal*(aim-speed);
     }
     internal static bool Forbidden(Vector2 from,Vector2 to){
-        if(ZenithGod.Active is {Move:GodMove.Prism} g&&g.Time>=ZenithGod.Gather-12&&g.Time<ZenithGod.Gather+g.Lap)
+        if(ZenithGod.Active is {Move:GodMove.Prism} g&&g.Time>=ZenithGod.Gather-12&&g.Time<ZenithGod.Gather+g.PrismDuration)
             return Cross(g.AxisOrigin,PrismGuard.Radius,from,to);
         return Active is {} a&&a.RiteFrame>=TrialAvatar.Gather-12&&Cross(a.NPC.Center,Size(a),from,to);
     }

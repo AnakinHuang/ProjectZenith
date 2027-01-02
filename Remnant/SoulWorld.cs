@@ -219,7 +219,7 @@ public sealed class SoulWorld : ModSystem {
         Miss|=bit;return false;
     }
     internal static int Special(int npc,bool cal,bool day,bool rage)=>npc==NPCID.HallowBoss?
-        (rage?Sun:!day&&!cal?Moon:-1):
+        (rage?Sun:-1):
         cal && All.Count>44 && All[44].Types.Contains(npc)?Moon:-1;
 }
 

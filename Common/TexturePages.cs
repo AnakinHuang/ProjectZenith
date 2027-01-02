@@ -215,6 +215,7 @@ public sealed class TexturePages : ModSystem {
         if((uint)stage>8)stage=0;
         if(stage is >0 and <8){
             Warm(Find("Remnant/TrialAtlas"));
+            Warm(Find("Remnant/EntryPlates"));
             Warm(Find("Remnant/BladeViews"));
             if(stage==6)Warm(Find("Remnant/TerraEcho"));
         }

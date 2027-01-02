@@ -9,6 +9,7 @@ using Terraria.ModLoader;
 namespace ProjectZenith.Common;
 
 public partial class TrialAvatar {
+    internal int DragonMode=>mode;
     private byte dragonCalls;
     internal int DragonSlot {get;private set;}=-1;
     private void ResetDragon(){dragonCalls=0;DragonSlot=-1;}
@@ -53,8 +54,8 @@ public partial class TrialAvatar {
     }
 }
 
-// One damageable head. The following spectral links never deal contact
-// damage or soak additional hits from a piercing weapon.
+// One damageable head. The visible links share its contact cooldown
+// without consuming extra hits from a piercing weapon.
 public sealed class TrialDragon:ModNPC {
     internal const int JawWidth=94,JawHeight=80;
     internal const int Aim=78,Launch=Aim+45,Brake=Launch+30,Period=Brake+27;
@@ -64,6 +65,7 @@ public sealed class TrialDragon:ModNPC {
     private bool BoundToFight=>NPC.ai[3]!=0;
     private bool Charging=>Age>=Launch&&Age<Brake;
     private Vector2[] links;
+    private byte warm;
     private TrialAvatar Source=>(uint)Owner<Main.maxNPCs&&Main.npc[Owner] is
         {active:true,ModNPC:TrialAvatar a}&&a.DragonSlot==NPC.whoAmI&&!a.InRite&&
         (!BoundToFight||DuelField.Fighting&&DuelField.Boss==Owner)?a:null;
@@ -73,7 +75,7 @@ public sealed class TrialDragon:ModNPC {
         NPCID.Sets.NPCBestiaryDrawOffset.Add(Type,new NPCID.Sets.NPCBestiaryDrawModifiers{Hide=true});
     }
     public override void SetDefaults(){
-        links=null;
+        links=null;warm=0;
         NPC.width=JawWidth;NPC.height=JawHeight;NPC.aiStyle=-1;
         NPC.lifeMax=80000;NPC.damage=0;NPC.defense=0;
         NPC.noTileCollide=NPC.noGravity=NPC.netAlways=NPC.lavaImmune=true;
@@ -96,9 +98,17 @@ public sealed class TrialDragon:ModNPC {
     }
     public override void SendExtraAI(BinaryWriter w){
         w.Write(NPC.lifeMax);w.Write(NPC.life);w.Write(NPC.defDefense);
+        w.Write(warm);w.Write(NPC.rotation);w.Write((byte)(links?.Length??0));
+        if(links!=null)foreach(var at in links){var d=at-NPC.Center;w.Write(d.X);w.Write(d.Y);}
     }
     public override void ReceiveExtraAI(BinaryReader r){
         NPC.lifeMax=r.ReadInt32();NPC.life=r.ReadInt32();NPC.defense=NPC.defDefense=r.ReadInt32();
+        warm=r.ReadByte();NPC.rotation=r.ReadSingle();int count=r.ReadByte();
+        if(count==0)links=null;
+        else{
+            if(links?.Length!=count)links=new Vector2[count];
+            for(int j=0;j<count;j++)links[j]=NPC.Center+new Vector2(r.ReadSingle(),r.ReadSingle());
+        }
     }
     internal void Withdraw(){
         if(!SoulWorld.Host)return;
@@ -108,9 +118,22 @@ public sealed class TrialDragon:ModNPC {
     public override bool CheckActive()=>false;
     public override bool CanHitNPC(NPC target)=>false;
     public override bool CanHitPlayer(Player p,ref int cooldownSlot){
-        if(!Charging||NPC.damage<=0||Source==null||!DuelField.Allows(p.whoAmI)||!DuelField.Inside(p.Center))return false;
+        if(NPC.damage<=0||Source is not TrialAvatar a||!DuelField.InReach(p.whoAmI,a.NPC.Center)||!DuelField.Inside(p.Center))return false;
         cooldownSlot=ImmunityCooldownID.Bosses;
         return true;
+    }
+    public override bool ModifyCollisionData(Rectangle victimHitbox,ref int immunityCooldownSlot,
+        ref MultipliableFloat damageMultiplier,ref Rectangle npcHitbox){
+        npcHitbox=Rectangle.Empty;
+        var a=Source;
+        if(a==null||NPC.damage<=0)return false;
+        if(Charging&&NPC.Hitbox.Intersects(victimHitbox)){
+            immunityCooldownSlot=ImmunityCooldownID.Bosses;npcHitbox=NPC.Hitbox;
+            return false;
+        }
+        var part=warm>=DragonContact.Warmup?DragonContact.Touch(NPC.Center,links,victimHitbox):DragonPart.None;
+        return DragonContact.Resolve(part,a.Stage,a.Tier,a.DragonMode,a.DragonHit,NPC.damage,a.Fury,
+            victimHitbox,ref immunityCooldownSlot,ref damageMultiplier,ref npcHitbox);
     }
     public override bool? CanBeHitByItem(Player p,Item item)=>DuelField.InReach(p.whoAmI,Source?.NPC.Center??NPC.Center)?null:false;
     public override bool? CanBeHitByProjectile(Projectile q)=>!DuelField.Fighting||
@@ -125,7 +148,7 @@ public sealed class TrialDragon:ModNPC {
         NPC.timeLeft=600;
         NPC.target=boss.NPC.target;
         if(!NPC.HasValidTarget||!TrialThreat.InRange(Main.player[NPC.target],boss.NPC.Center)){
-            NPC.velocity=Vector2.Zero;NPC.ai[1]=0;return;
+            NPC.velocity=Vector2.Zero;NPC.ai[1]=0;warm=0;return;
         }
         var p=Main.player[NPC.target];
         int t=(Age+1)%Period;
@@ -158,7 +181,9 @@ public sealed class TrialDragon:ModNPC {
                 NPC.damage=0;NPC.velocity=Vector2.Zero;NPC.ai[1]=Brake;NPC.netUpdate=SoulWorld.Host;
             }
         }
-        if(!Main.dedServ)Follow(Ascent.Segments(boss.Stage));
+        if(warm<DragonContact.Warmup)warm++;
+        if(warm>=DragonContact.Warmup)NPC.damage=boss.Strike(boss.DragonHit);
+        Follow(Ascent.Segments(boss.Stage));
     }
     private void Follow(int count){
         var joint=NPC.Center;
@@ -178,7 +203,7 @@ public sealed class TrialDragon:ModNPC {
         if(links==null)Follow(Ascent.Segments(boss.Stage));
         float reach=Speed(boss.Stage)*boss.Fury*(Brake-Launch);
         RiteArt.Drake(b,NPC.Center,screen,links,NPC.rotation,Age,
-            DuelField.Limit(NPC.Center,Axis,reach,50),1.75f);
+            DuelField.Limit(NPC.Center,Axis,reach,50),DragonContact.Scale);
         return false;
     }
 }

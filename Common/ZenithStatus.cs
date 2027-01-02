@@ -60,7 +60,7 @@ namespace ProjectZenith.Buffs
             description = ward.Layers == 0 ? Common.GearText.Text("WardEmpty") : Common.GearText.Text("WardValue",
                 (int)System.Math.Round(100 * (1 - ward.Multiplier)));
             if (ward.Layers < Common.Ascent.Shields(State.Rank)) description += "\n" + Language.GetTextValue("Mods.ProjectZenith.WardNext",
-                Common.GearText.Seconds(State.RealTicks(Common.Resonance.LayerTicks - ward.Meter)));
+                Common.GearText.Seconds(State.ShieldETA));
         }
     }
     public sealed class ZenithDodge : EquipmentStatus
@@ -70,7 +70,7 @@ namespace ProjectZenith.Buffs
             using var scope=new Common.Ascent.Scope(Main.LocalPlayer);
             if (!Ward.DodgeReady) description = Language.GetTextValue(Ward.Cooldown > 0
                 ? "Mods.ProjectZenith.DodgeCooling" : "Mods.ProjectZenith.DodgeCharging",
-                (State.RealTicks(Ward.DodgeWait) + 59) / 60);
+                (State.DodgeETA + 59) / 60);
         }
     }
     public sealed class ZenithApparition : EquipmentStatus

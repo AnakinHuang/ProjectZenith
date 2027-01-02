@@ -3,142 +3,255 @@ Mods: {
 		DisplayName: "[c/83E5E5:Project] [c/E3C989:Zenith] [c/83E5E5:天顶][c/E3C989:计划]"
 
 		Voices: {
-			DuelThought1: "“Let’s see if the grass remembers my footsteps this time.”"
-			DuelThought2: "“Strange. When it rains, even the blade echoes.”"
-			DuelThought3: "“I counted. After dark, we cast one shadow between us.”"
-			DuelThought4: "“Third crack in the shield. It’ll hold.”"
-			DuelThought5: "“The sun went down. My half is still burning.”"
-			DuelThought6: "“There I go again, leaving room for you on my right.”"
-			DuelThought7: "“One, two… ten blades. Where did that eleventh note come from?”"
-			DuelThought8: "“So this is what it’s like to feel the hilt slip in my palm.”"
-			DuelPass1: "“But I had you lined up! Again!”"
-			DuelPass2: "“Good footwork. All I cut was rain.”"
-			DuelPass3: "“Right through my shadow. Nicely done.”"
-			DuelPass4: "“You slipped past the rim of my shield? Bold.”"
-			DuelPass5: "“A hair’s breadth. You left exactly that much, didn’t you?”"
-			DuelPass6: "“I know that step. I used to take it for you.”"
-			DuelPass7: "“You fooled all ten blades.”"
-			DuelPass8: "“What a sidestep! My own blade cleared your path.”"
-			DuelBruise1: "“Did that hurt? Try not to parry with your forehead.”"
-			DuelBruise2: "“Even a slime would jump the second time.”"
-			DuelBruise3: "“Dodge with your eyes shut? You actually tried it?”"
-			DuelBruise4: "“A helmet and a shield do have their differences.”"
-			DuelBruise5: "“Are you trying to collect the whole set of hits?”"
-			DuelBruise6: "“Mind your footing. Both my hands are full.”"
-			DuelBruise7: "“Fine armor. We needn’t test it on every swing.”"
-			DuelBruise8: "“Two knocks already. Waiting for the third?”"
-			DuelPotion1: "“Easy. I heard your teeth hit the glass.”"
-			DuelPotion2: "“At last. Watching that bottle swing on your belt made me nervous.”"
-			DuelPotion3: "“Still warm? Good. Don’t let the night take you yet.”"
-			DuelPotion4: "“Perfect timing. The brewmaster would approve.”"
-			DuelPotion5: "“Good. You’ll see another sunrise.”"
-			DuelPotion6: "“Drink up. I’ll cover the right… Old habits.”"
-			DuelPotion7: "“Bottle empty, grip steady. Good.”"
-			DuelPotion8: "“Keep that life a little longer. You owe me a stroke.”"
-			DuelClear1: "“A whole turn and not a singed hem. How?”"
-			DuelClear2: "“I split the raindrops. You came through untouched.”"
-			DuelClear3: "“Night itself split open, and there you stand, grinning.”"
-			DuelClear4: "“The light bent around you… No. You went around the light.”"
-			DuelClear5: "“I saw you walk between the flares.”"
-			DuelClear6: "“Both sides are yours this time. I’ve nothing left to teach.”"
-			DuelClear7: "“Well walked. Even I saw that path for only an instant.”"
-			DuelClear8: "“Eight shafts of starlight. Not one touched you. Magnificent!”"
-			DuelAnswer1: "“Yes! Just as my grip eased.”"
-			DuelAnswer2: "“That stroke beat the rain to the ground.”"
-			DuelAnswer3: "“Your blade arrived before the dawn.”"
-			DuelAnswer4: "“The instant my guard dropped. You learn fast.”"
-			DuelAnswer5: "“Well timed. Day yields to night in a blink.”"
-			DuelAnswer6: "“Fast. I almost blocked it for you out of habit.”"
-			DuelAnswer7: "“You beat all ten swords back to me.”"
-			DuelAnswer8: "“Between one breath and the next. Beautiful!”"
-			DuelMusing1: "“When we’re done, show me how to put this thing away.”"
-			DuelMusing2: "“The stain won’t wash out. At least the rust is gone.”"
-			DuelMusing3: "“Now I see why you carry so many torches.”"
-			DuelMusing4: "“I’ll need the Goblin Tinkerer after this. Does he take gel?”"
-			DuelMusing5: "“If all I have left is half a moon, I’ll light your way home with it.”"
-			DuelMusing6: "“The land has a long memory. It still knows us both.”"
-			DuelMusing7: "“That little blade at your belt is rattling again. Wants a turn?”"
-			DuelMusing8: "“A shadow of my own at last. Why do I still want to stand behind you?”"
-			SealBack: "“Where’s the seal? Put it back in your inventory. I can wait.”"
-			BotJoined: "“You’re in, {0}. That means you get to take a few hits, too.”"
-			BotOut: "“{0} is watching this round. Follow a challenger and stay close to the party next time.”"
-			BotSite: "“No safe footing for {0}. You’ll be watching this round.”"
-			Challenge0: "“I only remember which side to guard when you reach out.”"
-			Won0: "“You hear me? Good. Did that last blow hurt?”"
-			Challenge1: "“Remember this shortsword? Try to catch my first strike.”"
-			Won1: "“Steady hands. Three gel, three pieces of armor. Try the anvil.”"
-			Challenge2: "“My other self had the same dream. Only the rain was red.”"
-			Won2: "“Violet or crimson, the rain feels just as cold.”"
-			Challenge3: "“I thought I held the night at bay. I was trapped inside its moon.”"
-			Won3: "“You split the moon in two. At last I could walk free.”"
-			Challenge4: "“See these three cracks in my shield? You stood behind each one.”"
-			Won4: "“Three blocks. For the fourth strike, I shall learn to dodge.”"
-			Challenge5: "“I saw only half a sun that day. You were holding the other half.”"
-			Won5: "“The circle is closed. For once I can see the whole sun.”"
-			Challenge6: "“You take the left. I’ll take the right. Just like the first time… I remember.”"
-			Won6: "“Your Terra Blade is faster than mine. Next time, chase the stars.”"
-			Challenge7: "“Raise your Terra Blade. Remember how heavy that copper shortsword felt?”"
-			Won7: "“Once you’ve held Zenith, the armor and the wings, bring me light and dark.”"
-			Challenge8: "“Light and dark. Body and soul. Two knocks from within. The third is mine.”"
-			Won8: "“Ten blades at rest. Why does that copper shortsword of yours sound so smug?”"
-			Ready: "“I always stood behind you. Today, let me see you draw your blade.”"
-			Again: "“Another round? Same as always. You take the left. I’ll take the right.”"
-			Copper: "“That copper shortsword used to take you both hands to lift.”"
-			Claim: "Your trial rewards are waiting with the Zenith Remnant."
-			ClaimBag: "Your gel is in the treasure bag. See the Remnant for bonus gear or missed rewards."
-			Union: "The Third Tap · Claim your Unity Gel from the Remnant."
-			UnionBag: "The Third Tap · One Unity Gel in the bag. First win here? Claim four more from the Remnant."
-			MovedIn: "The Zenith Remnant has moved in.   “Did you leave that light on for me?”"
-			Sale: "“There you go. Try not to break it.” Your purchase is at your feet."
-			Money: "Check your coins, matching gel and room for change."
-			Collected: "Collected · {0}"
-			Awoke: "A soul appears · {0}"
+			DuelThought1: “Let’s see if the grass remembers my footsteps this time.”
+			DuelThought2: “Strange. When it rains, even the blade echoes.”
+			DuelThought3: “I counted. After dark, we cast one shadow between us.”
+			DuelThought4: “Third crack in the shield. It’ll hold.”
+			DuelThought5: “The sun went down. My half is still burning.”
+			DuelThought6: “There I go again, leaving room for you on my right.”
+			DuelThought7: “One, two… ten blades. Where did that eleventh note come from?”
+			DuelThought8: “So this is what it’s like to feel the hilt slip in my palm.”
+			DuelPass1: “But I had you lined up! Again!”
+			DuelPass2: “Good footwork. All I cut was rain.”
+			DuelPass3: “Right through my shadow. Nicely done.”
+			DuelPass4: “You slipped past the rim of my shield? Bold.”
+			DuelPass5: “A hair’s breadth. You left exactly that much, didn’t you?”
+			DuelPass6: “I know that step. I used to take it for you.”
+			DuelPass7: “You fooled all ten blades.”
+			DuelPass8: “What a sidestep! My own blade cleared your path.”
+			DuelBruise1: “Did that hurt? Try not to parry with your forehead.”
+			DuelBruise2: “Even a slime would jump the second time.”
+			DuelBruise3: “Dodge with your eyes shut? You actually tried it?”
+			DuelBruise4: “A helmet and a shield do have their differences.”
+			DuelBruise5: “Are you trying to collect the whole set of hits?”
+			DuelBruise6: “Mind your footing. Both my hands are full.”
+			DuelBruise7: “Fine armor. We needn’t test it on every swing.”
+			DuelBruise8: “Two knocks already. Waiting for the third?”
+			DuelPotion1: “Easy. I heard your teeth hit the glass.”
+			DuelPotion2: “At last. Watching that bottle swing on your belt made me nervous.”
+			DuelPotion3: “Still warm? Good. Don’t let the night take you yet.”
+			DuelPotion4: “Perfect timing. The brewmaster would approve.”
+			DuelPotion5: “Good. You’ll see another sunrise.”
+			DuelPotion6: “Drink up. I’ll cover the right… Old habits.”
+			DuelPotion7: “Bottle empty, grip steady. Good.”
+			DuelPotion8: “Keep that life a little longer. You owe me a stroke.”
+			DuelClear1: “A whole turn and not a singed hem. How?”
+			DuelClear2: “I split the raindrops. You came through untouched.”
+			DuelClear3: “Night itself split open, and there you stand, grinning.”
+			DuelClear4: “The light bent around you… No. You went around the light.”
+			DuelClear5: “I saw you walk between the flares.”
+			DuelClear6: “Both sides are yours this time. I’ve nothing left to teach.”
+			DuelClear7: “Well walked. Even I saw that path for only an instant.”
+			DuelClear8: “Eight shafts of starlight. Not one touched you. Magnificent!”
+			DuelAnswer1: “Yes! Just as my grip eased.”
+			DuelAnswer2: “That stroke beat the rain to the ground.”
+			DuelAnswer3: “Your blade arrived before the dawn.”
+			DuelAnswer4: “The instant my guard dropped. You learn fast.”
+			DuelAnswer5: “Well timed. Day yields to night in a blink.”
+			DuelAnswer6: “Fast. I almost blocked it for you out of habit.”
+			DuelAnswer7: “You beat all ten swords back to me.”
+			DuelAnswer8: “Between one breath and the next. Beautiful!”
+			DuelMusing1: “When we’re done, show me how to put this thing away.”
+			DuelMusing2: “The stain won’t wash out. At least the rust is gone.”
+			DuelMusing3: “Now I see why you carry so many torches.”
+			DuelMusing4: “I’ll need the Goblin Tinkerer after this. Does he take gel?”
+			DuelMusing5: “If all I have left is half a moon, I’ll light your way home with it.”
+			DuelMusing6: “The land has a long memory. It still knows us both.”
+			DuelMusing7: “That little blade at your belt is rattling again. Wants a turn?”
+			DuelMusing8: “A shadow of my own at last. Why do I still want to stand behind you?”
+			SealBack: “Where’s the seal? Put it back in your inventory. I can wait.”
+			BotJoined: “You’re in, {0}. That means you get to take a few hits, too.”
+			BotOut: “{0} is watching this round. Follow a challenger and stay close to the party next time.”
+			BotSite: “No safe footing for {0}. You’ll be watching this round.”
+			Challenge0: “I only remember which side to guard when you reach out.”
+			Won0: “You hear me? Good. Did that last blow hurt?”
+			Challenge1: “Remember this shortsword? Try to catch my first strike.”
+			Won1: “Steady hands. Three gel, three pieces of armor. Try the anvil.”
+			Challenge2: “My other self had the same dream. Only the rain was red.”
+			Won2: “Violet or crimson, the rain feels just as cold.”
+			Challenge3: “I thought I held the night at bay. I was trapped inside its moon.”
+			Won3: “You split the moon in two. At last I could walk free.”
+			Challenge4: “See these three cracks in my shield? You stood behind each one.”
+			Won4: “Three blocks. For the fourth strike, I shall learn to dodge.”
+			Challenge5: “I saw only half a sun that day. You were holding the other half.”
+			Won5: “The circle is closed. For once I can see the whole sun.”
+			Challenge6: “You take the left. I’ll take the right. Just like the first time… I remember.”
+			Won6: “Your Terra Blade is faster than mine. Next time, chase the stars.”
+			Challenge7: “Raise your Terra Blade. Remember how heavy that copper shortsword felt?”
+			Won7: “Once you’ve held Zenith, the armor and the wings, bring me light and dark.”
+			Challenge8: “Light and dark. Body and soul. Two knocks from within. The third is mine.”
+			Won8: “Ten blades at rest. Why does that copper shortsword of yours sound so smug?”
+			Ready: “I always stood behind you. Today, let me see you draw your blade.”
+			Again: “Another round? Same as always. You take the left. I’ll take the right.”
+			Copper: “That copper shortsword used to take you both hands to lift.”
+			Claim: Your trial rewards are waiting with the Zenith Remnant.
+			ClaimBag: Your gel is in the treasure bag. See the Remnant for bonus gear or missed rewards.
+			Union: The Third Tap · Claim your Unity Gel from the Remnant.
+			UnionBag: The Third Tap · One Unity Gel in the bag. First win here? Claim four more from the Remnant.
+			MovedIn: The Zenith Remnant has moved in.   “Did you leave that light on for me?”
+			Sale: “There you go. Try not to break it.” Your purchase is at your feet.
+			Money: Check your coins, matching gel and room for change.
+			Collected: Collected · {0}
+			Awoke: A soul appears · {0}
 			Missing: "{0} · Your next victory guarantees a Psyche."
 			Already: "{0} has already appeared or been collected in this world."
-			Offered: "Spirits returned ×{0}"
-			Gained: "The host has reached {0}. Start a new invitation to confirm the tier."
-			Locked: "Trial tier · {0} (locked to the host)"
-			WallNear: "“Mind the walls. They’re closing in.”"
-			LastCircle: "“The last circle is ours.”"
-			WallHeld: "“The seal holds. Stay inside the ring.”"
-			Level0: "Lunar"
-			Level1: "Tarragon"
-			Level2: "Cosmilite"
-			Level3: "Auric"
-			Fight: "A fight is already underway or this trial is still locked."
-			Sky: "No safe landing in the sky. Move a little or start in the wild."
-			Ground: "Move away from towns, world edges and obstacles, or try the sky."
-			Gate: "The site or requirements changed. Trial canceled."
-			Step: "Find safe ground, then try again."
-			Site: "Landing blocked. Trial canceled."
-			Fail: "Summon failed. Trial canceled. No seal was spent."
-			Talk: "Nothing to offer here. Collect the final gear and Zenith before returning both souls."
-			Check: "Offer the required spirits, meet the world requirements and clear the previous trial."
-			Empty: "No rewards waiting."
-			Paid: "Your rewards are at your feet."
-			Sunlit: "Zenith · Empress of Light has awoken!"
-			Daybreak: "The Remnant now sells Daybreak Seals. Lacewings summon the ordinary Empress again."
-			NotReady: "No soul yet. Craft or pick up all four final pieces and Zenith, then survive the fight."
-			Lace: "A player with all five items recorded must kill a lacewing in the daytime Hallow."
-			Sun: "For the Soul of Light, deal all damage in daylight. Damage over time counts too."
-			Rest: "“Catch your breath. I’ll be here when you’re ready.”"
-			Home: "“You can hear me? Good. Did that last blow hurt?” The Zenith Remnant needs a vacant house."
+			Offered: Spirits returned ×{0}
+			Gained: The host has reached {0}. Start a new invitation to confirm the tier.
+			Locked: Trial tier · {0} (locked to the host)
+			WallNear: “Mind the walls. They’re closing in.”
+			LastCircle: “The last circle is ours.”
+			WallHeld: “The seal holds. Stay inside the ring.”
+			Level0: Lunar
+			Level1: Tarragon
+			Level2: Cosmilite
+			Level3: Auric
+			Fight: A fight is already underway or this trial is still locked.
+			Sky: No safe landing in the sky. Move a little or start in the wild.
+			Ground: Move away from towns, world edges and obstacles, or try the sky.
+			Gate: The site or requirements changed. Trial canceled.
+			Step: Find safe ground, then try again.
+			Site: Landing blocked. Trial canceled.
+			Fail: Summon failed. Trial canceled. No seal was spent.
+			Talk: Nothing to offer here. Collect the final gear and Zenith before returning both souls.
+			Check: Offer the required spirits, meet the world requirements and clear the previous trial.
+			Empty: No rewards waiting.
+			Paid: Your rewards are at your feet.
+			Sunlit: Zenith · Empress of Light has awoken!
+			Daybreak: The Remnant now sells Daybreak Seals. Daytime lacewings summon the ordinary Empress again.
+			NightHint: For the Divine Soul of Dark, collect the final set and Zenith, then use a Prismatic Lacewing at night. Defeat both halves before dawn.
+			NightFull: There was no room for the second half. This Empress is ordinary. Try again on a quieter night.
+			NightDawn: Dawn scatters the First Fractal. Both halves must fall in one night.
+			NotReady: No soul yet. Craft or pick up all four final pieces and Zenith, then survive the fight.
+			Lace: A player with all five items recorded must kill a lacewing in the daytime Hallow.
+			Sun: For the Soul of Light, deal all damage in daylight. Damage over time counts too.
+			Rest: “Catch your breath. I’ll be here when you’re ready.”
+			Home: “You can hear me? Good. Did that last blow hurt?” The Zenith Remnant needs a vacant house.
 		}
 
 		Rush: {
-			First: "The brimstone dies down. Two knocks sound behind the door."
+			Auric: The dragonfire still burns. A single knock rings out from the Auric armor.
+			Seventh: Boss Rush  ·  Fight {0}  ·  Trial VII, Auric
+			AuricNoRoom: No safe arena nearby. The Auric trial will begin here without walls.
+			First: The brimstone dies down. Two knocks sound behind the door.
 			Mutant: The Mutant falls silent. Two knocks break the stillness.
-			Home: "Ten blades slide home. The copper shortsword at your hip gives a soft reply."
+			Home: Ten blades slide home. The copper shortsword at your hip gives a soft reply.
 			Second: Who stands at the door, carrying your first blade?
-			Third: "A third knock. This time, it’s your turn to answer."
-			NoRoom: "No safe arena nearby. The Zenith God will fight you here without walls."
-			Last: "Boss Rush  ·  Fight {0}  ·  Zenith God, Fully Manifest"
+			Third: A third knock. This time, it’s your turn to answer.
+			NoRoom: No safe arena nearby. The Zenith God will fight you here without walls.
+			Last: Boss Rush  ·  Fight {0}  ·  Zenith God, Fully Manifest
+		}
+
+		SoulPet: {
+			Count: Zenith Soul · {0} / {1} kills
+			Next: Next at {0} kills · {1}
+			Complete: I can walk on my own now. I think.
+			Milestone: Zenith Soul · {0} kills · {1}
+			Speed: Movement speed +{0}%
+			Defense: Defense +{0}
+			Endurance: Damage reduction +{0}%
+			Slots: Minion slots +{0}, sentry slots +{1}
+			Damage: All damage +{0}%
+			Crit: Critical strike chance +{0}%
+			Pierce: Armor penetration +{0}
+			Life: Base life {0} × {1}% = +{2} life
+			LifeFull: Base life {0} × {1}% = +{2} life in total
+			Times: Per shield layer {0} → {1} s, dodge {2} → {3} s
+			NeedSet: Requires the final Zenith set and an active or equipped Soul
+			First: No bonuses yet
+			Away: Growth and bonuses pause while away
+			Recovery: Final Zenith set · Shield time -{0}%, dodge cooldown -{1}%
+			Shift: Hold Shift to see all milestones
+			Chance: Expert or higher · 1 in {0} chance of a Zenith Soul
+			Disabled: Zenith Soul drops are disabled
+		}
+
+		FieldNotes: {
+			Heading: "{2}    {0}/{1}"
+			Door: Leave a light on
+			DoorBody:
+				'''
+				Show the Guide a Copper or Tin Helmet to see the helm plate.
+				Defeat the Eye of Cthulhu and pick up its Zenith Psyche.
+				Leave a room for the Zenith Remnant. Ask for the Spirit Record.
+				'''
+			Record: Your first challenge
+			RecordBody:
+				'''
+				Pick a chapter in the Spirit Record. Select Offer chapter twice.
+				Offer its required spirits, clear the previous trial and
+				meet the world requirement. Select Challenge to prepare.
+				Wait for your party. Challenges at the Remnant are free.
+				After a win, buy a seal to start that trial anywhere.
+				'''
+			Forge: From Prototype to Zenith
+			ForgeBody:
+				'''
+				Prototype → Blight → Nightfall → Hallowed
+				Hero → Terra → Zenith
+				Forge your first plates at an Iron or Lead Anvil.
+				Upgrade each armor slot separately. Wings start at tier II.
+				Show the Guide your current piece to see its next recipe.
+				'''
+			Trials: Trials · Win a trial for its matching gel.
+			Shop: Shop · You can also buy gel from the Remnant.
+			NoGel: Gel-free forging · Trades still cost gel.
+			Travel: Wings and boots
+			TravelBody:
+				'''
+				Hover over Zenith gear and tap Shift to read its abilities.
+				Shift + right-click greaves to toggle Stride or wings to
+				switch between flight and boots. In flight, hold Down to dive
+				or Down + Jump to hover. With full Zenith armor, hold
+				Up + Jump to climb faster.
+				'''
+			Combat: Five ways to fight
+			CombatBody:
+				'''
+				Wear full Zenith armor and change weapons to switch paths.
+				Solar · Double-tap left or right to dash.
+				Vortex · Double-tap Down to phase by default.
+				Nebula · Chain magic hits. Stardust · Minion hits call a whip.
+				Empyrean · With a throwing or rogue weapon, use comma
+				to toggle lock-on and period to cycle targets by default.
+				'''
+			Unbound: Unbound
+			UnboundBody:
+				'''
+				Craft or pick up the Zenith, all three pieces of Zenith armor
+				and Zenith Wings on one character. Then you can store them.
+				Hover over gear in the Goblin Tinkerer's reforge slot to see
+				what is missing. All five unlock Unbound modifiers.
+				'''
+			Finale: The Third Knock
+			FinaleBody:
+				'''
+				Clear all seven trials in this world, collect the five pieces
+				and offer every required spirit. Check Light & Dark at the
+				Remnant and offer both Divine Souls.
+				Light · Release a Prismatic Lacewing in the Hallow by day.
+				Deal all damage to the Empress of Light during daylight.
+				'''
+			Abyss: Dark · Hunt the Primordial Wyrm in the Abyss.
+			Night: Dark · Use a Prismatic Lacewing at night. Defeat both halves of the First Fractal before dawn.
+			Hunt: "{0} · Hunt for a spirit · {1}"
+			Pickup: "{0} · Pick up the spirit · {1}"
+			Again: "{0} · Guaranteed next win · {1}"
+			Offer: "{0} · Offer this chapter’s spirits to the Remnant."
+			Gate: "{0} · {1}"
+			Ready: "{0} · Ready to challenge the Remnant."
+			LastDoor: Seven victories · Check Light & Dark at the Remnant.
+			Cleared: All eight trials cleared · Check for unclaimed rewards.
+			Counter: Read or buy another copy at the Remnant shop.
+			Space: Make one space in your inventory to receive your Zenith Field Notes.
+			Packed: Inside
+			AtShop: Read here for free. Right-click in your inventory to open one copy.
+			FinalGate: Forge · {0}
 		}
 
 		Welcome: {
 			Title: "[c/83E5E5:［PZ］Project] [c/E3C989:Zenith]"
-			Greeting: "The stars saw your first swing. I’ll be here for the rest."
-			Guide: Hover over Zenith gear and tap [c/E3C989:Shift] to turn the page.
+			Greeting: The stars saw your first swing. I’ll be here for the rest.
+			Guide: Hover over your Zenith Field Notes or gear and tap [c/E3C989:Shift] to turn the page.
 			Hide: Open [c/E3C989:Local Settings / Appearance] to hide the Apparition or adjust its opacity.
 			Toggle: Press [c/E3C989:{0}] to show or hide the Apparition.
 			Settings: "[c/AAAAAA:Turn off this message in Local Settings / General.]"
@@ -1404,6 +1517,7 @@ Mods: {
 				Headers: {
 					ServerSettings: "[i:327] Crafting and progression"
 					TrialRules: "[i:4956] Trials and finale"
+					SoulPet: "[i:1183] Zenith Soul · Pet"
 					HitRules: "[i:156] Equipment hit rules"
 					Loadouts: "[i:149] Equipment presets"
 					General: "[i:509] General stats"
@@ -1418,8 +1532,118 @@ Mods: {
 					Wings: "[i:493] Zenith Wings · Flight and volley"
 				}
 
+				SpiritOdds: {
+					Label: Zenith God bag chance denominator
+					Tooltip:
+						'''
+						Each bag opened in Expert or higher rolls once at 1 in this number.
+						200 means 0.5%. Use 1 for a guaranteed drop or 0 to disable drops.
+						Range 0 to 100000, default [c/E3C989:200], step 1.
+						'''
+				}
+
+				SpiritSpeed: {
+					Label: Movement speed · 500 kills
+					Tooltip:
+						'''
+						Percent added to movement speed.
+						Range 0 to 200, default [c/E3C989:30], step 1.
+						'''
+				}
+
+				SpiritDefense: {
+					Label: Defense · 1,000 kills
+					Tooltip:
+						'''
+						Extra defense points.
+						Range 0 to 200, default [c/E3C989:15], step 1.
+						'''
+				}
+
+				SpiritEndurance: {
+					Label: Damage reduction · 1,500 kills
+					Tooltip:
+						'''
+						Percentage points added to damage reduction.
+						Range 0 to 50, default [c/E3C989:10], step 1.
+						'''
+				}
+
+				SpiritMinions: {
+					Label: Minion slots · 2,500 kills
+					Tooltip:
+						'''
+						Extra minion slots.
+						Range 0 to 20, default [c/E3C989:2], step 1.
+						'''
+				}
+
+				SpiritSentries: {
+					Label: Sentry slots · 2,500 kills
+					Tooltip:
+						'''
+						Extra sentry slots.
+						Range 0 to 20, default [c/E3C989:2], step 1.
+						'''
+				}
+
+				SpiritDamage: {
+					Label: All damage · 3,500 kills
+					Tooltip:
+						'''
+						Percent added to all damage classes.
+						Range 0 to 100, default [c/E3C989:10], step 1.
+						'''
+				}
+
+				SpiritCrit: {
+					Label: Critical strike chance · 5,000 kills
+					Tooltip:
+						'''
+						Percentage points added to generic critical strike chance.
+						Range 0 to 100, default [c/E3C989:10], step 1.
+						'''
+				}
+
+				SpiritPierce: {
+					Label: Armor penetration · 6,666 kills
+					Tooltip:
+						'''
+						Flat armor penetration for all classes.
+						Range 0 to 200, default [c/E3C989:20], step 1.
+						'''
+				}
+
+				SpiritLife: {
+					Label: Base maximum life · 9,999 / 12,500 kills
+					Tooltip:
+						'''
+						Maximum bonus as a percent of base maximum life.
+						Half at 9,999 kills, full at 12,500.
+						Range 0 to 100, default [c/E3C989:20], step 1.
+						'''
+				}
+
+				SpiritGuard: {
+					Label: Zenith shield time reduction · 15,000 kills
+					Tooltip:
+						'''
+						Percent less time per shield layer with the full final Zenith set.
+						Range 0 to 80, default [c/E3C989:10], step 1.
+						'''
+				}
+
+				SpiritDodge: {
+					Label: Zenith dodge cooldown reduction · 15,000 kills
+					Tooltip:
+						'''
+						Percent less time on the dodge cooldown with the full final Zenith set.
+						Range 0 to 80, default [c/E3C989:10], step 1.
+						'''
+				}
+
 				IndependentHits: {
-					Label: "Separate hit timers for Zenith, dragons and retaliation"
+					Label: Separate hit timers for Zenith, dragons and retaliation
 					Tooltip:
 						'''
 						The Zenith Dragon, Stardust Dragon, cloak stars and bees released when hurt
@@ -2438,7 +2662,7 @@ Mods: {
 				}
 
 				TrialScale: {
-					Label: "Trials I–VII · Remnant size (%)"
+					Label: Trials I–VII · Remnant size (%)
 					Tooltip:
 						'''
 						Default 175%. Adjust from 150% to 240% in steps of 5%.
@@ -2448,7 +2672,7 @@ Mods: {
 				}
 
 				FargoFinal: {
-					Label: "Finale · Fargo difficulty"
+					Label: Finale · Fargo difficulty
 					Tooltip:
 						'''
 						With Fargo’s Souls alone, the finale follows Eternity or Masochist Mode.
@@ -2459,7 +2683,7 @@ Mods: {
 				}
 
 				ScaleFinalMechanics: {
-					Label: "Finale · High boss health scaling"
+					Label: Finale · High boss health scaling
 					Tooltip:
 						'''
 						On by default. The burst threshold scales with the
@@ -2469,7 +2693,7 @@ Mods: {
 				}
 
 				TrialLifeFloor: {
-					Label: "Minimum damage for finales and collapse"
+					Label: Minimum damage for finales and collapse
 					Tooltip:
 						'''
 						On by default for all trials. Uses the target’s maximum life.
@@ -2478,8 +2702,18 @@ Mods: {
 						'''
 				}
 
+				AuricRush: {
+					Label: Boss Rush · Auric trial
+					Tooltip: Fight the Auric form of Trial VII after Yharon and before the Exo Mechs. Only affects Boss Rush. Reload to apply.
+				}
+
+				ZenithRushFinale: {
+					Label: Boss Rush · Zenith God
+					Tooltip: Face the Zenith God last. Disable to keep the original finale. Reload to apply.
+				}
+
 				TrialMounts: {
-					Label: "Allow mounts inside the arena"
+					Label: Allow mounts inside the arena
 					Tooltip:
 						'''
 						Off by default. Turn this on to let every fighter ride inside the walls.
@@ -2489,7 +2723,7 @@ Mods: {
 				}
 
 				TrialWalls: {
-					Label: "Arena walls"
+					Label: Arena walls
 					Tooltip:
 						'''
 						Always on by default. Choose Legendary only or Always off if you prefer.
@@ -2497,13 +2731,13 @@ Mods: {
 						Open fields keep site selection and party invites.
 						Waves and final attacks travel farther.
 						The rules lock when the invitation opens.
-						The Boss Rush finale reads this setting at spawn.
+						The Auric trial and the Zenith God each read this setting when their Boss Rush fight starts.
 						With walls on, the party moves to a safe arena. With walls off, the fight starts nearby.
 						'''
 				}
 
 				RemnantRoute: {
-					Label: "Gel and forging"
+					Label: Gel and forging
 					Tooltip:
 						'''
 						Win a trial to earn its gel.
@@ -2625,59 +2859,59 @@ Mods: {
 			}
 
 			AscensionPlayback: {
-				Tooltip: "Choose when to play the armor transformation."
+				Tooltip: Choose when to play the armor transformation.
 
 				First: {
 					Label: First time per stage
-					Tooltip: "Play the first time you equip each full set."
+					Tooltip: Play the first time you equip each full set.
 				}
 
 				Every: {
 					Label: Every equip
-					Tooltip: "Play whenever you equip a full set."
+					Tooltip: Play whenever you equip a full set.
 				}
 
 				Off: {
 					Label: Off
-					Tooltip: "Skip armor transformations."
+					Tooltip: Skip armor transformations.
 				}
 			}
 
 			TrialBoundary: {
-				Tooltip: "Choose when arena walls appear."
+				Tooltip: Choose when arena walls appear.
 
 				LegendaryOnly: {
 					Label: Legendary only
-					Tooltip: "Only Legendary worlds have walls."
+					Tooltip: Only Legendary worlds have walls.
 				}
 
 				Always: {
 					Label: Always on
-					Tooltip: "Use arena walls on every difficulty."
+					Tooltip: Use arena walls on every difficulty.
 				}
 
 				Never: {
 					Label: Always off
-					Tooltip: "Keep invites and site selection in an open field."
+					Tooltip: Keep invites and site selection in an open field.
 				}
 			}
 
 			RemnantMode: {
-				Tooltip: "Choose how to earn and spend gel."
+				Tooltip: Choose how to earn and spend gel.
 
 				Trials: {
 					Label: Trials
-					Tooltip: "Win each trial to earn its gel."
+					Tooltip: Win each trial to earn its gel.
 				}
 
 				Shop: {
 					Label: Shop
-					Tooltip: "Also buy gel from the Remnant."
+					Tooltip: Also buy gel from the Remnant.
 				}
 
 				NoGel: {
 					Label: Gel-free forging
-					Tooltip: "Forge without gel. Trades still cost gel."
+					Tooltip: Forge without gel. Trades still cost gel.
 				}
 			}
 		}
@@ -2769,6 +3003,22 @@ Mods: {
 		}
 
 		Items: {
+			ZenithSoul: {
+				DisplayName: Zenith Soul
+				Tooltip:
+					'''
+					Summons an apparition that joins your armor’s own apparition
+					Guide it with your movement keys and release them to call it back
+					Kills stay with your character. Bonuses apply while bonded
+					Hidden in the pet slot, it still grows and grants its bonuses
+					'''
+			}
+
+			ZenithFieldNotes: {
+				DisplayName: Zenith Field Notes · Starter Kit
+				Tooltip: Right-click to open the kit and consume one copy
+			}
+
 			DawnSeal: {
 				DisplayName: Prototype Trial Seal
 				Tooltip:
@@ -4063,6 +4313,11 @@ Mods: {
 		}
 
 		Buffs: {
+			ZenithCompanion: {
+				DisplayName: Zenith Soul
+				Description: Apparition: “I’m free! …Wait, why do you still have the controls?”
+			}
+
 			GodPressure: {
 				DisplayName: Zenith Pressure · Convergence
 				Description:
@@ -4095,7 +4350,7 @@ Mods: {
 
 			ZenithDodge: {
 				DisplayName: Zenith Dodge
-				Description: "Dodge the next avoidable hit and keep all three wards"
+				Description: Dodge the next avoidable hit and keep all three wards
 			}
 
 			ZenithApparition: {
@@ -4163,7 +4418,7 @@ Mods: {
 		FlowerStats: +{0}% magic damage and {1}% reduced mana use
 		FlowerCalm: Reduces aggro by 400
 		FlowerMagnet: Extends mana star pickup range
-		FlowerCloak: "Taking damage calls down stars that restore mana on pickup"
+		FlowerCloak: Taking damage calls down stars that restore mana on pickup
 		FlowerToggle:
 			'''
 			Auto-use mana potions · [c/83E5E5:{0}]
@@ -4175,7 +4430,11 @@ Mods: {
 			+{2} minion slots and +{3} sentry slots in total
 			Includes the Ogre accessory’s sentry slot
 			'''
-		FlowerPair: "Counts as a fifth flower. Can be worn with all four varieties\nShared effects apply once. Other flowers still auto-use potions"
+		FlowerPair:
+			'''
+			Counts as a fifth flower. Can be worn with all four varieties
+			Shared effects apply once. Other flowers still auto-use potions
+			'''
 		RelicPair:
 			'''
 			Cannot be worn with {0}
@@ -4396,10 +4655,10 @@ Mods: {
 		SwordEarth: Unbound · Zenith (Calamity)
 		SwordStats: "[c/E3C989:{0}] · Damage {1} · Critical chance {2}% · Knockback {3} · Weapon size x{4}"
 		LocalOnly: Claim gear with a living character in single player only.
-		AllyIn: "Fighting"
-		TrialTarget: "Current target · {0}"
-		AllyReturn: "Returning"
-		AllyOut: "Watching"
+		AllyIn: Fighting
+		TrialTarget: Current target · {0}
+		AllyReturn: Returning
+		AllyOut: Watching
 		AllyStatus: "{0} · {1} | Life {2}/{3} · Defense {4} · Ward {5}/4 · Immunity {6} ticks"
 		DebugDisabled: Debug commands are off. Enable debug mode at the bottom of Local Settings.
 		Help: Check status, adjust the Apparition or claim a single-player test kit
@@ -4459,7 +4718,7 @@ Mods: {
 			'''
 		Enabled: On
 		Disabled: Off
-		LegacyFragment: "Shimmer recognizes the older recipe used for this fragment"
+		LegacyFragment: Shimmer recognizes the older recipe used for this fragment
 		Tiles.RemnantPlinth.MapEntry: Zenith Relic
 
 		NPCs: {
@@ -4513,7 +4772,7 @@ Mods: {
 		}
 
 		Remnant: {
-			FirstTrialWin: "Each online player receives one on the first clear of this trial in a world"
+			FirstTrialWin: Each online player receives one on the first clear of this trial in a world
 			CorruptStock: Corruption or dual-evil world
 			CrimsonStock: Crimson or dual-evil world
 			MechStock: Defeat Mechdusa in a Get fixed boi world

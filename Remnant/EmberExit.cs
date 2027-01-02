@@ -27,8 +27,9 @@ public sealed partial class FurySheet {
                 n.Center+a.FloatOffset*TrialSize.Growth,n.spriteDirection<0?-1:1,Main.GameUpdateCount);
         }else if(n.ModNPC is ZenithGod g&&g.Live&&!g.Curtain){
             if(g.Phase<=0||g.Move==GodMove.Arrival||g.RiftMix>=1){Clear();return;}
-            float power=(g.Furious?g.furyMark.Heat:1)*(1-g.RiftMix)*(g.Phased?.44f:1);
-            last=new(n.whoAmI,-1,g.Battle,g.Clock,g.Furious,power,g.Phase==2||g.Terminal?1.20f:1,
+            float power=(1-g.RiftMix)*(g.Phased?.44f:1);
+            bool gold=g.FlameGold>=.5f;
+            last=new(n.whoAmI,-1,g.Battle,g.Clock,gold,power,!gold&&(g.Phase==2||g.Terminal)?1.20f:1,
                 n.Center,g.Face,Main.GameUpdateCount);
         }else return;
         claimed=false;

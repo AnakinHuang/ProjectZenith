@@ -38,6 +38,38 @@ public sealed partial class ZenithArrival {
         if(r.BaseStream.Position!=r.BaseStream.Length)throw new InvalidDataException("Zenith arrival trailing bytes");
         sheets=atlas;regions=table;frames=all;
     }
+    // The entrance stores a world anchor at the feet. Its burst crest runs
+    // through age 565 inclusive, two game ticks per source frame.
+    internal const int FootOffset=218,BurstEnd=566;
+    private static void EnsureTimeline(){
+        if(sheets==null)Prepare(ModContent.GetInstance<ZenithArrival>().Mod.GetFileBytes(Root+"Rise.bin"),TexturePages.Opening);
+    }
+    // Borrow only the two effect layers. The live boss, halo, backdrop,
+    // showdown clock and camera remain owned by their normal combat passes.
+    internal static void Shock(SpriteBatch b,Vector2 center,int side,int time,bool front,EffectDetail detail){
+        if(time<ZenithGod.RecoilLead||time>=ZenithGod.FuryStart)return;
+        int age=Burst+time-ZenithGod.RecoveryTicks;
+        float fade=Ease(ZenithGod.RecoilLead-1,ZenithGod.RecoilLead+12,time)*(1-Ease(BurstEnd-16,BurstEnd,age));
+        EnsureTimeline();
+        int index=age/2;
+        if(!front)sheets.Bind(index);
+        int layer=front?5:2;
+        foreach(var q in frames[index]){
+            if(q.Layer!=layer)continue;
+            var reg=regions[q.Tile];
+            // Keep the thin timing ring even with particles disabled.
+            if(detail==EffectDetail.Off){
+                if(!(front?q.Tile==1885:q.Tile==1468))continue;
+            }else if(detail==EffectDetail.Reduced&&reg.Area.Width==1)continue;
+            float alpha=q.Opacity/255f*fade;
+            if(alpha<1f/255)continue;
+            bool mirror=side<0;
+            var at=center+new Vector2(2*(mirror?-q.X-q.Width:q.X),FootOffset+2*q.Y);
+            var scale=new Vector2(2f*q.Width/reg.Area.Width,2f*q.Height/reg.Area.Height);
+            b.Draw(sheets[reg.Page],at,reg.Area,Color.White*alpha,0,Vector2.Zero,scale,
+                mirror?SpriteEffects.FlipHorizontally:SpriteEffects.None,0);
+        }
+    }
     private static RenderTarget2D sky,stage;
     private static SpriteBatch painter;
     private static int cached=-1,looking;
@@ -96,7 +128,7 @@ public sealed partial class ZenithArrival {
         }
         var g=Main.instance.GraphicsDevice;
         if(sheets==null||painter==null)TexturePages.PrimeOpening();
-        if(sheets==null)Prepare(Mod.GetFileBytes(Root+"Rise.bin"),TexturePages.Opening);
+        EnsureTimeline();
         var view=Screen(g);
         var at=(origin-Main.screenPosition-new Vector2(view.Left,view.Top))*.5f;
         int moment=Battle?Math.Min(Ready,Age):Age;

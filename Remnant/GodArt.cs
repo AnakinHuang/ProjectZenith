@@ -145,12 +145,24 @@ public sealed class GodArt:ModSystem {
             start=end;
         }
     }
+    // Pose7 contains the entire row. The third jewel is the pivot for
+    // both facings. Clearance follows the action, never the charge count.
+    internal static void StatusRow(SpriteBatch b,ZenithGod a,Vector2 p,float fade){
+        int y=a.Blade&&a.Time<a.ClipEnd?(a.Move==GodMove.Counter?110:140):78;
+        var row=p+new Vector2(0,y*2);
+        int state=a.Plates+(a.Dodge?5:0);
+        if(a.Furious){
+            b.Draw(FurySheet.Slots.Value,Snap(row),new Rectangle(0,144+21*state,105,21),
+                Color.White*fade,0,Get(1254).Origin,2,SpriteEffects.None,0);
+        }else Paste(b,1254+state,row,1,Color.White*fade);
+    }
     internal static void Draw(SpriteBatch b,ZenithGod a,Vector2 screen){
         Vector2 p=Snap(a.NPC.Center-screen);int d=a.Face,t=a.Clock;
         bool quiet=ModContent.GetInstance<VortexDisplay>().DisableEffects;
         if(a.Move==GodMove.Prism)PrismGuard.Draw(b,a,screen,quiet);
-        float spent=a.Move==GodMove.Spent?Math.Clamp(a.Time/60f,0,1):0;
-        float sag=Min(1,Min(spent*5,(1-spent)*4));
+        float spent=a.Move==GodMove.Spent?Math.Clamp(a.Time/(float)ZenithGod.RecoveryTicks,0,1):0;
+        float riseBack=MathHelper.SmoothStep(1,0,Math.Clamp((a.Time-ZenithGod.RecoilLead)/(float)ZenithGod.RecoilOverlap,0,1));
+        float sag=Min(riseBack,spent*5);
         p.Y+=Round(4*sag)*2;
         bool blink=a.FirstRush&&a.Time<14;
         if(blink&&a.Time<10){
@@ -181,17 +193,28 @@ public sealed class GodArt:ModSystem {
         }
         if(!quiet&&a.Phased&&!a.Dashing&&!a.Retreating&&fusion==0&&(!a.Sheltered||a.NPC.velocity.LengthSquared()>=36))for(int i=3;i>0;i--)
             Paste(b,Pose(a),p-a.NPC.velocity*1.5f*i,d,new Color(87,237,247)*(.24f-.05f*i));
+        if(a.Move==GodMove.Spent)ZenithArrival.Shock(b,p,d,a.Time,false,VortexDisplay.CurrentDetail);
         Paste(b,(72+t/2)%720,p,d,color*(a.Blade?.64f:1));
         Paste(b,a.Blade||a.Phased?721:720,p,d,color);
         int pose=Pose(a);
         if(!quiet&&a.Move==GodMove.Plus)FollowTip(b,p,a.Steel);
+        float pulse=a.VortexCue;
         if(a.Phase>0&&!a.Curtain&&color.A>0){
-            var light=new FuryLight(t,a.Furious,color.A/255f,a.furyMark.Heat,a.Phase==2||a.Terminal?1.20f:1);
-            // Both halo pages share a hub. Mirror the open arch above the visor.
-            light.Seal(b,p+new Vector2(-4*d,-60),p+new Vector2(11*d-1,-84),new Vector2(2.55f),0,d,2);
+            float gold=a.FlameGold,opacity=color.A/255f;
+            // Overlap the authored banks on the same tick. A softer fade on
+            // the lower layer keeps the centre lit as the taller flame grows.
+            var cyan=gold<1?new FuryLight(t,false,opacity*(1-gold*gold),1,a.Phase==2||a.Terminal?1.20f:1):default;
+            var gilt=gold>0?new FuryLight(t,true,opacity*gold,1):default;
+            var hub=p+new Vector2(-4*d,-60);var mark=p+new Vector2(11*d-1,-84);
+            if(gold<1)cyan.Seal(b,hub,mark,new Vector2(2.55f),0,d,2);
+            if(gold>0)gilt.Seal(b,hub,mark,new Vector2(2.55f),0,d,2);
             Paste(b,pose,p,d,color);
-            light.God(b,p,pose,d);
-        }else Paste(b,pose,p,d,color);
+            if(gold<1)cyan.God(b,p,pose,d,pulse);
+            if(gold>0)gilt.God(b,p,pose,d,pulse);
+        }else{
+            Paste(b,pose,p,d,color);
+            if(pulse>0)FurySheet.Glass(b,p,pose-722,d,pulse*(color.A/255f));
+        }
         if(fusion>0)RiftArt.Draw(b,a,screen,quiet);
         if(blink)BlinkGate(b,p,a.Time/14f,true,quiet);
         if(a.Move==GodMove.Prism){
@@ -212,13 +235,14 @@ public sealed class GodArt:ModSystem {
                 Lens(b,hand+axis*19,axis,light,t,i);
             }
             Ring(b,p,118,2,new Color(165,241,255)*.6f,t*.01f,32);
-        }else if(!a.Terminal&&!a.Curtain&&!a.Furious){
-            int y=a.Blade&&a.Time<a.ClipEnd?(a.Move==GodMove.Counter?110:140):78;
-            var row=p+new Vector2(0,y*2);
-            Paste(b,1254+a.Plates+(a.Dodge?5:0),row,1,Color.White*(1-fusion));
+        }else if(!a.Terminal&&!a.Curtain){
+            StatusRow(b,a,p,1-fusion);
         }else if(a.Move==GodMove.Spent){
-            // Six ten-tick facets, emptied from the outside in. Purely visual.
-            int tick=Math.Clamp(a.Time,0,59);
+            ZenithArrival.Shock(b,p,d,a.Time,true,VortexDisplay.CurrentDetail);
+            if(a.Repelling)return;
+            // Keep the six authored beats in sync with the entire vulnerable window.
+            float tick=spent*60f;
+            float readout=MathHelper.SmoothStep(1,0,Math.Clamp((a.Time-ZenithGod.RecoveryTicks+9)/9f,0,1));
             var ice=new Color(161,236,255);
             var rim=new Color(41,42,78);
             if(!quiet){
@@ -240,9 +264,9 @@ public sealed class GodArt:ModSystem {
                 for(int j=-3;j<=3;j++){
                     float w=8-2*Abs(j);
                     var v=at+Vector2.UnitY*(2*j);
-                    Bar(b,v-Vector2.UnitX*w,v+Vector2.UnitX*w,2,rim);
+                    Bar(b,v-Vector2.UnitX*w,v+Vector2.UnitX*w,2,rim*readout);
                     if(w>2)Bar(b,v-Vector2.UnitX*(w-2),v+Vector2.UnitX*(w-2),2,
-                        Color.Lerp(new Color(86,96,126),j<0?Color.White:ice,glow));
+                        Color.Lerp(new Color(86,96,126),j<0?Color.White:ice,glow)*readout);
                 }
             }
         }
@@ -306,7 +330,7 @@ public sealed partial class GodStrike {
         if(Style==GodShot.Well){Void(b,p,quiet);return false;}
         if(Style==GodShot.Dragon){
             if(links!=null)RiteArt.Drake(b,Projectile.Center,screen,links,Projectile.rotation,Age,
-                DuelField.Limit(Projectile.Center,Projectile.rotation.ToRotationVector2(),780*a.Anger,50),1.75f,true);
+                DuelField.Limit(Projectile.Center,Projectile.rotation.ToRotationVector2(),780*a.Anger,50),DragonContact.Scale,true);
             return false;
         }
         if(Style==GodShot.Sword){

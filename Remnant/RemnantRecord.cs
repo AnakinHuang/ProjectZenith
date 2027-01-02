@@ -155,7 +155,7 @@ public sealed partial class RemnantDesk {
             Icon(s==0?ModContent.ItemType<SoulLight>():ModContent.ItemType<SoulDark>(),71,y+25,35,1.18f);
             Text(Chapters.Name(n),100,y+15,225,s==0?gold:violet,.87f);
             Text(s==0?(EmpressDay.LightOpen?T("白天神圣地 · 草蛉引战，全程日间伤害","Daytime Hallow · lacewing, day hits only"):T("光之女皇 · 全部伤害在白天","Empress · all damage in daytime")):Cal?T("始源妖龙","Primordial Wyrm"):
-                 T("夜晚 · 普通光之女皇","Normal Empress by night"),100,y+38,298,pale,.77f);
+                 T("夜间草蛉 · 黎明前击败第一分形两体","Lacewing at night · both halves by dawn"),100,y+38,298,pale,.77f);
             Text(paid?T("已交付","Returned"):have?T("可交付","Ready"):loose?T("待拾取","Pick it up"):T("未收集","Missing"),405,y+26,110,have?sky:loose?gold:muted,.85f,1);
         }
         bool extra=ExtraChapter;

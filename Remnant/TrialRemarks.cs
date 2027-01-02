@@ -92,7 +92,7 @@ public sealed class TrialRemarks:ModPlayer {
     }
     public override void OnEnterWorld(){speaker=null;lines=default;}
     public override void UpdateDead()=>lines.Break();
-    private bool Recovery=>speaker is TrialAvatar {Recovering:true} or ZenithGod {Move:GodMove.Spent};
+    private bool Recovery=>speaker is TrialAvatar {Recovering:true} or ZenithGod {Move:GodMove.Spent,Repelling:false};
     public override void OnHitNPC(NPC target,NPC.HitInfo hit,int damageDone){
         if(damageDone<=0||hit.InstantKill||target.ModNPC is not (TrialAvatar or ZenithGod)||
             !Listen()||!ReferenceEquals(target,speaker.NPC)||!Recovery)return;

@@ -34,10 +34,14 @@ internal static class TrialFight {
     }
     internal static void Clear(){Keeper=-1;Names.Clear();DuelField.Finish();}
     internal static int Difficulty=>Main.masterMode && Main.getGoodWorld ?3:Main.masterMode?2:Main.expertMode?1:0;
-    internal static bool Start(NPC npc,Player p,int stage){
-        if(!SoulWorld.Host||stage<1||stage>8||Busy())return false;
+    internal static bool Start(NPC npc,Player p,int stage,Vector2? rushSpawn=null){
+        if(!SoulWorld.Host||stage<1||stage>8)return false;
+        if(rushSpawn.HasValue){
+            if(stage!=7||!RushFinale.Auric||!DuelField.HasRoster||DuelField.Stage!=7||
+                !DuelField.Member(p.whoAmI)||Active)return false;
+        }else if(Busy())return false;
         if(stage==8)return ZenithGod.Start(npc,p);
-        var pt=DuelField.Spawn(p);
+        var pt=rushSpawn??DuelField.Spawn(p);
         var prior=Initiator;
         int i;
         try{
@@ -46,7 +50,9 @@ internal static class TrialFight {
         }finally{Initiator=prior;}
         if(i>=Main.maxNPCs||Main.npc[i].ModNPC is not TrialAvatar avatar)return false;
         Names.Clear();Keeper=npc?.whoAmI??-1;
-        if(stage==7||Main.expertMode)foreach(var v in Main.ActivePlayers)if(DuelField.Member(v.whoAmI)){
+        avatar.AuricEntry=rushSpawn.HasValue;
+        if(avatar.AuricEntry)avatar.NPC.Center=pt;
+        if(!avatar.AuricEntry&&(stage==7||Main.expertMode))foreach(var v in Main.ActivePlayers)if(DuelField.Member(v.whoAmI)){
             SoulWorld.For(v);Names.Add(v.name);
         }
         DuelField.Bind(i);
@@ -72,6 +78,9 @@ internal static class TrialFight {
 
 [AutoloadBossHead]
 public partial class TrialAvatar:ModNPC {
+    // Set by the Rush callback. Clients also need this flag to follow
+    // the same gathering path before the seventh trial locks its beams.
+    internal bool AuricEntry;
     internal virtual int Stage=>1;
     public override string Texture=>"ProjectZenith/Remnant/Mark"+Stage;
     public override string BossHeadTexture=>Texture+"_Head_Boss";
@@ -226,8 +235,8 @@ public partial class TrialAvatar:ModNPC {
         NPC.defense=NPC.defDefense=stat.armor;approach=focus=p.Center;
         BindArmour(TrialArmour.ResolveDR(Stage,Tier,mode,refinement));
     }
-    public override void SendExtraAI(BinaryWriter w){w.Write(NPC.lifeMax);w.Write(NPC.life);w.Write(Touch);w.Write(focus.X);w.Write(focus.Y);w.Write(approach.X);w.Write(approach.Y);w.Write(mode);w.Write(refinement);w.Write(NPC.defDefense);w.Write(BaseReduction);WriteRite(w);WriteTactics(w);WriteDragon(w);}
-    public override void ReceiveExtraAI(BinaryReader r){NPC.lifeMax=r.ReadInt32();NPC.life=r.ReadInt32();Touch=r.ReadInt32();focus=new(r.ReadSingle(),r.ReadSingle());approach=new(r.ReadSingle(),r.ReadSingle());mode=r.ReadByte();refinement=r.ReadByte();NPC.defense=NPC.defDefense=r.ReadInt32();BindArmour(r.ReadSingle());ReadRite(r);ReadTactics(r);ReadDragon(r);initialised=true;RemnantWard.Grant(NPC,SuitRank);}
+    public override void SendExtraAI(BinaryWriter w){w.Write(NPC.lifeMax);w.Write(NPC.life);w.Write(Touch);w.Write(focus.X);w.Write(focus.Y);w.Write(approach.X);w.Write(approach.Y);w.Write(mode);w.Write(refinement);w.Write(NPC.defDefense);w.Write(BaseReduction);WriteRite(w);WriteTactics(w);WriteDragon(w);if(Stage==7)w.Write(AuricEntry);}
+    public override void ReceiveExtraAI(BinaryReader r){NPC.lifeMax=r.ReadInt32();NPC.life=r.ReadInt32();Touch=r.ReadInt32();focus=new(r.ReadSingle(),r.ReadSingle());approach=new(r.ReadSingle(),r.ReadSingle());mode=r.ReadByte();refinement=r.ReadByte();NPC.defense=NPC.defDefense=r.ReadInt32();BindArmour(r.ReadSingle());ReadRite(r);ReadTactics(r);ReadDragon(r);AuricEntry=Stage==7&&r.ReadBoolean();initialised=true;RemnantWard.Grant(NPC,SuitRank);}
     public override bool CheckActive()=>false;
     public override bool CanHitPlayer(Player target,ref int cooldownSlot){
         if(!Dash||Reposition||NPC.velocity.LengthSquared()<16||!DuelField.Allows(target.whoAmI))return false;
@@ -253,7 +262,7 @@ public partial class TrialAvatar:ModNPC {
         if(LastReady&&NPC.life>LastCall)modifiers.SetMaxDamage(NPC.life-LastCall);
     }
     private void NameAttacker(Player p,int done){
-        if(!SoulWorld.Host||!p.active||!DuelField.Allows(p.whoAmI))return;
+        if(AuricEntry||!SoulWorld.Host||!p.active||!DuelField.Allows(p.whoAmI))return;
         SoulWorld.For(p);TrialFight.Names.Add(p.name);
     }
     public override void OnHitByItem(Player player,Item item,NPC.HitInfo h,int done)=>NameAttacker(player,done);
@@ -271,7 +280,11 @@ public partial class TrialAvatar:ModNPC {
     public override void OnKill(){
         DismissDragon();ClearAttacks();
         TrialHerald.Send(this,true);
-        TrialFight.Award(NPC,Stage);
+        if(AuricEntry){
+            // Like the finale, a Rush clear must never unlock trial progression.
+            TrialFight.Keeper=-1;TrialFight.Names.Clear();
+            DuelField.Retire(TrialHerald.FirstExit);
+        }else TrialFight.Award(NPC,Stage);
     }
     // A living player who stepped outside the leash can still rejoin.
     // Death can precede the roster update, so do not rely on Count alone.
@@ -279,6 +292,12 @@ public partial class TrialAvatar:ModNPC {
         foreach(var p in Main.ActivePlayers)
             if(!p.dead&&!p.ghost&&DuelField.Allows(p.whoAmI))return true;
         return false;
+    }
+    internal void AbortAuric(){
+        DismissDragon();ClearAttacks();
+        NPC.active=false;NPC.netUpdate=true;
+        if(Main.netMode==NetmodeID.Server)NetMessage.SendData(MessageID.SyncNPC,-1,-1,null,NPC.whoAmI);
+        TrialFight.Clear();
     }
     private void Withdraw(){
         // Snapshot while this slot still owns the rig. Never call OnKill,

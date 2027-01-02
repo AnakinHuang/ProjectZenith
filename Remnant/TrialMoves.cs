@@ -230,12 +230,27 @@ public partial class TrialAvatar {
         NPC.dontTakeDamage=true;
         if(ritual>=Gather-12)NPC.velocity=Vector2.Zero;
         else NPC.velocity*=.78f;
-        if(ritual<Gather-14){
+        if(AuricEntry&&DuelField.Bounded){
+            // Even the smallest frame has a clear orbit at the chosen hub.
+            // Ease off a rail, settle before the inner ring hardens and lock
+            // both muzzles in place before the first aiming cue.
+            const int settle=Gather-TrialShot.Charge-9;
+            var hub=DuelField.Centre.ToVector2()*16;
+            NPC.velocity=Vector2.Zero;
+            if(ritual>=settle)NPC.Center=hub;
+            else{
+                float start=MathHelper.SmoothStep(0,1,(ritual-1f)/settle);
+                float next=MathHelper.SmoothStep(0,1,ritual/(float)settle);
+                NPC.Center=Vector2.Lerp(NPC.Center,hub,(next-start)/(1-start));
+            }
+        }else if(ritual<Gather-14){
             float distance=NPC.Distance(p.Center);
             if(distance>370f||distance<125f)
                 Steer(p.Center+new Vector2(NPC.Center.X<p.Center.X?-235:235,-72),15,true);
         }
         if(ritual==Gather-(Stage==7?TrialShot.Charge:14)){
+            if(AuricEntry&&SoulWorld.Host)
+                Mod.Logger.Debug($"[PZ auric] lock walls={DuelField.Bounded} span={DuelField.Radius} offset={NPC.Distance(DuelField.Bounds.Center.ToVector2()):F1} members={DuelField.Count}");
             entryAngle=(p.Center-NPC.Center).SafeNormalize(Vector2.UnitX).ToRotation()+PI*.32f;
             NPC.netUpdate=true;
         }

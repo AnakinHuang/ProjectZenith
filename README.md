@@ -75,7 +75,7 @@ The Goblin Tinkerer can roll accessory modifiers on armor and vanity pieces, pet
 The first time you met, the Remnant nudged your copper shortsword half an inch forward. Seven trials later, there's a knock at the door. Then another. The third comes from your side.
 
 - **Eight trials.** Offer spirits to the Remnant and challenge him for free, alone or with friends. Wait for your party to join the roster. After a win, buy portable seals with gel and coins. A seal is spent only when the fight starts.
-- **The last door.** Clear the first seven trials, finish forging and check the finale page for any missing gear, spirits and the two Divine Souls. For Light, release a Prismatic Lacewing in the Hallow and fight the empowered Empress entirely in daylight. For Darkness, fight the Empress by night or seek the Primordial Wyrm in Calamity's Abyss.
+- **The last door.** Clear the first seven trials, finish forging and check the finale page for any missing gear, spirits and the two Divine Souls. For Light, release a Prismatic Lacewing in the Hallow and fight the empowered Empress entirely in daylight. For Dark, use a Prismatic Lacewing at night and defeat both halves of First Fractal · Empress of Light before dawn. With Calamity, seek the Primordial Wyrm in the Abyss.
 - **A duel with the Zenith God.** The figure behind you takes solid form. He brings the Unbound Zenith and the First Fractal. Ten more swords circle overhead. Read the cross and X slashes, slip past the dragon and find a gap between eight turning beams.
 - **The spoils.** Your first victory over the Zenith God in each world earns five Unity Gel. On Expert or higher, one is in the bag and four await you at the Remnant. Rematches award one. Save a spare Zenith. The Sigil, Mirage, Rune, Pact and Scroll each take a sword and bring Unbound bonuses to weapons of their class. Hang a trophy, change a Master relic's finish in Shimmer or hold **Shift** to read a chapter of his story.
 
@@ -130,7 +130,7 @@ The first time you met, the Remnant nudged your copper shortsword half an inch f
 初见时，他只替你把铜短剑往前送了半寸。七场试炼过后，门里传来两声轻响。第三下，响在你这一边。
 
 - **八阶试炼。** 交付神魄，找残魂邀战。一个人也好，叫上朋友也好，第一场免费，第一百场也免费。组队记得等队友入阵。打赢之后可用凝胶和钱币买便携试炼印，开战才扣。
-- **走到门前。** 完成前七阶和终阶锻造，翻开终章页，核对还差的装备、神魄与光暗神魂。收集神魂之光时，去神圣地放飞七彩草蛉，趁白昼击败强化的光之女皇，全程伤害都要打在白天。神魂之暗在独立版找夜间女皇，灾厄路线则去深渊找始源妖龙。
+- **走到门前。** 完成前七阶和终阶锻造，翻开终章页，核对还差的装备、神魄与光暗神魂。收集神魂之光时，去神圣地放飞七彩草蛉，趁白昼击败强化的光之女皇，全程伤害都要打在白天。神魂之暗在独立版要用夜间草蛉引出第一分形 · 光之女皇，黎明前击败两体。灾厄路线则去深渊找始源妖龙。
 - **天顶神，完全显现。** 那个替你挡刀的家伙有了实体，站到了你对面。他带了两把剑，全解放天顶剑和第一分形。哦，头顶那十把也算他带的。看清十字斩与 X 字斩的起手，避开龙首，再从八道旋转的光束之间找条生路。
 - **带回战利品。** 角色在本世界首胜天顶神可得五枚天人合一凝胶，专家及以上袋中一枚，另找残魂领四枚，复战每胜一枚。剑印、幻术、符文、契约与卷轴能让对应职业的武器获得全解放加成。每件都要用一把天顶剑，别把备用那把卖了。纪念章挂上墙，大师圣物投入微光可换色。捡到传颂之物，按住 **Shift** 读一读他没说出口的话。
 

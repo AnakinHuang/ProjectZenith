@@ -50,7 +50,7 @@ public sealed class EquipmentIcons : ModSystem
         using var scope=new Ascent.Scope(player);
         var w = state.Ward;
         ward.Show(w.Layers == 3 ? 0 : w.Layers + 1, "Ward");
-        int seconds = (state.RealTicks(w.DodgeWait) + 59) / 60;
+        int seconds = (state.DodgeETA + 59) / 60;
         if (w.Cooldown > 0) dodge.Show(Math.Clamp(seconds, 1, 120), "Dodge");
         else dodge.Show(-Math.Clamp(seconds, 0, 40), "Charge");
         rift.Show(Math.Clamp(player.GetModPlayer<ZenithRush>().WallSeconds, 0, 60), "Rift");

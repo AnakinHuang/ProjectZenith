@@ -62,9 +62,10 @@ internal static class TrialScale {
     // Encounter budgets, not current player stats. SP/MP share the same 60 Hz clock.
     // Mean 60 Hz lap budget. Difficulty changes the extra lap and weapon cadence,
     // never the player's learned turn rate. Standalone VII uses the lunar entry.
+    internal const int PrismLap=514;
     internal static int Lap(int stage,int mode,int rank)=>stage switch {
         1=>288,2=>282,3=>270,4=>258,5=>246,6=>234,
-        7=>222-12*(mode==0?0:Column(rank)),8=>576,
+        7=>222-12*(mode==0?0:Column(rank)),8=>PrismLap,
         _=>throw new ArgumentOutOfRangeException(nameof(stage))
     };
     // Fixed stage budgets, independent of target armour, damage reduction and maximum health.
@@ -86,9 +87,9 @@ internal static class TrialScale {
         return (5*Heads[Math.Clamp(stage-5,0,3),Math.Clamp(d,0,3)]+2)/4;
     }
     internal static int DragonLife(int stage,int hp,bool late,int mode,int tier){
-        // Persistent trial dragon, or the short-lived final dragon. Budget once after team / health boost.
+        // Both dragons use the encounter budget once, after team and health scaling.
         if(stage==8){
-            // One directly damageable, temporary head. In Calamity use the
+            // One directly damageable head. In Calamity use the
             // larger of Sepulcher's head and ten hearts, never their sum.
             // 2.2.4 measured single-player defaults before external scaling.
             if(mode==0)return Math.Max(1,(int)((long)hp*15/100));

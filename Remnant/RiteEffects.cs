@@ -96,15 +96,56 @@ internal static partial class RiteArt {
         Fabric(b,8,at,new Rectangle(432+(tile-209)*32,(role-1)*24,32,24),tint,
             0,new Vector2(16,12),new Vector2(scale),SpriteEffects.None,anchor:anchor);
     }
-    private static void Defenses(SpriteBatch b,TrialAvatar a,Vector2 p,int d){
-        int cap=a.Capacity+(a.CanEvade?1:0);
+    // The combat row owns both the slots and the material. The entrance
+    // reveals it without writing charges or advancing either cooldown.
+    private static void DefenseGems(SpriteBatch b,TrialAvatar a,Vector2 p){
+        int capacity=a.Capacity,cap=capacity+(a.CanEvade?1:0);
+        bool opening=a.Clock<78;
+        bool gilded=a.FuryLevel==2;
+        var detail=opening?VortexDisplay.CurrentDetail:EffectDetail.Off;
+        if(opening&&(a.Clock<=30||detail==EffectDetail.Off))return;
         for(int j=0;j<cap;j++){
             float x=(j-(cap-1)*.5f)*20f;
             Vector2 q=p+new Vector2(x,-95+.006f*x*x);
-            bool extra=j==a.Capacity,on=extra?a.Fourth:j<a.Blocks;
-            Gem(b,extra?210:209,a.Form,q,1.06f,on?Color.White:new Color(108,111,133)*.5f,p);
-            if(on)Stamp(b,24,q,0,extra?.27f:.17f,Color.White*.65f,anchor:p);
+            bool extra=j==capacity,on=extra?a.Fourth:j<a.Blocks;
+            float fade=1,size=1;
+            if(opening){
+                // Keep the last socket empty until the jewel in the
+                // Remnant's palm has disappeared into the breastplate.
+                bool moon=a.Stage==3;
+                int begin=extra?KeeperSeated:moon?35:30+5*j;
+                if(a.Clock<=begin)continue;
+                float settle=S((a.Clock-begin)/(extra?16f:12f));
+                fade=settle;
+                if(detail==EffectDetail.Full){
+                    size=.68f+.32f*settle;
+                    if(extra){
+                        // Rise along the outside of the visor. The slot
+                        // stays on the right even when the actor turns.
+                        q+=new Vector2(6*Sin(PI*settle),18*(1-settle));
+                    }else if(!moon)q.Y+=10*(1-settle);
+                }
+                if(moon){
+                    // Frame the two halves instead of covering the moon.
+                    // Converge as the split disc vanishes.
+                    if(detail==EffectDetail.Full){
+                        float flank=1-S((a.Clock-64)/13f);
+                        q+=new Vector2(Sign(x)*36,-12)*flank;
+                    }else fade*=S((a.Clock-69)/8f);
+                }
+            }
+            Color tint=(on?Color.White:new Color(108,111,133)*.5f)*fade;
+            if(gilded){
+                // Change the stone, retaining each form's mount, glint and charge tint.
+                var slot=new Rectangle(extra?32:0,a.Form*24,32,24);
+                b.Draw(FurySheet.Slots.Value,PixelPoint(q,p),slot,tint,0,new Vector2(16,12),
+                    1.06f*size*Zoom,SpriteEffects.None,0);
+            }else Gem(b,extra?210:209,a.Form,q,1.06f*size,tint,p);
+            if(on)Stamp(b,24,q,0,(extra?.27f:.17f)*size,Color.White*(.65f*fade),anchor:p);
         }
+    }
+    private static void Defenses(SpriteBatch b,TrialAvatar a,Vector2 p,int d){
+        DefenseGems(b,a,p);
         if(a.Deflect>0){
             // The guardian has its own clock. Ease into the brace over seven
             // frames, yield under the impact and return through the last twenty.

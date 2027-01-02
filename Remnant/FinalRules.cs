@@ -36,6 +36,13 @@ internal readonly record struct FinalRules(int Tier,int Mode,FinalRoute Route,bo
         // A plain FTW world alone is not a Death or Malice world.
         return new(tier,mode,route,tier==3&&mode>0&&(mode==3||malice));
     }
+    // Resolve once from the same encounter fields sent by SendExtraAI.
+    // Use the strongest active rule. A master world and Revengeance never stack.
+    internal static int PrismQuarters(int tier,int mode,FinalRoute route){
+        if(route is FinalRoute.Masochist or FinalRoute.MasoDeath||tier==3&&mode==3)return 7;
+        if(route==FinalRoute.Eternity||mode==3)return 6;
+        return tier>=2||mode==2?5:4;
+    }
     internal (int hp,int hit,int armor,float dr) Budget(int people){
         var original=TrialScale.Budget(Tier,Mode,0,people,true);
         if(Route==FinalRoute.Standard)return original;
@@ -62,7 +69,7 @@ public sealed partial class ZenithGod {
     internal const int SuitLifeRate=40;
     private int pendingBudget;
     // Resolve after external modifiers, before the separate Boss Rush multiplier.
-    // The suit increases the health bar, not the burst check or the short-lived dragon.
+    // The suit increases the health bar, not the burst check or the dragon.
     private void LockLife(bool rush=false){
         int budget=pendingBudget;
         if(budget<=0)return;
